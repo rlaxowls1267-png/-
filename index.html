@@ -763,7 +763,9 @@ function makeLinks(it){
   var q = encodeURIComponent(nm);
   var a1 = document.createElement("a");
   a1.className = "lk low";
-  a1.href = "https://www.coupang.com/np/search?q=" + q + "&sorter=salePriceAsc&lptag=AF0945470";
+  // 최저가 = 위에 적힌 '1~2인분 소분 상품' 그 상품 (값·사진과 같은 상품으로 보낸다)
+  a1.href = (it.url && /coupang\.com\/np\/search/.test(it.url)) ? it.url
+          : ("https://www.coupang.com/np/search?q=" + q + "&sorter=salePriceAsc&lptag=AF0945470");
   a1.target = "_blank"; a1.rel = "noopener";
   a1.textContent = "최저가상품";
   var a2 = document.createElement("a");
@@ -1006,7 +1008,7 @@ function renderData(d){
     fetch("api/shows?dish=" + encodeURIComponent(d.name || "")).then(r=>r.json()).then(o=>{
       const list = (o && o.shows) || [];
       if(!list.length) return;
-      const fmtV = v => v >= 10000 ? Math.round(v / 10000) + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
+      const fmtV = v => v >= 10000 ? Math.round(v / 10000).toLocaleString("ko-KR") + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
       let h = '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>조회수 100만 넘는 영상</div><div class="shows-list">';
       list.slice(0, 4).forEach(x=>{
         const v = x.video || {};
