@@ -36,6 +36,7 @@ PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 ING = os.path.join(HERE, "data", "ingredients.json")
 SUB_RULES = os.path.join(HERE, "data", "sub_rules.json")
 LPTAG = "AF0945470"
+CONV = os.path.join(HERE, "data", "convenience.json")
 
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
@@ -81,7 +82,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane",
-                              "pwa", "shows", "copy"]}
+                              "pwa", "shows", "copy", "conv"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -304,6 +305,75 @@ def main():
     print(f"\n[사진] 요리 완성 사진 {sum(1 for d in menu if d.get('image'))}/{len(menu)} · "
           f"재료 사진 {photo_rows}/{all_rows}줄 ({photo_rows/max(1,all_rows)*100:.0f}%) · "
           f"사진 있는 재료 {sum(1 for v in live.values() if v.get('img'))}/{len(live)}개")
+
+    # 15) 편의점 꿀조합 — 별도 파일·별도 화면, 일반 요리와 섞이지 않는지
+    try:
+        conv = json.load(open(CONV, encoding="utf-8"))
+        dishes = conv.get("dishes") or []
+        if not (50 <= len(dishes) <= 86):
+            errors["conv"].append(f"편의점 요리 {len(dishes)}개(50~86개여야 함)")
+        cats = {c.get("n") for c in (conv.get("cats") or [])}
+        if len(cats) < 5:
+            errors["conv"].append(f"분류 {sorted(cats)}")
+        if len(conv.get("videos") or []) != 15:
+            errors["conv"].append(f"유튜브 100만+ 영상 {len(conv.get('videos') or [])}편(15편이어야 함)")
+        seen_k = set()
+        for d in dishes:
+            k, nm = str(d.get("k") or ""), d.get("name") or ""
+            if not k or not nm:
+                errors["conv"].append("k 또는 이름이 빈 항목")
+                continue
+            if k in seen_k:
+                errors["conv"].append(f"k 중복: {k}")
+            seen_k.add(k)
+            if d.get("cat") not in cats:
+                errors["conv"].append(f"{nm}: 분류 {d.get('cat')!r} 없음")
+            items = d.get("items") or []
+            if not (2 <= len(items) <= 6):
+                errors["conv"].append(f"{nm}: 품목 {len(items)}개")
+            for it in items:
+                if not it.get("n") or not it.get("use"):
+                    errors["conv"].append(f"{nm}: 품목명·수량 빔")
+                for f in ("l", "p"):
+                    u = str(it.get(f) or "")
+                    if u not in ("", "") and (not u.startswith("https://www.coupang.com/np/search?q=") or LPTAG not in u):
+                        errors["conv"].append(f"{nm}/{it.get('n')}: {f} 링크 {u[:50]}")
+                if not str(it.get("l") or "").count("sorter=salePriceAsc"):
+                    errors["conv"].append(f"{nm}/{it.get('n')}: 최저가 정렬 없음")
+                if not str(it.get("p") or "").count("sorter=saleCountDesc"):
+                    errors["conv"].append(f"{nm}/{it.get('n')}: 판매많은 정렬 없음")
+            steps = d.get("steps") or []
+            if not (2 <= len(steps) <= 8):
+                errors["conv"].append(f"{nm}: 조리 순서 {len(steps)}단계")
+            ref = (d.get("ref") or [{}])[0]
+            if "10000recipe.com/recipe/" not in str(ref.get("u") or ""):
+                errors["conv"].append(f"{nm}: 만개의레시피 근거 없음")
+            for v in (d.get("videos") or []):
+                if not str(v.get("url") or "").startswith("https://www.youtube.com/watch?v="):
+                    errors["conv"].append(f"{nm}: 유튜브 주소 아님 {str(v.get('url'))[:40]}")
+                if int(v.get("views") or 0) < 1000000:
+                    errors["conv"].append(f"{nm}: 조회수 100만 미만 {v.get('channel')}")
+        # 화면·서버 연결
+        app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for need in ('"/api/convenience"', '"/api/convenience/dish"', "def convenience_data", "convenience.json"):
+            if need not in app_src:
+                errors["conv"].append(f"app.py 에 {need} 없음")
+        html2 = open(INDEX, encoding="utf-8").read()
+        for need in ('id="viewConv"', 'id="viewConvDetail"', 'id="convEntry"', 'id="tabConv"',
+                     "편의점 꿀조합", "api/convenience", 'id="convHits"', "최저가상품", "판매많은상품"):
+            if need not in html2:
+                errors["conv"].append(f"index.html 에 {need} 없음")
+        sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
+        if 'CACHE = "babgap-v6"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v6 가 아님")
+        # 일반 요리와 섞이지 않는지: k 가 겹치면 안 된다
+        overlap = seen_k & {str(d.get("k")) for d in menu}
+        if overlap:
+            errors["conv"].append(f"일반 요리와 k 겹침 {len(overlap)}건: {sorted(overlap)[:5]}")
+    except FileNotFoundError:
+        errors["conv"].append("data/convenience.json 없음")
+    except Exception as e:                             # noqa: BLE001
+        errors["conv"].append(f"convenience.json 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

@@ -241,6 +241,53 @@
   .ingd-item i{font-style:normal;color:var(--sub);margin-left:6px;font-size:11.5px}
   .ingd-item u{text-decoration:none;display:block;color:var(--sub);font-size:11px;margin-top:4px}
 
+/* ── 편의점 꿀조합 (일반 레시피와 분리된 별도 섹션) ───────── */
+.convbox{margin:30px 0 0;border-top:1px solid var(--line);padding-top:18px}
+.convbox h2{margin:0 0 10px;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+.convcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer;
+  background:linear-gradient(135deg,#fff5ef 0%,#ffe9de 100%);border:1.5px solid #ffd6c6;border-radius:18px;padding:14px 15px;
+  box-shadow:0 4px 16px rgba(255,74,45,.10);transition:transform .12s ease}
+.convcard:active{transform:scale(.987)}
+.convcard .ic{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid #ffd6c6;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.convcard .tx{flex:1;min-width:0;display:block}
+.convcard b{display:block;font-size:15px;font-weight:900;letter-spacing:-.4px}
+.convcard small{display:block;margin-top:2px;font-size:11.5px;color:#8a5a49;line-height:1.4}
+.convcard .go{flex:0 0 auto;font-size:20px;line-height:1;color:#c2342a;opacity:.7}
+.convnote{margin:9px 2px 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+
+.convhead{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.convhead .mk{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#fff5ef,#ffe9de);border:1px solid #ffd6c6;display:flex;align-items:center;justify-content:center;font-size:24px}
+.convhead h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
+.convhead p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+.convcats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:14px 0 0;padding:0 1px 3px;scrollbar-width:none}
+.convcats::-webkit-scrollbar{display:none}
+.convcats .ck{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#5a5a62;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.convcats .ck[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.chits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+@media(min-width:640px){.chits{grid-template-columns:repeat(3,1fr)}}
+.chit{position:relative;overflow:hidden;text-align:left;font-family:inherit;color:inherit;padding:0;cursor:pointer;
+  border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 10px var(--shadow);display:flex;flex-direction:column;min-width:0}
+.chit .bar{display:flex;align-items:center;gap:5px;padding:9px 10px;background:linear-gradient(135deg,#fff8f4,#ffeee6)}
+.chit .bar .e{font-size:23px;line-height:1}
+.chit .bar .ct{font-size:10px;font-weight:800;color:#c2342a;background:#fff;border:1px solid #ffd9d1;border-radius:999px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
+.chit .bar .vv{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:800;color:#fff;background:rgba(15,15,18,.72);border-radius:999px;padding:2px 6px;white-space:nowrap}
+.chit .tx{padding:9px 11px 11px}
+.chit b{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.32}
+.chit s{display:block;margin-top:4px;font-size:11px;color:var(--sub);text-decoration:none;line-height:1.45}
+.chit s.it{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chit .go{position:absolute;right:9px;bottom:8px;color:#c9c9cf;font-size:13px}
+
+.crow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.crow:last-of-type{border-bottom:0}
+.crow .nm2{flex:1 1 auto;min-width:0;font-weight:800;font-size:14.5px;letter-spacing:-.3px}
+.crow .qty{font-family:var(--mono);font-size:11.5px;color:var(--sub);white-space:nowrap}
+.crow .memo{flex:1 1 100%;font-size:11px;color:var(--sub);line-height:1.5}
+.crow .links{flex:0 0 auto}
+.convshift{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:11.5px;color:#c2342a;font-weight:700}
+.convshop{margin:2px 0 10px;font-size:11.5px;line-height:1.55;color:var(--sub)}
+.cdvideo{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+
 /* ── 배달 vs 해먹기 · 결론 ───────────────────────── */
 .compare{margin:24px 0 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .chead{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--sub);margin-bottom:12px}
@@ -319,6 +366,7 @@
   <header class="topbar">
     <button class="brand" id="brandHome" type="button" aria-label="밥값 홈">밥값</button>
     <div class="utils">
+      <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 꿀조합">🏪 편의점</button>
       <button class="util" id="tabStory" type="button" aria-selected="false">요즘 요리 이야기</button>
     </div>
   </header>
@@ -348,6 +396,15 @@
         <span class="rankwhen"><span class="dot"></span><span id="rankWhen">지금</span></span>
       </div>
       <ol class="ranks" id="rankList"></ol>
+    </section>
+    <section class="convbox" id="convBox">
+      <h2>편의점 재료로 3분</h2>
+      <button class="convcard" id="convEntry" type="button">
+        <span class="ic" aria-hidden="true">🏪</span>
+        <span class="tx"><b>🏪 편의점 꿀조합</b><small id="convCount">마크정식·불닭게티·짜파구리 같은 편의점 조합을 따로 모았어요</small></span>
+        <span class="go" aria-hidden="true">›</span>
+      </button>
+      <p class="convnote">일반 레시피 10,560개와 섞이지 않는 별도 목록이에요. 재료마다 쿠팡 최저가상품·판매많은상품 링크를 붙였습니다.</p>
     </section>
     <div class="instwrap" id="installWrap" hidden>
       <button class="instcard" id="installBar" type="button">
@@ -425,6 +482,53 @@
     <p class="note" id="note"></p>
   </section>
 
+  <!-- 편의점 꿀조합 (일반 요리와 별도) -->
+  <section class="view" id="viewConv" hidden>
+    <div class="backrow">
+      <button class="backhome" id="convBack" type="button">← 홈으로</button>
+    </div>
+    <div class="convhead">
+      <span class="mk" aria-hidden="true">🏪</span>
+      <div>
+        <h1>편의점 꿀조합</h1>
+        <p id="convLead">편의점 재료로 만드는 조합 · 일반 레시피와 따로 모았어요</p>
+      </div>
+    </div>
+    <form class="searchbar" id="convForm" role="search" autocomplete="off">
+      <input id="cq" type="search" inputmode="search" placeholder="편의점 꿀조합 안에서 검색 (예: 짜파구리, 삼각김밥)" aria-label="편의점 꿀조합 검색">
+      <button type="submit">검색</button>
+    </form>
+    <div class="convcats" id="convCats"></div>
+    <p class="hit-note" id="convNote" hidden></p>
+    <div class="chits" id="convHits"></div>
+    <p class="none" id="convNone" hidden></p>
+    <div id="convVideos"></div>
+  </section>
+
+  <!-- 편의점 꿀조합 상세 -->
+  <section class="view" id="viewConvDetail" hidden>
+    <div class="backrow">
+      <button class="backbtn" id="convBackList" type="button">← 편의점 꿀조합 목록</button>
+      <button class="backhome" id="convBackHome" type="button">← 홈으로</button>
+    </div>
+    <section class="receipt" id="convReceipt">
+      <div class="rhead">편의점 조합</div>
+      <h2 class="rdish" id="cdName">편의점 꿀조합</h2>
+      <div class="rserv" id="cdCat">편의점</div>
+      <div class="refs" id="cdRef"></div>
+      <p class="convshop" id="cdShopNote" hidden></p>
+      <hr class="dash">
+      <div class="rsec">편의점에서 사는 것</div>
+      <div id="cdItems"></div>
+      <hr class="dash">
+      <div class="rsec">만드는 순서</div>
+      <ol class="steps" id="cdSteps"></ol>
+      <div id="cdTip"></div>
+      <div id="cdVideos"></div>
+      <p class="disc"><b>구매 안내</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡에서 확인해 주세요.</p>
+    </section>
+  </section>
+
   <!-- 요즘 요리 이야기 -->
   <section class="view" id="viewStory" hidden>
     <div class="backrow"><button class="backhome" id="storyBack" type="button">← 홈으로</button></div>
@@ -473,7 +577,10 @@ function setView(v){
   $("viewResults").hidden = v !== "results";
   $("viewDetail").hidden = v !== "detail";
   $("viewStory").hidden = v !== "story";
+  if($("viewConv")) $("viewConv").hidden = v !== "conv";
+  if($("viewConvDetail")) $("viewConvDetail").hidden = v !== "convdetail";
   $("tabStory").setAttribute("aria-selected", String(v === "story"));
+  if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
   try { sessionStorage.setItem("view", v); } catch(e){}
   window.scrollTo(0, 0);
 }
@@ -544,6 +651,172 @@ async function loadTrending(){
     const r = await fetch("api/trending");
     drawTrending(await r.json());
   }catch(e){}
+}
+
+/* ---------- 편의점 꿀조합 (일반 요리 검색과 완전히 별도) ---------- */
+const CONV_EMOJI = {"라면·컵라면":"🍜","삼각김밥·김밥":"🍙","밥·덮밥·도시락":"🍚","안주·스낵":"🍟","디저트·음료":"🧋","샌드위치·빵":"🥪","신상 재현":"✨"};
+let CONV = {cats: [], videos: [], cat: "전체", q: "", total: 0};
+
+function convYtId(url){
+  const u = String(url || "");
+  const m = u.match(/[?&]v=([\w-]{6,})/) || u.match(/youtu\.be\/([\w-]{6,})/) || u.match(/\/shorts\/([\w-]{6,})/);
+  return m ? m[1] : "";
+}
+function convYtCards(list, limit){
+  const fmtV = v => v >= 10000 ? Math.round(v / 10000).toLocaleString("ko-KR") + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
+  return (list || []).slice(0, limit || 4).map(v => {
+    const id = convYtId(v.url);
+    const thumb = id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "";
+    return '<div class="yt-card">' +
+      '<a class="yt-thumb" href="' + escAttr(v.url || "#") + '" target="_blank" rel="noopener" aria-label="유튜브에서 보기">' +
+        (thumb ? '<img src="' + thumb + '" alt="' + escAttr(v.title || "") + '" loading="lazy">' : '') +
+        '<span class="yt-play" aria-hidden="true">▶</span>' +
+        '<span class="yt-views">' + (v.views ? '조회 ' + fmtV(v.views) : '유튜브') + '</span>' +
+      '</a>' +
+      '<div class="yt-info"><b class="yt-title">' + escHtml(v.title || "") + '</b>' +
+        (v.channel ? '<div class="yt-ch"><i aria-hidden="true">' + escHtml(String(v.channel).slice(0, 1)) + '</i><span>' + escHtml(v.channel) + '</span></div>' : '') +
+        '<div class="yt-meta">' + escHtml([v.kind, v.pub].filter(Boolean).join(" · ")) + '</div>' +
+      '</div>' +
+      '<a class="yt-btn" href="' + escAttr(v.url || "#") + '" target="_blank" rel="noopener">유튜브에서 보기 ▶</a>' +
+    '</div>';
+  }).join("");
+}
+
+function drawConvCats(){
+  const box = $("convCats");
+  if(!box) return;
+  const cats = [{n: "전체", e: "🏪", count: CONV.totalAll || 0}].concat(CONV.cats || []);
+  box.innerHTML = cats.map(c =>
+    '<button class="ck" type="button" data-cat="' + escAttr(c.n) + '" aria-pressed="' + (CONV.cat === c.n ? "true" : "false") + '">' +
+    c.e + ' ' + escHtml(c.n) + (c.count ? ' ' + c.count : '') + '</button>').join("");
+  box.querySelectorAll("[data-cat]").forEach(b => {
+    b.onclick = () => { CONV.cat = b.dataset.cat; drawConvCats(); loadConv(); };
+  });
+}
+
+function convCard(x){
+  const b = document.createElement("button");
+  b.className = "chit";
+  b.type = "button";
+  const v = x.video && x.video.views ? '<span class="vv">▶ ' + fmtViews(x.video.views) + '</span>' : "";
+  const items = (x.items || []).slice(0, 2).map(i => i.n).join(" · ");
+  b.innerHTML =
+    '<span class="bar"><span class="e" aria-hidden="true">' + (CONV_EMOJI[x.cat] || "🏪") + '</span>' +
+      '<span class="ct">' + escHtml(x.cat) + '</span>' + v + '</span>' +
+    '<span class="tx"><b>' + escHtml(x.name) + '</b>' +
+      '<s>재료 ' + (x.n_items || 0) + '가지 · ' + (x.n_steps || 0) + '단계</s>' +
+      '<s class="it">' + escHtml(items) + (x.n_items > 2 ? " 외" : "") + '</s></span>';
+  b.onclick = () => openConvDish(x.k);
+  return b;
+}
+
+function drawConv(d){
+  CONV.cats = (d && d.cats) || [];
+  CONV.videos = (d && d.videos) || [];
+  const list = (d && d.dishes) || [];
+  CONV.total = (d && d.total) || 0;
+  if(CONV.cat === "전체" && !CONV.q && CONV.total) CONV.totalAll = CONV.total;
+  const box = $("convHits");
+  box.innerHTML = "";
+  list.forEach(x => box.appendChild(convCard(x)));
+  box.hidden = !list.length;
+  const lead = $("convLead");
+  if(lead) lead.textContent = "편의점 재료로 만드는 조합 " + CONV.total + "개 · 일반 레시피와 따로 모았어요";
+  const cnt = $("convCount");
+  if(cnt && !CONV.q && CONV.cat === "전체") cnt.textContent = "마크정식·불닭게티·짜파구리 등 편의점 조합 " + CONV.total + "개";
+  const note = $("convNote");
+  const noteTxt = CONV.q
+    ? "'" + CONV.q + "' 편의점 꿀조합 " + CONV.total + "개" + (CONV.cat !== "전체" ? " · " + CONV.cat : "")
+    : (CONV.cat !== "전체" ? CONV.cat + " 조합 " + CONV.total + "개" : "");
+  note.textContent = noteTxt;
+  note.hidden = !noteTxt || !list.length;
+  const none = $("convNone");
+  if(list.length){ none.hidden = true; none.innerHTML = ""; }
+  else {
+    none.hidden = false;
+    none.innerHTML = CONV.q
+      ? "'" + escHtml(CONV.q) + "'는 편의점 꿀조합에 아직 없어요.<br><b>전체 보기</b>로 돌아가 보세요."
+      : "이 분류에는 아직 조합이 없어요.";
+  }
+  const vb = $("convVideos");
+  if(vb){
+    const list2 = CONV.videos.slice(0, 6);
+    vb.innerHTML = list2.length
+      ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>편의점 꿀조합 조회수 100만 넘는 영상</div><div class="shows-list">' + convYtCards(list2, 6) + '</div>'
+      : "";
+  }
+}
+
+async function loadConv(){
+  const q = $("cq") ? $("cq").value.trim() : "";
+  CONV.q = q;
+  let d = {};
+  try{
+    const r = await fetch("api/convenience?q=" + encodeURIComponent(q) + "&cat=" + encodeURIComponent(CONV.cat));
+    d = await r.json();
+  }catch(e){ d = {}; }
+  drawConv(d);
+  if(!d.cats || !d.cats.length){
+    // 첫 응답에 분류가 없거나 실패했으면 전체를 다시 한 번
+    try{
+      const r2 = await fetch("api/convenience");
+      drawConv(await r2.json());
+    }catch(e){}
+  }
+}
+
+function goConv(){
+  setView("conv");
+  loadConv();
+  setTimeout(() => { if($("cq")) $("cq").focus({preventScroll: true}); }, 60);
+}
+
+function linkBtns(it){
+  return '<div class="links">' +
+    '<a class="lk low" href="' + escAttr(it.l || "#") + '" target="_blank" rel="noopener">최저가상품</a>' +
+    '<a class="lk pop" href="' + escAttr(it.p || "#") + '" target="_blank" rel="noopener">판매많은상품</a></div>';
+}
+
+function renderConv(d){
+  $("cdName").textContent = d.name || "편의점 꿀조합";
+  $("cdCat").textContent = "편의점 · " + (d.cat || "조합");
+  const ref = (d.ref || [])[0] || {};
+  $("cdRef").innerHTML = ref.u
+    ? "근거: <a href=" + escAttr(ref.u) + " target=\"_blank\" rel=\"noopener\">" + escHtml(ref.s || "만개의레시피") + "</a>" + (ref.r ? " · 리뷰 " + Number(ref.r).toLocaleString("ko-KR") : "")
+    : "근거: 만개의레시피";
+  const sn = $("cdShopNote");
+  if(d.shop_note){ sn.hidden = false; sn.textContent = "· " + d.shop_note; } else { sn.hidden = true; sn.textContent = ""; }
+  const box = $("cdItems");
+  box.innerHTML = "";
+  (d.items || []).forEach(it => {
+    const r = document.createElement("div");
+    r.className = "crow";
+    r.innerHTML = '<span class="nm2">' + escHtml(it.n) + '</span>' +
+      '<span class="qty">' + escHtml(it.use || "") + '</span>' + linkBtns(it) +
+      (it.memo ? '<span class="memo">' + escHtml(it.memo) + '</span>' : '');
+    box.appendChild(r);
+  });
+  const sb = $("cdSteps");
+  sb.innerHTML = (d.steps || []).map(t => "<li>" + escHtml(t) + "</li>").join("");
+  $("cdTip").innerHTML = d.tip
+    ? '<div class="tip-card"><span class="tip-badge" aria-hidden="true">💡</span><div class="tip-body"><b>꿀팁</b><span>' + escHtml(d.tip) + '</span></div></div>'
+    : "";
+  const vids = (d.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
+  $("cdVideos").innerHTML = vids.length
+    ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>조회수 100만 넘는 영상</div><div class="shows-list cdvideo">' + convYtCards(vids, 4) + '</div>'
+    : "";
+}
+
+function openConvDish(k){
+  if(!k) return;
+  fetch("api/convenience/dish?k=" + encodeURIComponent(k))
+    .then(r => r.json())
+    .then(d => {
+      if(!d || !d.dish) return;
+      renderConv(d.dish);
+      setView("convdetail");
+    })
+    .catch(() => {});
 }
 
 /* ---------- 검색 ---------- */
@@ -649,6 +922,32 @@ async function runSearch(raw, allowGen){
     noneBox.innerHTML = "";
   }
 
+  // 결과가 없으면: 같은 말이 편의점 꿀조합에 있는지 알려 준다(목록은 섞지 않고, 가는 길만 붙인다)
+  if(!list.length && q.length >= 2){
+    const myv = my;
+    fetch("api/convenience?q=" + encodeURIComponent(q)).then(r => r.json()).then(o => {
+      if(myv !== seq || !o || !o.total) return;
+      const nb = $("noneBox");
+      if(!nb || nb.hidden) return;
+      const wrap = document.createElement("div");
+      wrap.style.marginTop = "12px";
+      wrap.innerHTML = '<b>🏪 편의점 꿀조합</b>에는 "' + escHtml(q) + '" ' + o.total + '개가 있어요.';
+      const btn = document.createElement("button");
+      btn.className = "qk";
+      btn.type = "button";
+      btn.textContent = "편의점 꿀조합에서 보기";
+      btn.style.marginTop = "8px";
+      btn.onclick = () => {
+        CONV.cat = "전체";
+        goConv();
+        if($("cq")) $("cq").value = q;
+        loadConv();
+      };
+      wrap.appendChild(btn);
+      nb.appendChild(wrap);
+    }).catch(() => {});
+  }
+
   if(list.length){
     if(mode === "sub"){
       note.textContent = "'" + q + "'가 주재료인 요리는 없고, 이런 요리에 들어가요.";
@@ -686,6 +985,16 @@ $("backHome").onclick = () => goHome();
 $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
 $("tabStory").onclick = () => { setView("story"); pullHomeLife(); };
+$("tabConv").onclick = () => goConv();
+$("convEntry").onclick = () => goConv();
+$("convBack").onclick = () => goHome();
+$("convBackHome").onclick = () => goHome();
+$("convBackList").onclick = () => setView("conv");
+$("convForm").onsubmit = (e) => { e.preventDefault(); CONV.cat = CONV.cat || "전체"; loadConv(); };
+$("cq").addEventListener("input", () => {
+  clearTimeout(window._cTimer);
+  window._cTimer = setTimeout(() => loadConv(), 240);
+});
 
 $("searchForm").onsubmit = (e) => { e.preventDefault(); runSearch($("q").value, true); };
 $("searchTopForm").onsubmit = (e) => { e.preventDefault(); runSearch($("qTop").value, true); };
@@ -1424,6 +1733,14 @@ document.addEventListener("click", e=>{
 /* ---------- 시작 ---------- */
 loadTrending();
 setView("home");
+fetch("api/convenience?limit=1").then(r => r.json()).then(d => {
+  CONV.cats = d.cats || [];
+  CONV.videos = d.videos || [];
+  CONV.total = d.total || 0;
+  CONV.totalAll = d.total || 0;
+  const cnt = $("convCount");
+  if(cnt && d.total) cnt.textContent = "마크정식·불닭게티·짜파구리 등 편의점 조합 " + d.total + "개 · 일반 레시피와 따로";
+}).catch(() => {});
 
 </script>
 </body>

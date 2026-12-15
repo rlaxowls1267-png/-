@@ -1,7 +1,9 @@
 // 밥값 서비스 워커 — 앱처럼 열리게 하는 최소 캐시
 // v5: 상세 화면 5가지 수정 — 버튼 이름(최저가상품·판매많은상품), '처음 장보면' 줄 삭제,
 //     조리도구 한 칸으로, 꿀팁 노란 카드, 유튜브 카드 개편 (2026-12-16)
-const CACHE = "babgap-v5";
+// v6: 🏪 편의점 꿀조합 별도 섹션 — 일반 레시피(10,560개)와 섞지 않고 따로 보여 주고,
+//     품목마다 최저가상품·판매많은상품 쿠팡 링크를 붙였다 (2026-12-16)
+const CACHE = "babgap-v6";
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

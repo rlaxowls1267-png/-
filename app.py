@@ -1306,6 +1306,87 @@ def api_stats():
     return jsonify(show_stats())
 
 
+# ── 편의점 꿀조합 (data/convenience.json) ──────────────────────────
+# 일반 요리 10,560개(menu_*·menu_index·prices)와 파일·검색·순위를 완전히 나눈다.
+# 여기서는 trend_hit()도 부르지 않는다(편의점 메뉴가 실시간 음식 순위에 섞이지 않게).
+_CONV = {"data": None, "by_k": {}, "at": 0.0}
+
+
+def convenience_data():
+    now = datetime.now(KST).timestamp()
+    if _CONV["data"] is not None and now - _CONV["at"] < 300:
+        return _CONV["data"]
+    data = _read_json("convenience.json") or {}
+    _CONV.update({
+        "data": data,
+        "by_k": {str(x.get("k")): x for x in (data.get("dishes") or []) if x.get("k")},
+        "at": now,
+    })
+    return data
+
+
+def convenience_by_k(k):
+    convenience_data()
+    return _CONV["by_k"].get(str(k or "").strip())
+
+
+def _conv_row(d):
+    """편의점 요리 하나 → 목록 카드 한 줄(조리 순서 본문은 상세에서)."""
+    vids = d.get("videos") or []
+    top = max(vids, key=lambda v: v.get("views") or 0) if vids else None
+    return {
+        "k": d.get("k"),
+        "name": d.get("name"),
+        "cat": d.get("cat"),
+        "items": [{"n": i.get("n"), "use": i.get("use")} for i in (d.get("items") or [])],
+        "n_items": len(d.get("items") or []),
+        "n_steps": len(d.get("steps") or []),
+        "tip": d.get("tip") or "",
+        "video": top,
+        "ref": (d.get("ref") or [{}])[0].get("s") if d.get("ref") else "",
+    }
+
+
+@app.get("/api/convenience")
+def api_convenience():
+    """편의점 꿀조합 목록. cat=카테고리, q=이 안에서만 검색."""
+    data = convenience_data()
+    rows = data.get("dishes") or []
+    cat = (request.args.get("cat") or "").strip()
+    q = _squash(request.args.get("q") or "")
+    out = []
+    for d in rows:
+        if cat and cat not in ("전체", "all") and d.get("cat") != cat:
+            continue
+        if q:
+            hay = _squash(" ".join([
+                str(d.get("name") or ""), str(d.get("cat") or ""),
+                " ".join(str(i.get("n") or "") for i in (d.get("items") or [])),
+                str(d.get("tip") or ""),
+                " ".join(str(s) for s in (d.get("steps") or [])),
+            ]))
+            if q not in hay:
+                continue
+        out.append(_conv_row(d))
+    try:
+        limit = int(request.args.get("limit") or 200)
+    except Exception:
+        limit = 200
+    total = len(out)
+    return jsonify(dishes=out[:max(1, min(limit, 200))], total=total,
+                   cats=data.get("cats") or [], videos=data.get("videos") or [],
+                   at=data.get("at"), cat=cat, q=(request.args.get("q") or "").strip())
+
+
+@app.get("/api/convenience/dish")
+def api_convenience_dish():
+    """편의점 꿀조합 상세 — 품목별 쿠팡 링크(최저가상품·판매많은상품)·조리순서·꿀팁·유튜브."""
+    d = convenience_by_k(request.args.get("k"))
+    if not d:
+        return jsonify(dish=None), 404
+    return jsonify(dish=d, price_asof=price_asof())
+
+
 @app.get("/api/cuts")
 def api_cuts():
     """요리별 고기 부위 추천 (recipes/data/cuts.json)."""
