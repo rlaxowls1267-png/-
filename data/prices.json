@@ -2477,16 +2477,14 @@
 },
 "사골": {
 "n": "사골",
-"pack": "500g×3",
-"pack_g": 1500,
-"price": 33500,
-"prod": "소담채가 횡성 한우뼈 한우고기 국내산 미역 사골미역국, 3개, 500g",
-"url": "https://www.coupang.com/np/search?q=%EC%86%8C%EB%8B%B4%EC%B1%84%EA%B0%80%20%ED%9A%A1%EC%84%B1%20%ED%95%9C%EC%9A%B0%EB%BC%88%20%ED%95%9C%EC%9A%B0%EA%B3%A0%EA%B8%B0%20%EA%B5%AD%EB%82%B4%EC%82%B0%20%EB%AF%B8%EC%97%AD%20%EC%82%AC%EA%B3%A8%EB%AF%B8%EC%97%AD%EA%B5%AD%2C%203%EA%B0%9C%2C%20500g&lptag=AF0945470",
-"src": "sikbisaver",
-"checked": "12. 15. 오후 01:56 확인",
-"unit_price": 2233,
-"leftover_uses": 1.9,
-"via": "식비세이버 p-5aaf6b6ffd"
+"pack": "2kg",
+"pack_g": 2000,
+"price": 39000,
+"prod": "산청 유기농한우 사골 (냉동), 2kg, 1개",
+"url": "https://www.coupang.com/vp/products/9259531351",
+"src": "coupang",
+"checked": "2026-12-15",
+"via": "식비세이버(쿠팡 판매가 추적) 12. 14. 오후 07:59"
 },
 "인삼": {
 "n": "인삼",
@@ -2601,16 +2599,14 @@
 },
 "페페론치노": {
 "n": "페페론치노",
-"pack": "25g×50",
-"pack_g": 1250,
-"price": 190000,
-"prod": "한생 페페론치노홀, 25g, 50개",
-"url": "https://www.coupang.com/np/search?q=%ED%95%9C%EC%83%9D%20%ED%8E%98%ED%8E%98%EB%A1%A0%EC%B9%98%EB%85%B8%ED%99%80%2C%2025g%2C%2050%EA%B0%9C&lptag=AF0945470",
-"src": "sikbisaver",
-"checked": "12. 14. 오후 01:15 확인 · 가격 확인이 오래됐어요",
-"unit_price": 15200,
-"leftover_uses": 625.0,
-"via": "식비세이버 p-13503289f3"
+"pack": null,
+"pack_g": null,
+"price": null,
+"prod": null,
+"url": "https://www.coupang.com/np/search?q=%ED%8E%98%ED%8E%98%EB%A1%A0%EC%B9%98%EB%85%B8&sorter=priceAsc",
+"src": "coupang",
+"checked": "2026-12-15",
+"why": "쿠팡에서 규격·가격을 확인하지 못했습니다."
 },
 "리코타": {
 "n": "리코타",
@@ -6891,19 +6887,6 @@
 "unit_price": 1154,
 "leftover_uses": 6.5,
 "via": "식비세이버 p-181ba2ca29"
-},
-"마늘가루": {
-"n": "마늘가루",
-"pack": "80g×25",
-"pack_g": 2000,
-"price": 55490,
-"prod": "고미네 마늘분말, 80g, 25개",
-"url": "https://www.coupang.com/np/search?q=%EA%B3%A0%EB%AF%B8%EB%84%A4%20%EB%A7%88%EB%8A%98%EB%B6%84%EB%A7%90%2C%2080g%2C%2025%EA%B0%9C&lptag=AF0945470",
-"src": "sikbisaver",
-"checked": "12. 13. 오전 06:47 확인 · 가격 확인이 오래됐어요",
-"unit_price": 2774,
-"leftover_uses": 20.0,
-"via": "식비세이버 p-d2a3a7d7b3"
 },
 "마늘종": {
 "n": "마늘종",

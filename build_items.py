@@ -276,6 +276,8 @@ def build(dry=False, sample=None, only=None):
                  "목살": "돼지고기", "삼겹살": "돼지고기", "앞다리살": "돼지고기", "갈매기살": "돼지고기",
                  "오겹살": "돼지고기", "등심": "소고기", "안심": "소고기", "양지": "소고기",
                  "국거리": "소고기", "닭다리살": "닭고기", "닭가슴살": "닭고기"}
+        if "스파게티면" in final and "파스타면" in final:
+            final.remove("파스타면")
         if "소갈비" in final and "돼지갈비" in final:
             final.remove("돼지갈비" if "소갈비" in mains else "소갈비")
         if "소고기" in final and "돼지고기" in final and ("소고기" in mains or "돼지고기" in mains):
