@@ -1015,7 +1015,10 @@ function renderData(d){
         const thumb = m ? "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" : "";
         const title = v.title || x.name || d.name || "";
         const ch = v.channel || "";
-        const meta = [x.chef, x.show, x.episode].filter(p => p && p !== ch).join(" · ");
+        const chLow = String(ch).toLowerCase();
+        const meta = [x.chef, x.show, x.episode].filter(Boolean).map(p => String(p).trim())
+          .filter((p, i, arr) => p && chLow.indexOf(p.toLowerCase()) < 0 && arr.indexOf(p) === i)
+          .join(" · ");
         const st = (x.steps && x.steps.length) ? '<details><summary>영상 조리법 (' + x.steps.length + '단계)</summary><ol>' + x.steps.map(t=>'<li>'+t+'</li>').join("") + '</ol></details>' : '';
         h += '<div class="yt-card">' +
           '<a class="yt-thumb" href="' + escAttr(url || "#") + '" target="_blank" rel="noopener" aria-label="유튜브에서 보기">' +
