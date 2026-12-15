@@ -1,6 +1,10 @@
+import base64
+import collections
 import json
 import os
 import re
+import threading
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -42,30 +46,144 @@ import importlib
 
 
 _PART_ERR = {}
+_PART_CACHE = {}
 
 
 def _parts(prefix):
-    """embed.py가 쪼개 둔 모듈을 모두 읽어 하나의 목록으로 만든다."""
+    """embed.py가 쪼개 둔 모듈을 모두 읽어 하나의 목록으로 만든다.
+
+    기동할 때 전부 올리면 메모리를 그대로 쓰므로, 실제로 필요할 때만 읽고 캐시한다.
+    """
+    if prefix in _PART_CACHE:
+        return _PART_CACHE[prefix]
     out = []
     try:
         names = importlib.import_module(f"data_{prefix}").PARTS
     except Exception as e:
         _PART_ERR[prefix] = f"PARTS {e!r}"
+        _PART_CACHE[prefix] = out
         return out
     for n in names:
         try:
             out += getattr(importlib.import_module(n), "ITEMS", [])
         except Exception as e:
             _PART_ERR[n] = repr(e)
+    _PART_CACHE[prefix] = out
     return out
 
 
-EMBEDDED_MENU = _parts("menu")
-EMBEDDED_ING = _parts("ing")
-_EMBED_TOOLS = _parts("tools")
-_EMBED_TOP = _parts("top")
-_EMBED_CUTS = {x.get("k"): x for x in _parts("cuts") if x.get("k")}
-_EMBED_SHOWS = _parts("shows")
+# <<MENU_INDEX>>
+# ── 1만 개 요리: 인덱스만 상주, 상세(재료·조리순서)는 조각을 그때 읽는다 ──
+# 구조: docs/만개확장_초기화방지_설계.md 2절
+#   data/menu_index.json        k·이름·분류·주재료·재료명·사진·1인분값 (기동 시 1회)
+#   data/menu_0..10.json        요리 전체(재료·조리순서), 11조각
+MENU_PARTS = int(os.environ.get("MENU_PARTS", "11"))
+CHUNK_LIMIT = int(os.environ.get("CHUNK_LIMIT", "3"))
+_IDX = {"rows": None, "by_k": None}
+_CHUNKS = collections.OrderedDict()
+_LEGACY = {"menu": None}
+
+
+def _per_serving(d):
+    """재료비 합계 → 1인분 값(10원 단위)."""
+    total = sum(int(i.get("cost") or 0) for i in (d.get("items") or []))
+    serv = d.get("servings") or 2
+    if not total or not serv:
+        return 0
+    return int(round(total / float(serv) / 10.0) * 10)
+
+
+def _row_of(d):
+    """요리 하나 → index 행(목록·검색·순위에 필요한 것만)."""
+    row = {
+        "k": d.get("k"),
+        "name": d.get("name"),
+        "cuisine": d.get("cuisine") or "",
+        "main": d.get("main") or [],
+        "ing": d.get("ing") or [],
+        "idtype": d.get("idtype") or "",
+        "image": d.get("image") or "",
+        "image_t": d.get("image_t") or "",
+        "per": _per_serving(d),
+        "steps": len(d.get("steps") or []),
+        "tools": len(d.get("tools") or []),
+        "ref": ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "") or "",
+        "servings": d.get("servings") or 2,
+        "has_items": bool(d.get("items")),
+        "c": None,
+    }
+    if d.get("alias"):
+        row["alias"] = d["alias"]
+    if d.get("generated"):
+        row["generated"] = True
+    return row
+
+
+def menu_rows():
+    """index 행 목록. 첫 호출 때 한 번만 읽는다(2~5MB, 이후 상주)."""
+    if _IDX["rows"] is not None:
+        return _IDX["rows"]
+    rows = _read_json("menu_index.json")
+    if not isinstance(rows, list) or not rows:
+        rows = [_row_of(d) for d in _legacy_menu()]
+    _IDX["rows"] = rows
+    return rows
+
+
+def menu_by_k():
+    if _IDX["by_k"] is None:
+        _IDX["by_k"] = {str(r.get("k")): r for r in menu_rows() if r.get("k")}
+    return _IDX["by_k"]
+
+
+def _legacy_menu():
+    """조각 파일이 없을 때 쓰는 옛 단일 파일(menu.json → 임베딩). 필요할 때만 읽는다."""
+    if _LEGACY["menu"] is None:
+        _LEGACY["menu"] = _read_json("menu.json") or _parts("menu")
+    return _LEGACY["menu"]
+
+
+def _chunk(c):
+    """조각 1개(요리 960여 개)를 읽어 k→요리 로 둔다. 최근 CHUNK_LIMIT개만 유지(LRU)."""
+    try:
+        c = int(c)
+    except Exception:
+        return {}
+    got = _CHUNKS.get(c)
+    if got is not None:
+        _CHUNKS.move_to_end(c)
+        return got
+    rows = _read_json("menu_%d.json" % c) or []
+    got = {str(x.get("k")): x for x in rows if isinstance(x, dict)}
+    _CHUNKS[c] = got
+    while len(_CHUNKS) > max(1, CHUNK_LIMIT):
+        _CHUNKS.popitem(last=False)
+    return got
+
+
+def dish_by_k(k):
+    """k로 요리 전체(재료·조리순서)를 찾는다. 없으면 None."""
+    k = str(k or "").strip()
+    if not k:
+        return None
+    gen = generated()
+    if k in gen:
+        return gen[k]
+    row = menu_by_k().get(k)
+    if row is not None and row.get("c") is not None:
+        d = _chunk(row["c"]).get(k)
+        if d:
+            return d
+    for d in _legacy_menu():
+        if str(d.get("k")) == k:
+            return d
+    return None
+
+
+def chunk_stats():
+    """지금 메모리에 들고 있는 조각 (진단용)."""
+    return list(_CHUNKS.keys())
+# <</MENU_INDEX>>
 # <</EMBEDDED_DATA>>
 
 
@@ -123,8 +241,144 @@ def apply_live(items):
 
 
 # ── 없는 요리는 그 자리에서 만든다 (온디맨드) ──────────────────
+# 생성분은 재배포해도 사라지지 않도록 외부(GitHub 저장소)에 원본을 둔다.
+# 환경변수에 토큰이 없으면 조용히 로컬 파일만 쓰고(예전과 같이 동작), 상태는 /api/_store 로 보인다.
+#   GH_TOKEN 또는 GITHUB_TOKEN  — repo contents 쓰기 권한 토큰 (Render Environment에만)
+#   GH_REPO   기본 rlaxowls1267-png/-
+#   GH_BRANCH 기본 data-store  — 본 배포 브랜치(main)가 아닌 저장 브랜치에 커밋해 재배포를 불러일으키지 않는다
 GEN_PATH = os.path.join(DATA_DIR, "data", "generated.json")
+GEN_PATH_PENDING = os.path.join(DATA_DIR, "data", "generated.pending.json")
+GEN_REMOTE_PATH = "data/generated.json"
+GH_REPO = os.environ.get("GH_REPO") or "rlaxowls1267-png/-"
+GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+GH_BRANCH = os.environ.get("GH_BRANCH") or "data-store"
 _GEN = {"at": 0.0, "data": None}
+_GEN_LOCK = threading.Lock()
+_STORE = {"tried": False, "ok": None, "error": "", "at": "", "saved": 0, "pending": 0}
+
+
+def _gh_on():
+    return bool(GH_TOKEN)
+
+
+def _gh(method, path, body=None, timeout=8):
+    """GitHub REST 호출. 토큰은 헤더에만 쓰고 로그·응답에 남기지 않는다."""
+    url = "https://api.github.com" + path
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": "Bearer " + GH_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "babgap-app",
+        "Content-Type": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read().decode("utf-8", "ignore")
+    return json.loads(raw) if raw.strip() else {}
+
+
+def _gh_get_generated():
+    """저장 브랜치의 generated.json을 읽는다(재배포 후 복구용). 없으면 None."""
+    if not _gh_on():
+        return None
+    from urllib.parse import quote
+    try:
+        j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, GEN_REMOTE_PATH, quote(GH_BRANCH, safe="")))
+        content = (j or {}).get("content") or ""
+        if not content:
+            return None
+        raw = base64.b64decode(content).decode("utf-8", "ignore")
+        data = json.loads(raw)
+        return data if isinstance(data, dict) else None
+    except Exception as e:
+        _STORE["error"] = "get %r" % (e,)
+        return None
+
+
+def _gh_ensure_branch():
+    """저장 브랜치가 없으면 기본 브랜치(main) 끝에서 만든다."""
+    from urllib.parse import quote
+    try:
+        _gh("GET", "/repos/%s/git/ref/heads/%s" % (GH_REPO, quote(GH_BRANCH, safe="")))
+        return True
+    except Exception:
+        pass
+    try:
+        repo = _gh("GET", "/repos/%s" % GH_REPO)
+        base = (repo or {}).get("default_branch") or "main"
+        ref = _gh("GET", "/repos/%s/git/ref/heads/%s" % (GH_REPO, quote(base, safe="")))
+        sha = ((ref or {}).get("object") or {}).get("sha")
+        if not sha:
+            return False
+        _gh("POST", "/repos/%s/git/refs" % GH_REPO,
+            {"ref": "refs/heads/" + GH_BRANCH, "sha": sha})
+        return True
+    except Exception as e:
+        _STORE["error"] = "branch %r" % (e,)
+        return False
+
+
+def _gh_commit(dishes):
+    """저장 브랜치의 generated.json에 dishes 를 합쳐 커밋한다(충돌 시 3회 재시도)."""
+    from urllib.parse import quote
+    now_iso = datetime.now(KST).isoformat()
+    for attempt in range(3):
+        sha = None
+        cur = {}
+        try:
+            j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, GEN_REMOTE_PATH, quote(GH_BRANCH, safe="")))
+            sha = (j or {}).get("sha")
+            content = (j or {}).get("content") or ""
+            if content:
+                cur = json.loads(base64.b64decode(content).decode("utf-8", "ignore")) or {}
+        except Exception:
+            cur = {}
+        if not sha and attempt == 0:
+            _gh_ensure_branch()
+        merged = dict((cur.get("dishes") or {}))
+        merged.update(dishes)
+        body = {"message": "밥값: 새로 만든 요리 %d개 저장" % len(dishes),
+                "content": base64.b64encode(json.dumps(
+                    {"at": now_iso, "dishes": merged, "app": "babgap"},
+                    ensure_ascii=False).encode("utf-8")).decode("ascii"),
+                "branch": GH_BRANCH}
+        if sha:
+            body["sha"] = sha
+        try:
+            _gh("PUT", "/repos/%s/contents/%s" % (GH_REPO, GEN_REMOTE_PATH), body)
+            _STORE.update({"ok": True, "error": "", "at": datetime.now(KST).isoformat(),
+                           "saved": _STORE.get("saved", 0) + len(dishes), "pending": 0})
+            return True
+        except Exception as e:
+            _STORE["error"] = "put %r" % (e,)
+            time.sleep(1.0 + attempt)
+    return False
+
+
+def _queue_remote(dishes):
+    """저장은 요청을 붙잡지 않게 백그라운드로 넘긴다. 실패분은 pending 파일에 남긴다."""
+    if not _gh_on() or not dishes:
+        return
+
+    def run():
+        ok = _gh_commit(dishes)
+        if not ok:
+            try:
+                old = _read_json("generated.pending.json") or {}
+                d = dict(old.get("dishes") or {})
+                d.update(dishes)
+                old["dishes"] = d
+                json.dump(old, open(GEN_PATH_PENDING, "w", encoding="utf-8"), ensure_ascii=False)
+                _STORE["pending"] = len(d)
+            except Exception:
+                pass
+
+    try:
+        threading.Thread(target=run, daemon=True).start()
+    except Exception:
+        pass
 
 
 def generated():
@@ -132,27 +386,42 @@ def generated():
     if _GEN["data"] is not None and now - _GEN["at"] < 60:
         return _GEN["data"]
     data = _read_json("generated.json") or {}
-    _GEN["data"] = data.get("dishes", data if isinstance(data, dict) else {})
+    dishes = data.get("dishes", data if isinstance(data, dict) else {})
+    # 로컬이 비어 있으면(재배포 직후) 저장소 원본에서 복구한다
+    if not dishes and _gh_on() and not _STORE["tried"]:
+        _STORE["tried"] = True
+        remote = _gh_get_generated()
+        if remote and (remote.get("dishes")):
+            dishes = remote["dishes"]
+            try:
+                with open(GEN_PATH, "w", encoding="utf-8") as f:
+                    json.dump(remote, f, ensure_ascii=False)
+            except Exception:
+                pass
+            _STORE.update({"ok": True, "error": ""})
+    if not dishes:
+        pend = _read_json("generated.pending.json") or {}
+        if pend.get("dishes"):
+            dishes = pend["dishes"]
+    _GEN["data"] = dishes if isinstance(dishes, dict) else {}
     _GEN["at"] = now
     return _GEN["data"]
 
 
 def save_generated(k, dish):
-    data = _read_json("generated.json") or {"dishes": {}}
-    data.setdefault("dishes", {})[k] = dish
-    data["at"] = datetime.now(KST).isoformat()
-    try:
-        with open(GEN_PATH, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False)
-        _GEN["data"] = data["dishes"]
-        _GEN["at"] = datetime.now(KST).timestamp()
-        _DCACHE["menu"] = None
+    with _GEN_LOCK:
+        data = _read_json("generated.json") or {"dishes": {}}
+        data.setdefault("dishes", {})[k] = dish
+        data["at"] = datetime.now(KST).isoformat()
         try:
+            with open(GEN_PATH, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False)
+            _GEN["data"] = data["dishes"]
+            _GEN["at"] = datetime.now(KST).timestamp()
             _MAINIDX["idx"] = None
         except Exception:
             pass
-    except Exception:
-        pass
+    _queue_remote({k: dish})
 
 
 def build_from_recipe(name, q=None):
@@ -299,17 +568,30 @@ def api_homelife():
 
 
 def dataset():
-    now = datetime.now(KST).timestamp()
-    if _DCACHE["menu"] is not None and now - _DCACHE["at"] < 60:
-        return _DCACHE["menu"], _DCACHE["ing"]
-    menu = _read_json("menu.json") or EMBEDDED_MENU
+    """(요리 요약 행, 재료) — 예전에는 요리 전체를 돌려줬지만, 1만 개에서는
+    index 행(이름·분류·주재료·재료명·사진·1인분값)만 쓴다. 요리 전체는 dish_by_k(k).
+    """
+    rows = menu_rows()
     gen = generated()
     if gen:
-        have = {str(d.get("k")) for d in menu}
-        menu = list(menu) + [d for k, d in gen.items() if k not in have]
-    ing = _read_json("ingredients.json") or EMBEDDED_ING
-    _DCACHE.update({"at": now, "menu": menu, "ing": ing})
-    return menu, ing
+        have = {str(r.get("k")) for r in rows}
+        extra = [_row_of(d) for k, d in gen.items() if str(k) not in have]
+        if extra:
+            rows = list(rows) + extra
+    ing = ingredients()
+    return rows, ing
+
+
+def ingredients():
+    """재료 사전(3천 개). 5분 캐시."""
+    now = datetime.now(KST).timestamp()
+    if _DCACHE["ing"] is not None and now - _DCACHE["at"] < 300:
+        return _DCACHE["ing"]
+    ing = _read_json("ingredients.json")
+    if not isinstance(ing, list) or not ing:
+        ing = _parts("ing")
+    _DCACHE.update({"at": now, "ing": ing})
+    return ing
 
 
 def _num(text):
@@ -355,7 +637,7 @@ def show_rows():
     if not isinstance(rows, list) or len(rows) < 100:
         rows = _read_json("shows.json")
     if not isinstance(rows, list) or not rows:
-        rows = _EMBED_SHOWS
+        rows = _parts("shows")
     rows = rows if isinstance(rows, list) else []
     _SHOWROWS.update({"rows": rows, "at": now})
     return rows
@@ -459,12 +741,9 @@ def trending(limit=10):
             continue
         seen.add(d.get("k"))
         n = hits.get(key, 0)
-        items = apply_live(d.get("items") or [])
-        total = sum(item_cost(x) for x in items)
-        serv = d.get("servings") or 2
         rows.append({
             "k": d.get("k"), "name": d.get("name"),
-            "per": int(round(total / serv / 10.0) * 10) if total else 0,
+            "per": d.get("per") or 0,
             "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
             "hits": n, "score": n * 100 + base.get(key, 0),
             "live": n > 0,
@@ -495,6 +774,32 @@ def dish_summary(d):
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
         "video": show_of(d),
+    }
+
+
+def row_summary(r):
+    """index 행(요리 전체를 안 읽어도 되는 요약) → 목록·검색 응답 한 줄.
+
+    한 그릇 값은 분할할 때 prices.json 기준으로 계산해 둔 값을 쓴다. 상세 화면은
+    요리를 통째로 읽어 오늘 가격(apply_live)까지 반영해 다시 계산한다.
+    """
+    serv = r.get("servings") or 2
+    per = r.get("per") or 0
+    return {
+        "k": r.get("k"),
+        "name": r.get("name"),
+        "cuisine": r.get("cuisine", ""),
+        "main": r.get("main", []),
+        "servings": serv,
+        "has_items": bool(r.get("has_items", True)),
+        "total": per * serv,
+        "per": per,
+        "steps": r.get("steps") or 0,
+        "tools": r.get("tools") or 0,
+        "ref": r.get("ref") or "",
+        "image": r.get("image") or "",
+        "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
+        "video": show_of(r),
     }
 
 
@@ -566,10 +871,10 @@ def api_search():
                 hits.append((1, d))
                 break
     if hits and not is_ing:
-        hits.sort(key=lambda x: (x[0], not (x[1].get("items") or []), len(x[1].get("name") or "")))
+        hits.sort(key=lambda x: (x[0], not x[1].get("has_items", True), len(x[1].get("name") or "")))
         out = []
         for sc, d in hits[:40]:
-            row = dish_summary(d)
+            row = row_summary(d)
             row["match"] = "이름"
             out.append(row)
         if out:
@@ -590,7 +895,7 @@ def api_search():
             """조회수 높은 영상이 붙은 요리 → 재료 값이 있는 요리 → 이름 순."""
             d = x[1]
             v = (show_of(d) or {}).get("views") or 0
-            return (-v, not (d.get("items") or []), len(x[0]), d.get("name") or "")
+            return (-v, not d.get("has_items", True), len(x[0]), d.get("name") or "")
 
         matched.sort(key=_rank)
         out, seen = [], set()
@@ -598,7 +903,7 @@ def api_search():
             if d.get("k") in seen:
                 continue
             seen.add(d.get("k"))
-            row = dish_summary(d)
+            row = row_summary(d)
             row["match"] = "주재료"
             row["why"] = k
             out.append(row)
@@ -609,7 +914,7 @@ def api_search():
             if d.get("k") in seen:
                 continue
             seen.add(d.get("k"))
-            row = dish_summary(d)
+            row = row_summary(d)
             row["match"] = "이름"
             out.append(row)
         return jsonify(results=out[:40], total=len(out), main_total=main_total,
@@ -620,7 +925,7 @@ def api_search():
         out = []
         for d in menu:
             if any(q in _squash(x) or _squash(x) in q for x in (d.get("ing") or [])):
-                row = dish_summary(d)
+                row = row_summary(d)
                 row["match"] = "부재료"
                 out.append(row)
         out.sort(key=lambda r: r.get("per") or 99999)
@@ -700,31 +1005,30 @@ def infer_ing(d, limit=12):
 @app.get("/api/dish")
 def api_dish():
     k = (request.args.get("k") or "").strip()
-    menu, _ = dataset()
-    for d in menu:
-        if str(d.get("k")) == k:
-            trend_hit(d.get("name"), 2)
-            s = dish_summary(d)
-            s.update({
-                "ref": d.get("ref") or [],
-                "tools": _tools_out(d.get("tools") or []),
-                "generated": bool(d.get("generated")),
-                "servings": d.get("servings") or 2,
-                "deliv": d.get("deliv") or [8000, 12000],
-                "fee": d.get("fee", 3000),
-                "items": apply_live(d.get("items") or _ing_items(d)),
-                "ing": d.get("ing") or infer_ing(d),
-                "steps": d.get("steps") or [],
-                "tip": d.get("tip", ""),
-                "image": d.get("image") or "",
-                "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
-                "image_from": d.get("image_from") or {},
-                "video": show_of(d),
-                "est": d.get("est", 0),
-            })
-            s.pop("has_items", None)
-            return jsonify(dish=s)
-    return jsonify(dish=None), 404
+    d = dish_by_k(k)
+    if not d:
+        return jsonify(dish=None), 404
+    trend_hit(d.get("name"), 2)
+    s = dish_summary(d)
+    s.update({
+        "ref": d.get("ref") or [],
+        "tools": _tools_out(d.get("tools") or []),
+        "generated": bool(d.get("generated")),
+        "servings": d.get("servings") or 2,
+        "deliv": d.get("deliv") or [8000, 12000],
+        "fee": d.get("fee", 3000),
+        "items": apply_live(d.get("items") or _ing_items(d)),
+        "ing": d.get("ing") or infer_ing(d),
+        "steps": d.get("steps") or [],
+        "tip": d.get("tip", ""),
+        "image": d.get("image") or "",
+        "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+        "image_from": d.get("image_from") or {},
+        "video": show_of(d),
+        "est": d.get("est", 0),
+    })
+    s.pop("has_items", None)
+    return jsonify(dish=s)
 
 
 PANTRY = {"소금", "설탕", "후추", "식용유", "올리브오일", "간장", "물", "참기름", "다진마늘",
@@ -857,9 +1161,13 @@ def _amount_text(d, name):
 def api_reuse():
     """이 요리를 하고 남은 재료로, 하나만 더 사서 만들 수 있는 요리를 찾는다.
 
-    기준: 재료가 실제로 겹칠 것(3개 이상, 필요 재료의 60% 이상),
+    기준: 재료가 실제로 겹칠 것(3개 이상, 필요 재료의 40% 이상),
     새로 사야 할 것이 1~2개, 주재료(main)를 공유할 것.
+
+    1만 개에서는 요리 전체를 읽지 않고 index 행의 재료명(ing)으로만 견준다.
+    추가로 살 재료의 가격·링크는 단가표(prices.json)에서 가져온다.
     """
+    from urllib.parse import quote as _q
     k = (request.args.get("k") or "").strip()
     menu, _ = dataset()
     base = next((d for d in menu if str(d.get("k")) == k), None)
@@ -869,20 +1177,21 @@ def api_reuse():
     if not have:
         return jsonify(suggestions=[])
     base_main = {_key(x) for x in (base.get("main") or [])}
+    book = _price_book()
     out = []
     for d in menu:
-        if d is base:
+        if str(d.get("k")) == k:
             continue
-        need_list = _names(d)
+        ing_names = d.get("ing") or []
+        need_list = [x for x in (_key(n) for n in ing_names) if x]
         need = set(need_list)
         if len(need) < 3:
             continue
-        shared, matched = set(), {}
+        shared = set()
         for x in need:
             for y in have:
                 if x == y or (len(x) > 1 and len(y) > 1 and (x in y or y in x)):
                     shared.add(x)
-                    matched[x] = y
                     break
         extra = {x for x in need - shared if x not in PANTRY}
         if not (1 <= len(extra) <= 2):
@@ -895,32 +1204,25 @@ def api_reuse():
         nonpantry = [x for x in shared if x not in PANTRY]
         if not overlap_main and len(nonpantry) < 3:
             continue
+        orig = {}
+        for n in ing_names:
+            orig.setdefault(_key(n), n)
         prices = []
-        for it in (d.get("items") or []):
-            nm = str(it.get("n") or "").strip().lower()
-            if nm in extra:
-                prices.append({
-                    "name": it.get("n"),
-                    "price": it.get("price"),
-                    "src": it.get("src") or "coupang",
-                    "url": it.get("url") or (
-                        "https://www.coupang.com/np/search?q=" +
-                        __import__("urllib.parse", fromlist=["quote"]).quote(it.get("prod") or it.get("n") or "")),
-                    "search": "https://www.coupang.com/np/search?q=" +
-                              __import__("urllib.parse", fromlist=["quote"]).quote(it.get("prod") or it.get("n") or ""),
-                })
-        for nm in extra:
-            if nm not in {str(p["name"]).strip().lower() for p in prices}:
-                q = __import__("urllib.parse", fromlist=["quote"]).quote(nm)
-                prices.append({"name": nm, "price": None, "src": "coupang",
-                               "use": _amount_text(d, nm),
-                               "url": "https://www.coupang.com/np/search?q=" + q,
-                               "search": "https://www.coupang.com/np/search?q=" + q})
-        summ = dish_summary(d)
+        for key in extra:
+            nm = orig.get(key) or key
+            p = book.get(nm) or {}
+            q = _q(p.get("prod") or nm)
+            prices.append({
+                "name": nm,
+                "price": p.get("price"),
+                "src": p.get("src") or "coupang",
+                "url": p.get("url") or ("https://www.coupang.com/np/search?q=" + q),
+                "search": "https://www.coupang.com/np/search?q=" + q,
+            })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
-                    "per": summ["per"], "extra": prices, "shared": len(shared),
-                    "shared_names": list(dict.fromkeys([n for n in need_list if n in shared])),
-                    "shared_pantry": [n for n in need_list if n in shared and n in PANTRY]})
+                    "per": d.get("per") or 0, "extra": prices, "shared": len(shared),
+                    "shared_names": list(dict.fromkeys([n for n in ing_names if _key(n) in shared])),
+                    "shared_pantry": [n for n in ing_names if _key(n) in shared and _key(n) in PANTRY]})
     out.sort(key=lambda x: (len(x["extra"]), -x["shared"], x["per"] or 999999))
     return jsonify(suggestions=out[:8])
 
@@ -975,7 +1277,7 @@ def api_stats():
 def api_cuts():
     """요리별 고기 부위 추천 (recipes/data/cuts.json)."""
     k = (request.args.get("k") or "").strip()
-    rows = _read_json("cuts.json") or _EMBED_CUTS
+    rows = _read_json("cuts.json") or {x.get("k"): x for x in _parts("cuts") if x.get("k")}
     if isinstance(rows, dict):
         return jsonify(cut=rows.get(k))
     if isinstance(rows, list):
@@ -987,14 +1289,25 @@ def api_cuts():
 
 @app.get("/api/_parts")
 def api_parts():
-    return jsonify(menu=len(EMBEDDED_MENU), ing=len(EMBEDDED_ING),
-                   tools=len(_EMBED_TOOLS), top=len(_EMBED_TOP), err=_PART_ERR)
+    return jsonify(menu=len(menu_rows()), ing=len(ingredients()),
+                   tools=len(_PART_CACHE.get("tools") or []), top=len(_PART_CACHE.get("top") or []),
+                   err=_PART_ERR, chunks=chunk_stats())
+
+
+@app.get("/api/_store")
+def api_store():
+    """온디맨드 생성분 영구 저장 상태(토큰 값은 절대 내보내지 않는다)."""
+    return jsonify(enabled=_gh_on(), repo=(GH_REPO if _gh_on() else ""),
+                   branch=(GH_BRANCH if _gh_on() else ""), path=GEN_REMOTE_PATH,
+                   local=bool(_read_json("generated.json")), generated=len(generated()),
+                   ok=_STORE.get("ok"), at=_STORE.get("at"), saved=_STORE.get("saved"),
+                   pending=_STORE.get("pending"), error=(_STORE.get("error") or "")[:200])
 
 
 @app.get("/api/tools_top")
 def api_tools_top():
     """효율·범용 추천 조리도구 순위(recipes/data/tools_top.json)."""
-    rows = _read_json("tools_top.json") or _EMBED_TOP
+    rows = _read_json("tools_top.json") or _parts("top")
     return jsonify(tools=rows if isinstance(rows, list) else [])
 
 
@@ -1014,13 +1327,16 @@ def _tools_out(rows):
 
 @app.get("/api/tools")
 def api_tools():
-    """요리별 조리도구 — menu.json 의 tools[] 우선, 없으면 data/tools.json."""
+    """요리별 조리도구 — 요리 조각의 tools[] 우선, 없으면 data/tools.json."""
     k = (request.args.get("k") or "").strip()
-    menu, _ = dataset()
-    for d in menu:
-        if str(d.get("k")) == k and d.get("tools"):
-            return jsonify(tools=_tools_out(d["tools"]))
-    rows = _read_json("tools.json") or _EMBED_TOOLS
+    row = menu_by_k().get(k)
+    if row is not None:
+        if row.get("tools"):
+            d = dish_by_k(k)
+            if d and d.get("tools"):
+                return jsonify(tools=_tools_out(d["tools"]))
+        return jsonify(tools=[])
+    rows = _read_json("tools.json") or _parts("tools")
     if not isinstance(rows, list):
         return jsonify(tools=[])
     for r in rows:

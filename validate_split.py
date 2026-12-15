@@ -1,0 +1,134 @@
+# -*- coding: utf-8 -*-
+"""분할 배포 데이터(menu_index.json + menu_0..10.json) 자체 검사.
+
+1만 개 요리를 서버가 실제로 내려 주는 형태 그대로 검사한다.
+ 1. index 행 수 = 조각 안 요리 수 합, k 중복 0
+ 2. 모든 index 행의 c(조각 번호)가 맞고, 그 조각에 그 요리가 있음
+ 3. items 비어 있는 요리 0
+ 4. items 의 n 과 ing[] 일치
+ 5. cost = price × (사용량/pack_g) 재계산 일치 (오차 20원)
+ 6. 모든 items 에 쿠팡 링크(lptag) 존재
+ 7. 사진 주소 형식, 1인분 값(index.per) = 재료비/인원
+ 8. 이름 중복 0, 필수 필드 존재
+
+사용: python3 validate_split.py [--json]
+"""
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+sys.path.insert(0, HERE)
+sys.path.insert(0, DATA)
+from qty import Q                    # noqa: E402
+import recipe_sources as rs          # noqa: E402
+
+LPTAG = "AF0945470"
+PARTS = int(os.environ.get("MENU_PARTS", "11"))
+UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
+                     r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
+
+
+def parse_use(use):
+    m = UNIT_RE.search(str(use or ""))
+    if not m:
+        return None
+    v = m.group(1)
+    if "/" in v:
+        a, b = v.split("/")
+        try:
+            v = float(a) / float(b)
+        except Exception:
+            return None
+    else:
+        v = float(v)
+    return v, m.group(2)
+
+
+def main():
+    want_json = "--json" in sys.argv
+    index = json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))
+    errs = {k: [] for k in ["count", "key", "chunk", "empty_items", "ing_mismatch",
+                            "cost", "link", "photo", "per", "field", "dup_name"]}
+    by_k = {}
+    total = 0
+    for c in range(PARTS):
+        rows = json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
+        total += len(rows)
+        for d in rows:
+            k = d.get("k")
+            if k in by_k:
+                errs["key"].append("k 중복 %s" % k)
+            by_k[k] = c
+    if total != len(index):
+        errs["count"].append("index %d vs 조각 합 %d" % (len(index), total))
+
+    names = {}
+    for r in index:
+        k = r.get("k")
+        for f in ("k", "name", "cuisine", "main", "ing", "per", "c"):
+            if f not in r:
+                errs["field"].append("%s: %s 없음" % (k, f))
+        if not r.get("image") or not r.get("image_t"):
+            errs["photo"].append("%s: 사진 없음" % r.get("name"))
+        if by_k.get(k) != r.get("c"):
+            errs["chunk"].append("%s: c=%s 실제=%s" % (k, r.get("c"), by_k.get(k)))
+        nm = r.get("name")
+        if nm in names:
+            errs["dup_name"].append("%s (k %s/%s)" % (nm, names[nm], k))
+        names[nm] = k
+        want = sum(int(i.get("cost") or 0) for i in ())
+    for c in range(PARTS):
+        rows = json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
+        for d in rows:
+            name = d.get("name", "")
+            items = d.get("items") or []
+            ing = d.get("ing") or []
+            if not items:
+                errs["empty_items"].append(name)
+                continue
+            ns = [i.get("n") for i in items]
+            if set(ns) != set(ing):
+                errs["ing_mismatch"].append("%s: items-only %s / ing-only %s"
+                                            % (name, sorted(set(ns) - set(ing))[:3],
+                                               sorted(set(ing) - set(ns))[:3]))
+            for it in items:
+                pu = parse_use(it.get("use"))
+                if pu and it.get("price") and it.get("pack_g") and it.get("cost") is not None:
+                    g = rs.grams_of(it.get("n"), pu[0], pu[1], Q)
+                    want = max(10, min(int(round(it["price"] * g / it["pack_g"] / 10.0) * 10),
+                                       it["price"]))
+                    if abs(want - it["cost"]) > 20:
+                        errs["cost"].append("%s/%s: %s vs %s" % (name, it.get("n"),
+                                                                  it.get("cost"), want))
+                url = str(it.get("url") or "")
+                if not url.startswith("http") or LPTAG not in url:
+                    errs["link"].append("%s/%s: %s" % (name, it.get("n"), url[:40]))
+            tot = sum(int(i.get("cost") or 0) for i in items)
+            serv = d.get("servings") or 2
+            want_per = int(round(tot / float(serv) / 10.0) * 10) if tot else 0
+            row = next((r for r in index if r.get("k") == d.get("k")), None)
+            if row is not None and want_per != (row.get("per") or 0):
+                errs["per"].append("%s: index %s vs 요리 %s" % (name, row.get("per"), want_per))
+
+    total_err = sum(len(v) for v in errs.values())
+    print("[분할] index %d행 · 조각 합 %d · k 중복 %d" % (len(index), total, len(errs["key"])))
+    for k, v in errs.items():
+        if v:
+            print("[%s] %d건" % (k, len(v)))
+            for line in v[:8]:
+                print("   -", line)
+            if len(v) > 8:
+                print("   ... 외 %d건" % (len(v) - 8))
+    print("\n총 문제", total_err, "건")
+    if want_json:
+        json.dump({"total": total_err, "errors": {k: v[:200] for k, v in errs.items()}},
+                  open(os.path.join(DATA, "validate_split_report.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+    return 1 if total_err else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

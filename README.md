@@ -4,7 +4,14 @@
 사러 갈 때 드는 **첫 장보기 금액**, 필요한 **조리도구**를 보여 주고 배달값과 비교합니다.
 
 ## 데이터
-- `data/menu.json` — 요리 970개. 각 요리: `k, name, alias, cuisine, main[], ing[], servings, steps[], tip, items[], tools[], ref[]`
+- `data/menu_index.json` + `data/menu_0.json` ~ `menu_10.json` — **요리 10,561개**(1만 확장 배포본).
+  설계는 `docs/만개확장_초기화방지_설계.md`.
+  - 기동할 때는 `menu_index.json`(k·이름·분류·주재료·재료명·사진·1인분 값, 5MB)만 읽습니다.
+  - `/api/dish?k=` 요청이 오면 그 요리가 득 조각(`menu_3.json` 등 5MB) **1개만** 읽고 LRU로 최근 3조각만 들고 있습니다.
+  - 목록·검색·순위·통계는 index만으로 계산합니다. 상세는 요리를 통째로 읽어 오늘 가격까지 반영합니다.
+  - 분할 재생성: `python3 build_menu_split.py` (입력 `data/menu_10k_staging.json`, git에는 안 올림)
+- `data/menu.json` — 옛 요리 970개(단일 파일). index·조각이 없을 때의 폴백으로만 씁니다.
+  각 요리: `k, name, alias, cuisine, main[], ing[], servings, steps[], tip, items[], tools[], ref[]`
   - `items[]`: `{n(재료명), use(계량), gu(사용 그램), cost(이번 요리에 드는 값), price(구매 단위 가격), pack, pack_g, prod, url, src(live|ref)}`
   - `ref[]`: 근거 출처(만개의레시피 레시피명·링크·리뷰 수)
 - `data/qty.py` — 재료별 표준 계량(2인분)과 단위당 그램
@@ -32,16 +39,23 @@ schedule 등록은 운영 쪽에서 `refresh_prices.py --commit` 을 하루 한 
 
 ## 검사
 ```bash
-python3 validate.py     # items 빈 요리 0, steps↔items 수치 일치, 금액 재계산, 상품 링크, 도구, 표기
-python3 test_search.py  # 대표 검색어·이상한 검색어에서 빈 화면이 나오지 않는지
+python3 validate.py        # items 빈 요리 0, steps↔items 수치 일치, 금액 재계산, 상품 링크, 도구, 표기
+python3 validate_split.py  # 1만 개 분할 배포본(index+11조각) 구조·금액·링크·사진·이름 중복
+python3 test_search.py     # 대표 검색어·이상한 검색어에서 빈 화면이 나오지 않는지
 ```
 검사가 실패하면 종료코드 1 로 끝나고, `refresh_prices.py --commit` 은 커밋하지 않습니다.
 
 ## Render 배포 메모
 - 빌드: `pip install -r requirements.txt` · 실행: `gunicorn app:app` (`Procfile`, `render.yaml`)
 - 환경변수: `DATA_DIR` (기본 현재 폴더). Render 무료 플랜은 디스크가 휘발성이라
-  `live_prices.json`·`generated.json` 캐시는 재시작 시 사라집니다. 영구 보관하려면 디스크를 붙이고
-  `DATA_DIR` 를 그 경로로 지정하세요.
+  `live_prices.json`·`generated.json` 캐시는 재시작 시 사라집니다.
+- **온디맨드 생성분 영구 저장(초기화 방지)**: 토큰을 넣으면 `data/generated.json` 을 GitHub 저장소에
+  커밋해 두고, 재배포 뒤 로컬이 비면 그 원본에서 복구합니다.
+  - `GH_TOKEN`(또는 `GITHUB_TOKEN`) — repo contents 쓰기 권한 토큰. **Render Environment에만** 넣습니다(코드에 금지).
+  - `GH_REPO` 기본 `rlaxowls1267-png/-`, `GH_BRANCH` 기본 `data-store`.
+    저장 브랜치를 `main` 과 따로 두는 이유: `main` 에 커밋하면 Render가 재배포되어 요청이 끊깁니다.
+  - 토큰이 없으면 조용히 로컬 파일만 씁니다(예전과 동일). 상태는 `GET /api/_store` 에서 보입니다(토큰 값은 안 나감).
+  - 저장 실패분은 `data/generated.pending.json` 에 쌓아 두고 다음 요청 때 다시 시도합니다.
 - 쿠팡파트너스 오픈API 키(`COUPANG_ACCESS_KEY`/`COUPANG_SECRET_KEY`)는 실적 조건(누적 15만 원) 미달로
   아직 발급되지 않아 쓰지 않습니다. 키가 생기면 `coupang_api.py` 가 자동으로 우선 사용하도록 붙여 두었습니다.
   키가 없으면 지금처럼 식비세이버 수집값 → 참고 단가 → 링크 순으로 조용히 내려갑니다.

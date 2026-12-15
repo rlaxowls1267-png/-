@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 data/intl_cache.json
 data/shows_expanded.json
+# 1만 개 분할 배포의 원본(빌드 입력) — 저장소에는 분할 결과(menu_index.json, menu_0~10.json)만 올린다
+data/menu_10k_staging.json
+data/dish_images_10k_staging.json
+data/generated.pending.json
+data/validate_split_report.json
