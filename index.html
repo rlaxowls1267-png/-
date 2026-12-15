@@ -824,8 +824,9 @@ const cutBox = name => {
 const cBest = n => "https://www.coupang.com/np/search?q=" + encodeURIComponent(n) + "&sorter=saleCountDesc";
 
 /* ---------- 재료 검색 ---------- */
-let seq = 0;
-async function doSearch(){
+let seq = 0, sTimer = null, genTimer = null;
+async function doSearch(allowGen = false){
+  clearTimeout(genTimer);
   const q = (qEl.value || "").trim();
   qBox.classList.toggle("on", !!q);
   const note = $("hitNote");
@@ -834,18 +835,20 @@ async function doSearch(){
     return;
   }
   const my = ++seq;
-  let list = [], total = 0;
+  let list = [], total = 0, lastMode = "", lastSugg = [];
   try{
-    const r = await fetch("api/search?q=" + encodeURIComponent(q));
+    const r = await fetch("api/search?q=" + encodeURIComponent(q) + (allowGen ? "&gen=1" : "&gen=0"));
     const d = await r.json();
     list = d.results || []; total = d.total || list.length;
-    window.__lastMode = d.mode || "";
-    window.__lastSugg = d.suggestions || [];
-    if(d.mode === "generated" && list.length){
-      openDish({k: list[0].k});
-    }
+    lastMode = d.mode || "";
+    lastSugg = d.suggestions || [];
   }catch(e){}
   if(my !== seq) return;
+  window.__lastMode = lastMode;
+  window.__lastSugg = lastSugg;
+  if(lastMode === "generated" && list.length){
+    openDish({k: list[0].k});
+  }
   const have = new Set(list.map(x=>x.k));
   const low = q.toLowerCase();
   dishKeys().forEach(k=>{
@@ -866,9 +869,14 @@ async function doSearch(){
         : "'" + q + "' 로 만드는 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개");
   } else {
     const sg = (window.__lastSugg || []).map(x=>x.name).slice(0,5);
-    note.textContent = sg.length
-      ? "'" + q + "' 자료는 없습니다 — 혹시 이걸 찾으셨나요? " + sg.join(" · ")
-      : "'" + q + "' 자료는 없습니다. 다른 이름으로 한 번 더 찾아보세요.";
+    if(!allowGen && q.length >= 2){
+      note.textContent = "'" + q + "' 레시피를 찾는 중입니다…";
+      genTimer = setTimeout(()=>{ if((qEl.value||"").trim() === q) doSearch(true); }, 700);
+    } else {
+      note.textContent = sg.length
+        ? "'" + q + "' 자료는 없습니다 — 혹시 이걸 찾으셨나요? " + sg.join(" · ")
+        : "'" + q + "' 자료는 없습니다. 다른 이름으로 한 번 더 찾아보세요.";
+    }
   }
   chips.innerHTML = "";
   list.forEach(x=>{
@@ -1107,12 +1115,21 @@ function renderData(d){
 
 function setQuery(v){
   qEl.value = v || "";
-  doSearch();
+  doSearch(true);
 }
-["input","change","keyup","compositionend","search"].forEach(ev=>{
-  qEl.addEventListener(ev, ()=> doSearch());
+qEl.addEventListener("input", ()=>{
+  clearTimeout(sTimer);
+  sTimer = setTimeout(()=> doSearch(false), 200);
 });
-qClear.addEventListener("click", ()=>{ qEl.value = ""; qBox.classList.remove("on"); doSearch(); qEl.focus(); });
+qEl.addEventListener("keydown", e=>{
+  if(e.key === "Enter"){
+    e.preventDefault();
+    clearTimeout(sTimer);
+    doSearch(true);
+  }
+});
+qEl.addEventListener("search", ()=>{ clearTimeout(sTimer); doSearch(true); });
+qClear.addEventListener("click", ()=>{ clearTimeout(sTimer); clearTimeout(genTimer); qEl.value = ""; qBox.classList.remove("on"); doSearch(false); qEl.focus(); });
 
 function drawHomeLife(d){
   const box = document.getElementById("homeLife");

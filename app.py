@@ -473,8 +473,9 @@ def api_search():
     sugg = [{"k": d.get("k"), "name": d.get("name"), "score": round(sim(q, _squash(d.get("name"))), 2)}
             for d in cand[:6]]
 
-    # 4) 온디맨드 생성: 실제 레시피 출처로 그 자리에서 만든다
-    if len(q) >= 2:
+    # 4) 온디맨드 생성: 실제 레시피 출처로 그 자리에서 만든다 (타이핑 중 gen=0 요청은 제외)
+    allow_gen = request.args.get("gen", "1") != "0"
+    if allow_gen and len(q) >= 2:
         dish = build_from_recipe(q_raw)
         if dish:
             save_generated(dish["k"], dish)
