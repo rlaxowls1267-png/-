@@ -45,9 +45,9 @@
   .util[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 
   /* ── 홈: 간판 ──────────────────────────────────── */
-  .signwrap{text-align:center;padding:22px 0 4px}
+  .signwrap{text-align:center;padding:16px 0 4px}
   .signimg{display:block;width:72%;max-width:320px;height:auto;margin:0 auto;border:0;box-shadow:none;background:#fff}
-  .sign-line{margin:16px 0 0;font-size:14px;font-weight:700;color:#3d3d44;letter-spacing:-.3px}
+  .sign-line{margin:10px 0 0;font-size:14px;font-weight:700;color:#3d3d44;letter-spacing:-.3px}
   .sign-stat{margin:7px 0 0;font-size:12px;color:var(--sub);letter-spacing:-.1px}
   .sign-stat b{color:var(--ink)}
 
@@ -711,13 +711,14 @@ function drawConv(d){
   const list = (d && d.dishes) || [];
   CONV.total = (d && d.total) || 0;
   if(CONV.cat === "전체" && !CONV.q && CONV.total) CONV.totalAll = CONV.total;
+  CONV.allTotal = CONV.allTotal || CONV.totalAll || 0;
   drawConvCats();
   const box = $("convHits");
   box.innerHTML = "";
   list.forEach(x => box.appendChild(convCard(x)));
   box.hidden = !list.length;
   const lead = $("convLead");
-  if(lead) lead.textContent = "편의점 재료로 만드는 조합 " + CONV.total + "개 · 일반 레시피와 따로 모았어요";
+  if(lead) lead.textContent = "편의점 재료로 만드는 조합 " + (CONV.allTotal || CONV.total) + "개 · 일반 레시피와 따로 모았어요";
   const cnt = $("convCount");
   if(cnt && !CONV.q && CONV.cat === "전체") cnt.textContent = "마크정식·불닭게티·짜파구리 등 편의점 조합 " + CONV.total + "개";
   const note = $("convNote");
@@ -736,7 +737,8 @@ function drawConv(d){
   }
   const vb = $("convVideos");
   if(vb){
-    const list2 = CONV.videos.slice(0, 6);
+    const show = !CONV.q && CONV.cat === "전체";
+    const list2 = show ? CONV.videos.slice(0, 6) : [];
     vb.innerHTML = list2.length
       ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>편의점 꿀조합 조회수 100만 넘는 영상</div><div class="shows-list">' + convYtCards(list2, 6) + '</div>'
       : "";
@@ -986,10 +988,10 @@ $("convEntry").onclick = () => goConv();
 $("convBack").onclick = () => goHome();
 $("convBackHome").onclick = () => goHome();
 $("convBackList").onclick = () => setView("conv");
-$("convForm").onsubmit = (e) => { e.preventDefault(); CONV.cat = CONV.cat || "전체"; loadConv(); };
+$("convForm").onsubmit = (e) => { e.preventDefault(); CONV.cat = "전체"; loadConv(); };
 $("cq").addEventListener("input", () => {
   clearTimeout(window._cTimer);
-  window._cTimer = setTimeout(() => loadConv(), 240);
+  window._cTimer = setTimeout(() => { CONV.cat = "전체"; loadConv(); }, 240);
 });
 
 $("searchForm").onsubmit = (e) => { e.preventDefault(); runSearch($("q").value, true); };
@@ -1734,6 +1736,7 @@ fetch("api/convenience?limit=1").then(r => r.json()).then(d => {
   CONV.videos = d.videos || [];
   CONV.total = d.total || 0;
   CONV.totalAll = d.total || 0;
+  CONV.allTotal = d.total || 0;
   const cnt = $("convCount");
   if(cnt && d.total) cnt.textContent = "마크정식·불닭게티·짜파구리 등 편의점 조합 " + d.total + "개 · 일반 레시피와 따로";
 }).catch(() => {});
