@@ -1583,6 +1583,32 @@ def web_sign():
     return resp
 
 
+# 공유 카드에 사진을 그리려면 같은 주소(동일 출처)에서 받아야 캔버스가 오염되지 않는다
+CARD_IMG_HOSTS = ("recipe1.ezmember.co.kr", "upload.wikimedia.org", "www.themealdb.com")
+
+
+@app.get("/cardimg")
+def card_img():
+    """요리 완성 사진을 우리 주소로 중계해 준다(공유 카드용). 허용한 사진 주소만 받는다."""
+    from urllib.parse import urlparse
+    u = (request.args.get("u") or "").strip()
+    p = urlparse(u)
+    if p.scheme != "https" or p.netloc not in CARD_IMG_HOSTS:
+        return "", 404
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (babgap)"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = r.read(4000000)
+            ctype = r.headers.get("Content-Type") or "image/jpeg"
+    except Exception:
+        return "", 404
+    if not ctype.startswith("image/"):
+        return "", 404
+    resp = app.response_class(data, mimetype=ctype)
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return resp
+
+
 @app.get("/manifest.webmanifest")
 def web_manifest():
     return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "manifest.webmanifest", mimetype="application/manifest+json")

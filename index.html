@@ -1265,7 +1265,7 @@ function renderData(d){
   const basketNoPantry = _items.reduce((acc, it)=> acc + (PANTRY.indexOf(it.n) >= 0 ? 0 : (it.price || 0)), 0);
   const staleBasket = document.getElementById("basketNote");
   if(staleBasket) staleBasket.remove();   // 장바구니 안내 줄은 없앴다(공유 카드 값으로만 쓴다)
-  LAST_SHARE = {name: d.name || "", basket: basketNoPantry, all: basket, per: per, serv: serv};
+  LAST_SHARE = {name: d.name || "", basket: basketNoPantry, all: basket, per: per, serv: serv, cost: sum};
   $("coverBox").innerHTML = "";
 
   const sb = $("stepsBox");
@@ -1556,7 +1556,7 @@ async function shareCard(){
     let drew = false;
     if(LAST_DISH.image){
       try{
-        const im = await loadImage(LAST_DISH.image);
+        const im = await loadImage("cardimg?u=" + encodeURIComponent(LAST_DISH.image));
         const s0 = Math.max(1080 / im.width, topH / im.height);
         const w = im.width * s0, h = im.height * s0;
         g.drawImage(im, (1080 - w) / 2, (topH - h) / 2, w, h);
@@ -1582,7 +1582,7 @@ async function shareCard(){
     const gap = (del && per) ? del - per : 0;
     g.fillStyle = "#8b7c66";
     g.font = "600 32px " + FONT;
-    g.fillText((LAST_DISH.servings || 2) + "인분 장보기 " + (share.all ? fmtWon(share.all) : "") + " · 양념·가스 빼고", 540, 745, 900);
+    g.fillText((LAST_DISH.servings || 2) + "인분 재료비 " + (share.cost ? fmtWon(share.cost) : "") + " · 양념·가스 빼고", 540, 745, 900);
 
     // 배달 vs 집밥 — 한 줄 대조
     if (del && per) {
@@ -1598,21 +1598,21 @@ async function shareCard(){
     // 가장 큰 숫자: 절약 차액
     if (gap > 0) {
       g.fillStyle = "#ff4a2d";
-      g.font = "900 148px " + FONT;
-      g.fillText(fmtWon(gap), 540, 990, 940);
+      g.font = "900 132px " + FONT;
+      g.fillText(fmtWon(gap), 540, 985, 940);
       g.fillStyle = "#241f1a";
-      g.font = "800 46px " + FONT;
-      g.fillText("배달보다 아껴요", 540, 1050, 900);
+      g.font = "800 44px " + FONT;
+      g.fillText("배달보다 아껴요", 540, 1048, 900);
       const rate = Math.round(gap / del * 100) + "% 절약";
-      g.font = "900 36px " + FONT;
-      const bw = Math.max(220, g.measureText(rate).width + 76);
+      g.font = "900 34px " + FONT;
+      const bw = Math.max(220, g.measureText(rate).width + 72);
       g.fillStyle = "#ff4a2d";
       g.beginPath();
-      if (g.roundRect) g.roundRect(540 - bw / 2, 1078, bw, 64, 32);
-      else g.rect(540 - bw / 2, 1078, bw, 64);
+      if (g.roundRect) g.roundRect(540 - bw / 2, 1076, bw, 62, 31);
+      else g.rect(540 - bw / 2, 1076, bw, 62);
       g.fill();
       g.fillStyle = "#fff";
-      g.fillText(rate, 540, 1122, bw - 40);
+      g.fillText(rate, 540, 1119, bw - 40);
     } else {
       g.fillStyle = "#241f1a";
       g.font = "900 76px " + FONT;
