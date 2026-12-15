@@ -278,6 +278,20 @@ def main():
                      "api/trending", "실시간 음식 검색 순위"):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
+        # 상세 화면 정체성 — 배달 vs 집밥 충격 비교, 남은 재료로 이어 먹기, 공유 카드 주소
+        for need in ('id="shockBanner"', 'id="shDel"', 'id="shDiy"', 'id="shSave"',
+                     "id=\"shRate\"", 'id="relatedBox"', "related_dishes",
+                     "배달보다 아껴요", "이 재료로 내일 또 해 먹을 수 있어요", "평균 배달가 기준 참고값"):
+            if need not in html:
+                errors["copy"].append(f"index.html 에 {need} 없음")
+        if "babgap.onrender.com" not in html:
+            errors["copy"].append("공유 카드에 주소(babgap.onrender.com) 없음")
+        if not re.search(r"\.total \.lb\{font-size:1[45]", html):
+            errors["copy"].append("합계 라벨(재료비·한 그릇) 글씨가 14~15px 로 키워지지 않음")
+        app_src2 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for need in ("def related_dishes", '\"related_dishes\": related_dishes(d)'):
+            if need not in app_src2:
+                errors["copy"].append(f"app.py 에 {need} 없음")
         if "쿠팡 파트너스 활동의 일환으로" not in html:
             errors["copy"].append("공정위 대가성 문구(쿠팡 파트너스) 없음")
         if html.count("쿠팡 파트너스 활동의 일환으로") < 2:
@@ -361,13 +375,15 @@ def main():
         if 'mode="conv"' not in app_src:
             errors["conv"].append("일반 검색이 편의점 메뉴를 만들지 않는 가드(mode=conv) 없음")
         html2 = open(INDEX, encoding="utf-8").read()
-        for need in ('id="viewConv"', 'id="viewConvDetail"', 'id="convEntry"', 'id="tabConv"',
+        for need in ('id="viewConv"', 'id="viewConvDetail"', 'id="tabConv"',
                      "편의점 꿀조합", "api/convenience", 'id="convHits"', "최저가상품", "판매많은상품"):
             if need not in html2:
                 errors["conv"].append(f"index.html 에 {need} 없음")
+        if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
+            errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v7"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v7 이 아님")
+        if 'CACHE = "babgap-v8"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v8 이 아님")
         if "/babgap-sign.png" not in sw_src:
             errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
         for need in ('"/babgap-sign.png"',):

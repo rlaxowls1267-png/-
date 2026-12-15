@@ -165,7 +165,7 @@
   .coverbox{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;font-size:12.5px;line-height:1.6;color:var(--sub)}
   .coverbox b{color:var(--ink);font-size:13.5px}
   .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-family:var(--mono)}
-  .total .lb{font-size:11.5px;letter-spacing:.1em;color:var(--sub)}
+  .total .lb{font-size:14.5px;font-weight:700;letter-spacing:-.2px;color:#2c2c32;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,-apple-system,sans-serif}
   .total .num{font-size:23px;font-weight:800;letter-spacing:-.03em}
   .pricebasis{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub)}
   .links{display:flex;gap:6px;flex-wrap:wrap}
@@ -181,6 +181,7 @@
   .cuts .cut.on{background:rgba(255,74,45,.08);border-color:#ffd9d1;color:var(--accent)}
   .cutnote{font-size:10.5px;color:var(--sub);margin:4px 0 0;flex:1 1 100%}
   .rsec{margin:24px 0 8px;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
+  .rsec-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--sub);letter-spacing:0}
   .steps{margin:6px 0 0;padding-left:19px;font-size:13px;line-height:1.85}
   .steps li{margin-bottom:5px}
   .toolmark{color:inherit;text-decoration:underline;text-decoration-color:#ffd9d1;text-decoration-thickness:2px;text-underline-offset:3px}
@@ -236,19 +237,7 @@
   .ingd-item i{font-style:normal;color:var(--sub);margin-left:6px;font-size:11.5px}
   .ingd-item u{text-decoration:none;display:block;color:var(--sub);font-size:11px;margin-top:4px}
 
-/* ── 편의점 꿀조합 (일반 레시피와 분리된 별도 섹션) ───────── */
-.convbox{margin:30px 0 0;border-top:1px solid var(--line);padding-top:18px}
-.convbox h2{margin:0 0 10px;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
-.convcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer;
-  background:linear-gradient(135deg,#fff5ef 0%,#ffe9de 100%);border:1.5px solid #ffd6c6;border-radius:18px;padding:14px 15px;
-  box-shadow:0 4px 16px rgba(255,74,45,.10);transition:transform .12s ease}
-.convcard:active{transform:scale(.987)}
-.convcard .ic{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid #ffd6c6;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
-.convcard .tx{flex:1;min-width:0;display:block}
-.convcard b{display:block;font-size:15px;font-weight:900;letter-spacing:-.4px}
-.convcard small{display:block;margin-top:2px;font-size:11.5px;color:#8a5a49;line-height:1.4}
-.convcard .go{flex:0 0 auto;font-size:20px;line-height:1;color:#c2342a;opacity:.7}
-.convnote{margin:9px 2px 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+/* ── 편의점 꿀조합 (상단 버튼으로 들어가는 별도 화면) ───────── */
 
 .convhead{display:flex;align-items:center;gap:12px;margin:0 0 14px}
 .convhead .mk{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#fff5ef,#ffe9de);border:1px solid #ffd6c6;display:flex;align-items:center;justify-content:center;font-size:24px}
@@ -284,8 +273,6 @@
 .cdvideo{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 
 /* ── 배달 vs 해먹기 · 결론 ───────────────────────── */
-.compare{margin:24px 0 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
-.chead{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--sub);margin-bottom:12px}
 .bar{margin-bottom:12px}
 .bar .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin-bottom:6px}
 .bar .top span:last-child{font-family:var(--mono);white-space:nowrap}
@@ -299,6 +286,35 @@
 .verdict .v3{font-size:12px;opacity:.78;line-height:1.5}
 .note{margin:14px 2px 0;font-size:11.5px;line-height:1.7;color:var(--sub)}
 .note b{color:var(--ink)}
+
+/* ── 배달 vs 집밥 충격 비교 (상세 위쪽) ──────────── */
+.shock{margin:14px 0 0;padding:15px 15px 13px;border-radius:18px;border:1px solid #ffd9ce;background:linear-gradient(180deg,#fff2ec 0%,#fffaf6 100%)}
+.shock .bar:first-of-type{margin-top:13px}
+.shock .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#c2342a}
+.shock .duel{display:flex;align-items:stretch;gap:7px;margin:10px 0 0}
+.shock .side{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px 10px}
+.shock .side small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
+.shock .side b{display:block;margin-top:2px;font-family:var(--mono);font-size:18px;font-weight:800;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shock .side i{display:block;margin-top:1px;font-size:10px;font-style:normal;color:var(--sub)}
+.shock .side.del b{color:#8f8f97}
+.shock .side.diy{border-color:#bde7d5;background:#f1fbf6}
+.shock .side.diy b{color:var(--accent2)}
+.shock .vs{align-self:center;flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;color:#c2342a;background:#fff;border:1px solid #ffd9ce;border-radius:999px;padding:4px 7px}
+.shock .gain{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:11px 0 0;padding:11px 13px;border-radius:14px;background:var(--ink);color:#fff}
+.shock .gain b{font-family:var(--mono);font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1.1;color:#fff}
+.shock .gain span{font-size:12px;font-weight:700;color:#fff;opacity:.88}
+.shock .gain em{margin-left:auto;font-style:normal;font-weight:900;font-size:12.5px;background:var(--accent);color:#fff;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.shock .basis{margin:9px 1px 0;font-size:10.5px;line-height:1.6;color:var(--sub)}
+
+/* ── 이 재료로 내일 또 (연관 요리) ───────────────── */
+.rel{display:flex;gap:9px;overflow-x:auto;padding:2px 0 6px;min-width:0;-webkit-overflow-scrolling:touch}
+.rel-item{flex:0 0 auto;width:146px;display:flex;flex-direction:column;gap:4px;text-align:left;font-family:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 0 10px;overflow:hidden;cursor:pointer}
+.rel-item:active{transform:scale(.985)}
+.rel-item img{width:100%;height:82px;object-fit:cover;background:var(--paper2);display:block}
+.rel-item b{padding:0 10px;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.rel-item u{padding:0 10px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.45}
+.rel-item em{padding:0 10px;font-style:normal;font-size:11.5px;font-weight:800;color:var(--accent2)}
+.relnote{margin:2px 2px 0;font-size:11px;line-height:1.6;color:var(--sub)}
 
 /* ── 공정위 대가성 문구 ─────────────────────────── */
 .disc{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--paper2);font-size:11px;line-height:1.6;color:#85858d}
@@ -392,15 +408,6 @@
       </div>
       <ol class="ranks" id="rankList"></ol>
     </section>
-    <section class="convbox" id="convBox">
-      <h2>편의점 재료로 3분</h2>
-      <button class="convcard" id="convEntry" type="button">
-        <span class="ic" aria-hidden="true">🏪</span>
-        <span class="tx"><b>편의점 꿀조합</b><small id="convCount">마크정식·불닭게티·짜파구리 같은 편의점 조합을 따로 모았어요</small></span>
-        <span class="go" aria-hidden="true">›</span>
-      </button>
-      <p class="convnote">일반 레시피 10,560개와 섞이지 않는 별도 목록이에요. 재료마다 쿠팡 최저가상품·판매많은상품 링크를 붙였습니다.</p>
-    </section>
     <div class="instwrap" id="installWrap" hidden>
       <button class="instcard" id="installBar" type="button">
         <span class="ic" aria-hidden="true">📲</span>
@@ -448,6 +455,31 @@
       <div class="total"><span class="lb">재료비</span><span class="num" id="sum">-</span></div>
       <div class="total"><span class="lb">한 그릇</span><span class="num" id="per" style="font-size:16px">-</span></div>
       <p class="pricebasis" id="priceBasis">소분 최저가 상품 가격에 이 요리에 실제로 쓰는 양의 비율을 곱해 계산했습니다. 값은 확인일 기준이고 실제 결제 금액과 다를 수 있어요.</p>
+      <p class="note" id="note"></p>
+      <div class="shock" id="shockBanner" hidden>
+        <div class="kicker">배달 시켜 먹으면 · 직접 해 먹으면</div>
+        <div class="duel">
+          <div class="side del"><small>배달 한 그릇</small><b id="shDel">-</b><i>배달비 포함</i></div>
+          <div class="vs">VS</div>
+          <div class="side diy"><small>집밥 한 그릇</small><b id="shDiy">-</b><i>재료비만</i></div>
+        </div>
+        <div class="gain"><b id="shSave">-</b><span id="shSaveWord">아껴요</span><em id="shRate" hidden>-</em></div>
+        <div class="bar">
+          <div class="top"><span>직접 해먹기 (한 그릇)</span><span id="diyWon">-</span></div>
+          <div class="track"><div class="fill a" id="diyBar"></div></div>
+        </div>
+        <div class="bar">
+          <div class="top"><span id="delLabel">배달 (한 그릇 + 배달비)</span><span id="delWon">-</span></div>
+          <div class="track"><div class="fill b" id="delBar"></div></div>
+        </div>
+        <div class="verdict">
+          <div class="v1">그래서</div>
+          <div class="v2" id="v2">-</div>
+          <div class="v3" id="v3"></div>
+        </div>
+        <p class="basis" id="shBasis"></p>
+      </div>
+      <div id="relatedBox"></div>
       <div class="coverbox" id="coverBox"></div>
       <p class="tool-hero" id="toolHero" hidden></p>
       <div id="toolsBox"></div>
@@ -457,24 +489,6 @@
       <p class="disc"><b>구매 안내</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡에서 확인해 주세요.</p>
       <button class="sharebtn" id="shareCard" type="button">공유 카드 만들기</button>
     </section>
-
-    <div class="compare">
-      <div class="chead">배달 vs 해먹기</div>
-      <div class="bar">
-        <div class="top"><span>직접 해먹기 (한 그릇)</span><span id="diyWon">-</span></div>
-        <div class="track"><div class="fill a" id="diyBar"></div></div>
-      </div>
-      <div class="bar">
-        <div class="top"><span id="delLabel">배달 (한 그릇 + 배달비)</span><span id="delWon">-</span></div>
-        <div class="track"><div class="fill b" id="delBar"></div></div>
-      </div>
-      <div class="verdict">
-        <div class="v1">그래서</div>
-        <div class="v2" id="v2">-</div>
-        <div class="v3" id="v3"></div>
-      </div>
-    </div>
-    <p class="note" id="note"></p>
   </section>
 
   <!-- 편의점 꿀조합 (일반 요리와 별도) -->
@@ -719,8 +733,6 @@ function drawConv(d){
   box.hidden = !list.length;
   const lead = $("convLead");
   if(lead) lead.textContent = "편의점 재료로 만드는 조합 " + (CONV.allTotal || CONV.total) + "개 · 일반 레시피와 따로 모았어요";
-  const cnt = $("convCount");
-  if(cnt && !CONV.q && CONV.cat === "전체") cnt.textContent = "마크정식·불닭게티·짜파구리 등 편의점 조합 " + CONV.total + "개";
   const note = $("convNote");
   const noteTxt = CONV.q
     ? "'" + CONV.q + "' 편의점 꿀조합 " + CONV.total + "개" + (CONV.cat !== "전체" ? " · " + CONV.cat : "")
@@ -990,7 +1002,6 @@ $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
 $("tabStory").onclick = () => { setView("story"); pullHomeLife(); };
 $("tabConv").onclick = () => goConv();
-$("convEntry").onclick = () => goConv();
 $("convBack").onclick = () => goHome();
 $("convBackHome").onclick = () => goHome();
 $("convBackList").onclick = () => setView("conv");
@@ -1323,6 +1334,31 @@ function renderData(d){
     });
   }).catch(()=>{});
 
+  /* 이 재료로 내일 또 해 먹을 수 있는 요리 — 주재료가 겹치는 다른 요리로 바로 이동 */
+  const rlb = $("relatedBox");
+  if(rlb){
+    rlb.innerHTML = "";
+    const rel = (d.related_dishes || []).filter(x => x && x.k && x.name);
+    if(rel.length){
+      let h = '<div class="rsec">이 재료로 내일 또 해 먹을 수 있어요' +
+        '<span class="rsec-sub">한 끼 체감가 더 낮추기 · 누르면 그 요리 장보기로</span></div><div class="rel">';
+      rel.forEach(x=>{
+        const shared = (x.shared || []).filter(Boolean).join(" · ");
+        h += '<button class="rel-item" type="button" data-k="' + escAttr(x.k) + '">' +
+          (x.image_t ? '<img src="' + escAttr(x.image_t) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+          '<b>' + escHtml(x.name) + '</b>' +
+          (shared ? '<u>' + escHtml(shared) + ' 그대로</u>' : '') +
+          (x.per >= 1000 ? '<em>한 끼 약 ' + won(x.per) + '</em>' : '') +
+        '</button>';
+      });
+      h += '</div><p class="relnote">방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 장보기를 한 번 더 하지 않아도 되니 한 끼 값이 더 내려갑니다.</p>';
+      rlb.innerHTML = h;
+      rlb.querySelectorAll(".rel-item").forEach(el=>{
+        el.onclick = () => openDish({k: el.dataset.k});
+      });
+    }
+  }
+
   const shb = $("showsBox");
   if(shb){
     shb.innerHTML = "";
@@ -1365,6 +1401,34 @@ function renderData(d){
   const deliv = d.deliv || [0,0], fee = d.fee != null ? d.fee : 3000;
   const delMin = deliv[0] + fee, delMax = deliv[1] + fee;
   const delMid = Math.round((delMin + delMax) / 2 / 10) * 10;
+  if(LAST_SHARE && LAST_SHARE.name === (d.name || "")){
+    LAST_SHARE.del = delMid; LAST_SHARE.fee = fee; LAST_SHARE.deliv = deliv;
+  }
+  /* 배달 vs 집밥 — 상세 화면 맨 위 충격 비교 */
+  const shock = $("shockBanner");
+  if(shock){
+    if(per && delMid){
+      const gap = delMid - per;
+      $("shDel").textContent = "약 " + won(delMid);
+      $("shDiy").textContent = won(per);
+      if(gap > 0){
+        $("shSave").textContent = won(gap);
+        $("shSaveWord").textContent = "아껴요 · 한 그릇만 따져도";
+        $("shRate").textContent = Math.round(gap / delMid * 100) + "% 절약";
+        $("shRate").hidden = false;
+      } else {
+        $("shSave").textContent = won(-gap);
+        $("shSaveWord").textContent = "이 요리는 배달이 더 싸요";
+        $("shRate").hidden = true;
+      }
+      $("shBasis").textContent = "배달가는 이 요리 배달값 " + won(deliv[0]) + "~" + won(deliv[1]) + "에 배달비 " + won(fee)
+        + "를 더해 가운데 값을 쓴 평균 배달가 기준 참고값이에요. 집밥은 " + serv + "인분 재료비 " + won(sum)
+        + "을 " + serv + "로 나눈 값이고, 가스·전기·시간과 양념을 사는 값은 뺀 값이에요.";
+      shock.hidden = false;
+    } else {
+      shock.hidden = true;
+    }
+  }
   $("delLabel").textContent = deliv[0] ? ("배달 (" + won(deliv[0]) + "~" + won(deliv[1]) + " + 배달비)") : "배달";
   $("diyWon").textContent = per ? won(per) : "-";
   $("delWon").textContent = delMid ? "약 " + won(delMid) : "-";
@@ -1488,7 +1552,7 @@ async function shareCard(){
     g.fillRect(0, 0, 1080, 1350);
 
     // 위쪽 사진 (안 열리면 색면)
-    const topH = 760;
+    const topH = 600;
     let drew = false;
     if(LAST_DISH.image){
       try{
@@ -1510,28 +1574,63 @@ async function shareCard(){
     const FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
     g.fillStyle = "#241f1a";
     g.textAlign = "center";
-    g.font = "700 82px " + FONT;
-    g.fillText(LAST_DISH.name || "", 540, 900, 900);
+    g.font = "700 78px " + FONT;
+    g.fillText(LAST_DISH.name || "", 540, 690, 940);
 
     const share = (LAST_SHARE && LAST_SHARE.name === (LAST_DISH.name || "")) ? LAST_SHARE : {};
-    const amt = share.basket || 0;
-    g.fillStyle = "#c2342a";
-    g.font = "800 78px " + FONT;
-    g.fillText(amt ? fmtWon(amt) : "재료 값 확인 중", 540, 1030, 960);
-    g.fillStyle = "#241f1a";
-    g.font = "600 40px " + FONT;
-    g.fillText((LAST_DISH.servings || 2) + "인분 장보기", 540, 1090, 900);
-
+    const per = share.per || 0, del = share.del || 0;
+    const gap = (del && per) ? del - per : 0;
     g.fillStyle = "#8b7c66";
-    g.font = "400 30px " + FONT;
-    g.fillText("양념 · 기본 재료 빼고 계산했어요", 540, 1150, 900);
+    g.font = "600 32px " + FONT;
+    g.fillText((LAST_DISH.servings || 2) + "인분 장보기 " + (share.all ? fmtWon(share.all) : "") + " · 양념·가스 빼고", 540, 745, 900);
 
-    g.fillStyle = "#241f1a";
-    g.font = "800 52px " + FONT;
-    g.fillText("밥값", 540, 1250);
-    g.fillStyle = "#8b7c66";
-    g.font = "400 28px " + FONT;
-    g.fillText("babgap.onrender.com", 540, 1296);
+    // 배달 vs 집밥 — 한 줄 대조
+    if (del && per) {
+      g.font = "700 42px " + FONT;
+      g.fillStyle = "#8f8f97";
+      g.fillText("배달 " + fmtWon(del), 300, 845, 470);
+      g.fillStyle = "#241f1a";
+      g.fillText("→", 540, 845, 80);
+      g.fillStyle = "#0e8a5f";
+      g.fillText("집밥 " + fmtWon(per), 790, 845, 470);
+    }
+
+    // 가장 큰 숫자: 절약 차액
+    if (gap > 0) {
+      g.fillStyle = "#ff4a2d";
+      g.font = "900 148px " + FONT;
+      g.fillText(fmtWon(gap), 540, 990, 940);
+      g.fillStyle = "#241f1a";
+      g.font = "800 46px " + FONT;
+      g.fillText("배달보다 아껴요", 540, 1050, 900);
+      const rate = Math.round(gap / del * 100) + "% 절약";
+      g.font = "900 36px " + FONT;
+      const bw = Math.max(220, g.measureText(rate).width + 76);
+      g.fillStyle = "#ff4a2d";
+      g.beginPath();
+      if (g.roundRect) g.roundRect(540 - bw / 2, 1078, bw, 64, 32);
+      else g.rect(540 - bw / 2, 1078, bw, 64);
+      g.fill();
+      g.fillStyle = "#fff";
+      g.fillText(rate, 540, 1122, bw - 40);
+    } else {
+      g.fillStyle = "#241f1a";
+      g.font = "900 76px " + FONT;
+      g.fillText(per ? "배달이 더 싸요" : "재료 값 확인 중", 540, 980, 940);
+      g.fillStyle = "#8b7c66";
+      g.font = "600 34px " + FONT;
+      g.fillText("그래도 직접 해 먹으면 배달비가 없어요", 540, 1050, 900);
+    }
+
+    // 아래 고정 막: 밥값 · 주소
+    g.fillStyle = "#17171a";
+    g.fillRect(0, 1190, 1080, 160);
+    g.fillStyle = "#fff";
+    g.font = "900 46px " + FONT;
+    g.fillText("밥값", 540, 1256);
+    g.fillStyle = "rgba(255,255,255,.8)";
+    g.font = "600 32px " + FONT;
+    g.fillText("babgap.onrender.com", 540, 1310, 900);
 
     const blob = await new Promise(r => cv.toBlob(r, "image/png"));
     if(!blob) throw new Error("no blob");
@@ -1743,8 +1842,6 @@ fetch("api/convenience?limit=1").then(r => r.json()).then(d => {
   CONV.total = d.total || 0;
   CONV.totalAll = d.total || 0;
   CONV.allTotal = d.total || 0;
-  const cnt = $("convCount");
-  if(cnt && d.total) cnt.textContent = "마크정식·불닭게티·짜파구리 등 편의점 조합 " + d.total + "개 · 일반 레시피와 따로";
 }).catch(() => {});
 
 </script>

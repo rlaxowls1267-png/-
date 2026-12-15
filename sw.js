@@ -4,7 +4,10 @@
 // v6: 🏪 편의점 꿀조합 별도 섹션 — 일반 레시피(10,560개)와 섞지 않고 따로 보여 주고,
 //     품목마다 최저가상품·판매많은상품 쿠팡 링크를 붙였다 (2026-12-16)
 // v7: 홈 간판을 '모던 웜 키친' 이미지(babgap-sign.png)로 교체 (2026-12-16)
-const CACHE = "babgap-v7";
+// v8: 상세 화면에 '배달 vs 집밥' 충격 비교 배너, 주재료가 겹치는 '이 재료로 내일 또' 연관 요리,
+//     재료비·한 그릇 라벨 글씨를 키움. 공유 카드에 절약 차액을 가장 크게. 간판 배경을 순백으로.
+//     홈의 중복 편의점 카드를 뺐다(상단 🏪 편의점 버튼으로 들어간다) (2026-12-16)
+const CACHE = "babgap-v8";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
