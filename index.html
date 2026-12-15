@@ -1098,7 +1098,7 @@ function renderData(d){
   const per = sum ? Math.round(sum / serv / 10) * 10 : 0;
   $("sum").textContent = sum ? won(sum) : "-";
   $("per").textContent = per ? won(per) : "-";
-  const PANTRY = ["소금","설탕","간장","국간장","고추장","된장","참기름","들기름","식용유","올리브오일","후추","고춧가루","식초","물엿","맛술","미림","청주","마늘","대파","양파"];
+  const PANTRY = ["소금","설탕","간장","국간장","고추장","된장","참기름","들기름","식용유","올리브오일","후추","고춧가루","식초","물엿","맛술","미림","청주","마늘","다진마늘","대파","양파","쪽파","실파","파","고추","청양고추","홍고추","생강","다진생강","물","깨","통깨","참깨","깨소금"];
   const basket = _items.reduce((acc, it)=> acc + (it.price || 0), 0);
   const basketNoPantry = _items.reduce((acc, it)=> acc + (PANTRY.indexOf(it.n) >= 0 ? 0 : (it.price || 0)), 0);
   let bEl = document.getElementById("basketNote");
