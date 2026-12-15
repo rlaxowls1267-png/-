@@ -71,6 +71,14 @@ def main():
     if (tr.get("stats") or {}).get("videos") != st["videos"]:
         bad.append(("trending", "/api/trending 의 stats 가 show_stats 와 다름"))
 
+    # 상세 화면의 '조회수 100만 넘는 영상' — 다른 요리 영상이 섞이지 않는지
+    for nm in ("김치찌개", "제육볶음", "피자"):
+        sh = c.get("/api/shows?dish=" + nm).get_json().get("shows") or []
+        off = [x for x in sh if nm not in (x.get("dish") or "") and nm not in (x.get("name") or "")]
+        print(f"[영상] {nm}: {len(sh)}건" + (f" (이름 다른 영상 {len(off)}건)" if off else ""))
+        if sh and off and len(off) == len(sh):
+            bad.append(("shows", f"{nm} 상세에 다른 요리 영상만 나옴"))
+
     # 실제 검색이 그 자리에서 순위에 반영되는지 (기본 인기에 없는 요리)
     names = {d["name"] for d in appmod.dataset()[0]}
     target = next((n for n in ["가지볶음", "잔치국수", "순대볶음", "오이무침"] if n in names), None)

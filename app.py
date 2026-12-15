@@ -933,7 +933,7 @@ def api_shows():
     rows = show_rows()
     if not isinstance(rows, list):
         return jsonify(shows=[])
-    out = []
+    out, loose = [], []
     for r in rows:
         rn = _norm(r.get("dish") or r.get("name") or "")
         hay = _norm(" ".join([
@@ -942,13 +942,19 @@ def api_shows():
             " ".join(r.get("keywords") or [])
         ]))
         if dish:
-            if dish == rn or dish in rn or rn in dish:
+            # 요리 이름이 똑같은 영상만 먼저. 없을 때만 비슷한 이름까지 보여 준다
+            # (김치찌개 화면에 '김치' 영상이 섞이지 않게)
+            if dish == rn:
                 out.append(r)
+            elif dish in rn or rn in dish:
+                loose.append(r)
         elif q:
             if q in hay:
                 out.append(r)
         else:
             out.append(r)
+    if not out and loose:
+        out = loose
     out.sort(key=lambda x: -((x.get("video") or {}).get("views") or 0))
     return jsonify(shows=out[:12])
 
