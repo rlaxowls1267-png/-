@@ -8,3 +8,4 @@ data/menu_10k_staging.json
 data/dish_images_10k_staging.json
 data/generated.pending.json
 data/validate_split_report.json
+data/price_fail.json

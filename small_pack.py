@@ -704,10 +704,13 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
         if key in seen:
             continue
         seen.add(key)
+        img = ps.thumb(c.get("img") or "")
+        if not ps.coupang_img(img):
+            continue                       # 다른 쇼핑몰 사진·사진 없는 후보는 사진 목록에 넣지 않는다
         cands.append({
             "prod": c["title"], "price": price, "pack": c.get("spec") or "%dg" % pg,
             "pack_g": int(round(pg)),
-            "img": ps.thumb(c.get("img") or ""),
+            "img": img,
             "url": ("https://www.coupang.com/np/search?q="
                     + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
             "pid": c.get("pid") or "",
@@ -716,13 +719,17 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
         })
         if len(cands) >= want:
             break
-    top = cands[0]
+    top_pg, top_price, top_per100, top_card = chosen[0]
+    top_img = ps.thumb(top_card.get("img") or "")
     return {
-        "n": name, "pack": top["pack"], "pack_g": top["pack_g"], "price": top["price"],
-        "prod": top["prod"], "url": top["url"], "img": top["img"],
-        "unit_price": top["unit_price"],
-        "leftover_uses": round(top["pack_g"] / max(1.0, use_g or 1), 1),
+        "n": name, "pack": top_card.get("spec") or "%dg" % top_pg,
+        "pack_g": int(round(top_pg)), "price": top_price, "prod": top_card["title"],
+        "url": ("https://www.coupang.com/np/search?q="
+                + urllib.parse.quote(top_card["title"]) + "&lptag=" + LPTAG),
+        "img": top_img if ps.coupang_img(top_img) else "",
+        "unit_price": int(round(top_per100)),
+        "leftover_uses": round(top_pg / max(1.0, use_g or 1), 1),
         "pack_tier": "가정용" if tier else "소분",
-        "checked": top["checked"], "src": "sikbisaver",
-        "via": "식비세이버 " + (top["pid"] or ""), "cands": cands,
+        "checked": top_card.get("checked") or "", "src": "sikbisaver",
+        "via": "식비세이버 " + (top_card.get("pid") or ""), "cands": cands,
     }

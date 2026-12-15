@@ -413,25 +413,102 @@ def collect(names, workers=3, delay=1.0, out=LIVE):
     return ok, fail
 
 
+def clean_cands(cands):
+    """후보 목록에서 쿠팡 CDN 사진·파트너스 링크·상품명이 모두 있는 것만 남긴다.
+
+    화면은 후보 사진을 그대로 보여 주므로 다른 쇼핑몰 사진(CJ더마켓·컬리·현대몰)이나
+    사진이 빈 후보가 남으면 재료 사진 자리가 깨진다(2026-12-16 첫 자동 갱신).
+    """
+    out = []
+    for c in cands or []:
+        img = ps.thumb(c.get("img") or "")
+        url = str(c.get("url") or "")
+        if not ps.coupang_img(img) or LPTAG not in url or not c.get("prod"):
+            continue
+        out.append(dict(c, img=img))
+    return out
+
+
+def sanitize_live(path=LIVE):
+    """live_prices.json 을 검사 규칙(쿠팡 사진·대표=1순위)에 맞게 정리한다.
+
+    · 대표 사진이 다른 쇼핑몰 CDN 이면 같은 상품(가격·상품명)의 쿠팡 사진 후보로 바꾸고,
+      그런 후보가 없으면 사진만 비운다(단가·상품명은 그대로 둔다).
+    · 후보 목록에서는 쿠팡 사진이 없는 후보를 빼고, 대표 상품 후보를 1순위로 올린다.
+    · 이 값을 단가표에 덮을지는 merge_book 이 사진을 보고 다시 정한다.
+    """
+    data = ps.load(path)
+    items = data.setdefault("items", {})
+    cleared, trimmed = [], 0
+    for n, v in items.items():
+        img = ps.thumb(v.get("img") or "")
+        raw = v.get("cands") or []
+        cands = clean_cands(raw)
+        if len(cands) != len(raw):
+            trimmed += 1
+        rep = None
+        for c in cands:
+            if (c.get("price") == v.get("price")
+                    and str(c.get("prod") or "") == str(v.get("prod") or "")):
+                rep = c
+                break
+        if rep is not None:
+            img = rep["img"]                 # 사진과 가격이 같은 상품을 가리키게
+        elif not ps.coupang_img(img):
+            if img:
+                cleared.append(n)
+            img = ""                        # 다른 쇼핑몰 사진은 붙이지 않는다
+        if cands:
+            if rep is not None:
+                cands = [rep] + [c for c in cands if c is not rep]
+            first = [c for c in cands if c.get("img") == img]
+            cands = first + [c for c in cands if c.get("img") != img] if first else []
+            if cands:
+                v["cands"] = cands
+            else:
+                v.pop("cands", None)
+        elif v.get("cands"):
+            v.pop("cands", None)              # 쿠팡 사진이 남는 후보가 없다
+        v["img"] = img
+    ps.save(data, path)
+    if cleared:
+        print("다른 쇼핑몰 사진이라 비운 재료 %d개: %s" % (len(cleared), ", ".join(cleared[:8])), flush=True)
+    return len(cleared), trimmed
+
+
 def merge_book(out=LIVE, book_path=BOOK):
-    """수집값을 prices.json(참고 단가표)에 합쳐 오프라인에서도 최신값을 쓰게 한다."""
+    """수집값을 prices.json(참고 단가표)에 합쳐 오프라인에서도 최신값을 쓰게 한다.
+
+    쿠팡 사진이 아닌 값(다른 쇼핑몰 CDN)은 단가표를 덮지 않는다 — 기존에 붙어 있던
+    쿠팡 사진·링크를 지키기 위해서다.
+    """
     live = json.load(open(out, encoding="utf-8")).get("items", {})
     book = json.load(open(book_path, encoding="utf-8"))
     if not os.path.exists(book_path + ".orig"):
         json.dump(book, open(book_path + ".orig", "w", encoding="utf-8"), ensure_ascii=False)
     changed = 0
+    kept = []
     for n, v in live.items():
         cur = book.get(n) or {}
         if v.get("price") and v.get("pack_g"):
+            img = ps.thumb(v.get("img") or "")
+            cur_img = ps.thumb(cur.get("img") or "")
+            if not ps.coupang_img(img):
+                if ps.coupang_img(cur_img):
+                    kept.append(n)
+                    continue                   # 사진이 없거나 다른 쇼핑몰 사진 → 기존 쿠팡 사진·단가 그대로
+                img = ""
             book[n] = {
                 "n": n, "pack": v["pack"], "pack_g": v["pack_g"], "price": v["price"],                "prod": v["prod"], "url": v["url"], "src": "sikbisaver",
                 "checked": v.get("checked"), "unit_price": v.get("unit_price"),
                 "leftover_uses": v.get("leftover_uses"),
-                "via": v.get("via"), "img": v.get("img") or "",
+                "via": v.get("via"), "img": img,
             }
             if (cur.get("price") != v["price"]) or (cur.get("pack") != v["pack"]):
                 changed += 1
     json.dump(book, open(book_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    if kept:
+        print("사진이 없거나 쿠팡 사진이 아니라 덮지 않은 재료 %d개: %s" % (len(kept), ", ".join(kept[:8])), flush=True)
     return changed, len(book)
 
 

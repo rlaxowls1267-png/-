@@ -159,6 +159,18 @@ def _bad_words(name):
     return [w for w in PROCESSED if w not in name]
 
 
+def coupang_img(url):
+    """쿠팡 CDN 사진인가.
+
+    식비세이버 카드에는 '쿠팡' 배지가 붙어 있어도 사진만 CJ더마켓·컬리·현대몰 같은
+    다른 쇼핑몰 CDN 을 가리키는 상품이 섞여 있다(2026-12-16 첫 자동 갱신에서 19건).
+    그런 사진은 앱이 그대로 핫링크하므로 깨지고, 검사(validate.py)도 막는다.
+    그래서 후보는 쿠팡 CDN 사진이 있는 것만 쓴다.
+    """
+    u = str(url or "")
+    return "coupangcdn.com" in u
+
+
 def thumb(img, size=COUPANG_THUMB):
     """상품 사진을 작게(200x200) 받는 주소로 바꿔다. 쿠팡 CDN 은 크기별 주소를 준다."""
     if not img:

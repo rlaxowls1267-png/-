@@ -1,0 +1,142 @@
+# -*- coding: utf-8 -*-
+"""오늘 단가(prices.json)를 라이브 앱이 실제로 쓰는 분할 데이터에 다시 붙인다.
+
+라이브 앱은 `data/menu_index.json`(목록·검색·순위) + `data/menu_0..10.json`(요리 상세)을 읽는다.
+`menu.json`(옛 970개)만 다시 계산하면 10,560개 요리의 목록 금액·재료 사진이 옛 단가로 남는다.
+
+    python3 apply_parts_prices.py            # 반영 + 검사
+    python3 apply_parts_prices.py --dry      # 무엇이 얼마나 바뀌는지 보기
+
+규칙
+ · 요리 내용(재료·조리순서·인분)은 건드리지 않는다. 단가·사진·금액만 새 값으로 맞춘다.
+ · 단가표(prices.json)에 값이 없는 재료는 지금 값을 그대로 둔다(비우지 않는다).
+ · 재료 사진은 쿠팡 CDN 사진만 붙인다. 다른 쇼핑몰 사진이 붙어 있으면 지운다.
+ · 1인분 값(index.per)은 재료비 합계 ÷ 인분 으로 다시 계산한다.
+"""
+import argparse
+import json
+import os
+import sys
+import urllib.parse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+sys.path.insert(0, HERE)
+sys.path.insert(0, DATA)
+import recipe_sources as rs          # noqa: E402
+import validate_split as vsplit      # noqa: E402
+from qty import Q                    # noqa: E402
+
+LPTAG = "AF0945470"
+BOOK = os.path.join(DATA, "prices.json")
+INDEX = os.path.join(DATA, "menu_index.json")
+PARTS = int(os.environ.get("MENU_PARTS", "11"))
+
+
+def search_url(name):
+    return ("https://www.coupang.com/np/search?q=" + urllib.parse.quote(name)
+            + "&sorter=salePriceAsc&lptag=" + LPTAG)
+
+
+def coupang_img(url):
+    return "coupangcdn.com" in str(url or "")
+
+
+def cost_of(name, use, price, pg):
+    """validate_split.py 와 같은 식으로 금액을 계산한다."""
+    pu = vsplit.parse_use(use)
+    if not pu:
+        return None
+    g = rs.grams_of(name, pu[0], pu[1], Q)
+    if not g:
+        return None
+    want = int(round(price * g / pg / 10.0) * 10)
+    return max(10, min(want, price))
+
+
+def per_serving(d):
+    total = sum(int(i.get("cost") or 0) for i in (d.get("items") or []))
+    serv = d.get("servings") or 2
+    if not total or not serv:
+        return 0
+    return int(round(total / float(serv) / 10.0) * 10)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+
+    book = json.load(open(BOOK, encoding="utf-8"))
+    index = json.load(open(INDEX, encoding="utf-8"))
+    chunks = [json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
+              for c in range(PARTS)]
+
+    stat = {"items": 0, "priced": 0, "cost": 0, "photo": 0, "photo_clear": 0, "url": 0}
+    for rows in chunks:
+        for d in rows:
+            for it in d.get("items") or []:
+                stat["items"] += 1
+                n = it.get("n")
+                v = book.get(n) or {}
+                price, pg = v.get("price"), v.get("pack_g")
+                if not price or not pg:
+                    continue                     # 단가표에 없으면 지금 값 유지
+                price, pg = int(price), int(pg)
+                prod = v.get("prod") or it.get("prod") or n
+                url = str(v.get("url") or "")
+                if not url.startswith("http") or LPTAG not in url:
+                    url = search_url(prod)
+                    stat["url"] += 1
+                if it.get("price") != price or it.get("pack") != v.get("pack") or it.get("pack_g") != pg:
+                    stat["priced"] += 1
+                it["price"], it["pack"], it["pack_g"] = price, v.get("pack"), pg
+                it["prod"], it["url"] = prod, url
+                it["src"] = "참고"
+                img = v.get("img") or ""
+                if coupang_img(img):
+                    if it.get("img") != img:
+                        stat["photo"] += 1
+                    it["img"] = img
+                elif it.get("img") and not coupang_img(it["img"]):
+                    it.pop("img", None)
+                    stat["photo_clear"] += 1
+                cost = cost_of(n, it.get("use"), price, pg)
+                if cost is not None and it.get("cost") != cost:
+                    it["cost"] = cost
+                    stat["cost"] += 1
+
+    per = {}
+    for rows in chunks:
+        for d in rows:
+            per[d.get("k")] = per_serving(d)
+    changed_per = 0
+    for r in index:
+        p = per.get(r.get("k"), 0)
+        if p != (r.get("per") or 0):
+            r["per"] = p
+            changed_per += 1
+
+    print("항목 %d · 단가 바뀜 %d · 금액 바뀜 %d · 사진 붙임 %d · 사진 지움 %d · 링크 보정 %d · 1인분 값 바뀜 %d"
+          % (stat["items"], stat["priced"], stat["cost"], stat["photo"], stat["photo_clear"],
+             stat["url"], changed_per))
+    if a.dry:
+        print("(미리보기 — 저장하지 않음)")
+        return 0
+
+    for c, rows in enumerate(chunks):
+        p = os.path.join(DATA, "menu_%d.json" % c)
+        tmp = p + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, p)
+    tmp = INDEX + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, INDEX)
+    print("저장 완료 · 조각", PARTS, "개 · index", len(index), "행")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
