@@ -401,7 +401,7 @@
       <h2>편의점 재료로 3분</h2>
       <button class="convcard" id="convEntry" type="button">
         <span class="ic" aria-hidden="true">🏪</span>
-        <span class="tx"><b>🏪 편의점 꿀조합</b><small id="convCount">마크정식·불닭게티·짜파구리 같은 편의점 조합을 따로 모았어요</small></span>
+        <span class="tx"><b>편의점 꿀조합</b><small id="convCount">마크정식·불닭게티·짜파구리 같은 편의점 조합을 따로 모았어요</small></span>
         <span class="go" aria-hidden="true">›</span>
       </button>
       <p class="convnote">일반 레시피 10,560개와 섞이지 않는 별도 목록이에요. 재료마다 쿠팡 최저가상품·판매많은상품 링크를 붙였습니다.</p>
@@ -716,6 +716,7 @@ function drawConv(d){
   const list = (d && d.dishes) || [];
   CONV.total = (d && d.total) || 0;
   if(CONV.cat === "전체" && !CONV.q && CONV.total) CONV.totalAll = CONV.total;
+  drawConvCats();
   const box = $("convHits");
   box.innerHTML = "";
   list.forEach(x => box.appendChild(convCard(x)));
@@ -785,7 +786,7 @@ function renderConv(d){
     ? "근거: <a href=" + escAttr(ref.u) + " target=\"_blank\" rel=\"noopener\">" + escHtml(ref.s || "만개의레시피") + "</a>" + (ref.r ? " · 리뷰 " + Number(ref.r).toLocaleString("ko-KR") : "")
     : "근거: 만개의레시피";
   const sn = $("cdShopNote");
-  if(d.shop_note){ sn.hidden = false; sn.textContent = "· " + d.shop_note; } else { sn.hidden = true; sn.textContent = ""; }
+  if(d.shop_note){ sn.hidden = false; sn.textContent = d.shop_note; } else { sn.hidden = true; sn.textContent = ""; }
   const box = $("cdItems");
   box.innerHTML = "";
   (d.items || []).forEach(it => {
