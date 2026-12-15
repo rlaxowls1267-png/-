@@ -329,8 +329,6 @@
     </div>
   </header>
 
-  <div class="instbar" id="installBar" hidden></div>
-
   <!-- 홈 -->
   <section class="view" id="viewHome">
     <div class="signwrap">
@@ -357,6 +355,7 @@
       </div>
       <ol class="ranks" id="rankList"></ol>
     </section>
+    <div class="instbar" id="installBar" hidden></div>
   </section>
 
   <!-- 검색 결과 -->
@@ -657,9 +656,11 @@ async function runSearch(raw, allowGen){
 
   // 재료 검색 — 주재료로 쓰는 요리를 먼저 크게
   if(ing.length){
+    const ingTotal = d.main_total || ing.length;
     $("ingSection").hidden = false;
     $("ingTitle").innerHTML = ingEmoji(q) + " '<em>" + escHtml(q) + "</em>'가 주재료인 요리 " +
-      ing.length + "개" + '<small>누르면 그 요리의 재료비와 조리법으로 바로 이어져요</small>';
+      Number(ingTotal).toLocaleString("ko-KR") + "개" +
+      '<small>' + (ing.length < ingTotal ? "조회수 높은 영상이 붙은 요리부터 " + ing.length + "개를 보여드려요" : "누르면 그 요리의 재료비와 조리법으로 바로 이어져요") + '</small>';
     fillHits($("ingHits"), ing);
     note.textContent = "주재료가 '" + q + "'인 요리부터 모았어요.";
   } else {

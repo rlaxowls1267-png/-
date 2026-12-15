@@ -585,7 +585,14 @@ def api_search():
         matched = []
         for k in keys:
             matched += [(k, d) for d in idx[k]]
-        matched.sort(key=lambda x: (len(x[0]), not (x[1].get("items") or []), x[1].get("name") or ""))
+
+        def _rank(x):
+            """조회수 높은 영상이 붙은 요리 → 재료 값이 있는 요리 → 이름 순."""
+            d = x[1]
+            v = (show_of(d) or {}).get("views") or 0
+            return (-v, not (d.get("items") or []), len(x[0]), d.get("name") or "")
+
+        matched.sort(key=_rank)
         out, seen = [], set()
         for k, d in matched:
             if d.get("k") in seen:
@@ -595,6 +602,7 @@ def api_search():
             row["match"] = "주재료"
             row["why"] = k
             out.append(row)
+        main_total = len(out)
         # 이름만 비슷한 요리는 뒤에 붙인다
         hits.sort(key=lambda x: (x[0], len(x[1].get("name") or "")))
         for sc, d in hits:
@@ -604,7 +612,8 @@ def api_search():
             row = dish_summary(d)
             row["match"] = "이름"
             out.append(row)
-        return jsonify(results=out[:40], total=len(out), q=q_raw, mode="main")
+        return jsonify(results=out[:40], total=len(out), main_total=main_total,
+                       q=q_raw, mode="main")
 
     # 2-2) 재료인데 주재료 요리가 없으면, 그 재료가 들어가는 요리를 보여 준다(빈 화면 방지)
     if is_ing:
