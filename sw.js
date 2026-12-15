@@ -1,5 +1,5 @@
 // 밥값 서비스 워커 — 앱처럼 열리게 하는 최소 캐시
-const CACHE = "babgap-v1";
+const CACHE = "babgap-v2";  // v2: 사진 출처 표기 링크(2026-12-16)
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
