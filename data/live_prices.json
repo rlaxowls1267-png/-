@@ -6659,17 +6659,6 @@
 "pid": "p-8db2f32a80",
 "unit_price": 895,
 "checked": "12. 15. 오후 05:31 확인"
-},
-{
-"prod": "[로켓프레시] 그릭오 블루베리 그릭 요거트, 100g, 2개",
-"price": 7820,
-"pack": "100g×2",
-"pack_g": 200,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/294971437581195-c84a652c-2345-4213-a227-a4800192740f.jpg",
-"url": "https://www.coupang.com/np/search?q=%5B%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C%5D%20%EA%B7%B8%EB%A6%AD%EC%98%A4%20%EB%B8%94%EB%A3%A8%EB%B2%A0%EB%A6%AC%20%EA%B7%B8%EB%A6%AD%20%EC%9A%94%EA%B1%B0%ED%8A%B8%2C%20100g%2C%202%EA%B0%9C&lptag=AF0945470",
-"pid": "p-a7efe02c50",
-"unit_price": 3910,
-"checked": "12. 16. 오전 02:41 확인"
 }
 ]
 },
@@ -8862,6 +8851,56 @@
 }
 ]
 },
+"파인애플": {
+"n": "파인애플",
+"pack": "400g",
+"pack_g": 400,
+"price": 5870,
+"prod": "[로켓프레시] 스위티오 후레쉬컷 파인애플, 400g, 1개",
+"url": "https://www.coupang.com/np/search?q=%5B%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C%5D%20%EC%8A%A4%EC%9C%84%ED%8B%B0%EC%98%A4%20%ED%9B%84%EB%A0%88%EC%89%AC%EC%BB%B7%20%ED%8C%8C%EC%9D%B8%EC%95%A0%ED%94%8C%2C%20400g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/102643985444031-11b6f1fb-6361-49db-9036-9332646a4f9b.jpg",
+"unit_price": 1468,
+"leftover_uses": 2.0,
+"checked": "12. 14. 오전 10:42 확인 · 가격 확인이 오래됐어요",
+"src": "sikbisaver",
+"via": "식비세이버 p-991263dd95",
+"at": "2026-12-15T23:38:44",
+"cands": [
+{
+"prod": "[로켓프레시] 스위티오 후레쉬컷 파인애플, 400g, 1개",
+"price": 5870,
+"pack": "400g",
+"pack_g": 400,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/102643985444031-11b6f1fb-6361-49db-9036-9332646a4f9b.jpg",
+"url": "https://www.coupang.com/np/search?q=%5B%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C%5D%20%EC%8A%A4%EC%9C%84%ED%8B%B0%EC%98%A4%20%ED%9B%84%EB%A0%88%EC%89%AC%EC%BB%B7%20%ED%8C%8C%EC%9D%B8%EC%95%A0%ED%94%8C%2C%20400g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-991263dd95",
+"unit_price": 1468,
+"checked": "12. 14. 오전 10:42 확인 · 가격 확인이 오래됐어요"
+},
+{
+"prod": "Bite?Delight! 파인애플 (냉동), 1개, 1kg",
+"price": 6100,
+"pack": "1kg",
+"pack_g": 1000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/22557094149963-cca52767-6f38-4248-a52c-0dabfc6123d7.jpg",
+"url": "https://www.coupang.com/np/search?q=Bite%3FDelight%21%20%ED%8C%8C%EC%9D%B8%EC%95%A0%ED%94%8C%20%28%EB%83%89%EB%8F%99%29%2C%201%EA%B0%9C%2C%201kg&lptag=AF0945470",
+"pid": "p-873eca5a48",
+"unit_price": 610,
+"checked": "12. 14. 오전 10:27 확인 · 가격 확인이 오래됐어요"
+},
+{
+"prod": "베리밸리 파인애플 (냉동), 1개, 1kg",
+"price": 7990,
+"pack": "1kg",
+"pack_g": 1000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/17361944392753-8dab26a0-2544-4877-8ab1-ab3c056233fd.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%B2%A0%EB%A6%AC%EB%B0%B8%EB%A6%AC%20%ED%8C%8C%EC%9D%B8%EC%95%A0%ED%94%8C%20%28%EB%83%89%EB%8F%99%29%2C%201%EA%B0%9C%2C%201kg&lptag=AF0945470",
+"pid": "p-6891a33f74",
+"unit_price": 799,
+"checked": "12. 13. 오전 11:57 확인 · 가격 확인이 오래됐어요"
+}
+]
+},
 "팥": {
 "n": "팥",
 "pack": "500g",
@@ -9322,6 +9361,17 @@
 "pid": "p-d7b5116106",
 "unit_price": 2960,
 "checked": "12. 13. 오후 11:59 확인 · 가격 확인이 오래됐어요"
+},
+{
+"prod": "베이컨리얼리즘 무설탕 로스트 햄, 100g, 1개",
+"price": 8660,
+"pack": "100g",
+"pack_g": 100,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/258631454763777-521a01bf-d5ba-4f20-a6b7-13d26a8b549e.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%EC%BB%A8%EB%A6%AC%EC%96%BC%EB%A6%AC%EC%A6%98%20%EB%AC%B4%EC%84%A4%ED%83%95%20%EB%A1%9C%EC%8A%A4%ED%8A%B8%20%ED%96%84%2C%20100g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-eb5901328a",
+"unit_price": 8660,
+"checked": "12. 15. 오후 05:10 확인"
 }
 ]
 },
