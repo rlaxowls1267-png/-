@@ -1015,7 +1015,7 @@ function renderData(d){
         const thumb = m ? "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" : "";
         const title = v.title || x.name || d.name || "";
         const ch = v.channel || "";
-        const meta = [x.chef, x.show, x.episode].filter(Boolean).join(" · ");
+        const meta = [x.chef, x.show, x.episode].filter(p => p && p !== ch).join(" · ");
         const st = (x.steps && x.steps.length) ? '<details><summary>영상 조리법 (' + x.steps.length + '단계)</summary><ol>' + x.steps.map(t=>'<li>'+t+'</li>').join("") + '</ol></details>' : '';
         h += '<div class="yt-card">' +
           '<a class="yt-thumb" href="' + escAttr(url || "#") + '" target="_blank" rel="noopener" aria-label="유튜브에서 보기">' +
@@ -1026,7 +1026,7 @@ function renderData(d){
           '<div class="yt-info">' +
             '<b class="yt-title">' + escHtml(title) + '</b>' +
             (ch ? '<div class="yt-ch"><i aria-hidden="true">' + escHtml(ch.slice(0, 1)) + '</i><span>' + escHtml(ch) + '</span></div>' : '') +
-            (meta && meta !== ch ? '<div class="yt-meta">' + escHtml(meta) + '</div>' : '') +
+            (meta ? '<div class="yt-meta">' + escHtml(meta) + '</div>' : '') +
             st +
           '</div>' +
           (url ? '<a class="yt-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener">유튜브에서 보기 ▶</a>' : '') +
