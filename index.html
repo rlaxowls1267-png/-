@@ -350,7 +350,7 @@
       <button class="qk" type="button" data-q="새우">새우</button>
       <button class="qk" type="button" data-q="감자">감자</button>
     </div>
-    <section class="rankbox">
+    <section class="rankbox" id="rankBox" hidden>
       <div class="rankhead">
         <h2>실시간 음식 검색 순위</h2>
         <span class="rankwhen"><span class="dot"></span><span id="rankWhen">지금</span></span>
@@ -567,6 +567,7 @@ function drawTrending(d){
   }
   const rows = (d && d.trending) || [];
   const box = $("rankList");
+  $("rankBox").hidden = !rows.length;
   box.innerHTML = "";
   rows.slice(0, 10).forEach(t => {
     const li = document.createElement("li");
@@ -896,11 +897,18 @@ function renderData(d){
     refEl.id = "refLine"; refEl.className = "refs";
     $("serv").insertAdjacentElement("afterend", refEl);
   }
-  const refs = (d.ref || []).filter(r=>r && (r.t || r.s));
+  const _seenRef = {};
+  const refs = (d.ref || []).filter(r=>{
+    if(!r || !(r.t || r.s)) return false;
+    const key = r.u || r.s || r.t;
+    if(_seenRef[key]) return false;
+    _seenRef[key] = 1; return true;
+  });
+  const _refOne = r => '<a href="' + (r.u || "#") + '" target="_blank" rel="noopener">' + escHtml(r.s || "") +
+    (r.r ? " · 리뷰 " + Number(r.r).toLocaleString("ko-KR") : "") + '</a>' +
+    (r.t ? ' <span style="opacity:.75">' + escHtml(String(r.t).slice(0, 30)) + (String(r.t).length > 30 ? "…" : "") + '</span>' : "");
   refEl.innerHTML = refs.length
-    ? "근거: " + refs.map(r=> '<a href="' + (r.u || "#") + '" target="_blank" rel="noopener">' + (r.s || "") +
-        (r.r ? " · 리뷰 " + Number(r.r).toLocaleString("ko-KR") : "") + '</a>' +
-        (r.t ? ' <span style="opacity:.8">' + r.t + '</span>' : "")).join(" / ")
+    ? "근거: " + refs.slice(0, 2).map(_refOne).join(" / ") + (refs.length > 2 ? " 외 " + (refs.length - 2) + "곳" : "")
     : "근거: 일반 조리법 기준";
   const rows = $("rows"); rows.innerHTML = "";
   let sum = 0;
