@@ -1442,8 +1442,8 @@ function renderData(d){
     $("diyBar").style.width = Math.round(per / mx * 100) + "%";
     $("delBar").style.width = Math.round(delMid / mx * 100) + "%";
     const gap = delMid - per;
-    $("v2").textContent = gap > 0 ? "직접 해먹으면 1인분 " + won(gap) + " 절약" : "이 요리는 사먹는 편이 낫습니다";
-    $("v3").textContent = "배달 " + won(delMid) + " · 직접 " + won(per) + " (재료비만, " + serv + "인분 " + won(sum) + ")";
+    $("v2").textContent = gap > 0 ? won(gap) + " 절약" : "이 요리는 사먹는 편이 낫습니다";
+    $("v3").textContent = "한 그릇 기준 — 배달 " + won(delMid) + " · 직접 " + won(per) + " (2인분 재료비 " + won(sum) + ")";
   }
   $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. 값은 2026년 12월 15일에 확인했어요. 살 때는 달라질 수 있어요." + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
 }
