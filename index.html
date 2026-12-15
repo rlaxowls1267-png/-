@@ -70,7 +70,8 @@
     flex:0 0 auto;height:54px;padding:0 18px;border:0;border-radius:16px;background:var(--ink);
     color:#fff;font-size:14px;font-weight:800;cursor:pointer;
   }
-  .quick{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:13px 0 0}
+  .quick{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:13px 0 0;padding:0 1px 2px;justify-content:center;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
   .qk{border:0;background:var(--paper2);color:#5a5a62;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
   .qk:active{background:#eee}
 
@@ -337,7 +338,7 @@
       <p class="sign-stat" id="homeStat">요리 970개 · 100만+ 영상 705개</p>
     </div>
     <form class="searchbar" id="searchForm" role="search" autocomplete="off">
-      <input id="q" type="search" inputmode="search" placeholder="음식이나 재료를 검색 — 김치찌개, 돼지고기, 두부" aria-label="음식 또는 재료 검색">
+      <input id="q" type="search" inputmode="search" placeholder="음식·재료 검색 (예: 김치찌개, 두부)" aria-label="음식 또는 재료 검색">
       <button type="submit">검색</button>
     </form>
     <div class="quick" id="quickChips">
