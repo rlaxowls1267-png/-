@@ -1459,6 +1459,14 @@ def api_tools():
     return jsonify(tools=[])
 
 
+@app.get("/babgap-sign.png")
+def web_sign():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign.png",
+                               mimetype="image/png")
+    resp.headers["Cache-Control"] = "public, max-age=604800"
+    return resp
+
+
 @app.get("/manifest.webmanifest")
 def web_manifest():
     return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "manifest.webmanifest", mimetype="application/manifest+json")

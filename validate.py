@@ -364,8 +364,15 @@ def main():
             if need not in html2:
                 errors["conv"].append(f"index.html 에 {need} 없음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v6"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v6 가 아님")
+        if 'CACHE = "babgap-v7"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v7 이 아님")
+        if "/babgap-sign.png" not in sw_src:
+            errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
+        for need in ('"/babgap-sign.png"',):
+            if need not in app_src:
+                errors["conv"].append(f"app.py 에 간판 라우트 {need} 없음")
+        if 'class="signimg"' not in html2 or 'src="/babgap-sign.png"' not in html2:
+            errors["conv"].append("index.html 홈 간판 이미지 없음")
         # 일반 요리와 섞이지 않는지: k 가 겹치면 안 된다
         overlap = seen_k & {str(d.get("k")) for d in menu}
         if overlap:

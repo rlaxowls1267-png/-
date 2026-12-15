@@ -3,8 +3,9 @@
 //     조리도구 한 칸으로, 꿀팁 노란 카드, 유튜브 카드 개편 (2026-12-16)
 // v6: 🏪 편의점 꿀조합 별도 섹션 — 일반 레시피(10,560개)와 섞지 않고 따로 보여 주고,
 //     품목마다 최저가상품·판매많은상품 쿠팡 링크를 붙였다 (2026-12-16)
-const CACHE = "babgap-v6";
-const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
+// v7: 홈 간판을 '모던 웜 키친' 이미지(babgap-sign.png)로 교체 (2026-12-16)
+const CACHE = "babgap-v7";
+const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
