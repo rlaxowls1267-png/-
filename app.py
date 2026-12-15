@@ -804,7 +804,7 @@ def api_reuse():
         summ = dish_summary(d)
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
                     "per": summ["per"], "extra": prices, "shared": len(shared),
-                    "shared_names": [n for n in need_list if n in shared],
+                    "shared_names": list(dict.fromkeys([n for n in need_list if n in shared])),
                     "shared_pantry": [n for n in need_list if n in shared and n in PANTRY]})
     out.sort(key=lambda x: (len(x["extra"]), -x["shared"], x["per"] or 999999))
     return jsonify(suggestions=out[:8])
