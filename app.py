@@ -1056,6 +1056,22 @@ def _names(d):
     return [x for x in out if x]
 
 
+_INGKEYS = {}
+
+
+def _ing_keys(r):
+    """index 행의 재료명을 상품명 키로 바꾼 목록(요청마다 다시 만들지 않게 캐시)."""
+    k = r.get("k")
+    got = _INGKEYS.get(k)
+    if got is not None:
+        return got
+    got = [x for x in (_key(n) for n in (r.get("ing") or [])) if x]
+    if len(_INGKEYS) > 12000:
+        _INGKEYS.clear()
+    _INGKEYS[k] = got
+    return got
+
+
 def _price_book():
     """재료 단가표(prices.json). 배포본에서는 임베딩 모듈을 쓴다."""
     if _DCACHE.get("prices") is not None:
@@ -1173,7 +1189,8 @@ def api_reuse():
     base = next((d for d in menu if str(d.get("k")) == k), None)
     if not base:
         return jsonify(suggestions=[])
-    have = set(_names(base))
+    have_list = _names(base)
+    have = set(have_list)
     if not have:
         return jsonify(suggestions=[])
     base_main = {_key(x) for x in (base.get("main") or [])}
@@ -1183,14 +1200,17 @@ def api_reuse():
         if str(d.get("k")) == k:
             continue
         ing_names = d.get("ing") or []
-        need_list = [x for x in (_key(n) for n in ing_names) if x]
+        need_list = _ing_keys(d)
         need = set(need_list)
         if len(need) < 3:
             continue
-        shared = set()
-        for x in need:
-            for y in have:
-                if x == y or (len(x) > 1 and len(y) > 1 and (x in y or y in x)):
+        # 똑같은 이름을 먼저 맞추고, 남은 것만 부분 일치(돼지고기 ↔ 돼지고기다짐육)를 본다
+        shared = need & have
+        for x in need - shared:
+            if len(x) < 2:
+                continue
+            for y in have_list:
+                if len(y) > 1 and (x in y or y in x):
                     shared.add(x)
                     break
         extra = {x for x in need - shared if x not in PANTRY}
