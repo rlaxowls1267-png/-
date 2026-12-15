@@ -745,19 +745,24 @@ function drawConv(d){
   }
 }
 
+let CONV_SEQ = 0;
+
 async function loadConv(){
   const q = $("cq") ? $("cq").value.trim() : "";
+  const my = ++CONV_SEQ;
   CONV.q = q;
   let d = {};
   try{
     const r = await fetch("api/convenience?q=" + encodeURIComponent(q) + "&cat=" + encodeURIComponent(CONV.cat));
     d = await r.json();
   }catch(e){ d = {}; }
+  if(my !== CONV_SEQ) return;   // 늦게 도착한 예전 응답은 버린다
   drawConv(d);
   if(!d.cats || !d.cats.length){
     // 첫 응답에 분류가 없거나 실패했으면 전체를 다시 한 번
     try{
       const r2 = await fetch("api/convenience");
+      if(my !== CONV_SEQ) return;
       drawConv(await r2.json());
     }catch(e){}
   }
@@ -939,9 +944,8 @@ async function runSearch(raw, allowGen){
       btn.style.marginTop = "8px";
       btn.onclick = () => {
         CONV.cat = "전체";
-        goConv();
         if($("cq")) $("cq").value = q;
-        loadConv();
+        goConv();
       };
       wrap.appendChild(btn);
       nb.appendChild(wrap);
