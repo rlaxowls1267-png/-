@@ -286,6 +286,14 @@ def main():
         for bad in (">온디맨드", "렌더링", "동기화", "API 오류"):
             if bad in html:
                 errors["copy"].append(f"개발 용어 노출: {bad.strip('>')}")
+        # 상세 화면 문구 — 바뀐 버튼 이름·합친 도구 섹션을 지키고, 지운 문구가 돌아오지 않게
+        for need in ("최저가상품", "판매많은상품", "조리시 필요한 조리도구"):
+            if need not in html:
+                errors["copy"].append(f"index.html 에 '{need}' 없음")
+        for gone in ("최저가 보기", "잘 팔리는 것", "처음 장보면", "많이 쓰는 도구",
+                     "왜 이렇게 하나요", "어디서 온 요리"):
+            if gone in html:
+                errors["copy"].append(f"지운 문구가 남아 있음: {gone}")
         import re as _re
         for m in _re.finditer(r"(?<![A-Za-z_.])t\.name(?!\s*\|\|)", html):
             errors["copy"].append("도구 이름을 name 만 읽는 곳이 남음")

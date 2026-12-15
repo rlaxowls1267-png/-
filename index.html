@@ -188,8 +188,11 @@
   .steps{margin:6px 0 0;padding-left:19px;font-size:13px;line-height:1.85}
   .steps li{margin-bottom:5px}
   .toolmark{color:inherit;text-decoration:underline;text-decoration-color:#ffd9d1;text-decoration-thickness:2px;text-underline-offset:3px}
-  .tip-box{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:11px 13px;border-radius:14px;background:var(--paper2);font-size:12.5px;line-height:1.55}
-  .tip-box b{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+  .tip-card{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:13px 15px 14px 16px;border-radius:16px;border:1px solid #f3dda4;border-left:5px solid #f2a93b;background:linear-gradient(180deg,#fffaf0 0%,#fff1c9 100%);box-shadow:0 2px 10px rgba(214,158,46,.16);font-size:12.5px;line-height:1.6}
+  .tip-badge{flex:0 0 auto;font-size:17px;line-height:1.2}
+  .tip-body{display:flex;flex-direction:column;gap:3px;min-width:0;color:#4a3b1c}
+  .tip-body b{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#a06412}
+  .tip-body span{color:#4a3b1c}
   .tool-hero{font-size:12px;margin:12px 0 0;padding:9px 11px;border-radius:12px;background:var(--paper2)}
   .tool-hero b{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:7px;background:#fff;border:1px solid var(--line);margin-right:4px}
   .tool-hero a{margin-left:4px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
@@ -209,18 +212,26 @@
   .sharebtn{display:block;width:100%;margin:18px 0 0;padding:13px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
   .sharebtn[disabled]{opacity:.55}
 
-  /* 조회수 영상 카드 */
-  .shows-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
-  .show-card{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff;font-size:12.5px;line-height:1.55}
-  .show-card .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px}
-  .show-card .sc-top b{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
-  .show-card .sc-views{font-family:var(--mono);font-size:10.5px;color:var(--accent);white-space:nowrap}
-  .show-card .sc-meta{font-size:11.5px;color:var(--sub);margin-bottom:4px}
-  .show-card .sc-sci{font-size:12px;background:var(--paper2);padding:7px 9px;border-radius:10px;margin-top:6px;line-height:1.5}
-  .show-card a.sc-link{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;color:var(--accent2);text-decoration:none}
-  .show-card details{margin-top:6px}
-  .show-card summary{font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer}
-  .show-card ol{margin:5px 0 0;padding-left:18px;font-size:12px;line-height:1.65}
+  /* 유튜브 카드 */
+  .shows-list{display:flex;flex-direction:column;gap:10px;margin:4px 0 0}
+  .rsec-yt{display:flex;align-items:center;gap:6px}
+  .yt-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:14px;border-radius:4px;background:#ff0000;color:#fff;font-size:8px;padding-left:1px}
+  .yt-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 10px var(--shadow)}
+  .yt-thumb{position:relative;display:block;aspect-ratio:16/9;background:#111114;overflow:hidden}
+  .yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:4px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+  .yt-views{position:absolute;right:8px;bottom:8px;background:rgba(15,15,18,.84);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:-.02em;padding:3px 8px;border-radius:999px}
+  .yt-info{padding:11px 13px 0}
+  .yt-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.42}
+  .yt-ch{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;color:var(--sub);font-weight:700;min-width:0}
+  .yt-ch i{width:19px;height:19px;border-radius:50%;background:#ff0000;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .yt-ch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .yt-meta{margin-top:3px;font-size:11px;color:var(--sub)}
+  .yt-card details{margin-top:7px}
+  .yt-card summary{font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer}
+  .yt-card ol{margin:5px 0 0;padding-left:18px;font-size:12px;line-height:1.65}
+  .yt-btn{display:block;margin:10px 13px 12px;padding:9px;border-radius:11px;background:#ff0000;color:#fff;text-align:center;text-decoration:none;font-size:12.5px;font-weight:800;letter-spacing:-.2px}
+  .yt-btn:active{opacity:.85}
 
   /* 재료 고르기 안내 */
   .ingd{display:flex;flex-direction:column;gap:8px;margin:6px 0 0}
@@ -754,12 +765,12 @@ function makeLinks(it){
   a1.className = "lk low";
   a1.href = "https://www.coupang.com/np/search?q=" + q + "&sorter=salePriceAsc&lptag=AF0945470";
   a1.target = "_blank"; a1.rel = "noopener";
-  a1.textContent = "최저가 보기";
+  a1.textContent = "최저가상품";
   var a2 = document.createElement("a");
   a2.className = "lk pop";
   a2.href = "https://www.coupang.com/np/search?q=" + q + "&sorter=saleCountDesc&lptag=AF0945470";
   a2.target = "_blank"; a2.rel = "noopener";
-  a2.textContent = "잘 팔리는 것";
+  a2.textContent = "판매많은상품";
   box.appendChild(a1);
   box.appendChild(a2);
   return box;
@@ -918,16 +929,8 @@ function renderData(d){
   const PANTRY = ["소금","설탕","간장","국간장","고추장","된장","참기름","들기름","식용유","올리브오일","후추","고춧가루","식초","물엿","맛술","미림","청주","마늘","다진마늘","대파","양파","쪽파","실파","파","고추","청양고추","홍고추","생강","다진생강","물","깨","통깨","참깨","깨소금"];
   const basket = _items.reduce((acc, it)=> acc + (it.price || 0), 0);
   const basketNoPantry = _items.reduce((acc, it)=> acc + (PANTRY.indexOf(it.n) >= 0 ? 0 : (it.price || 0)), 0);
-  let bEl = document.getElementById("basketNote");
-  if(!bEl){
-    bEl = document.createElement("div");
-    bEl.id = "basketNote"; bEl.className = "basket";
-    const perEl = $("per").parentElement;
-    perEl.parentElement.insertBefore(bEl, perEl.nextSibling);
-  }
-  bEl.textContent = basket
-    ? ("처음 장보면 약 " + won(basketNoPantry) + " (양념·기본 재료 빼고) · 전부 새로 사면 " + won(basket))
-    : "";
+  const staleBasket = document.getElementById("basketNote");
+  if(staleBasket) staleBasket.remove();   // 장바구니 안내 줄은 없앴다(공유 카드 값으로만 쓴다)
   LAST_SHARE = {name: d.name || "", basket: basketNoPantry, all: basket, per: per, serv: serv};
   $("coverBox").innerHTML = "";
 
@@ -935,7 +938,7 @@ function renderData(d){
   if(d.steps && d.steps.length){
     sb.innerHTML = '<div class="rsec">조리 순서</div><ol class="steps">' +
       markTools(d.steps).map(t=>"<li>" + t + "</li>").join("") + "</ol>" +
-      (d.tip ? '<p class="tip-box"><b>꿀팁</b><span>' + d.tip + '</span></p>' : '');
+      (d.tip ? '<div class="tip-card"><span class="tip-badge" aria-hidden="true">💡</span><div class="tip-body"><b>꿀팁</b><span>' + d.tip + '</span></div></div>' : '');
   } else sb.innerHTML = "";
 
   const tb = $("toolsBox");
@@ -943,31 +946,23 @@ function renderData(d){
   fetch("api/tools?k=" + encodeURIComponent(d.k || "")).then(r=>r.json()).then(o=>{
     const list = (o && o.tools) || [];
     if(!list.length) return;
-    let h = '<div class="rsec">필요한 도구</div><div class="tools">';
-    list.forEach(t=>{
-      const l = (t.links || [])[0];
-      h += '<div class="tool">' +
-        '<b>' + (t.name || t.n) + '</b>' + (t.essential ? '<i>꼭 필요</i>' : '') +
+    // 도구는 두 칸으로 나누지 않고 한 칸에 — 이 요리에 필요한 도구만, 같은 도구는 한 번만, 꼭 필요한 것부터
+    const seen = {};
+    const row = t => {
+      const nm = String(t.name || t.n || "").trim();
+      const key = nm.replace(/\s+/g, "");
+      if(!nm || seen[key]) return "";
+      seen[key] = 1;
+      const q = encodeURIComponent(nm);
+      return '<div class="tool"><b>' + nm + '</b>' + (t.essential ? '<i>꼭 필요</i>' : '') +
         (t.why ? '<s>' + t.why + '</s>' : '') +
-        '<div class="shops"><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(t.name || t.n) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가 보기</a><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(t.name || t.n) + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">잘 팔리는 것</a></div>' +
-        '</div>';
-    });
-    tb.innerHTML = h + '</div>';
-    // 자주 쓰는 조리도구 순위
-    fetch("api/tools_top").then(r=>r.json()).then(x=>{
-      const top = ((x && x.tools) || []).slice(0, 8);
-      if(!top.length) return;
-      let t = '<div class="rsec">많이 쓰는 도구</div><div class="tools">';
-      top.forEach((o, i)=>{
-        const lk = (o.links || []).filter(y => y.shop === "coupang");
-        t += '<div class="tool"><b>' + (i + 1) + '. ' + o.name + '</b>' +
-          (o.essential ? '<i>꼭 필요</i>' : '') +
-          '<s>' + (o.used_in_dishes || 0) + '개 요리에서 사용</s>' +
-          '<div class="shops"><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(o.name) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가 보기</a><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(o.name) + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">잘 팔리는 것</a></div>' +
-          '</div>';
-      });
-      tb.insertAdjacentHTML("beforeend", t + '</div>');
-    }).catch(()=>{});
+        '<div class="shops">' +
+        '<a href="https://www.coupang.com/np/search?q=' + q + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가상품</a>' +
+        '<a href="https://www.coupang.com/np/search?q=' + q + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">판매많은상품</a></div></div>';
+    };
+    const rows = list.filter(t => t.essential).map(row).join("") + list.filter(t => !t.essential).map(row).join("");
+    if(!rows) return;
+    tb.innerHTML = '<div class="rsec">조리시 필요한 조리도구</div><div class="tools">' + rows + '</div>';
     // 상단 요약
     const ess = list.filter(t => t.essential).map(t => (t.name || t.n));
     if(ess.length){
@@ -1012,20 +1007,30 @@ function renderData(d){
       const list = (o && o.shows) || [];
       if(!list.length) return;
       const fmtV = v => v >= 10000 ? Math.round(v / 10000) + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
-      let h = '<div class="rsec">조회수 100만 넘는 영상</div><div class="shows-list">';
+      let h = '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>조회수 100만 넘는 영상</div><div class="shows-list">';
       list.slice(0, 4).forEach(x=>{
         const v = x.video || {};
-        const sci = (x.science && x.science.claim) ? x.science.claim : "";
-        const his = (x.history && x.history.note) ? x.history.note : "";
+        const url = v.url || "";
+        const m = url.match(/[?&]v=([\w-]{6,})/) || url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/\/shorts\/([\w-]{6,})/);
+        const thumb = m ? "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" : "";
+        const title = v.title || x.name || d.name || "";
+        const ch = v.channel || "";
+        const meta = [x.chef, x.show, x.episode].filter(Boolean).join(" · ");
         const st = (x.steps && x.steps.length) ? '<details><summary>영상 조리법 (' + x.steps.length + '단계)</summary><ol>' + x.steps.map(t=>'<li>'+t+'</li>').join("") + '</ol></details>' : '';
-        h += '<div class="show-card">' +
-          '<div class="sc-top"><b>' + (x.name || d.name) + '</b><span class="sc-views">조회 ' + fmtV(v.views || 0) + '</span></div>' +
-          '<div class="sc-meta">' + [x.chef, x.show, x.episode].filter(Boolean).join(" · ") + '</div>' +
-          (sci ? '<div class="sc-sci"><b>왜 이렇게 하나요</b> ' + sci + '</div>' : '') +
-          (his ? '<div class="sc-sci"><b>어디서 온 요리</b> ' + his + '</div>' : '') +
-          st +
-          (v.url ? '<a class="sc-link" href="' + v.url + '" target="_blank" rel="noopener">유튜브 영상 보기 →</a>' : '') +
-          '</div>';
+        h += '<div class="yt-card">' +
+          '<a class="yt-thumb" href="' + escAttr(url || "#") + '" target="_blank" rel="noopener" aria-label="유튜브에서 보기">' +
+            (thumb ? '<img src="' + thumb + '" alt="' + escAttr(title) + '" loading="lazy">' : '') +
+            '<span class="yt-play" aria-hidden="true">▶</span>' +
+            '<span class="yt-views">' + (v.views ? '조회 ' + fmtV(v.views) : '유튜브') + '</span>' +
+          '</a>' +
+          '<div class="yt-info">' +
+            '<b class="yt-title">' + escHtml(title) + '</b>' +
+            (ch ? '<div class="yt-ch"><i aria-hidden="true">' + escHtml(ch.slice(0, 1)) + '</i><span>' + escHtml(ch) + '</span></div>' : '') +
+            (meta && meta !== ch ? '<div class="yt-meta">' + escHtml(meta) + '</div>' : '') +
+            st +
+          '</div>' +
+          (url ? '<a class="yt-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener">유튜브에서 보기 ▶</a>' : '') +
+        '</div>';
       });
       shb.innerHTML = h + '</div>';
     }).catch(()=>{});
