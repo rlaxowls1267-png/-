@@ -1,0 +1,28 @@
+{
+ "total": {
+  "empty_items": 0,
+  "ing_mismatch": 0,
+  "step_qty": 2,
+  "use_parse": 0,
+  "cost": 0,
+  "link": 0,
+  "tools": 0,
+  "name": 0,
+  "sub": 0
+ },
+ "dishes": 970,
+ "errors": {
+  "empty_items": [],
+  "ing_mismatch": [],
+  "step_qty": [
+   "아란치니/소금: steps '4꼬집' vs items '1작은술'",
+   "햄치즈토스트/소금: steps '3꼬집' vs items '1작은술'"
+  ],
+  "use_parse": [],
+  "cost": [],
+  "link": [],
+  "tools": [],
+  "name": [],
+  "sub": []
+ }
+}

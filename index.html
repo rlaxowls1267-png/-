@@ -51,6 +51,13 @@
   .dot{width:7px;height:7px;border-radius:50%;background:#e0483c;flex:0 0 auto;animation:pulse 1.6s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
   .live-src{font-family:var(--mono);font-size:10px;color:var(--sub);margin-left:auto}
+  .live-note{font-size:11px;color:var(--sub);margin:8px 0 0}
+  .tag{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:6px;margin-left:4px;vertical-align:1px}
+  .tag.live{background:rgba(40,150,90,.14);color:#1c7a4a}
+  .tag.ref{background:rgba(150,120,220,.14);color:#5b46a8}
+  .refs{font-size:11.5px;color:var(--sub);margin:2px 0 8px;line-height:1.45}
+  .refs a{color:var(--sub);text-decoration:underline dotted}
+  .basket{font-size:12px;color:var(--sub);margin-top:2px}
   .rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
   .rank li{display:flex;align-items:baseline;gap:6px;min-width:0}
   .rank .no{font-family:var(--mono);font-size:11px;color:var(--accent);width:14px;flex:0 0 auto}
@@ -278,23 +285,10 @@
   </div>
   <div class="pending-banner" id="pendingBanner" hidden></div>
   <div id="viewRecipe">
-  <section class="live">
-    <div class="live-head"><span class="dot"></span><b id="liveTitle">지금 많이 시켜 먹는</b><span class="live-src" id="liveDate">불러오는 중</span></div>
-    <ol class="rank" id="liveTrends"></ol>
-    <div class="news" id="liveNews"></div>
-    <details class="base">
-      <summary>배달앱 공개 기준 순위 보기</summary>
-      <ol class="rank">
-        <li><span class="no">1</span><span class="nm">치킨</span><span class="why">연간 주문 1위</span></li>
-        <li><span class="no">2</span><span class="nm">아메리카노</span><span class="why">3년 연속 최다 주문</span></li>
-        <li><span class="no">3</span><span class="nm">마라탕</span><span class="why">검색 1위</span></li>
-        <li><span class="no">4</span><span class="nm">족발·보쌈</span><span class="why">매출 2위</span></li>
-        <li><span class="no">5</span><span class="nm">떡볶이</span><span class="why">검색 상위</span></li>
-        <li><span class="no">6</span><span class="nm">김밥</span><span class="why">검색 상위</span></li>
-        <li><span class="no">7</span><span class="nm">피자</span><span class="why">야식 증가 2위</span></li>
-        <li><span class="no">8</span><span class="nm">버거·패스트푸드</span><span class="why">주문 3위권</span></li>
-      </ol>
-    </details>
+  <section class="live" id="homeLife" hidden>
+    <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">집밥 소식</b><span class="live-src" id="homeLifeDate"></span></div>
+    <div class="news" id="homeLifeList"></div>
+    <p class="live-note">집에서 해 먹으며 아끼고 즐긴 이야기를 모아 옵니다.</p>
   </section>
   <div class="search">
     <input id="q" type="search" inputmode="search" placeholder="재료로 찾기 — 새우, 두부, 김치…" autocomplete="off">
@@ -845,6 +839,11 @@ async function doSearch(){
     const r = await fetch("api/search?q=" + encodeURIComponent(q));
     const d = await r.json();
     list = d.results || []; total = d.total || list.length;
+    window.__lastMode = d.mode || "";
+    window.__lastSugg = d.suggestions || [];
+    if(d.mode === "generated" && list.length){
+      openDish({k: list[0].k});
+    }
   }catch(e){}
   if(my !== seq) return;
   const have = new Set(list.map(x=>x.k));
@@ -858,9 +857,19 @@ async function doSearch(){
     }
   });
   note.hidden = false;
-  note.textContent = list.length
-    ? "'" + q + "' 로 만드는 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개")
-    : "'" + q + "' 로 만드는 요리는 아직 없어요";
+  if(list.length){
+    const m = (window.__lastMode || "");
+    note.textContent = m === "generated"
+      ? "'" + q + "' 자료가 없어 실제 레시피로 방금 만들었습니다 — 아래에서 눌러 보세요"
+      : m === "sub"
+        ? "'" + q + "' 이(가) 주재료인 요리는 없고, 이런 요리에 들어갑니다"
+        : "'" + q + "' 로 만드는 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개");
+  } else {
+    const sg = (window.__lastSugg || []).map(x=>x.name).slice(0,5);
+    note.textContent = sg.length
+      ? "'" + q + "' 자료는 없습니다 — 혹시 이걸 찾으셨나요? " + sg.join(" · ")
+      : "'" + q + "' 자료는 없습니다. 다른 이름으로 한 번 더 찾아보세요.";
+  }
   chips.innerHTML = "";
   list.forEach(x=>{
     const b = document.createElement("button");
@@ -894,6 +903,18 @@ function renderData(d){
   $("dishName").textContent = d.name;
   const serv = d.servings || 2;
   $("serv").textContent = serv + "인분 기준";
+  let refEl = document.getElementById("refLine");
+  if(!refEl){
+    refEl = document.createElement("div");
+    refEl.id = "refLine"; refEl.className = "refs";
+    $("serv").insertAdjacentElement("afterend", refEl);
+  }
+  const refs = (d.ref || []).filter(r=>r && (r.t || r.s));
+  refEl.innerHTML = refs.length
+    ? "근거: " + refs.map(r=> '<a href="' + (r.u || "#") + '" target="_blank" rel="noopener">' + (r.s || "") +
+        (r.r ? " · 리뷰 " + Number(r.r).toLocaleString("ko-KR") : "") + '</a>' +
+        (r.t ? ' <span style="opacity:.8">' + r.t + '</span>' : "")).join(" / ")
+    : "근거: 일반 조리법 기준";
   const rows = $("rows"); rows.innerHTML = "";
   let sum = 0;
   CUTDATA = null;
@@ -952,6 +973,15 @@ function renderData(d){
   const per = sum ? Math.round(sum / serv / 10) * 10 : 0;
   $("sum").textContent = sum ? won(sum) : "-";
   $("per").textContent = per ? won(per) : "-";
+  const basket = _items.reduce((acc, it)=> acc + (it.price || 0), 0);
+  let bEl = document.getElementById("basketNote");
+  if(!bEl){
+    bEl = document.createElement("div");
+    bEl.id = "basketNote"; bEl.className = "basket";
+    const perEl = $("per").parentElement;
+    perEl.parentElement.insertBefore(bEl, perEl.nextSibling);
+  }
+  bEl.textContent = basket ? ("처음 장 볼 때 실제 결제 " + won(basket) + " · 이 요리에 드는 값은 위 재료 합계입니다") : "";
   $("coverBox").innerHTML = "";
 
   const sb = $("stepsBox");
@@ -1080,36 +1110,33 @@ function setQuery(v){
 });
 qClear.addEventListener("click", ()=>{ qEl.value = ""; qBox.classList.remove("on"); doSearch(); qEl.focus(); });
 
-function drawLive(L){
-  const tr = $("liveTrends"), nw = $("liveNews");
-  if(!L){ $("liveDate").textContent = "연결 안 됨"; return; }
-  $("liveDate").textContent = L.date ? "업데이트 " + L.date : "";
-  $("liveTitle").textContent = L.food ? "지금 뜨는 먹거리" : "오늘 배달 소식";
-  tr.innerHTML = "";
-  if(!L.food) L.trends = [];
-  (L.trends || []).forEach((t, i)=>{
-    const li = document.createElement("li");
-    li.innerHTML = `<span class="no">${i+1}</span><span class="nm">${t.k}</span><span class="why">${t.v || ""}</span>`;
-    tr.appendChild(li);
-  });
-  nw.innerHTML = "";
-  (L.news || []).forEach(n=>{
+function drawHomeLife(d){
+  const box = document.getElementById("homeLife");
+  const list = document.getElementById("homeLifeList");
+  if(!box || !list) return;
+  const items = (d && d.items) || [];
+  if(!items.length){ box.hidden = true; return; }
+  box.hidden = false;
+  document.getElementById("homeLifeTitle").textContent = "집밥 소식";
+  document.getElementById("homeLifeDate").textContent = "6시간마다 갱신";
+  list.innerHTML = "";
+  items.slice(0, 4).forEach(n=>{
     const a = document.createElement("a");
-    a.innerHTML = `${n.t}<small>${n.src || ""} ${n.d || ""}</small>`;
-    nw.appendChild(a);
+    a.href = n.u || "#";
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = `${n.t}<small>${n.s || ""} ${n.d || ""}</small>`;
+    list.appendChild(a);
   });
-  if(!(L.trends || []).length && !(L.news || []).length) $("liveDate").textContent = "지금은 못 불러왔어요";
 }
-function pullLive(){
-  fetch("api/live").then(r=>r.json()).then(d=>{ if(d && d.live) drawLive(d.live); }).catch(()=>{});
+function pullHomeLife(){
+  fetch("api/homelife").then(r=>r.json()).then(drawHomeLife).catch(()=>{});
 }
 
 const last = sessionStorage.getItem("dish");
 if(last && DISHES[last]) openDish({k:last, local:true});
 
-drawLive(window.initialData && window.initialData.live);
-pullLive();
-document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") pullLive(); });
+pullHomeLife();
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") pullHomeLife(); });
 
 /* ---------- 가계부 (구매 링크 추적 · 지출 기록) ---------- */
 const LEDGER_PREFIX = "ledger_item_";

@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""식비세이버(sikbisaver.kr) 검색 결과에서 쿠팡 최저가를 수집한다.
+
+쿠팡은 서버 IP에서 403으로 막혀 있고, 쿠팡파트너스 오픈API 키는 실적 조건 때문에
+아직 발급되지 않는다. 대신 식비세이버 검색 페이지가 서버 렌더링한 상품 카드를
+읽어 '쿠팡' 배지가 붙은 상품만 골라 100g당 단가가 가장 싼 것을 고른다.
+
+- 동시 요청 없음, 1.5초 간격 순차 요청.
+- 결과는 data/live_prices.json 에 기존 prices.json 과 같은 스키마로 저장한다.
+    {재료명: {n, pack, pack_g, price, prod, url, checked, src, via, unit_price}}
+- 링크는 쿠팡 검색 URL + lptag=AF0945470 (상품명을 함께 보여 주어 값과 링크가 어긋나지 않게 한다).
+
+사용법:
+    python3 price_source.py --all                    # 재료 484개 전부
+    python3 price_source.py --names 대파,마늘,소고기
+    python3 price_source.py --all --limit 60         # 앞에서 60개만
+"""
+import argparse
+import html as html_mod
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+BASE = "https://sikbisaver.kr/search?q="
+LPTAG = "AF0945470"
+UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+      "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "data", "live_prices.json")
+
+# 완성품·가공식품을 걸러 내는 낱말 (재료 이름 자체에 들어 있으면 그 낱말은 빼고 본다)
+PROCESSED = [
+    "볶음밥", "김치찌개", "된장찌개", "부대찌개", "짜장", "짬뽕", "라면", "우동", "만두", "튀김",
+    "돈가스", "돈까스", "핫도그", "피자", "버거", "샌드위치", "토스트", "떡볶이", "순대", "족발",
+    "보쌈", "수육", "불고기", "갈비탕", "곰탕", "설렁탕", "해장국", "육개장", "삼계탕", "찌개",
+    "조림", "무침", "장아찌", "젓갈", "양념", "소스", "드레싱", "스프", "수프", "카레", "리조또",
+    "파스타", "스파게티", "마카로니", "도시락", "반찬", "밀키트", "간편", "즉석", "전골", "샐러드",
+    "샌드", "세트", "선물", "기획", "증정", "쿠폰", "스낵", "과자", "쿠키", "케이크", "빵", "떡",
+    "음료", "주스", "스무디", "차", "커피", "아이스크림", "푸딩", "젤리", "초콜릿", "시리얼",
+    "그래놀라", "단백질바", "프로틴바", "통조림", "캔", "냉동만두", "육수", "분말", "액상",
+    "소분", "박스", "벌크", "대용량", "혼합", "믹스", "양념장", "고추장", "된장", "간장",
+]
+# 수량 단위
+MASS = {"kg": 1000.0, "g": 1.0, "l": 1000.0, "ml": 1.0}
+
+
+def _clean(s):
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"<[^>]+>", "", s)
+    return html_mod.unescape(s).strip()
+
+
+def fetch(keyword, timeout=20):
+    url = BASE + urllib.parse.quote(keyword)
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept-Language": "ko-KR,ko;q=0.9",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def parse_cards(page):
+    """검색 결과 HTML → 상품 카드 목록."""
+    out = []
+    for chunk in page.split('<article class="card"')[1:]:
+        pid = re.search(r'data-pid="([^"]+)"', chunk)
+        plat = re.search(r'class="badge platform">(.*?)</span>', chunk, re.S)
+        title = re.search(r"<h3>(.*?)</h3>", chunk, re.S)
+        price = re.search(r'<div class="price"><strong>(.*?)</strong>', chunk, re.S)
+        spec = re.search(r'<b class="spec">(.*?)</b>', chunk, re.S)
+        unit = re.search(r'<div class="unit">(.*?)</div>', chunk, re.S)
+        meta = re.search(r'<div class="meta">(.*?)</div>', chunk, re.S)
+        if not (title and price):
+            continue
+        price_txt = _clean(price.group(1))
+        m = re.search(r"([\d,]+)\s*원", price_txt)
+        if not m:
+            continue
+        out.append({
+            "pid": pid.group(1) if pid else "",
+            "platform": _clean(plat.group(1)) if plat else "",
+            "title": _clean(title.group(1)),
+            "price": int(m.group(1).replace(",", "")),
+            "spec": _clean(spec.group(1)) if spec else "",
+            "unit": _clean(unit.group(1)) if unit else "",
+            "checked": _clean(meta.group(1)) if meta else "",
+        })
+    return out
+
+
+def pack_grams(spec, name=None):
+    """'500g', '1.2kg', '500g×2', '1kg (2개)' → 그램(또는 ml). 없으면 None."""
+    if not spec:
+        return None
+    s = spec.replace(",", "").lower().replace(" ", "")
+    mult = 1
+    mm = re.search(r"[×x*](\d+)", s)
+    if mm:
+        mult = int(mm.group(1))
+        s = s[:mm.start()]
+    total = 0.0
+    for num, unit in re.findall(r"(\d+(?:\.\d+)?)(kg|g|ml|l)\b", s):
+        total += float(num) * MASS[unit]
+    if total <= 0:
+        try:
+            sys.path.insert(0, os.path.join(HERE, "data"))
+            from qty import Q
+            q = Q.get(name or "")
+            cm = re.search(r"(\d+(?:\.\d+)?)(개|구|입|봉|팩|미|장|마리|단)", s)
+            if cm and q and q[0] in ("개", "구", "봉", "팩", "장", "마리", "단", "미"):
+                total = float(cm.group(1)) * mult * (q[3] or 100)
+        except Exception:
+            return None
+    if total <= 0:
+        return None
+    total *= mult
+    if not (5 <= total <= 40000):
+        return None
+    return total
+
+
+def _bad_words(name):
+    return [w for w in PROCESSED if w not in name]
+
+
+def pick(name, cards):
+    """쿠팡 배지 + 이름 일치 + 용량 파싱 + 가공식품 제외 → 100g당 최저가."""
+    bad = _bad_words(name)
+    cands = []
+    for c in cards:
+        if "쿠팡" not in c["platform"]:
+            continue
+        title = c["title"]
+        if name not in title:
+            continue
+        if any(w in title for w in bad):
+            continue
+        pg = pack_grams(c["spec"], name)
+        if not pg:
+            continue
+        per100 = c["price"] * 100.0 / pg
+        cands.append((per100, pg, c))
+    if not cands:
+        return None
+    cands.sort(key=lambda x: (x[0], len(x[2]["title"])))
+    per100, pg, c = cands[0]
+    return {
+        "n": name,
+        "pack": c["spec"],
+        "pack_g": int(round(pg)),
+        "price": c["price"],
+        "prod": c["title"],
+        "url": ("https://www.coupang.com/np/search?q="
+                + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
+        "unit_price": int(round(per100)),
+        "checked": c["checked"],
+        "src": "sikbisaver",
+        "via": "식비세이버 " + c["pid"],
+    }
+
+
+ALIAS_QUERY = {
+    "국거리소고기": "소고기 국거리", "다진소고기": "다진 소고기", "다진돼지고기": "다진 돼지고기",
+    "깨소금": "참깨", "계피가루": "계피", "마늘가루": "마늘분말", "마늘종": "마늘쫑",
+    "녹말": "전분", "감자전분": "감자전분", "꽃소금": "천일염", "황설탕": "설탕",
+    "진간장": "간장", "양조간장": "간장", "국간장": "국간장", "미역국간장": "국간장",
+    "김가루": "김가루", "가다랑어": "가쓰오부시", "노랑파프리카": "파프리카", "빨강파프리카": "파프리카",
+    "꽈리고추": "꽈리고추", "건새우": "건새우", "닭안심": "닭안심", "대구살": "대구",
+    "동태살": "동태", "라임주스": "라임", "라자냐면": "라자냐", "미니양배추": "방울양배추",
+    "멍게": "멍게", "로즈마리": "로즈마리", "오레가노": "오레가노", "올리브오일": "올리브오일",
+    "바닐라익스트랙": "바닐라", "밀가루강력분": "강력분", "만가닥버섯": "만가닥버섯",
+    "레토르트된장국": "된장국", "그뤼에르치즈": "그뤼에르 치즈", "고추장불고기양념": "고추장",
+}
+
+
+def load(path=OUT):
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict) and "items" in d:
+            return d
+    except Exception:
+        pass
+    return {"at": None, "items": {}}
+
+
+def save(data, path=OUT):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=0)
+    os.replace(tmp, path)
+
+
+def collect(names, delay=1.5, path=OUT, verbose=True):
+    data = load(path)
+    items = data.setdefault("items", {})
+    ok, fail = [], []
+    for i, name in enumerate(names, 1):
+        try:
+            page = fetch(name)
+            got = pick(name, parse_cards(page))
+            if not got and ALIAS_QUERY.get(name):
+                q2 = ALIAS_QUERY[name]
+                page = fetch(q2)
+                got = pick(name, parse_cards(page)) or pick(q2, parse_cards(page))
+                if got:
+                    got["n"] = name
+        except Exception as e:                      # 네트워크·차단·구조 변경
+            got = None
+            err = repr(e)
+        else:
+            err = "쿠팡 카드에서 조건에 맞는 상품 없음"
+        if got:
+            got["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+            items[name] = got
+            ok.append(name)
+            if verbose:
+                print(f"[{i}/{len(names)}] {name}: {got['price']}원 {got['pack']} "
+                      f"({got['unit_price']}원/100g) {got['prod'][:40]}", flush=True)
+        else:
+            fail.append((name, err))
+            if verbose:
+                print(f"[{i}/{len(names)}] {name}: 실패 - {err}", flush=True)
+        data["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        data["src"] = "sikbisaver"
+        if i % 10 == 0 or i == len(names):
+            save(data, path)
+        if i < len(names):
+            time.sleep(delay)
+    save(data, path)
+    return ok, fail
+
+
+def all_names():
+    with open(os.path.join(HERE, "data", "ingredients.json"), encoding="utf-8") as f:
+        ing = json.load(f)
+    return [g["n"] for g in ing if g.get("n")]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--names")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--delay", type=float, default=1.5)
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    if a.names:
+        names = [x.strip() for x in a.names.split(",") if x.strip()]
+    elif a.all:
+        names = all_names()
+    else:
+        ap.error("--all 또는 --names 가 필요합니다")
+    if a.limit:
+        names = names[:a.limit]
+    ok, fail = collect(names, delay=a.delay, path=a.out)
+    print(f"\n성공 {len(ok)} · 실패 {len(fail)}")
+    for n, why in fail:
+        print("  실패:", n, "-", why)
+
+
+if __name__ == "__main__":
+    main()

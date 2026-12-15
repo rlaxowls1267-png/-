@@ -18,120 +18,11 @@ except Exception:
 app = Flask(__name__)
 
 DATA_DIR = os.environ.get("DATA_DIR", ".")
-CACHE = os.path.join(DATA_DIR, "live.json")
+HOMELIFE_CACHE = os.path.join(DATA_DIR, "homelife.json")
+LIVE_PRICES = os.path.join(DATA_DIR, "data", "live_prices.json")
 KST = timezone(timedelta(hours=9))
 
-UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"
-
-FOOD = [
-    "치킨", "떡볶이", "마라탕", "마라", "족발", "보쌈", "보쌈", "김치찌개", "된장찌개", "제육",
-    "국밥", "탕", "찌개", "라면", "쫄면", "냉면", "피자", "버거", "햄버거", "샌드위치",
-    "회", "초밥", "스시", "덮밥", "돈까스", "돈가스", "커리", "파스타", "스파게티",
-    "짜장", "짬뽕", "탕수육", "중국집", "만두", "순대", "김밥", "분식", "우동", "국수",
-    "칼국수", "부대찌개", "곱창", "막창", "삼겹살", "고기", "샐러드", "브런치", "토스트",
-    "디저트", "케이크", "빵", "커피", "아메리카노", "카페", "야식", "숙주", "찜닭",
-    "닭발", "쌀뽕", "양꼬치", "케밥", "포케", "떡볶", "핫도그", "타코", "샤브",
-]
-
-
-def get(url, timeout=7):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ko-KR,ko"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "ignore")
-
-
-def trends():
-    xml = get("https://trends.google.com/trending/rss?geo=KR")
-    items = re.findall(r"<item>(.*?)</item>", xml, re.S)
-    out = []
-    for it in items:
-        t = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
-        v = re.search(r'<ht:approx_traffic>(.*?)</ht:approx_traffic>', it)
-        if not t:
-            continue
-        name = t.group(1).strip()
-        out.append({"k": name, "v": (v.group(1).strip() if v else "")})
-    food = [x for x in out if any(f in x["k"] for f in FOOD)]
-    return (food or out)[:6], bool(food)
-
-
-def news():
-    url = ("https://news.google.com/rss/search?q="
-           "%EB%B0%B0%EB%8B%AC+%EC%9D%B8%EA%B8%B0+%EB%A9%94%EB%89%B4"
-           "&hl=ko&gl=KR&ceid=KR:ko")
-    xml = get(url)
-    items = re.findall(r"<item>(.*?)</item>", xml, re.S)
-    out = []
-    for it in items[:14]:
-        t = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
-        d = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
-        s = re.search(r"<source[^>]*>(.*?)</source>", it, re.S)
-        if not t:
-            continue
-        title = re.sub(r"&amp;", "&", t.group(1)).strip()
-        title = re.sub(r"\s+-\s+[^-]+$", "", title)
-        if len(title) < 8:
-            continue
-        out.append({
-            "t": title,
-            "src": (s.group(1).strip() if s else ""),
-            "d": (d.group(1)[5:16] if d else ""),
-        })
-        if len(out) == 3:
-            break
-    return out
-
-
-def fresh_data():
-    if os.path.exists(CACHE):
-        try:
-            with open(CACHE, encoding="utf-8") as f:
-                c = json.load(f)
-            when = datetime.fromisoformat(c["at"])
-            if datetime.now(KST) - when < timedelta(minutes=20):
-                return c
-        except Exception:
-            pass
-
-    data = {"at": datetime.now(KST).isoformat(), "date": "", "trends": [], "food": False, "news": []}
-    try:
-        data["trends"], data["food"] = trends()
-    except Exception:
-        pass
-    try:
-        data["news"] = news()
-    except Exception:
-        pass
-    data["date"] = datetime.now(KST).strftime("%m/%d %H:%M")
-    try:
-        with open(CACHE, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False)
-    except Exception:
-        pass
-    return data
-
-
-@app.get("/api/load")
-def load():
-    d = fresh_data()
-    return jsonify(live={
-        "date": d.get("date", ""),
-        "food": d.get("food", False),
-        "trends": d.get("trends", []),
-        "news": d.get("news", []),
-    })
-
-
-@app.get("/api/live")
-def live():
-    d = fresh_data()
-    return jsonify(live={
-        "date": d.get("date", ""),
-        "food": d.get("food", False),
-        "trends": d.get("trends", []),
-        "news": d.get("news", []),
-    })
-
+LPTAG = "AF0945470"
 
 # ---- 요리·재료 데이터셋 (recipes/data/) ----
 _DCACHE = {"at": 0.0, "menu": None, "ing": None}
@@ -178,11 +69,235 @@ _EMBED_SHOWS = _parts("shows")
 # <</EMBEDDED_DATA>>
 
 
+# ── 오늘 가격(식비세이버 수집분) ────────────────────────────────
+_LIVE = {"at": 0.0, "data": None}
+
+
+def live_prices():
+    now = datetime.now(KST).timestamp()
+    if _LIVE["data"] is not None and now - _LIVE["at"] < 300:
+        return _LIVE["data"]
+    data = _read_json("live_prices.json") or {}
+    items = dict(data.get("items") or {})
+    # 쿠팡파트너스 오픈API 키가 있으면 그 값이 우선(키 없으면 파일이 비어 있어 그대로)
+    try:
+        import coupang_api
+        if coupang_api.enabled():
+            api = coupang_api.load().get("items") or {}
+            items.update({k: v for k, v in api.items() if v.get("price")})
+    except Exception:
+        pass
+    _LIVE["data"] = items
+    _LIVE["at"] = now
+    return items
+
+
+def apply_live(items):
+    """재료별 오늘 가격이 있으면 갈아 끼우고 금액을 다시 계산한다."""
+    live = live_prices()
+    out = []
+    for it in items or []:
+        row = dict(it)
+        v = live.get(row.get("n"))
+        if v and v.get("price") and v.get("pack_g"):
+            g = row.get("gu") or 0
+            try:
+                g = float(g)
+            except Exception:
+                g = 0
+            price, pg = v["price"], v["pack_g"]
+            row.update({"price": price, "pack": v.get("pack"), "pack_g": pg,
+                        "prod": v.get("prod") or row.get("prod"),
+                        "url": v.get("url") or row.get("url"),
+                        "checked": v.get("checked"), "leftover_uses": v.get("leftover_uses"),
+                        "src": "live", "live": True})
+            if g:
+                cost = int(round(price * g / pg / 10.0) * 10)
+                row["cost"] = max(10, min(cost, price))
+        elif row.get("price"):
+            row.setdefault("src", "ref")
+        out.append(row)
+    return out
+
+
+# ── 없는 요리는 그 자리에서 만든다 (온디맨드) ──────────────────
+GEN_PATH = os.path.join(DATA_DIR, "data", "generated.json")
+_GEN = {"at": 0.0, "data": None}
+
+
+def generated():
+    now = datetime.now(KST).timestamp()
+    if _GEN["data"] is not None and now - _GEN["at"] < 60:
+        return _GEN["data"]
+    data = _read_json("generated.json") or {}
+    _GEN["data"] = data.get("dishes", data if isinstance(data, dict) else {})
+    _GEN["at"] = now
+    return _GEN["data"]
+
+
+def save_generated(k, dish):
+    data = _read_json("generated.json") or {"dishes": {}}
+    data.setdefault("dishes", {})[k] = dish
+    data["at"] = datetime.now(KST).isoformat()
+    try:
+        with open(GEN_PATH, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        _GEN["data"] = data["dishes"]
+        _GEN["at"] = datetime.now(KST).timestamp()
+        _DCACHE["menu"] = None
+        try:
+            _MAINIDX["idx"] = None
+        except Exception:
+            pass
+    except Exception:
+        pass
+
+
+def build_from_recipe(name, q=None):
+    """만개의레시피에서 그 요리를 찾아 items/steps 를 만든다. 못 찾으면 None."""
+    try:
+        import build_items as bi
+        import recipe_sources as rs
+        import collect_recipes as cr
+    except Exception:
+        return None
+    try:
+        menu = [{"name": name, "k": _slug(name), "main": [], "ing": [],
+                 "cuisine": "", "servings": 2, "steps": [], "tip": ""}]
+        srcs = cr.collect_dish(menu[0], delay=0.6, want=2)
+        if not srcs:
+            return None
+        qq = re.sub(r"\s+", "", name)
+        strong = [x for x in srcs if qq and qq in re.sub(r"\s+", "", x.get("title") or "")]
+        if strong:
+            srcs = strong
+        else:
+            return None
+        ing_rows = _read_json("ingredients.json") or []
+        cat = {g["n"]: g.get("cat") for g in ing_rows}
+        names = rs.Names(ing_rows)
+        book = _read_json("prices.json") or {}
+        items, seen = [], set()
+        for s in srcs:
+            for line in s["ing"]:
+                cn = names.match(line, [])
+                if not cn or cn in seen:
+                    continue
+                amt = rs.parse_amount(line)
+                if not amt:
+                    q0 = bi.Q.get(cn)
+                    if not q0:
+                        continue
+                    amt = (q0[2] or q0[1], q0[0])
+                seen.add(cn)
+                v, u = bi.nice(amt[0], amt[1]), amt[1]
+                g = rs.grams_of(cn, v, u, bi.Q)
+                pr = bi.price_of(cn, g, book)
+                row = {"n": cn, "use": bi.fmt_use(v, u), "gu": round(g, 1),
+                       "cost": pr["cost"], "price": pr["price"], "pack": pr["pack"],
+                       "pack_g": pr["pack_g"], "prod": pr["prod"], "url": pr["url"],
+                       "src": "ref" if pr["price"] else None}
+                if row["cost"] is None:
+                    row.pop("cost")
+                items.append(row)
+        if not items:
+            return None
+        dish = {
+            "k": _slug(name), "name": name, "cuisine": "", "servings": 2,
+            "main": [i["n"] for i in items[:2]], "ing": [i["n"] for i in items],
+            "items": items, "steps": bi.clean_steps(srcs[0].get("steps") or [], 8) or [name + " 조리법을 정리 중입니다."],
+            "tip": "", "deliv": [8000, 12000], "fee": 3000, "est": 1,
+            "ref": [{"s": x.get("site"), "t": (x.get("title") or "")[:60], "u": x.get("url"),
+                     "r": x.get("reviews") or 0} for x in srcs[:2]],
+            "tools": [], "generated": True,
+        }
+        dish["items"] = apply_live(dish["items"])
+        return dish
+    except Exception:
+        return None
+
+
+def _slug(text):
+    t = re.sub(r"[^0-9A-Za-z가-힣]+", "", str(text or ""))
+    return ("gen_" + (t[:20] or "dish"))
+
+
+# ── 집밥 소식 (집에서 해 먹으며 아낀·즐긴 이야기) ────────────────
+HOME_QUERIES = [
+    "집밥 식비 절약", "자취 요리 시작", "집에서 해먹기 절약", "요리 초보 도전",
+    "레시피 유행", "1인 가구 식비 절약", "엄마 집밥 이야기", "요리학원 수강생",
+]
+BAD_WORDS = ["배달앱", "할인", "쿠폰", "프로모션", "출시", "연예", "열애", "결혼", "이혼", "경기",
+             "골프", "야구", "축구", "배구", "올림픽", "아이돌", "드라마", "시청률", "주가", "상장",
+             "부동산", "정치", "선거", "사고", "화재", "사망", "구속", "광고", "협찬"]
+GOOD_WORDS = ["집밥", "해먹", "요리", "레시피", "식비", "장보기", "반찬", "자취", "살림", "주부",
+              "엄마", "아빠", "부부", "가족", "보람", "행복", "아꼈", "절약", "도전", "배우"]
+
+
+def homelife(force=False):
+    path = HOMELIFE_CACHE
+    try:
+        with open(path, encoding="utf-8") as f:
+            c = json.load(f)
+        when = datetime.fromisoformat(c["at"])
+        if not force and datetime.now(KST) - when < timedelta(hours=6):
+            return c
+    except Exception:
+        pass
+    items, seen = [], set()
+    for q in HOME_QUERIES:
+        try:
+            url = ("https://news.google.com/rss/search?q="
+                   + __import__("urllib.parse", fromlist=["quote"]).quote(q)
+                   + "&hl=ko&gl=KR&ceid=KR:ko")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                xml = r.read().decode("utf-8", "ignore")
+        except Exception:
+            continue
+        for it in re.findall(r"<item>(.*?)</item>", xml, re.S)[:12]:
+            t = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
+            lk = re.search(r"<link>(.*?)</link>", it, re.S)
+            d = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
+            src = re.search(r'<source[^>]*>(.*?)</source>', it, re.S)
+            if not (t and lk):
+                continue
+            title = re.sub(r"&amp;", "&", t.group(1)).strip()
+            title = re.sub(r"\s+-\s+[^-]+$", "", title)
+            if len(title) < 10 or title in seen:
+                continue
+            if any(w in title for w in BAD_WORDS):
+                continue
+            if not any(w in title for w in GOOD_WORDS):
+                continue
+            seen.add(title)
+            items.append({"t": title, "u": lk.group(1).strip(),
+                          "s": (src.group(1).strip() if src else ""),
+                          "d": (d.group(1)[5:16] if d else "")})
+    items.sort(key=lambda x: x.get("d") or "", reverse=True)
+    data = {"at": datetime.now(KST).isoformat(), "items": items[:6]}
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+    except Exception:
+        pass
+    return data
+
+
+@app.get("/api/homelife")
+def api_homelife():
+    return jsonify(homelife())
+
+
 def dataset():
     now = datetime.now(KST).timestamp()
     if _DCACHE["menu"] is not None and now - _DCACHE["at"] < 60:
         return _DCACHE["menu"], _DCACHE["ing"]
     menu = _read_json("menu.json") or EMBEDDED_MENU
+    gen = generated()
+    if gen:
+        have = {str(d.get("k")) for d in menu}
+        menu = list(menu) + [d for k, d in gen.items() if k not in have]
     ing = _read_json("ingredients.json") or EMBEDDED_ING
     _DCACHE.update({"at": now, "menu": menu, "ing": ing})
     return menu, ing
@@ -211,7 +326,7 @@ def item_cost(it):
 
 
 def dish_summary(d):
-    items = d.get("items") or []
+    items = apply_live(d.get("items") or [])
     total = sum(item_cost(i) for i in items)
     serv = d.get("servings") or 2
     return {
@@ -224,6 +339,8 @@ def dish_summary(d):
         "total": total,
         "per": int(round(total / serv / 10.0) * 10) if total else 0,
         "steps": len(d.get("steps") or []),
+        "tools": len(d.get("tools") or []),
+        "ref": (d.get("ref") or [{}])[0].get("s") if d.get("ref") else "",
     }
 
 
@@ -241,58 +358,132 @@ def _norm(x):
     return str(x or "").strip().lower().replace(" ", "")
 
 
+_MAINIDX = {"at": 0.0, "idx": None}
+
+
+def _squash(t):
+    return re.sub(r"[\s·,\.\-_\(\)\[\]\'\"!?~]+", "", str(t or "")).lower()
+
+
+def main_index():
+    """재료 → 그 재료가 주재료(main[])인 요리 목록 역인덱스."""
+    now = datetime.now(KST).timestamp()
+    if _MAINIDX["idx"] is not None and now - _MAINIDX["at"] < 120:
+        return _MAINIDX["idx"]
+    menu, _ = dataset()
+    idx = {}
+    for d in menu:
+        for m in (d.get("main") or []):
+            key = _squash(m)
+            if key:
+                idx.setdefault(key, []).append(d)
+    _MAINIDX.update({"idx": idx, "at": now})
+    return idx
+
+
 @app.get("/api/search")
 def api_search():
     q_raw = (request.args.get("q") or "").strip()
     if not q_raw:
-        return jsonify(results=[], total=0)
-    q = _norm(q_raw)
+        return jsonify(results=[], total=0, suggestions=[])
+    q = _squash(q_raw)
     menu, ing = dataset()
-    alias = {}
+
+    # 재료 이름으로 들어온 질의인가?
+    ing_names = set()
     for g in ing:
-        name = g.get("n", "")
-        for a in [name] + (g.get("alias") or []):
+        for a in [g.get("n")] + list(g.get("alias") or []):
             if a:
-                alias[_norm(a)] = _norm(name)
-    targets = {q, alias.get(q, q)}
-    for t in list(targets):
-        for k2, v2 in SYNONYM.items():
-            if _norm(k2) in t or t in _norm(k2):
-                targets.add(_norm(k2))
-                targets.update(_norm(x) for x in v2)
-    scored = []
+                ing_names.add(_squash(a))
+    is_ing = q in ing_names
+
+    # 1) 이름·별칭 매칭 (재료 질의일 때는 주재료 매칭을 먼저 본다)
+    hits = []
     for d in menu:
-        name = _norm(d.get("name"))
-        main = [_norm(m) for m in (d.get("main") or [])]
-        ings = [_norm(x) for x in (d.get("ing") or [])]
-        steps = _norm(" ".join(str(x) for x in (d.get("steps") or [])))
-        best = None
-        for t in targets:
-            if not t:
+        names = [d.get("name")] + list(d.get("alias") or [])
+        for nm in names:
+            sn = _squash(nm)
+            if not sn:
                 continue
-            if t == name or t in name or name in t:
-                best = 0 if best is None else min(best, 0)
-            elif any(t in m for m in main):
-                best = 1 if best is None else min(best, 1)
-            elif any(t in m for m in ings):
-                best = 2 if best is None else min(best, 2)
-            elif t in steps:
-                best = 3 if best is None else min(best, 3)
-        if best is not None:
-            scored.append((best, d))
-    scored.sort(key=lambda x: (x[0], not (x[1].get("items") or []), x[1].get("name", "")))
-    keep = scored
-    if scored:
-        lo = scored[0][0]
-        keep = [x for x in scored if x[0] <= lo + 1][:40]
-    out = []
-    for sc, d in keep:
-        row = dish_summary(d)
-        row["match"] = sc
-        out.append(row)
-    return jsonify(results=out, total=len(keep), q=q_raw)
+            if sn == q:
+                hits.append((0, d))
+                break
+            if q in sn or sn in q:
+                hits.append((1, d))
+                break
+    if hits and not is_ing:
+        hits.sort(key=lambda x: (x[0], not (x[1].get("items") or []), len(x[1].get("name") or "")))
+        out = []
+        for sc, d in hits[:40]:
+            row = dish_summary(d)
+            row["match"] = "이름"
+            out.append(row)
+        return jsonify(results=out, total=len(out), q=q_raw, mode="name")
 
+    # 2) 주재료 매칭 (그 재료가 main 인 요리)
+    idx = main_index()
+    keys = [k for k in idx if k == q]
+    if not keys and is_ing and len(q) <= 6:
+        keys = [k for k in idx if q in k or k in q]
+    if keys:
+        matched = []
+        for k in keys:
+            matched += [(k, d) for d in idx[k]]
+        matched.sort(key=lambda x: (len(x[0]), not (x[1].get("items") or []), x[1].get("name") or ""))
+        out, seen = [], set()
+        for k, d in matched:
+            if d.get("k") in seen:
+                continue
+            seen.add(d.get("k"))
+            row = dish_summary(d)
+            row["match"] = "주재료"
+            row["why"] = k
+            out.append(row)
+        # 이름만 비슷한 요리는 뒤에 붙인다
+        hits.sort(key=lambda x: (x[0], len(x[1].get("name") or "")))
+        for sc, d in hits:
+            if d.get("k") in seen:
+                continue
+            seen.add(d.get("k"))
+            row = dish_summary(d)
+            row["match"] = "이름"
+            out.append(row)
+        return jsonify(results=out[:40], total=len(out), q=q_raw, mode="main")
 
+    # 2-2) 재료인데 주재료 요리가 없으면, 그 재료가 들어가는 요리를 보여 준다(빈 화면 방지)
+    if is_ing:
+        out = []
+        for d in menu:
+            if any(q in _squash(x) or _squash(x) in q for x in (d.get("ing") or [])):
+                row = dish_summary(d)
+                row["match"] = "부재료"
+                out.append(row)
+        out.sort(key=lambda r: r.get("per") or 99999)
+        if out:
+            return jsonify(results=out[:40], total=len(out), q=q_raw, mode="sub",
+                           note="이 재료가 주재료인 요리는 없고, 이런 요리에 들어갑니다.")
+
+    # 3) 비슷한 이름 제안
+    def sim(a, b):
+        if not a or not b:
+            return 0.0
+        sa, sb = set(a), set(b)
+        return len(sa & sb) / float(len(sa | sb))
+    cand = sorted(menu, key=lambda d: -sim(q, _squash(d.get("name"))))[:8]
+    sugg = [{"k": d.get("k"), "name": d.get("name"), "score": round(sim(q, _squash(d.get("name"))), 2)}
+            for d in cand[:6]]
+
+    # 4) 온디맨드 생성: 실제 레시피 출처로 그 자리에서 만든다
+    if len(q) >= 2:
+        dish = build_from_recipe(q_raw)
+        if dish:
+            save_generated(dish["k"], dish)
+            _MAINIDX["idx"] = None
+            row = dish_summary(dish)
+            row["match"] = "새로 만듦"
+            return jsonify(results=[row], total=1, q=q_raw, mode="generated",
+                           suggestions=sugg, generated=dish["name"])
+    return jsonify(results=[], total=0, q=q_raw, mode="none", suggestions=sugg)
 
 
 _INGCACHE = {"at": 0.0, "list": None}
@@ -347,10 +538,13 @@ def api_dish():
         if str(d.get("k")) == k:
             s = dish_summary(d)
             s.update({
+                "ref": d.get("ref") or [],
+                "tools": d.get("tools") or [],
+                "generated": bool(d.get("generated")),
                 "servings": d.get("servings") or 2,
                 "deliv": d.get("deliv") or [8000, 12000],
                 "fee": d.get("fee", 3000),
-                "items": d.get("items") or _ing_items(d),
+                "items": apply_live(d.get("items") or _ing_items(d)),
                 "ing": d.get("ing") or infer_ing(d),
                 "steps": d.get("steps") or [],
                 "tip": d.get("tip", ""),
@@ -614,8 +808,12 @@ def api_tools_top():
 
 @app.get("/api/tools")
 def api_tools():
-    """요리별 조리도구 (recipes/data/tools.json)."""
+    """요리별 조리도구 — menu.json 의 tools[] 우선, 없으면 data/tools.json."""
     k = (request.args.get("k") or "").strip()
+    menu, _ = dataset()
+    for d in menu:
+        if str(d.get("k")) == k and d.get("tools"):
+            return jsonify(tools=d["tools"])
     rows = _read_json("tools.json") or _EMBED_TOOLS
     if not isinstance(rows, list):
         return jsonify(tools=[])
