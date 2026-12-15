@@ -495,6 +495,11 @@ def title_has(name_word, title):
             return True
         if re.match(r"[\s,\(\[]*\d+(?:\.\d+)?\s*(?:kg|g|ml|mL|l|L)\b", t[j:]):
             return True
+        # '파프리카 산지직송 1kg' 처럼 이름 뒤에 짧은 설명 + 규격이 오는 상품명.
+        # 단 앞에 다른 한글이 붙은 말('백열무' 속 '열무')은 그 재료가 아니다.
+        if not (i > 0 and re.match(r"[가-힣]", t[i - 1])):
+            if re.match(r"[^0-9]{0,6}\d+(?:\.\d+)?\s*(?:kg|g|ml|mL|l|L)\b", t[j:]):
+                return True
     return False
 
 
