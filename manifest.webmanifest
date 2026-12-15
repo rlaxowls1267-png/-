@@ -1,0 +1,15 @@
+{
+  "name": "밥값 — 레시피·재료 최저가·가계부",
+  "short_name": "밥값",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf7ec",
+  "theme_color": "#c2342a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
