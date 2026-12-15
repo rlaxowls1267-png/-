@@ -43,6 +43,17 @@ def target_grams(name):
     return float(amt) * (gu or 1)
 
 
+REF_BOOK = {}
+
+
+def ref_unit(name):
+    """참고 단가표의 100g당 가격 (있으면)."""
+    v = REF_BOOK.get(name) or {}
+    if v.get("price") and v.get("pack_g"):
+        return v["price"] * 100.0 / v["pack_g"]
+    return None
+
+
 def pick_small(name, cards, target):
     bad = [w for w in ps.PROCESSED if w not in name]
     rows = []
@@ -52,7 +63,11 @@ def pick_small(name, cards, target):
         t = c["title"]
         if name not in t:
             continue
+        if t.find(name) > 30:
+            continue
         if any(w in t for w in bad):
+            continue
+        if any(w in t for w in ("없이", "무첨가", "첨가", "풍미", "들어간", "사용한", "함유", "대신", "겸용")):
             continue
         pg = ps.pack_grams(c["spec"], name) if hasattr(ps, "pack_grams") else ps.pack_grams(c["spec"])
         if not pg:
@@ -76,6 +91,11 @@ def pick_small(name, cards, target):
         else:
             rows.sort(key=lambda r: (r[2]["price"], r[0], r[1]))
             pg, per100, c = rows[0]
+    ru = ref_unit(name)
+    if ru and not (ru * 0.35 <= per100 <= ru * 3.0):
+        return None
+    if c["price"] > 30000 and pg / max(1.0, target) > 40:
+        return None
     return {
         "n": name,
         "pack": c["spec"],
@@ -100,6 +120,10 @@ def names_from_menu():
 
 
 def collect(names, workers=3, delay=1.0, out=LIVE):
+    try:
+        REF_BOOK.update(json.load(open(BOOK, encoding="utf-8")))
+    except Exception:
+        pass
     try:
         data = json.load(open(out, encoding="utf-8"))
     except Exception:                                # noqa: BLE001
