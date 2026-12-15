@@ -973,7 +973,9 @@ function renderData(d){
   const per = sum ? Math.round(sum / serv / 10) * 10 : 0;
   $("sum").textContent = sum ? won(sum) : "-";
   $("per").textContent = per ? won(per) : "-";
+  const PANTRY = ["소금","설탕","간장","국간장","고추장","된장","참기름","들기름","식용유","올리브오일","후추","고춧가루","식초","물엿","맛술","미림","청주","마늘","대파","양파"];
   const basket = _items.reduce((acc, it)=> acc + (it.price || 0), 0);
+  const basketNoPantry = _items.reduce((acc, it)=> acc + (PANTRY.indexOf(it.n) >= 0 ? 0 : (it.price || 0)), 0);
   let bEl = document.getElementById("basketNote");
   if(!bEl){
     bEl = document.createElement("div");
@@ -981,7 +983,9 @@ function renderData(d){
     const perEl = $("per").parentElement;
     perEl.parentElement.insertBefore(bEl, perEl.nextSibling);
   }
-  bEl.textContent = basket ? ("처음 장 볼 때 실제 결제 " + won(basket) + " · 이 요리에 드는 값은 위 재료 합계입니다") : "";
+  bEl.textContent = basket
+    ? ("처음 장 볼 때 실제 결제 " + won(basketNoPantry) + " (양념·기본 재료 제외) · 전부 새로 사면 " + won(basket))
+    : "";
   $("coverBox").innerHTML = "";
 
   const sb = $("stepsBox");
