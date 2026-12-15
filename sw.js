@@ -1,6 +1,6 @@
 // 밥값 서비스 워커 — 앱처럼 열리게 하는 최소 캐시
-// v3: 화이트 간판 새 첫 화면 + 유튜브 100만+ 영상 705건 (2026-12-16)
-const CACHE = "babgap-v3";
+// v4: 가계부 제거 + 홈 화면 담기 배너를 눌러서 담게 (2026-12-16)
+const CACHE = "babgap-v4";
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

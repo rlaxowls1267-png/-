@@ -43,8 +43,6 @@
     display:inline-flex;align-items:center;gap:5px;
   }
   .util[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .util .badge{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(255,74,45,.12);color:var(--accent)}
-  .util[aria-selected="true"] .badge{background:rgba(255,255,255,.2);color:#fff}
 
   /* ── 홈: 간판 ──────────────────────────────────── */
   .signwrap{text-align:center;padding:30px 0 4px}
@@ -253,10 +251,15 @@
 .disc b{color:#5b5b63}
 
 /* ── 홈 화면에 담기 ─────────────────────────────── */
-.instbar{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:14px;padding:11px 13px;margin:14px 0 0;font-size:12px;line-height:1.45}
-.instbar b{font-weight:800}
-.instbar button{border:0;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:800;background:#fff;color:var(--ink);cursor:pointer;flex:0 0 auto}
-.instbar .x{border:0;background:none;color:#fff;opacity:.7;font-size:16px;padding:0 2px;cursor:pointer;margin-left:auto}
+.instwrap{position:relative;margin:16px 0 0}
+.instcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--ink);color:#fff;border:0;border-radius:16px;padding:13px 15px;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(23,23,26,.16);transition:transform .12s ease}
+.instcard:active{transform:scale(.985)}
+.instcard .ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.instcard .tx{flex:1;min-width:0;display:block}
+.instcard b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+.instcard small{display:block;margin-top:2px;font-size:11.5px;opacity:.75}
+.instcard .go{flex:0 0 auto;font-size:19px;line-height:1;opacity:.55}
+.instclose{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px var(--shadow)}
 
 /* ── 요즘 요리 이야기 ──────────────────────────── */
 .live{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 15px 13px;margin:0}
@@ -270,44 +273,22 @@
 .news a:last-child{border-bottom:0}
 .news a small{color:var(--sub);font-size:10.5px;margin-left:4px}
 
-/* ── 가계부 ───────────────────────────────────── */
-.pending-banner{background:#fff;border:1.5px solid var(--accent);border-radius:16px;padding:13px 14px;margin:14px 0 0;box-shadow:0 4px 14px var(--shadow)}
-.pending-banner .pb-top{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-bottom:8px;line-height:1.45}
-.pending-banner .pb-tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--accent);color:#fff;flex:0 0 auto}
-.pending-banner .pb-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pending-banner input{flex:1 1 120px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:13px}
-.pending-banner button{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-.pending-banner button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
-.ledger-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0 0}
-.ledger-sum{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
-.ledger-sum .big{font-family:var(--mono);font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.04em}
-.ledger-sum .sub{font-size:12px;color:var(--sub)}
-.ledger-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.ledger-stat{background:var(--paper2);border-radius:12px;padding:10px 12px}
-.ledger-stat span{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
-.ledger-stat b{font-family:var(--mono);font-size:14px}
-.ledger-sec{font-size:13px;font-weight:800;margin:20px 0 8px;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.2px}
-.ledger-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.ledger-f{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
-.ledger-f[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.l-list{display:flex;flex-direction:column;gap:8px}
-.l-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px}
-.l-item .l-info{flex:1;min-width:0}
-.l-item .l-nm{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.l-item .l-kind{font-size:10px;padding:1px 6px;border-radius:6px;background:var(--paper2);color:var(--sub);border:1px solid var(--line)}
-.l-item .l-meta{font-size:11.5px;color:var(--sub);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap}
-.l-item .l-meta a{color:var(--accent2);text-decoration:none}
-.l-item .l-amt{font-family:var(--mono);font-size:14px;font-weight:800;white-space:nowrap}
-.l-item .l-del{border:0;background:none;color:var(--sub);font-size:16px;padding:4px 6px;cursor:pointer}
-.l-dish-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.l-dish-chip{background:#fff;border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:12px;display:flex;gap:6px;align-items:center}
-.l-dish-chip b{font-family:var(--mono);color:var(--accent)}
-.l-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
-.l-form input,.l-form select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:13px}
-.l-form .full{grid-column:1 / -1}
-.l-form button{grid-column:1 / -1;padding:11px;border-radius:11px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
-.l-empty{text-align:center;color:var(--sub);font-size:13px;padding:26px 12px;border:1px dashed var(--line);border-radius:14px;line-height:1.6}
-.l-export{font-size:12px;color:var(--accent2);text-decoration:none;font-weight:800;cursor:pointer;border:1px solid var(--line);padding:5px 10px;border-radius:9px;background:#fff}
+/* ── 담기 안내 시트 ────────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(23,23,26,.44)}
+.sheet-card{position:relative;width:100%;max-width:460px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);animation:sheetup .22s ease}
+@keyframes sheetup{from{transform:translateY(16px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-grip{width:38px;height:4px;border-radius:2px;background:#e5e5e9;margin:0 auto 14px}
+.sheet-card h3{margin:0 0 6px;font-size:17px;font-weight:900;letter-spacing:-.5px}
+.sheet-lead{margin:0 0 14px;font-size:12.5px;line-height:1.65;color:var(--sub)}
+.sheet-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;counter-reset:st}
+.sheet-steps li{position:relative;padding:1px 0 0 32px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.sheet-steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--paper2);color:var(--ink);font-family:var(--mono);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sheet-steps b{font-weight:800}
+.sheet-btn{display:block;width:100%;border:0;border-radius:13px;padding:13px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.sheet-btn.primary{background:var(--ink);color:#fff}
+.sheet-btn.ghost{margin-top:8px;background:#fff;color:#57575f;border:1px solid var(--line);font-size:13px;font-weight:700}
+.sheet-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(23,23,26,.92);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;z-index:70;pointer-events:none;max-width:90vw;text-align:center}
 
 /* ── 푸터 ─────────────────────────────────────── */
 .foot{margin:40px 0 0;border-top:1px solid var(--line);padding:18px 0 0;font-size:11.5px;color:var(--sub);line-height:1.65}
@@ -327,7 +308,6 @@
     <button class="brand" id="brandHome" type="button" aria-label="밥값 홈">밥값</button>
     <div class="utils">
       <button class="util" id="tabStory" type="button" aria-selected="false">요즘 요리 이야기</button>
-      <button class="util" id="tabLedger" type="button" aria-selected="false">📒 가계부 <span class="badge" id="ledgerBadge">0원</span></button>
     </div>
   </header>
 
@@ -357,7 +337,14 @@
       </div>
       <ol class="ranks" id="rankList"></ol>
     </section>
-    <div class="instbar" id="installBar" hidden></div>
+    <div class="instwrap" id="installWrap" hidden>
+      <button class="instcard" id="installBar" type="button">
+        <span class="ic" aria-hidden="true">📲</span>
+        <span class="tx"><b>홈 화면에 담아 두면 바로 열려요</b><small id="installSub">눌러서 담는 방법 보기</small></span>
+        <span class="go" aria-hidden="true">›</span>
+      </button>
+      <button class="instclose" id="installClose" type="button" aria-label="닫기">×</button>
+    </div>
   </section>
 
   <!-- 검색 결과 -->
@@ -435,66 +422,6 @@
     </section>
   </section>
 
-  <!-- 가계부 -->
-  <div id="viewLedger" hidden>
-    <div class="ledger-card">
-      <div class="ledger-sum">
-        <div>
-          <div style="font-size:12px;color:var(--sub);margin-bottom:2px">이번 달 산 것</div>
-          <div class="big" id="lMonthTotal">0원</div>
-        </div>
-        <div class="sub" id="lMonthCount">0건</div>
-      </div>
-      <div class="ledger-grid">
-        <div class="ledger-stat"><span>오늘 쓴 돈</span><b id="lTodayTotal">0원</b></div>
-        <div class="ledger-stat"><span>지금까지 다 합쳐서</span><b id="lAllTotal">0원</b></div>
-      </div>
-      <div class="bar" style="margin-bottom:6px">
-        <div class="top"><span>재료</span><span id="lIngWon">0원</span></div>
-        <div class="track"><div class="fill a" id="lIngBar" style="width:0%"></div></div>
-      </div>
-      <div class="bar" style="margin-bottom:0">
-        <div class="top"><span>조리도구</span><span id="lToolWon">0원</span></div>
-        <div class="track"><div class="fill b" id="lToolBar" style="width:0%"></div></div>
-      </div>
-    </div>
-
-    <div id="lPendingSec" hidden>
-      <div class="ledger-sec"><span>방금 누른 링크 — 산 거 맞나요?</span></div>
-      <div class="l-list" id="lPendingList" style="margin-bottom:14px"></div>
-    </div>
-
-    <div id="lDishSec" hidden>
-      <div class="ledger-sec"><span>요리별 지출</span></div>
-      <div class="l-dish-chips" id="lDishChips"></div>
-    </div>
-
-    <div class="ledger-sec"><span>산 물건 직접 적기</span></div>
-    <form class="l-form" id="lForm">
-      <input id="lfName" type="text" placeholder="품목명 (예: 돼지 앞다리살)" required>
-      <input id="lfPrice" type="number" inputmode="numeric" placeholder="결제 금액 (원)" required>
-      <input id="lfDish" type="text" placeholder="요리명 (선택, 예: 김치찌개)">
-      <select id="lfKind">
-        <option value="재료">재료</option>
-        <option value="조리도구">조리도구</option>
-      </select>
-      <button type="submit">기록하기</button>
-    </form>
-
-    <div class="ledger-sec">
-      <span>구매 내역</span>
-      <a class="l-export" id="lExport" download="밥값_가계부.csv" href="#" target="_blank" rel="noopener">CSV 저장</a>
-    </div>
-    <div class="ledger-filters" id="lFilters">
-      <button class="ledger-f" data-f="month" aria-pressed="true">이번 달</button>
-      <button class="ledger-f" data-f="all" aria-pressed="false">전체</button>
-      <button class="ledger-f" data-f="재료" aria-pressed="false">재료만</button>
-      <button class="ledger-f" data-f="조리도구" aria-pressed="false">조리도구만</button>
-    </div>
-    <div class="l-list" id="lList"></div>
-  </div>
-
-  <div class="pending-banner" id="pendingBanner" hidden></div>
 
   <footer class="foot">
     <div class="foot-links">
@@ -503,6 +430,18 @@
     </div>
     <p class="foot-disc">밥값은 유튜브 조회수 100만이 넘는 레시피만 모아 재료비를 계산합니다. 값은 확인일 기준이며 실제 결제 금액과 다를 수 있어요.<br>이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </footer>
+  <!-- 홈 화면 담기 안내 -->
+  <div class="sheet" id="installSheet" hidden>
+    <div class="sheet-bg" id="sheetBg"></div>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grip"></div>
+      <h3 id="sheetTitle">홈 화면에 담기</h3>
+      <p class="sheet-lead" id="sheetLead"></p>
+      <ol class="sheet-steps" id="sheetSteps"></ol>
+      <button class="sheet-btn primary" id="sheetAction" type="button" hidden></button>
+      <button class="sheet-btn ghost" id="sheetClose" type="button">닫기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -512,7 +451,7 @@ const $ = id => document.getElementById(id);
 
 
 
-/* ---------- 화면 전환 (홈 · 결과 · 상세 · 가계부 · 이야기) ---------- */
+/* ---------- 화면 전환 (홈 · 결과 · 상세 · 이야기) ---------- */
 let VIEW = "home", LAST_HITS = [], LAST_Q = "";
 
 function setView(v){
@@ -520,9 +459,7 @@ function setView(v){
   $("viewHome").hidden = v !== "home";
   $("viewResults").hidden = v !== "results";
   $("viewDetail").hidden = v !== "detail";
-  $("viewLedger").hidden = v !== "ledger";
   $("viewStory").hidden = v !== "story";
-  $("tabLedger").setAttribute("aria-selected", String(v === "ledger"));
   $("tabStory").setAttribute("aria-selected", String(v === "story"));
   try { sessionStorage.setItem("view", v); } catch(e){}
   window.scrollTo(0, 0);
@@ -735,7 +672,6 @@ $("footHome").onclick = (e) => { e.preventDefault(); goHome(); };
 $("backHome").onclick = () => goHome();
 $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
-$("tabLedger").onclick = () => { setView("ledger"); renderLedger(); };
 $("tabStory").onclick = () => { setView("story"); pullHomeLife(); };
 
 $("searchForm").onsubmit = (e) => { e.preventDefault(); runSearch($("q").value, true); };
@@ -1293,33 +1229,144 @@ async function shareCard(){
   }
 }
 
-/* 홈 화면에 담기 */
+/* 홈 화면에 담기 — 누르면 바로 설치 창, 안 되는 브라우저는 단계 안내 */
 (function(){
-  const bar = $("installBar"), btn = $("installBtn"), close = $("installClose");
-  if(!bar) return;
-  let deferred = null;
-  const standalone = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const wrap = $("installWrap"), card = $("installBar"), sub = $("installSub");
+  const sheet = $("installSheet"), lead = $("sheetLead"), stepsBox = $("sheetSteps");
+  const actBtn = $("sheetAction"), closeBtn = $("sheetClose"), bg = $("sheetBg"), xBtn = $("installClose");
+  if(!wrap || !card || !sheet) return;
+
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|Snapchat/i.test(ua);
+  const safariIOS = isIOS && !inApp && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Whale|SamsungBrowser/.test(ua);
+  const installed = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   const off = () => { try { return localStorage.getItem("installOff") === "1"; } catch(e){ return false; } };
-  const show = (html, withBtn) => {
-    if(standalone() || off()) return;
-    bar.innerHTML = html + '<button class="x" id="installClose" type="button" aria-label="닫기">×</button>';
-    bar.hidden = false;
-    const b = bar.querySelector("#installBtn"), x = bar.querySelector("#installClose");
-    if(x) x.onclick = () => { bar.hidden = true; try { localStorage.setItem("installOff", "1"); } catch(e){} };
-    if(b && withBtn) b.onclick = async () => {
-      if(!deferred) return;
-      deferred.prompt();
-      await deferred.userChoice;
-      deferred = null; bar.hidden = true;
-    };
+
+  let deferred = null;
+  let mode = isIOS ? (safariIOS ? "ios" : "ios-inapp") : (isAndroid ? "android" : "other");
+
+  const GUIDE = {
+    "android": {
+      lead: "크롬에서 세 번만 누르면 담겨요.",
+      steps: [
+        "오른쪽 위 <b>⋮</b> 메뉴를 눌러요.",
+        "<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 골라요.",
+        "<b>추가</b>를 누르면 홈 화면에 '밥값'이 생겨요."
+      ]
+    },
+    "ios": {
+      lead: "사파리에서 두 번만 누르면 담겨요.",
+      steps: [
+        "화면 아래 가운데 <b>공유 ⬆️</b> 버튼을 눌러요.",
+        "목록을 내려 <b>홈 화면에 추가</b>를 눌러요. 안 보이면 <b>더 보기</b> 안에 있어요.",
+        "오른쪽 위 <b>추가</b>를 누르면 끝이에요."
+      ]
+    },
+    "ios-inapp": {
+      lead: "지금은 앱 안의 브라우저예요. 사파리로 열어야 홈 화면에 담을 수 있어요.",
+      steps: [
+        "오른쪽 아래 <b>나침반</b>(사파리 열기) 모양 버튼을 눌러요.",
+        "사파리가 열리면 화면 아래 <b>공유 ⬆️</b> 버튼을 눌러요.",
+        "<b>홈 화면에 추가</b> → <b>추가</b>를 누르면 끝이에요."
+      ]
+    },
+    "other": {
+      lead: "브라우저 메뉴에서 담을 수 있어요.",
+      steps: [
+        "브라우저 메뉴를 열어요.",
+        "<b>홈 화면에 추가</b>나 <b>앱 설치</b>를 골라요.",
+        "<b>추가</b>를 누르면 끝이에요."
+      ]
+    }
   };
+
+  const SITE = location.origin + "/";
+
+  function toast(msg){
+    const t = document.createElement("div");
+    t.className = "sheet-toast";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { if(t.parentNode) t.parentNode.removeChild(t); }, 2600);
+  }
+
+  function openSheet(key){
+    const g = GUIDE[key] || GUIDE.other;
+    lead.textContent = g.lead;
+    lead.hidden = !g.lead;
+    stepsBox.innerHTML = g.steps.map(s => "<li>" + s + "</li>").join("");
+    if(key === "ios" && navigator.share){
+      actBtn.hidden = false;
+      actBtn.textContent = "공유 시트 바로 열기";
+      actBtn.setAttribute("data-act", "share");
+    } else if(key === "ios-inapp"){
+      actBtn.hidden = false;
+      actBtn.textContent = "사파리에 붙여 넣을 주소 복사";
+      actBtn.setAttribute("data-act", "copy");
+    } else {
+      actBtn.hidden = true;
+      actBtn.setAttribute("data-act", "");
+    }
+    sheet.hidden = false;
+  }
+  function closeSheet(){ sheet.hidden = true; }
+  function showBar(){
+    if(installed() || off()) return;
+    wrap.hidden = false;
+  }
+  function hideBar(){ wrap.hidden = true; }
+
+  if(isIOS || isAndroid){
+    sub.textContent = "눌러서 담는 방법 보기";
+    showBar();
+  }
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     deferred = e;
-    show('<b>홈 화면에 담아 두면 바로 열려요.</b><button id="installBtn" type="button">담기</button>', true);
+    sub.textContent = "한 번 누르면 설치 창이 떠요";
+    showBar();
   });
-  if(isIOS()) show('<b>홈 화면에 담아 두면 바로 열려요.</b><span style="opacity:.8">공유 → 홈 화면에 추가</span>', false);
+
+  card.onclick = async () => {
+    if(deferred){
+      const d = deferred;
+      try {
+        d.prompt();
+        const res = await d.userChoice;
+        deferred = null;
+        if(res && res.outcome === "accepted"){ hideBar(); return; }
+      } catch(e){ deferred = null; }
+      mode = isAndroid ? "android" : "other";
+    }
+    openSheet(mode);
+  };
+
+  actBtn.onclick = async () => {
+    const act = actBtn.getAttribute("data-act");
+    if(act === "share"){
+      try { await navigator.share({ title: "밥값", text: "유튜브 100만+ 레시피와 쿠팡 장보기", url: SITE }); } catch(e){}
+      return;
+    }
+    if(act === "copy"){
+      try {
+        if(!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
+        await navigator.clipboard.writeText(SITE);
+        toast("주소를 복사했어요. 사파리 주소창에 붙여 넣어 주세요.");
+      } catch(e){ toast("주소: " + SITE); }
+    }
+  };
+
+  if(closeBtn) closeBtn.onclick = closeSheet;
+  if(bg) bg.onclick = closeSheet;
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+  if(xBtn) xBtn.onclick = e => {
+    e.stopPropagation();
+    hideBar();
+    try { localStorage.setItem("installOff", "1"); } catch(err){}
+  };
+  window.addEventListener("appinstalled", hideBar);
 })();
 
 $("shareCard").addEventListener("click", shareCard);
@@ -1330,348 +1377,6 @@ if("serviceWorker" in navigator){
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
-
-/* ---------- 가계부 (구매 링크 추적 · 지출 기록) ---------- */
-const LEDGER_PREFIX = "ledger_item_";
-const PENDING_KEY = "ledger_pending";
-let LEDGER_FILTER = "month";
-
-function getLedgerItems(){
-  const list = [];
-  for(let i = 0; i < localStorage.length; i++){
-    const k = localStorage.key(i);
-    if(k && k.startsWith(LEDGER_PREFIX)){
-      try{
-        const v = JSON.parse(localStorage.getItem(k));
-        if(v && typeof v === "object") list.push(Object.assign({_k: k}, v));
-      }catch(e){}
-    }
-  }
-  list.sort((a, b) => (b.at || 0) - (a.at || 0));
-  return list;
-}
-
-function getPendingClicks(){
-  try{
-    const arr = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]");
-    return Array.isArray(arr) ? arr : [];
-  }catch(e){ return []; }
-}
-
-function setPendingClicks(arr){
-  try{ localStorage.setItem(PENDING_KEY, JSON.stringify(arr.slice(0, 10))); }catch(e){}
-}
-
-function saveLedgerEntry(entry){
-  const id = Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-  const key = LEDGER_PREFIX + id;
-  const obj = {
-    id: id,
-    name: String(entry.name || "").trim() || "구매 품목",
-    dish: String(entry.dish || "").trim(),
-    kind: entry.kind === "조리도구" ? "조리도구" : "재료",
-    price: Math.max(0, parseInt(entry.price, 10) || 0),
-    url: entry.url || "",
-    mode: entry.mode || "쿠팡",
-    at: entry.at || Date.now()
-  };
-  try{ localStorage.setItem(key, JSON.stringify(obj)); }catch(e){}
-  renderLedger();
-  renderPendingBanner();
-}
-
-function removeLedgerEntry(key){
-  try{ localStorage.removeItem(key); }catch(e){}
-  renderLedger();
-}
-
-function dismissPending(idx){
-  const arr = getPendingClicks();
-  arr.splice(idx, 1);
-  setPendingClicks(arr);
-  renderPendingBanner();
-  renderLedger();
-}
-
-function confirmPending(idx, priceVal){
-  const arr = getPendingClicks();
-  const item = arr[idx];
-  if(!item) return;
-  const p = Math.max(0, parseInt(priceVal, 10) || 0);
-  saveLedgerEntry({
-    name: item.name,
-    dish: item.dish,
-    kind: item.kind,
-    price: p,
-    url: item.url,
-    mode: item.mode,
-    at: Date.now()
-  });
-  arr.splice(idx, 1);
-  setPendingClicks(arr);
-  renderPendingBanner();
-  renderLedger();
-}
-
-function parsePriceFromText(txt){
-  const m = String(txt || "").replace(/,/g, "").match(/(\d+)\s*원/);
-  return m ? parseInt(m[1], 10) : 0;
-}
-
-function extractLinkMeta(a){
-  const href = a.getAttribute("href") || "";
-  if(!href || !href.startsWith("http")) return null;
-  const isPurchase = a.classList.contains("lk") || a.classList.contains("toolmark") ||
-                     a.classList.contains("buy") || !!a.closest(".shops");
-  if(!isPurchase) return null;
-
-  let name = "", kind = "재료", price = 0, mode = "쿠팡";
-  const dishEl = $("dishName");
-  const receiptOpen = $("receipt") && !$("receipt").hidden;
-  const dish = receiptOpen && dishEl ? dishEl.textContent.trim() : "";
-
-  if(a.classList.contains("lk")){
-    const row = a.closest(".row");
-    if(row){
-      const nmEl = row.querySelector(".nm");
-      if(nmEl) name = (nmEl.childNodes[0] ? nmEl.childNodes[0].textContent : nmEl.textContent).trim();
-      const prodEl = row.querySelector(".prod");
-      price = parsePriceFromText(a.textContent) || (prodEl ? parsePriceFromText(prodEl.textContent) : 0);
-    }
-    mode = a.classList.contains("low") ? "최저가" : "잘 팔리는 것";
-  } else if(a.closest(".tool")){
-    const tEl = a.closest(".tool");
-    const bEl = tEl.querySelector("b");
-    name = bEl ? bEl.textContent.replace(/^\d+\.\s*/, "").trim() : "조리도구";
-    kind = "조리도구";
-    mode = a.textContent.includes("최저가") ? "최저가" : (a.textContent.includes("리뷰") ? "잘 팔리는 것" : "쿠팡");
-  } else if(a.classList.contains("toolmark")){
-    name = a.textContent.trim();
-    kind = "조리도구";
-    mode = "최저가";
-  } else if(a.classList.contains("buy")){
-    const clone = a.cloneNode(true);
-    const sm = clone.querySelector("small");
-    if(sm) sm.remove();
-    const raw = clone.textContent.trim();
-    price = parsePriceFromText(raw);
-    name = raw.replace(/[\d,]+\s*원/, "").trim();
-  }
-  if(!name) return null;
-  return {name, dish, kind, price, mode, url: a.href, clickedAt: Date.now()};
-}
-
-document.addEventListener("click", e=>{
-  const a = e.target.closest("a");
-  if(!a) return;
-  const meta = extractLinkMeta(a);
-  if(!meta) return;
-  const arr = getPendingClicks();
-  const dup = arr.findIndex(x => x.name === meta.name && x.url === meta.url && (Date.now() - x.clickedAt) < 600000);
-  if(dup !== -1) arr.splice(dup, 1);
-  arr.unshift(meta);
-  setPendingClicks(arr);
-  setTimeout(()=>{ renderPendingBanner(); renderLedger(); }, 250);
-});
-
-function renderPendingBanner(){
-  const box = $("pendingBanner");
-  if(!box) return;
-  const arr = getPendingClicks();
-  if(!arr.length){
-    box.hidden = true;
-    box.innerHTML = "";
-    return;
-  }
-  const top = arr[0];
-  box.hidden = false;
-  box.innerHTML =
-    '<div class="pb-top"><span class="pb-tag">구매 확인</span><span>방금 누른 <b>' + top.name + '</b>' +
-    (top.dish ? ' (' + top.dish + ')' : '') + ' 구매하셨나요?</span></div>' +
-    '<div class="pb-row">' +
-      '<input id="pbPrice" type="number" inputmode="numeric" placeholder="실제 결제 금액(원)" value="' + (top.price || "") + '">' +
-      '<button class="ok" id="pbOk">가계부에 기록</button>' +
-      '<button id="pbNo">안 샀어요</button>' +
-    '</div>';
-  $("pbOk").onclick = ()=> confirmPending(0, $("pbPrice").value);
-  $("pbNo").onclick = ()=> dismissPending(0);
-}
-
-function fmtDateShort(ts){
-  const d = new Date(ts || Date.now());
-  return (d.getMonth()+1) + "/" + d.getDate() + " " +
-    String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
-}
-
-function renderLedger(){
-  const items = getLedgerItems();
-  const now = new Date();
-  const ym = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0");
-  const ymd = ym + "-" + String(now.getDate()).padStart(2,"0");
-
-  let monthSum = 0, monthCnt = 0, todaySum = 0, allSum = 0;
-  let ingSum = 0, toolSum = 0;
-  const byDish = {};
-
-  items.forEach(it=>{
-    const p = it.price || 0;
-    allSum += p;
-    const d = new Date(it.at || 0);
-    const iYm = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0");
-    const iYmd = iYm + "-" + String(d.getDate()).padStart(2,"0");
-    if(iYm === ym){
-      monthSum += p;
-      monthCnt++;
-      if(it.kind === "조리도구") toolSum += p; else ingSum += p;
-      if(it.dish){
-        byDish[it.dish] = (byDish[it.dish] || 0) + p;
-      }
-    }
-    if(iYmd === ymd) todaySum += p;
-  });
-
-  if($("ledgerBadge")) $("ledgerBadge").textContent = won(monthSum);
-  if($("lMonthTotal")) $("lMonthTotal").textContent = won(monthSum);
-  if($("lMonthCount")) $("lMonthCount").textContent = monthCnt + "건";
-  if($("lTodayTotal")) $("lTodayTotal").textContent = won(todaySum);
-  if($("lAllTotal")) $("lAllTotal").textContent = won(allSum);
-  if($("lIngWon")) $("lIngWon").textContent = won(ingSum);
-  if($("lToolWon")) $("lToolWon").textContent = won(toolSum);
-
-  const mx = Math.max(ingSum, toolSum, 1);
-  if($("lIngBar")) $("lIngBar").style.width = Math.round(ingSum / mx * 100) + "%";
-  if($("lToolBar")) $("lToolBar").style.width = Math.round(toolSum / mx * 100) + "%";
-
-  // Pending list inside ledger
-  const pArr = getPendingClicks();
-  const pSec = $("lPendingSec"), pList = $("lPendingList");
-  if(pSec && pList){
-    if(pArr.length){
-      pSec.hidden = false;
-      pList.innerHTML = "";
-      pArr.forEach((p, idx)=>{
-        const row = document.createElement("div");
-        row.className = "l-item";
-        row.innerHTML =
-          '<div class="l-info">' +
-            '<div class="l-nm">' + p.name + '<span class="l-kind">' + (p.kind || "재료") + '</span></div>' +
-            '<div class="l-meta">' + (p.dish ? '<span>' + p.dish + '</span>' : '') + '<span>' + fmtDateShort(p.clickedAt) + ' 클릭</span></div>' +
-          '</div>' +
-          '<input class="lp-in" type="number" inputmode="numeric" value="' + (p.price || "") + '" placeholder="금액" style="width:76px;padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:var(--paper2);color:var(--ink);font-family:var(--mono);font-size:12px">' +
-          '<button class="lp-ok" style="padding:6px 10px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;cursor:pointer">기록</button>' +
-          '<button class="l-del" aria-label="제외">×</button>';
-        row.querySelector(".lp-ok").onclick = ()=> confirmPending(idx, row.querySelector(".lp-in").value);
-        row.querySelector(".l-del").onclick = ()=> dismissPending(idx);
-        pList.appendChild(row);
-      });
-    } else {
-      pSec.hidden = true;
-      pList.innerHTML = "";
-    }
-  }
-
-  // Dish breakdown
-  const dSec = $("lDishSec"), dChips = $("lDishChips");
-  if(dSec && dChips){
-    const entries = Object.entries(byDish).sort((a,b) => b[1] - a[1]);
-    if(entries.length){
-      dSec.hidden = false;
-      dChips.innerHTML = entries.map(([dn, dv]) =>
-        '<div class="l-dish-chip"><span>' + dn + '</span><b>' + won(dv) + '</b></div>'
-      ).join("");
-    } else {
-      dSec.hidden = true;
-      dChips.innerHTML = "";
-    }
-  }
-
-  // Filtered list
-  const listEl = $("lList");
-  if(!listEl) return;
-  const filtered = items.filter(it=>{
-    if(LEDGER_FILTER === "month"){
-      const d = new Date(it.at || 0);
-      return (d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0")) === ym;
-    }
-    if(LEDGER_FILTER === "재료" || LEDGER_FILTER === "조리도구") return it.kind === LEDGER_FILTER;
-    return true;
-  });
-
-  if(!filtered.length){
-    listEl.innerHTML = '<div class="l-empty">아직 적은 게 없어요.<br>쿠팡 링크로 산 뒤<br>확인을 누르면 여기에 쌓여요.</div>';
-  } else {
-    listEl.innerHTML = "";
-    filtered.forEach(it=>{
-      const row = document.createElement("div");
-      row.className = "l-item";
-      row.innerHTML =
-        '<div class="l-info">' +
-          '<div class="l-nm">' + it.name + '<span class="l-kind">' + it.kind + '</span></div>' +
-          '<div class="l-meta">' +
-            '<span>' + fmtDateShort(it.at) + '</span>' +
-            (it.dish ? '<span>' + it.dish + '</span>' : '') +
-            (it.url ? '<a href="' + it.url + '" target="_blank" rel="noopener">상품 보기</a>' : '') +
-          '</div>' +
-        '</div>' +
-        '<div class="l-amt">' + won(it.price) + '</div>' +
-        '<button class="l-del" aria-label="삭제">×</button>';
-      row.querySelector(".l-del").onclick = ()=> removeLedgerEntry(it._k);
-      listEl.appendChild(row);
-    });
-  }
-
-  // CSV export link
-  const exp = $("lExport");
-  if(exp){
-    const csvRows = [["날짜","구분","요리","품목","금액(원)","링크"].join(",")];
-    items.forEach(it=>{
-      const d = new Date(it.at || 0).toISOString().slice(0,16).replace("T"," ");
-      csvRows.push([d, it.kind, it.dish || "", it.name, it.price || 0, it.url || ""].map(x => '"' + String(x).replace(/"/g,'""') + '"').join(","));
-    });
-    const blob = new Blob(["\uFEFF" + csvRows.join("\n")], {type:"text/csv;charset=utf-8"});
-    exp.href = URL.createObjectURL(blob);
-    exp.download = "밥값_가계부_" + ym + ".csv";
-  }
-}
-
-$("lFilters").querySelectorAll(".ledger-f").forEach(btn=>{
-  btn.onclick = ()=>{
-    LEDGER_FILTER = btn.dataset.f;
-    $("lFilters").querySelectorAll(".ledger-f").forEach(b=> b.setAttribute("aria-pressed", String(b === btn)));
-    renderLedger();
-  };
-});
-$("lForm").onsubmit = e=>{
-  e.preventDefault();
-  const nm = $("lfName").value.trim();
-  const pr = parseInt($("lfPrice").value, 10) || 0;
-  if(!nm || pr <= 0) return;
-  saveLedgerEntry({
-    name: nm,
-    price: pr,
-    dish: $("lfDish").value.trim(),
-    kind: $("lfKind").value,
-    mode: "직접 입력"
-  });
-  $("lfName").value = "";
-  $("lfPrice").value = "";
-  $("lfDish").value = "";
-};
-
-document.addEventListener("visibilitychange", ()=>{
-  if(document.visibilityState === "visible"){
-    renderPendingBanner();
-    renderLedger();
-  }
-});
-window.addEventListener("focus", ()=>{
-  renderPendingBanner();
-  renderLedger();
-});
-
-renderPendingBanner();
-renderLedger();
-
 
 /* 외부 링크는 새 창으로 — 동적 링크도 확실히 열리게 */
 function extLinks(){
@@ -1700,8 +1405,6 @@ document.addEventListener("click", e=>{
 
 /* ---------- 시작 ---------- */
 loadTrending();
-renderPendingBanner();
-renderLedger();
 setView("home");
 
 </script>
