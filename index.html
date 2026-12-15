@@ -457,7 +457,7 @@
       <p class="pricebasis" id="priceBasis">소분 최저가 상품 가격에 이 요리에 실제로 쓰는 양의 비율을 곱해 계산했습니다. 값은 확인일 기준이고 실제 결제 금액과 다를 수 있어요.</p>
       <p class="note" id="note"></p>
       <div class="shock" id="shockBanner" hidden>
-        <div class="kicker">배달 시켜 먹으면 · 직접 해 먹으면</div>
+        <div class="kicker">배달 한 번 참으면 일주일 식비가 달라져요</div>
         <div class="duel">
           <div class="side del"><small>배달 한 그릇</small><b id="shDel">-</b><i>배달비 포함</i></div>
           <div class="vs">VS</div>
@@ -1313,7 +1313,7 @@ function renderData(d){
   fetch("api/reuse?k=" + encodeURIComponent(d.k || "")).then(r=>r.json()).then(x=>{
     const list = (x && x.suggestions) || [];
     if(!list.length || !(d.items || []).length) return;
-    let html = '<div class="rsec">남은 재료로 한 끼 더 — 이것만 사면</div><div class="reuse">';
+    let html = '<div class="rsec">남은 재료로 한 끼 더 — 사 둔 재료 하나도 안 버리고</div><div class="reuse">';
     list.forEach(it=>{
       const ex = it.extra.map(e=> '<a class="buy" href="' + (e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
         e.name + (e.use ? ' <small>' + e.use + '</small>' : "") + (e.price ? " " + won(e.price) : "") + '</a>').join(" ");
@@ -1341,7 +1341,7 @@ function renderData(d){
     const rel = (d.related_dishes || []).filter(x => x && x.k && x.name);
     if(rel.length){
       let h = '<div class="rsec">이 재료로 내일 또 해 먹을 수 있어요' +
-        '<span class="rsec-sub">한 끼 체감가 더 낮추기 · 누르면 그 요리 장보기로</span></div><div class="rel">';
+        '<span class="rsec-sub">이 재료로 내일 한 끼 더 아끼기 · 누르면 그 요리 장보기로</span></div><div class="rel">';
       rel.forEach(x=>{
         const shared = (x.shared || []).filter(Boolean).join(" · ");
         h += '<button class="rel-item" type="button" data-k="' + escAttr(x.k) + '">' +
@@ -1351,7 +1351,7 @@ function renderData(d){
           (x.per >= 1000 ? '<em>한 끼 약 ' + won(x.per) + '</em>' : '') +
         '</button>';
       });
-      h += '</div><p class="relnote">방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 장보기를 한 번 더 하지 않아도 되니 한 끼 값이 더 내려갑니다.</p>';
+      h += '</div><p class="relnote">방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 사 둔 재료 하나도 안 버리고 한 끼 값은 더 낮게, 내일 한 끼 더 아끼는 길이에요.</p>';
       rlb.innerHTML = h;
       rlb.querySelectorAll(".rel-item").forEach(el=>{
         el.onclick = () => openDish({k: el.dataset.k});
@@ -1423,7 +1423,7 @@ function renderData(d){
       }
       $("shBasis").textContent = "배달가는 이 요리 배달값 " + won(deliv[0]) + "~" + won(deliv[1]) + "에 배달비 " + won(fee)
         + "를 더해 가운데 값을 쓴 평균 배달가 기준 참고값이에요. 집밥은 " + serv + "인분 재료비 " + won(sum)
-        + "을 " + serv + "로 나눈 값이고, 가스·전기·시간과 양념을 사는 값은 뺀 값이에요.";
+        + "을 " + serv + "로 나눈 값이고, 가스·전기·시간과 양념을 사는 값은 뺀 값이에요. 사 둔 재료는 하나도 안 버리고 다음 요리에 이어 써요.";
       shock.hidden = false;
     } else {
       shock.hidden = true;
@@ -1582,7 +1582,7 @@ async function shareCard(){
     const gap = (del && per) ? del - per : 0;
     g.fillStyle = "#8b7c66";
     g.font = "600 32px " + FONT;
-    g.fillText((LAST_DISH.servings || 2) + "인분 재료비 " + (share.cost ? fmtWon(share.cost) : "") + " · 양념·가스 빼고", 540, 745, 900);
+    g.fillText((LAST_DISH.servings || 2) + "인분 " + (share.cost ? fmtWon(share.cost) : "") + " · 사 둔 재료 하나도 안 버리고", 540, 745, 900);
 
     // 배달 vs 집밥 — 한 줄 대조
     if (del && per) {

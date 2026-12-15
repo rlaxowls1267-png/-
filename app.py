@@ -860,6 +860,47 @@ REL_COND = {
     "스리라차",
 }
 
+_POP = {"at": 0.0, "map": None}
+
+
+def pop_map():
+    """대중성 점수 — 요리 이름(정규화) → 가산점.
+
+    유튜브 조회 100만이 넘는 영상이 붙은 요리, 홈 순위·대표 집밥 목록에 있는 요리를
+    앞세운다. 10,560개 속에 한 번 나오는 창작 요리는 영상도 순위도 없으니 뒤로 밀린다.
+    """
+    now = datetime.now(KST).timestamp()
+    if _POP["map"] is not None and now - _POP["at"] < 600:
+        return _POP["map"]
+    m = {}
+    for key, v in show_index().items():
+        try:
+            views = int(v.get("views") or 0)
+        except Exception:
+            views = 0
+        if views >= 1000000:
+            k = _squash(key)
+            m[k] = max(m.get(k, 0), 8 + min(6, views // 5000000))
+    for nm in TREND_SEED:
+        k = _squash(nm)
+        m[k] = max(m.get(k, 0), 9)          # 누구나 찾는 대표 집밥
+    for k in _trend_ready():
+        m[k] = max(m.get(k, 0), 6)          # 이 앱에서 실제로 찾아본 요리
+    _POP.update({"map": m, "at": now})
+    return m
+
+
+def _ing_w(nm):
+    """겹침 점수 가중치 — 기본 양념(소금·물·설탕·간장·기름 …)은 0.2,
+    대파·양파·마늘 같은 향채는 0.5, 고기·채소 같은 주재료는 1.0으로 센다."""
+    k = _squash(nm)
+    if k in REL_COND:
+        return 0.2
+    if k in {"대파", "쪽파", "실파", "양파", "마늘", "다진마늘", "생강", "다진생강",
+             "고추", "홍고추", "청양고추", "꽈리고추", "깻잎", "부추"}:
+        return 0.5
+    return 1.0
+
 
 def related_dishes(d, limit=5):
     """이 요리의 주재료를 그대로 써서 내일 또 해 먹을 수 있는 요리.
@@ -876,7 +917,7 @@ def related_dishes(d, limit=5):
     if not mains and not my_ing:
         return []
     pool = {}
-    hits = _trend_ready()
+    pop = pop_map()
     base_set = frozenset(_squash(x) for x in mains)
     base_name = _squash(d.get("name"))
     for i, m in enumerate(mains):
@@ -895,8 +936,8 @@ def related_dishes(d, limit=5):
             if e is None:
                 e = pool[rk] = {"row": r, "score": 0, "shared": [], "ov": []}
                 e["ov"] = [x for x in (r.get("ing") or []) if _squash(x) in my_ing]
-                e["score"] += min(len(e["ov"]), 4)                  # 같이 쓰는 재료가 많을수록 앞에
-            e["score"] += weight + (3 if hits.get(rname) else 0)     # 이 앱에서 찾아본 요리를 조금 앞에
+                e["score"] += min(4, sum(_ing_w(x) for x in e["ov"]))   # 같이 쓰는 주재료·채소가 많을수록 앞에
+            e["score"] += weight + pop.get(rname, 0) * 1.5                   # 유명한 집밥·100만+ 영상 요리를 앞에
             if m not in e["shared"]:
                 e["shared"].append(m)
     if len(pool) < limit:                     # 주재료가 드문 요리는 재료 겹침으로 보충
@@ -908,7 +949,7 @@ def related_dishes(d, limit=5):
             if rname and base_name and (rname in base_name or base_name in rname):
                 continue
             shared = [x for x in (r.get("ing") or []) if _squash(x) in my_ing]
-            if len(shared) >= 3:
+            if sum(_ing_w(x) for x in shared) >= 2.5:
                 pool[rk] = {"row": r, "score": 1, "shared": shared[:3]}
     ranked = sorted(pool.values(), key=lambda e: (
         -e["score"],
@@ -1287,8 +1328,9 @@ def _amount_text(d, name):
 def api_reuse():
     """이 요리를 하고 남은 재료로, 하나만 더 사서 만들 수 있는 요리를 찾는다.
 
-    기준: 재료가 실제로 겹칠 것(3개 이상, 필요 재료의 40% 이상),
-    새로 사야 할 것이 1~2개, 주재료(main)를 공유할 것.
+    기준: 재료가 실제로 겹칠 것(기본 양념 빼고 2.5점 이상, 필요 재료의 40% 이상),
+    새로 사야 할 것이 1~2개, 주재료(main)를 공유할 것. 같은 재료를 몰아서 먹되
+    한 번도 들어 보지 못한 창작 요리보다 유명한 집밥을 앞세운다.
 
     1만 개에서는 요리 전체를 읽지 않고 index 행의 재료명(ing)으로만 견준다.
     추가로 살 재료의 가격·링크는 단가표(prices.json)에서 가져온다.
@@ -1304,10 +1346,22 @@ def api_reuse():
     if not have:
         return jsonify(suggestions=[])
     base_main = {_key(x) for x in (base.get("main") or [])}
+    base_main_set = frozenset(_squash(x) for x in (base.get("main") or [])
+                              if _squash(x) and _squash(x) not in REL_COND)
+    base_name = _squash(base.get("name"))
+    pop = pop_map()
     book = _price_book()
     out = []
     for d in menu:
         if str(d.get("k")) == k:
+            continue
+        # 이름만 다른 같은 음식, 주재료 구성이 똑같은 변종은 다른 요리로 치지 않는다
+        d_name = _squash(d.get("name"))
+        if d_name and base_name and (d_name in base_name or base_name in d_name):
+            continue
+        d_main_set = frozenset(_squash(x) for x in (d.get("main") or [])
+                                if _squash(x) and _squash(x) not in REL_COND)
+        if d_main_set and base_main_set and d_main_set == base_main_set:
             continue
         ing_names = d.get("ing") or []
         need_list = _ing_keys(d)
@@ -1323,17 +1377,21 @@ def api_reuse():
                 if len(y) > 1 and (x in y or y in x):
                     shared.add(x)
                     break
-        extra = {x for x in need - shared if x not in PANTRY}
-        if not (1 <= len(extra) <= 2):
+        extra = {x for x in need - shared if x not in PANTRY and _squash(x) not in REL_COND}
+        if not (1 <= len(extra) <= 4):
             continue
-        if len(shared) < 3 or len(shared) / len(need) < 0.4:
+        w_shared = sum(_ing_w(x) for x in shared)          # 기본 양념은 0.2로만 센다
+        w_need = sum(_ing_w(x) for x in need) or 1
+        if w_shared < 2.0 or w_shared / w_need < 0.3:
             continue
         d_main = {_key(x) for x in (d.get("main") or [])}
         overlap_main = any(a == b or (a and b and (a in b or b in a))
                            for a in base_main for b in d_main)
-        nonpantry = [x for x in shared if x not in PANTRY]
-        if not overlap_main and len(nonpantry) < 3:
+        nonpantry = [x for x in shared if x not in PANTRY and _squash(x) not in REL_COND]
+        if len(nonpantry) < 2 and not overlap_main:
             continue
+        if not nonpantry:
+            continue                      # 양념만 겹치는 요리는 '남은 재료'가 아니다
         orig = {}
         for n in ing_names:
             orig.setdefault(_key(n), n)
@@ -1351,9 +1409,15 @@ def api_reuse():
             })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
                     "per": d.get("per") or 0, "extra": prices, "shared": len(shared),
-                    "shared_names": list(dict.fromkeys([n for n in ing_names if _key(n) in shared])),
-                    "shared_pantry": [n for n in ing_names if _key(n) in shared and _key(n) in PANTRY]})
-    out.sort(key=lambda x: (len(x["extra"]), -x["shared"], x["per"] or 999999))
+                    "w_shared": round(w_shared, 1), "pop": pop.get(_squash(d.get("name")), 0),
+                    "score": round(pop.get(_squash(d.get("name")), 0) * 1.5 + w_shared * 1.5
+                                   + (3 if overlap_main else 0) - len(extra), 1),
+                    "shared_names": list(dict.fromkeys([n for n in ing_names if _key(n) in shared
+                                                        and _squash(n) not in REL_COND])),
+                    "shared_pantry": [n for n in ing_names if _key(n) in shared
+                                      and (_key(n) in PANTRY or _squash(n) in REL_COND)]})
+    # 유명한 집밥·주재료가 많이 겹치는 것 → 새로 살 것이 적은 것 → 싼 것
+    out.sort(key=lambda x: (-x["score"], len(x["extra"]), x["per"] or 999999))
     return jsonify(suggestions=out[:8])
 
 
