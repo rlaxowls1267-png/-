@@ -355,9 +355,11 @@ def main():
                     errors["conv"].append(f"{nm}: 조회수 100만 미만 {v.get('channel')}")
         # 화면·서버 연결
         app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
-        for need in ('"/api/convenience"', '"/api/convenience/dish"', "def convenience_data", "convenience.json"):
+        for need in ('"/api/convenience"', '"/api/convenience/dish"', "def convenience_data", "convenience.json", "def conv_names"):
             if need not in app_src:
                 errors["conv"].append(f"app.py 에 {need} 없음")
+        if 'mode="conv"' not in app_src:
+            errors["conv"].append("일반 검색이 편의점 메뉴를 만들지 않는 가드(mode=conv) 없음")
         html2 = open(INDEX, encoding="utf-8").read()
         for need in ('id="viewConv"', 'id="viewConvDetail"', 'id="convEntry"', 'id="tabConv"',
                      "편의점 꿀조합", "api/convenience", 'id="convHits"', "최저가상품", "판매많은상품"):

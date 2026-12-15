@@ -903,7 +903,9 @@ async function runSearch(raw, allowGen){
   if(!list.length){
     noneBox.hidden = false;
     const sg = sugg.map(x => x.name).slice(0, 5);
-    if(!allowGen && q.length >= 2){
+    if(mode === "conv"){
+      noneBox.innerHTML = "🏪 <b>편의점 꿀조합</b>에 있는 메뉴예요. 일반 레시피와 섞지 않고 따로 모았어요.";
+    } else if(!allowGen && q.length >= 2){
       noneBox.innerHTML = "'" + escHtml(q) + "' 레시피를 찾는 중이에요…";
       genTimer = setTimeout(() => { if(LAST_Q === q) runSearch(q, true); }, 700);
     } else if(sg.length){

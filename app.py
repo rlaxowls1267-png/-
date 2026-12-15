@@ -954,6 +954,11 @@ def api_search():
     sugg = [{"k": d.get("k"), "name": d.get("name"), "score": round(sim(q, _squash(d.get("name"))), 2)}
             for d in cand[:6]]
 
+    # 3-1) 편의점 꿀조합 이름은 일반 요리로 만들어 내지 않는다 (별도 섹션에서만 보여 준다)
+    if q in conv_names() or "편의점" in str(q_raw):
+        return jsonify(results=[], total=0, q=q_raw, mode="conv", suggestions=sugg,
+                       note="편의점 꿀조합으로 따로 모은 메뉴예요.")
+
     # 4) 온디맨드 생성: 실제 레시피 출처로 그 자리에서 만든다 (타이핑 중 gen=0 요청은 제외)
     allow_gen = request.args.get("gen", "1") != "0"
     if allow_gen and len(q) >= 2:
@@ -1328,6 +1333,25 @@ def convenience_data():
 def convenience_by_k(k):
     convenience_data()
     return _CONV["by_k"].get(str(k or "").strip())
+
+
+_CONVNAMES = {"at": 0.0, "set": None}
+
+
+def conv_names():
+    """편의점 꽀조합 메뉴 이름(정규화) — 일반 검색이 같은 이름을 새로 만들지 않게."""
+    now = datetime.now(KST).timestamp()
+    if _CONVNAMES["set"] is not None and now - _CONVNAMES["at"] < 300:
+        return _CONVNAMES["set"]
+    names = set()
+    for d in (convenience_data().get("dishes") or []):
+        nm = str(d.get("name") or "")
+        for cand in (nm, re.sub(r"\([^)]*\)", "", nm)):
+            s = _squash(cand)
+            if s:
+                names.add(s)
+    _CONVNAMES.update({"set": names, "at": now})
+    return names
 
 
 def _conv_row(d):
