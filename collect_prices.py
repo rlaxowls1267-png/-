@@ -182,10 +182,21 @@ def photo_ok(name, title):
 def pick_cands(name, cards, target, want=3, max_head=8, relax=False):
     """쿠팡 카드 → 1~3순위 후보(사진 포함).
 
-    가격·용량 고르는 규칙은 기존 것과 같고(소분 우선 → 결제금액 작은 순),
-    '사진이 열리고 그 재료가 맞는 상품'만 남긴다.
-    1순위 사진이 깨졌으면 다음 후보가 1순위로 올라온다(사진·상품명·가격·링크가 같이 움직인다).
+    2026-12-16 부터 고르는 규칙은 small_pack.py 하나만 본다(1~2인분 소분 창 → 결제금액 작은 순).
+    '사진이 열리고 그 재료가 맞는 상품'만 남기고, 사진이 깨진 후보는 다음 후보로 넘긴다.
     """
+    import small_pack as spk
+    if name in DENY:
+        return None
+    got = spk.pick(name, CAT.get(name), cards, target, ref_unit(name),
+                   CAT_CAP.get(CAT.get(name) or ""), ps.PROCESSED, want=want)
+    if got:
+        got["n"] = name
+        got["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    return got
+
+
+def _pick_cands_old(name, cards, target, want=3, max_head=8, relax=False):
     if name in GENERIC:
         return None
     if name in NO_PHOTO or name in DENY:
