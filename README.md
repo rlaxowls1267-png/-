@@ -49,6 +49,9 @@ python3 test_search.py  # 대표 검색어·이상한 검색어에서 빈 화면
 ## 사진
 - 요리 완성 사진: 만개의레시피 레시피 대표 사진(근거로 쓰는 레시피와 같은 출처). `data/dish_images.json`에 수집 이력,
   `menu.json`의 `image`·`image_t`·`image_from` 으로 들어갑니다. `python3 attach_dish_images.py` → `--apply`.
+- 해외 음식 사진: 위키미디어 공용·위키백과(자유 라이선스만) → TheMealDB → AI 생성 순서로 채웁니다.
+  `python3 intl_images.py --run` → `--apply`, 전수 확인은 `python3 verify_intl.py`. AI 사진은
+  `static/dish_imgs/{k}.jpg` 로 저장하고 `/static/dish_imgs/...` 로 서빙합니다.
 - 재료 사진: 그 줄에 보이는 **쿠팡 상품** 사진. 식비세이버 카드에서 고르고 `img` + 후보 3개(`cands`)를
   `data/live_prices.json` 에 저장합니다. 1순위가 품절·사진 깨짐이면 다음 후보로 자동 교체.
 - 규칙과 품절 판정 기준은 `docs/사진과_가격_규칙.md` 참고.

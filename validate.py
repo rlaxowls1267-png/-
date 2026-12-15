@@ -112,9 +112,10 @@ def main():
         # 6-1) 완성 사진
         img = d.get("image")
         if img:
-            if not str(img).startswith("http"):
+            if not (str(img).startswith("http") or str(img).startswith("/static/")):
                 errors["photo"].append(f"{name}: 사진 주소 형식 {str(img)[:40]}")
-            elif d.get("image_t") and not str(d["image_t"]).startswith("http"):
+            elif d.get("image_t") and not (str(d["image_t"]).startswith("http")
+                                           or str(d["image_t"]).startswith("/static/")):
                 errors["photo"].append(f"{name}: 작은 사진 주소 형식")
         # 3) steps 수치 대조
         text = " ".join(steps)
