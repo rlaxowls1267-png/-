@@ -28,7 +28,8 @@ import recipe_sources as rs                           # noqa: E402
 
 MENU = os.path.join(HERE, "data", "menu.json")
 LIVE = os.path.join(HERE, "data", "live_prices.json")
-SHOWS = os.path.join(HERE, "data", "shows.json")
+SHOWS = os.path.join(HERE, "data", "shows_expanded.json")
+SHOWS_OLD = os.path.join(HERE, "data", "shows.json")
 INDEX = os.path.join(HERE, "index.html")
 MANIFEST = os.path.join(HERE, "manifest.webmanifest")
 PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
@@ -234,32 +235,52 @@ def main():
     except Exception as e:                             # noqa: BLE001
         errors["pwa"].append(f"manifest 읽기 실패 {e!r}")
 
-    # 13) 유튜브 조회수 배지 데이터
+    # 13) 유튜브 조회수 배지 데이터 — 화면이 실제로 읽는 확장본(shows_expanded.json)
+    shows_path = SHOWS if os.path.exists(SHOWS) else SHOWS_OLD
     try:
-        shows = json.load(open(SHOWS, encoding="utf-8"))
+        shows = json.load(open(shows_path, encoding="utf-8"))
         if not isinstance(shows, list) or len(shows) < 200:
-            errors["shows"].append(f"shows.json {len(shows) if isinstance(shows, list) else '?'}건")
+            errors["shows"].append(f"{os.path.basename(shows_path)} {len(shows) if isinstance(shows, list) else '?'}건")
         bad_views = [s2 for s2 in shows if not (s2.get("video") or {}).get("views")]
         if bad_views:
             errors["shows"].append(f"조회수 없는 항목 {len(bad_views)}건")
         small = [s2 for s2 in shows if ((s2.get("video") or {}).get("views") or 0) < 1000000]
         if small:
             errors["shows"].append(f"100만 미만 {len(small)}건")
+        bad_url = [s2 for s2 in shows
+                   if not str((s2.get("video") or {}).get("url") or "").startswith("https://www.youtube.com/watch?v=")]
+        if bad_url:
+            errors["shows"].append(f"유튜브 주소가 아닌 항목 {len(bad_url)}건")
         names = {d.get("name") for d in menu}
         for s2 in shows:
             dish = s2.get("dish")
             if dish and dish not in names and dish not in {a for d in menu for a in (d.get("alias") or [])}:
                 continue
     except Exception as e:                             # noqa: BLE001
-        errors["shows"].append(f"shows.json 읽기 실패 {e!r}")
+        errors["shows"].append(f"{os.path.basename(shows_path)} 읽기 실패 {e!r}")
+
+    # 13-1) 서버가 확장본을 읽고, 홈 숫자를 실제로 세어 내려 주는지
+    try:
+        app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for need in ('"shows_expanded.json"', 'def show_stats', '"/api/trending"', "def trending"):
+            if need not in app_src:
+                errors["shows"].append(f"app.py 에 {need} 없음")
+    except Exception as e:                             # noqa: BLE001
+        errors["shows"].append(f"app.py 읽기 실패 {e!r}")
 
     # 14) 화면 문구·공유 카드 (index.html 정적 검사)
     try:
         html = open(INDEX, encoding="utf-8").read()
         for need in ('id="shareCard"', "function shareCard", 'id="hits"', 'id="backBtn"',
-                     'id="installBar"', "serviceWorker", "apple-touch-icon"):
+                     'id="installBar"', "serviceWorker", "apple-touch-icon",
+                     'id="rankList"', 'id="viewHome"', 'id="viewResults"', 'id="viewDetail"',
+                     "api/trending", "실시간 음식 검색 순위"):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
+        if "쿠팡 파트너스 활동의 일환으로" not in html:
+            errors["copy"].append("공정위 대가성 문구(쿠팡 파트너스) 없음")
+        if html.count("쿠팡 파트너스 활동의 일환으로") < 2:
+            errors["copy"].append("공정위 문구가 푸터·구매 안내 두 곳에 있지 않음")
         if ">undefined<" in html or "q=undefined" in html:
             errors["copy"].append("index.html 에 undefined 노출")
         for bad in (">온디맨드", "렌더링", "동기화", "API 오류"):

@@ -342,6 +342,25 @@ def _thumb(url, size="m"):
     return re.sub(r"(_[fms])?\.(jpg|jpeg|png)$", "_" + size + r".\2", u)
 
 
+_SHOWROWS = {"at": 0.0, "rows": None}
+
+
+def show_rows():
+    """유튜브 100만+ 영상 목록. 확장본(shows_expanded.json, 705건)을 먼저 읽고,
+    없으면 기존 shows.json(201건) → 임베딩 순으로 내려간다."""
+    now = datetime.now(KST).timestamp()
+    if _SHOWROWS["rows"] is not None and now - _SHOWROWS["at"] < 3600:
+        return _SHOWROWS["rows"]
+    rows = _read_json("shows_expanded.json")
+    if not isinstance(rows, list) or len(rows) < 100:
+        rows = _read_json("shows.json")
+    if not isinstance(rows, list) or not rows:
+        rows = _EMBED_SHOWS
+    rows = rows if isinstance(rows, list) else []
+    _SHOWROWS.update({"rows": rows, "at": now})
+    return rows
+
+
 _SHOWIDX = {"at": 0.0, "map": None}
 
 
@@ -350,7 +369,7 @@ def show_index():
     now = datetime.now(KST).timestamp()
     if _SHOWIDX["map"] is not None and now - _SHOWIDX["at"] < 3600:
         return _SHOWIDX["map"]
-    rows = _read_json("shows.json") or _EMBED_SHOWS
+    rows = show_rows()
     m = {}
     for r in rows if isinstance(rows, list) else []:
         v = r.get("video") or {}
@@ -372,6 +391,89 @@ def show_of(d):
         if key and key in m:
             return m[key]
     return None
+
+
+def show_stats():
+    """화면에 그대로 쓰는 숫자 — 실제로 영상이 붙은 요리 수까지 세어서 내려 준다.
+
+    요리 수는 검색 때 그 자리에서 만든 요리(generated)를 빼고, 미리 정리해 둔
+    요리 목록만 센다(홈 안내문과 같은 기준).
+    """
+    rows = show_rows()
+    idx = show_index()
+    menu, _ = dataset()
+    book = [d for d in menu if not d.get("generated")]
+    covered = sum(1 for d in book if _norm(d.get("name") or "") in idx)
+    views = 0
+    for r in rows:
+        v = (r.get("video") or {}).get("views") or 0
+        try:
+            views += int(v)
+        except Exception:
+            pass
+    return {"videos": len(rows), "dishes": covered, "menu": len(book), "views": views}
+
+
+# ── 실시간 음식 검색 순위 ──────────────────────────────────────
+TREND_SEED = ["김치찌개", "제육볶음", "된장찌개", "미역국", "닭갈비",
+              "계란말이", "알리오올리오", "떡볶이", "순두부찌개", "볶음밥"]
+TREND_WINDOW = 6 * 3600          # 6시간마다 집계를 새로 시작한다
+_TREND = {"at": 0.0, "hits": {}}
+
+
+def _trend_ready():
+    now = datetime.now(KST).timestamp()
+    if now - _TREND["at"] > TREND_WINDOW:
+        _TREND["hits"] = {}
+        _TREND["at"] = now
+    return _TREND["hits"]
+
+
+def trend_hit(name, weight=1):
+    """검색·상세 열람을 그 자리에서 세어 둔다(서버 메모리, 6시간 창)."""
+    key = _squash(name)
+    if not key:
+        return
+    hits = _trend_ready()
+    hits[key] = hits.get(key, 0) + weight
+
+
+def trending(limit=10):
+    """기본 인기 10개 + 실시간 검색·열람 집계 → 상위 10개."""
+    hits = _trend_ready()
+    menu, _ = dataset()
+    by_name = {}
+    for d in menu:
+        by_name.setdefault(_squash(d.get("name") or ""), d)
+    base = {}
+    for i, nm in enumerate(TREND_SEED):
+        base[_squash(nm)] = (len(TREND_SEED) - i) * 5      # 50 ~ 5
+    keys = list(base)
+    for key in hits:
+        if key not in base:
+            keys.append(key)
+    rows, seen = [], set()
+    for key in keys:
+        d = by_name.get(key)
+        if not d or d.get("k") in seen:
+            continue
+        seen.add(d.get("k"))
+        n = hits.get(key, 0)
+        items = apply_live(d.get("items") or [])
+        total = sum(item_cost(x) for x in items)
+        serv = d.get("servings") or 2
+        rows.append({
+            "k": d.get("k"), "name": d.get("name"),
+            "per": int(round(total / serv / 10.0) * 10) if total else 0,
+            "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+            "hits": n, "score": n * 100 + base.get(key, 0),
+            "live": n > 0,
+        })
+    rows.sort(key=lambda r: (-r["score"], r["name"] or ""))
+    out = rows[:limit]
+    for i, r in enumerate(out):
+        r["rank"] = i + 1
+    return out
 
 
 def dish_summary(d):
@@ -470,6 +572,8 @@ def api_search():
             row = dish_summary(d)
             row["match"] = "이름"
             out.append(row)
+        if out:
+            trend_hit(out[0]["name"])
         return jsonify(results=out, total=len(out), q=q_raw, mode="name")
 
     # 2) 주재료 매칭 (그 재료가 main 인 요리)
@@ -532,6 +636,7 @@ def api_search():
         if dish:
             save_generated(dish["k"], dish)
             _MAINIDX["idx"] = None
+            trend_hit(dish["name"])
             row = dish_summary(dish)
             row["match"] = "새로 만듦"
             return jsonify(results=[row], total=1, q=q_raw, mode="generated",
@@ -589,6 +694,7 @@ def api_dish():
     menu, _ = dataset()
     for d in menu:
         if str(d.get("k")) == k:
+            trend_hit(d.get("name"), 2)
             s = dish_summary(d)
             s.update({
                 "ref": d.get("ref") or [],
@@ -815,7 +921,7 @@ def api_shows():
     """방송·유튜브 100만+ 조회 요리 (recipes/data/shows.json), 높은 조회수 순."""
     q = _norm(request.args.get("q") or "")
     dish = _norm(request.args.get("dish") or "")
-    rows = _read_json("shows.json") or _EMBED_SHOWS
+    rows = show_rows()
     if not isinstance(rows, list):
         return jsonify(shows=[])
     out = []
@@ -836,6 +942,18 @@ def api_shows():
             out.append(r)
     out.sort(key=lambda x: -((x.get("video") or {}).get("views") or 0))
     return jsonify(shows=out[:12])
+
+
+@app.get("/api/trending")
+def api_trending():
+    """첫 화면 실시간 음식 검색 순위 1~10위 + 실제 반영된 레시피 수치."""
+    return jsonify(trending=trending(10), stats=show_stats(),
+                   at=datetime.now(KST).isoformat())
+
+
+@app.get("/api/stats")
+def api_stats():
+    return jsonify(show_stats())
 
 
 @app.get("/api/cuts")

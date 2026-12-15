@@ -7,9 +7,9 @@
   "display": "standalone",
   "orientation": "portrait",
   "lang": "ko",
-  "background_color": "#fdf7ec",
-  "theme_color": "#c2342a",
-  "description": "유튜브 조회수 100만이 넘는 레시피에 재료비를 붙여 드립니다.",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "유튜브 조회수 100만이 넘는 레시피 705개에 재료비와 쿠팡 장보기를 붙였습니다.",
   "icons": [
     {
       "src": "/icon-192.png",
