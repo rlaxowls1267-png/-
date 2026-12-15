@@ -297,7 +297,10 @@
 .vidbadge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(194,52,42,.10);border:1px solid rgba(194,52,42,.25);border-radius:999px;padding:4px 10px;margin:2px auto 8px;text-decoration:none}
 .backbar{margin:0 0 8px}
 .backbtn{border:1px solid var(--line);background:var(--paper);color:var(--sub);font-family:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer}
-.row3{grid-template-columns:46px 1fr auto}
+.row3{grid-template-columns:46px 1fr auto;min-width:0}
+.grid2>*{min-width:0}
+.receipt,.hit,.hero{min-width:0;max-width:100%}
+[hidden]{display:none !important}
 .row3 .ith{grid-row:1 / span 2;width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--paper2);border:1px solid var(--line);display:block}
 .row3 .ith.empty{display:flex;align-items:center;justify-content:center;font-size:15px;color:#b6a68c;font-weight:700}
 .row3 .nm{grid-column:2}
@@ -332,7 +335,7 @@
   <div class="pending-banner" id="pendingBanner" hidden></div>
   <div id="viewRecipe">
   <section class="live" id="homeLife" hidden>
-    <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">요즘 요리 이야기</b><span class="live-src" id="homeLifeDate"></span></div>
+    <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">요즘 요리 이야기</b><span class="live-src" id="homeLifeDate">6시간마다 새로</span></div>
     <div class="news" id="homeLifeList"></div>
     <p class="live-note">요즘 사람들이 하는 집밥 이야기를 모아 왔어요.</p>
   </section>
@@ -923,7 +926,7 @@ async function doSearch(allowGen = false){
       ? "'" + q + "'는 없어서 레시피를 찾아봤어요. 아래에서 눌러 보세요"
       : m === "sub"
         ? "'" + q + "'가 주인 요리는 없고, 이런 요리에 들어가요"
-        : "'" + q + "'로 만드는 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개");
+        : "'" + q + "' 찾은 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개");
   } else {
     const sg = (window.__lastSugg || []).map(x=>x.name).slice(0,5);
     if(!allowGen && q.length >= 2){
@@ -1254,7 +1257,7 @@ function drawHomeLife(d){
   if(!items.length){ box.hidden = true; return; }
   box.hidden = false;
   document.getElementById("homeLifeTitle").textContent = "요즘 요리 이야기";
-  document.getElementById("homeLifeDate").textContent = "6시간마다 갱신";
+  document.getElementById("homeLifeDate").textContent = "6시간마다 새로";
   list.innerHTML = "";
   items.slice(0, 4).forEach(n=>{
     const a = document.createElement("a");

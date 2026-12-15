@@ -592,7 +592,7 @@ def api_dish():
             s = dish_summary(d)
             s.update({
                 "ref": d.get("ref") or [],
-                "tools": d.get("tools") or [],
+                "tools": _tools_out(d.get("tools") or []),
                 "generated": bool(d.get("generated")),
                 "servings": d.get("servings") or 2,
                 "deliv": d.get("deliv") or [8000, 12000],
