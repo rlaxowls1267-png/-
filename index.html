@@ -172,6 +172,7 @@
   .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-family:var(--mono)}
   .total .lb{font-size:11.5px;letter-spacing:.1em;color:var(--sub)}
   .total .num{font-size:23px;font-weight:800;letter-spacing:-.03em}
+  .pricebasis{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub)}
   .links{display:flex;gap:6px;flex-wrap:wrap}
   .lk{font-size:11.5px;font-weight:800;text-decoration:none;padding:6px 10px;border-radius:9px;border:1px solid var(--line);color:#4a4a51;background:#fff;white-space:nowrap}
   .lk.low{border-color:#ffd9d1;color:var(--accent);background:#fff8f6}
@@ -394,6 +395,7 @@
       <hr class="dash">
       <div class="total"><span class="lb">재료비</span><span class="num" id="sum">-</span></div>
       <div class="total"><span class="lb">한 그릇</span><span class="num" id="per" style="font-size:16px">-</span></div>
+      <p class="pricebasis" id="priceBasis">소분 최저가 상품 가격에 이 요리에 실제로 쓰는 양의 비율을 곱해 계산했습니다. 값은 확인일 기준이고 실제 결제 금액과 다를 수 있어요.</p>
       <div class="coverbox" id="coverBox"></div>
       <p class="tool-hero" id="toolHero" hidden></p>
       <div id="toolsBox"></div>
@@ -928,6 +930,12 @@ function renderData(d){
   const per = sum ? Math.round(sum / serv / 10) * 10 : 0;
   $("sum").textContent = sum ? won(sum) : "-";
   $("per").textContent = per ? won(per) : "-";
+  const pb = $("priceBasis");
+  if(pb){
+    pb.textContent = "소분 최저가 상품 가격에 이 요리에 실제로 쓰는 양의 비율을 곱해 계산했습니다."
+      + (d.price_asof ? " (" + d.price_asof + " 기준)" : "")
+      + " 실제 결제 금액과 다를 수 있어요.";
+  }
   const PANTRY = ["소금","설탕","간장","국간장","고추장","된장","참기름","들기름","식용유","올리브오일","후추","고춧가루","식초","물엿","맛술","미림","청주","마늘","다진마늘","대파","양파","쪽파","실파","파","고추","청양고추","홍고추","생강","다진생강","물","깨","통깨","참깨","깨소금"];
   const basket = _items.reduce((acc, it)=> acc + (it.price || 0), 0);
   const basketNoPantry = _items.reduce((acc, it)=> acc + (PANTRY.indexOf(it.n) >= 0 ? 0 : (it.price || 0)), 0);

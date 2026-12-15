@@ -291,13 +291,20 @@ def parse_amount(text):
     return None
 
 
+# 낱말로 따로 떨어진 계량 단위·수량 말만 지운다('간장'의 '장', '대파'의 '대'는 건드리지 않는다)
+_STANDALONE_QTY = re.compile(
+    r"(?<![가-힣])(?:한|두|세|네|다섯|여섯|반|약간|정도|가량|분량|개만|"
+    r"큰술|작은술|스푼|수저|컵|종이컵|알|쪽|대|장|모|마리|뿌리|줄기|봉지|봉|팩|캔|줌|근|"
+    r"공기|인분|조각|톨|방울|개)(?![가-힣])")
+
+
 def strip_name(text):
-    """'미역 1줌 (20g)' → '미역'"""
+    """'미역 1줌 (20g)' → '미역', '간장 2큰술' → '간장'"""
     t = re.sub(r"[\(（][^)）]*[\)）]", " ", str(text or ""))
     t = NUMRE.sub(" ", t)
     for w in NONE_WORDS:
         t = t.replace(w, " ")
-    t = re.sub(r"(정도|가량|분량|조금|반|개만|큰술|스푼|컵|알|쪽|대|장|모|마리|봉|팩|캔|줌|근)", " ", t)
+    t = _STANDALONE_QTY.sub(" ", t)
     t = re.sub(r"[^0-9A-Za-z가-힣\s]", " ", t)
     return re.sub(r"\s+", "", t)
 
@@ -308,14 +315,18 @@ class Names:
     def __init__(self, ingredients):
         self.canon = [g["n"] for g in ingredients if g.get("n")]
         self.alias = {}
+        # 표준 이름을 먼저 등록(별칭이 표준 이름을 덮어쓰지 않게)
+        for g in ingredients:
+            n = g.get("n")
+            if n:
+                self.alias.setdefault(n, n)
         for g in ingredients:
             n = g.get("n")
             if not n:
                 continue
-            self.alias.setdefault(n, n)
             for a in (g.get("alias") or []):
                 a = str(a).strip()
-                if len(a) >= 2:
+                if len(a) >= 1:                    # '닭'·'파'·'무' 같은 한 글자도 살린다
                     self.alias.setdefault(a, n)
         # 긴 이름부터 검사
         self.keys = sorted(self.alias, key=len, reverse=True)
@@ -325,14 +336,25 @@ class Names:
         if not raw:
             return None
         for d in dish_ings:                        # 요리 재료 목록에 있는 이름을 우선
-            if d and (d in raw or raw in d):
+            if not d:
+                continue
+            # 한 글자 원문('닭'·'파')이 긴 이름('닭가슴살소시지'·'파프리카')으로 둔갑하지 않게
+            if d in raw or raw == d or (len(raw) >= 2 and raw in d):
                 return d
-        if raw in self.alias:
+        if raw in self.alias:                      # 정확히 같은 이름이 먼저
             return self.alias[raw]
-        for k in self.keys:                        # 긴 이름부터 부분 일치
-            if k in raw or raw in k:
+        for k in self.keys:                        # 긴 이름부터 '원문 안에 들어 있는' 것만
+            if len(k) >= 2 and k in raw:
                 return self.alias[k]
         return None
+
+
+# 계량표(qty.py)에 그 단위가 없을 때 쓰는 '하나당 그램' — 단위가 안 맞는데 1을 곱해
+# 1g 으로 만드는 일을 막는다(마늘 2쪽=2g, 다시마 1장=1g 같은 오류).
+COUNT_GRAMS = {"마리": 600, "대": 30, "쪽": 5, "개": 100, "모": 300, "장": 3, "알": 50,
+               "봉": 100, "팩": 100, "캔": 150, "근": 600, "줌": 20, "컵": 200,
+               "공기": 210, "인분": 300, "조각": 30, "톨": 3, "방울": 5, "줄": 30,
+               "미": 2, "단": 1000, "꼬집": 1, "스푼": 15, "수저": 15, "개입": 100}
 
 
 def grams_of(name, value, unit, qty):
@@ -357,8 +379,8 @@ def grams_of(name, value, unit, qty):
         if q and q[0] == "큰술" and gu:
             return value * gu / 3.0
         return value * 5
+    if unit in COUNT_GRAMS:            # 개·마리·쪽·장 … 단위가 계량표와 다르면 기본값
+        return value * COUNT_GRAMS[unit]
     if gu:
         return value * gu
-    if unit == "개":
-        return value * 100
     return value * 20

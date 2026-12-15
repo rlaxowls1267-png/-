@@ -606,6 +606,17 @@ def _num(text):
     return v, u
 
 
+def price_asof():
+    """재료 가격을 마지막으로 확인한 날 (YYYY.MM.DD)."""
+    try:
+        at = (_read_json("live_prices.json") or {}).get("at") or ""
+        if at[:4].isdigit():
+            return "%s.%s.%s" % (at[0:4], at[5:7], at[8:10])
+    except Exception:
+        pass
+    return ""
+
+
 def item_cost(it):
     if it.get("cost") is not None:
         return it["cost"]
@@ -1026,6 +1037,8 @@ def api_dish():
         "image_from": d.get("image_from") or {},
         "video": show_of(d),
         "est": d.get("est", 0),
+        "price_basis": "소분 최저가 상품 가격 × 이 요리에 실제로 쓰는 양의 비율",
+        "price_asof": price_asof(),
     })
     s.pop("has_items", None)
     return jsonify(dish=s)

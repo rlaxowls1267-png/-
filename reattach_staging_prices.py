@@ -32,11 +32,10 @@ def main():
             pr = bi.price_of(n, grams, book)
             new = {"cost": pr["cost"], "price": pr["price"], "pack": pr["pack"],
                    "pack_g": pr["pack_g"], "prod": pr["prod"], "url": pr["url"]}
-            for k, v in new.items():
+            for k, v in new.items():          # cost 만 바뀌고 price·pack 이 옛것으로 남지 않게 전부 맞춘다
                 if it.get(k) != v:
                     changed += 1
                     it[k] = v
-                    break
             if pr["price"] and it.get("cost") is not None:
                 it["src"] = "참고"
     print("가격 항목 변경", changed)
