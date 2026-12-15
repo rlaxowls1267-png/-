@@ -76,6 +76,29 @@ def _ld_recipe(page):
     return None
 
 
+def _image_of(page, d):
+    """레시피 대표(완성 요리) 사진 URL. JSON-LD image → og:image → 트위터 카드 순."""
+    if isinstance(d, dict):
+        img = d.get("image")
+        urls = []
+        for cand in (img if isinstance(img, list) else [img]):
+            if isinstance(cand, str) and cand.startswith("http"):
+                urls.append(cand)
+            elif isinstance(cand, dict) and str(cand.get("url") or "").startswith("http"):
+                urls.append(cand["url"])
+        # _f/_m/_s 가 붙지 않은 원본 사진을 먼저 쓴다(가로가 넓다)
+        plain = [u for u in urls if not re.search(r"_[fms]\.(jpg|jpeg|png)$", u)]
+        if plain or urls:
+            return (plain or urls)[0]
+    for pat in (r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"',
+                r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"',
+                r'<meta[^>]+name="twitter:image"[^>]+content="([^"]+)"'):
+        m = re.search(pat, page)
+        if m and m.group(1).startswith("http"):
+            return html_mod.unescape(m.group(1))
+    return None
+
+
 def detail_10000(seq):
     page = fetch(R10000 + "/recipe/" + str(seq))
     d = _ld_recipe(page)
@@ -111,6 +134,7 @@ def detail_10000(seq):
         "rating": rating.get("ratingValue"),
         "ing": [x.strip() for x in ing if str(x).strip()],
         "steps": steps,
+        "image": _image_of(page, d),
     }
 
 

@@ -110,6 +110,8 @@ def apply_live(items):
                         "prod": v.get("prod") or row.get("prod"),
                         "url": v.get("url") or row.get("url"),
                         "checked": v.get("checked"), "leftover_uses": v.get("leftover_uses"),
+                        "img": v.get("img") or row.get("img") or "",
+                        "cands": v.get("cands") or row.get("cands") or [],
                         "src": "live", "live": True})
             if g:
                 cost = int(round(price * g / pg / 10.0) * 10)
@@ -211,6 +213,13 @@ def build_from_recipe(name, q=None):
                      "r": x.get("reviews") or 0} for x in srcs[:2]],
             "tools": [], "generated": True,
         }
+        _img = srcs[0].get("image") or ""
+        if _img:
+            dish["image"] = _img
+            dish["image_t"] = _thumb(_img)
+            dish["image_from"] = {"site": srcs[0].get("site") or "만개의레시피",
+                                  "title": srcs[0].get("title") or "",
+                                  "url": srcs[0].get("url") or ""}
         dish["items"] = apply_live(dish["items"])
         return dish
     except Exception:
@@ -325,6 +334,46 @@ def item_cost(it):
     return price
 
 
+def _thumb(url, size="m"):
+    """만개의레시피 사진 주소의 작은 판(_m 300x300). 없으면 원본."""
+    u = str(url or "")
+    if not re.search(r"/cache/recipe/", u):
+        return u
+    return re.sub(r"(_[fms])?\.(jpg|jpeg|png)$", "_" + size + r".\2", u)
+
+
+_SHOWIDX = {"at": 0.0, "map": None}
+
+
+def show_index():
+    """요리 이름 → 가장 많이 본 유튜브 영상(조회수·채널·주소). 없으면 비운다."""
+    now = datetime.now(KST).timestamp()
+    if _SHOWIDX["map"] is not None and now - _SHOWIDX["at"] < 3600:
+        return _SHOWIDX["map"]
+    rows = _read_json("shows.json") or _EMBED_SHOWS
+    m = {}
+    for r in rows if isinstance(rows, list) else []:
+        v = r.get("video") or {}
+        views = v.get("views") or 0
+        for key in {_norm(r.get("dish") or ""), _norm(r.get("name") or "")}:
+            if not key:
+                continue
+            cur = m.get(key)
+            if not cur or (cur.get("views") or 0) < views:
+                m[key] = {"views": views, "channel": v.get("channel") or "",
+                          "title": v.get("title") or "", "url": v.get("url") or ""}
+    _SHOWIDX.update({"map": m, "at": now})
+    return m
+
+
+def show_of(d):
+    m = show_index()
+    for key in (_norm(d.get("name") or ""),):
+        if key and key in m:
+            return m[key]
+    return None
+
+
 def dish_summary(d):
     items = apply_live(d.get("items") or [])
     total = sum(item_cost(i) for i in items)
@@ -341,6 +390,9 @@ def dish_summary(d):
         "steps": len(d.get("steps") or []),
         "tools": len(d.get("tools") or []),
         "ref": (d.get("ref") or [{}])[0].get("s") if d.get("ref") else "",
+        "image": d.get("image") or "",
+        "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+        "video": show_of(d),
     }
 
 
@@ -549,6 +601,10 @@ def api_dish():
                 "ing": d.get("ing") or infer_ing(d),
                 "steps": d.get("steps") or [],
                 "tip": d.get("tip", ""),
+                "image": d.get("image") or "",
+                "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+                "image_from": d.get("image_from") or {},
+                "video": show_of(d),
                 "est": d.get("est", 0),
             })
             s.pop("has_items", None)
@@ -639,6 +695,8 @@ def _ing_items(d):
                 "price": p.get("price"),
                 "prod": p.get("prod") or nm,
                 "url": p.get("url") or row["url"],
+                "img": p.get("img") or "",
+                "cands": p.get("cands") or [],
             })
             use = _use_grams(d, nm)
             pack_g = p.get("pack_g") or 0
@@ -807,6 +865,20 @@ def api_tools_top():
     return jsonify(tools=rows if isinstance(rows, list) else [])
 
 
+def _tools_out(rows):
+    """도구 목록의 이름 키를 name 과 n 둘 다로 내려 준다(화면이 어느 쪽을 읽어도 되게)."""
+    out = []
+    for t in rows or []:
+        if not isinstance(t, dict):
+            continue
+        name = t.get("name") or t.get("n") or ""
+        row = dict(t)
+        row["name"] = name
+        row["n"] = name
+        out.append(row)
+    return out
+
+
 @app.get("/api/tools")
 def api_tools():
     """요리별 조리도구 — menu.json 의 tools[] 우선, 없으면 data/tools.json."""
@@ -814,19 +886,45 @@ def api_tools():
     menu, _ = dataset()
     for d in menu:
         if str(d.get("k")) == k and d.get("tools"):
-            return jsonify(tools=d["tools"])
+            return jsonify(tools=_tools_out(d["tools"]))
     rows = _read_json("tools.json") or _EMBED_TOOLS
     if not isinstance(rows, list):
         return jsonify(tools=[])
     for r in rows:
         if str(r.get("k")) == k:
-            return jsonify(tools=r.get("tools") or [])
+            return jsonify(tools=_tools_out(r.get("tools") or []))
     return jsonify(tools=[])
 
 
 @app.get("/manifest.webmanifest")
 def web_manifest():
     return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "manifest.webmanifest", mimetype="application/manifest+json")
+
+@app.get("/sw.js")
+def web_sw():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "sw.js",
+                               mimetype="application/javascript")
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
+@app.get("/icon-192.png")
+def web_icon192():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon-192.png",
+                               mimetype="image/png")
+
+
+@app.get("/icon-512.png")
+def web_icon512():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon-512.png",
+                               mimetype="image/png")
+
+
+@app.get("/apple-touch-icon.png")
+def web_apple_icon():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "apple-touch-icon.png",
+                               mimetype="image/png")
+
 
 @app.get("/icon.svg")
 def web_icon():

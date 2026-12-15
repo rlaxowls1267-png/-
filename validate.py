@@ -27,6 +27,11 @@ from qty import Q                                     # noqa: E402
 import recipe_sources as rs                           # noqa: E402
 
 MENU = os.path.join(HERE, "data", "menu.json")
+LIVE = os.path.join(HERE, "data", "live_prices.json")
+SHOWS = os.path.join(HERE, "data", "shows.json")
+INDEX = os.path.join(HERE, "index.html")
+MANIFEST = os.path.join(HERE, "manifest.webmanifest")
+PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
 ING = os.path.join(HERE, "data", "ingredients.json")
 SUB_RULES = os.path.join(HERE, "data", "sub_rules.json")
 LPTAG = "AF0945470"
@@ -74,7 +79,8 @@ def main():
         sub_rules = json.load(open(SUB_RULES, encoding="utf-8"))
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
-                              "link", "tools", "name", "sub"]}
+                              "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane",
+                              "pwa", "shows", "copy"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -103,6 +109,13 @@ def main():
             url = str(it.get("url") or "")
             if not url.startswith("http") or LPTAG not in url:
                 errors["link"].append(f"{name}/{it['n']}: {url[:50]}")
+        # 6-1) 완성 사진
+        img = d.get("image")
+        if img:
+            if not str(img).startswith("http"):
+                errors["photo"].append(f"{name}: 사진 주소 형식 {str(img)[:40]}")
+            elif d.get("image_t") and not str(d["image_t"]).startswith("http"):
+                errors["photo"].append(f"{name}: 작은 사진 주소 형식")
         # 3) steps 수치 대조
         text = " ".join(steps)
         for it in items:
@@ -156,6 +169,111 @@ def main():
                         errors["sub"].append(f"{n}({ctx}) → {s}: 역할 불일치({role} vs {r2})")
                 if len(subs) > 2:
                     errors["sub"].append(f"{n}({ctx}): 대체재 3개 이상")
+
+    # 10) 재료 사진 후보 (쿠팡 상품 사진) — 사진과 링크가 같은 상품인지
+    try:
+        live = json.load(open(LIVE, encoding="utf-8")).get("items", {})
+    except Exception:                                  # noqa: BLE001
+        live = {}
+    photo_rows = sum(1 for d in menu for i in (d.get("items") or [])
+                     if (live.get(i.get("n")) or {}).get("img"))
+    all_rows = sum(len(d.get("items") or []) for d in menu)
+    for nm, v in live.items():
+        cands = v.get("cands") or []
+        if v.get("img"):
+            if "coupangcdn.com" not in v["img"] and "coupang" not in v["img"]:
+                errors["ing_photo"].append(f"{nm}: 쿠팡 사진이 아님 {v['img'][:40]}")
+            if "200x200" not in v["img"] and "thumb" in v["img"]:
+                errors["ing_photo"].append(f"{nm}: 썸네일 크기 아님")
+        for c in cands:
+            if not c.get("img") or not c.get("url"):
+                errors["ing_photo"].append(f"{nm}: 후보에 사진·링크 없음")
+            elif LPTAG not in c["url"]:
+                errors["ing_photo"].append(f"{nm}: 후보 링크에 lptag 없음")
+            elif not c.get("prod"):
+                errors["ing_photo"].append(f"{nm}: 후보 상품명 없음")
+        if cands and v.get("img") and cands[0].get("img") != v.get("img"):
+            errors["ing_photo"].append(f"{nm}: 1순위 사진과 대표 사진 불일치")
+    # 10-1) 가격 상식 (엉뚱한 대용량·가공품)
+    for nm, v in live.items():
+        price, pg = v.get("price"), v.get("pack_g") or 0
+        if not price:
+            continue
+        if price > 30000:
+            errors["price_sane"].append(f"{nm}: 한 팩 {price:,}원")
+        if pg > 6000:
+            errors["price_sane"].append(f"{nm}: {pg:,}g 대용량")
+        if pg and price * 100.0 / pg > 60000:
+            errors["price_sane"].append(f"{nm}: 100g당 {price*100/pg:,.0f}원")
+
+    # 11) 도구 이름 (name·n 둘 다)
+    for d in menu:
+        for t in d.get("tools") or []:
+            nmtool = t.get("name") or t.get("n")
+            if not nmtool or nmtool == "undefined":
+                errors["tools"].append(f"{d.get('name')}: 도구 이름 없음")
+
+    # 12) PWA 자산·manifest
+    import os.path as _p
+    for f in PWA_ASSETS:
+        if not _p.exists(_p.join(HERE, f)):
+            errors["pwa"].append(f"{f} 없음")
+    try:
+        man = json.load(open(MANIFEST, encoding="utf-8"))
+        icons = man.get("icons") or []
+        sizes = " ".join(str(i.get("sizes") or "") for i in icons)
+        if "192x192" not in sizes or "512x512" not in sizes:
+            errors["pwa"].append("manifest 아이콘 192/512 없음")
+        for key, want in (("display", "standalone"), ("id", "/"), ("scope", "/"), ("lang", "ko"),
+                          ("orientation", "portrait")):
+            if man.get(key) != want:
+                errors["pwa"].append(f"manifest {key}={man.get(key)!r} (원하는 값 {want!r})")
+        if not str(man.get("start_url") or "").startswith("/"):
+            errors["pwa"].append("manifest start_url")
+    except Exception as e:                             # noqa: BLE001
+        errors["pwa"].append(f"manifest 읽기 실패 {e!r}")
+
+    # 13) 유튜브 조회수 배지 데이터
+    try:
+        shows = json.load(open(SHOWS, encoding="utf-8"))
+        if not isinstance(shows, list) or len(shows) < 200:
+            errors["shows"].append(f"shows.json {len(shows) if isinstance(shows, list) else '?'}건")
+        bad_views = [s2 for s2 in shows if not (s2.get("video") or {}).get("views")]
+        if bad_views:
+            errors["shows"].append(f"조회수 없는 항목 {len(bad_views)}건")
+        small = [s2 for s2 in shows if ((s2.get("video") or {}).get("views") or 0) < 1000000]
+        if small:
+            errors["shows"].append(f"100만 미만 {len(small)}건")
+        names = {d.get("name") for d in menu}
+        for s2 in shows:
+            dish = s2.get("dish")
+            if dish and dish not in names and dish not in {a for d in menu for a in (d.get("alias") or [])}:
+                continue
+    except Exception as e:                             # noqa: BLE001
+        errors["shows"].append(f"shows.json 읽기 실패 {e!r}")
+
+    # 14) 화면 문구·공유 카드 (index.html 정적 검사)
+    try:
+        html = open(INDEX, encoding="utf-8").read()
+        for need in ('id="shareCard"', "function shareCard", 'id="hits"', 'id="backBtn"',
+                     'id="installBar"', "serviceWorker", "apple-touch-icon"):
+            if need not in html:
+                errors["copy"].append(f"index.html 에 {need} 없음")
+        if ">undefined<" in html or "q=undefined" in html:
+            errors["copy"].append("index.html 에 undefined 노출")
+        for bad in (">온디맨드", "렌더링", "동기화", "API 오류"):
+            if bad in html:
+                errors["copy"].append(f"개발 용어 노출: {bad.strip('>')}")
+        import re as _re
+        for m in _re.finditer(r"(?<![A-Za-z_.])t\.name(?!\s*\|\|)", html):
+            errors["copy"].append("도구 이름을 name 만 읽는 곳이 남음")
+            break
+    except Exception as e:                             # noqa: BLE001
+        errors["copy"].append(f"index.html 읽기 실패 {e!r}")
+
+    print(f"\n[사진] 요리 완성 사진 {sum(1 for d in menu if d.get('image'))}/{len(menu)} · "
+          f"재료 사진 {photo_rows}/{all_rows}줄 ({photo_rows/max(1,all_rows)*100:.0f}%) · "
+          f"사진 있는 재료 {sum(1 for v in live.values() if v.get('img'))}/{len(live)}개")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

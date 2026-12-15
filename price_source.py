@@ -51,9 +51,24 @@ PROCESSED = [
     "토스트", "샐러드", "드레싱", "소스", "양념", "절임", "장아찌", "피클", "시럽", "잼",
     "분말", "가루", "파우더", "농축", "엑기스", "즙", "청", "환", "정", "스틱", "바",
     "선물", "세트", "기획", "증정", "쿠폰", "무료배송", "특가", "행사",
+    # 사진·상품이 그 재료가 아닌 것을 걸러 내기 (2026-12-15 사진 붙이기)
+    "볶음면", "불닭", "컵면", "사발면", "즉석밥", "난백", "난황", "에이드", "요구르트", "요거트",
+    "퓨레", "조미김", "맛김", "김부각", "컵누들", "떡국", "누들", "사리면", "스프링클", "토핑",
+    "국수", "칼국수", "잔치국수", "닭가슴살", "닭다리살", "닭볶음탕", "닭갈비", "순두부",
+    # 생재료 자리에 끼어든 가공·간식·업소용 (2026-12-15 태진님 지적)
+    "말랑", "옹심이", "업소용", "급식", "단체", "벌크", "한입", "캔디", "파우치", "믹스", "모둠",
+    # 완성 요리 이름이 붙은 상품 (생재료 자리에 오면 안 됨)
+    "동그랑땡", "군고구마", "아이스", "시래기", "순살", "감자탕", "간식", "핫도그", "돈까스", "돈가스",
+    "큐브", "이유식", "스테비아", "2단계", "3단계", "아기", "유아",
 ]
 # 수량 단위
 MASS = {"kg": 1000.0, "g": 1.0, "l": 1000.0, "ml": 1.0}
+
+# 품절·판매중지 표시 (카드에 이 낱말이 보이면 살 수 없는 상품으로 본다)
+UNAVAILABLE = ("품절", "판매중지", "구매불가", "판매종료", "일시품절")
+
+# 쿠팡 상품 사진 썸네일 크기 (핫링크 시 200x200) 
+COUPANG_THUMB = "200x200ex"
 
 
 def _clean(s):
@@ -84,12 +99,14 @@ def parse_cards(page):
         spec = re.search(r'<b class="spec">(.*?)</b>', chunk, re.S)
         unit = re.search(r'<div class="unit">(.*?)</div>', chunk, re.S)
         meta = re.search(r'<div class="meta">(.*?)</div>', chunk, re.S)
+        img = re.search(r'<img src="([^"]+)"', chunk)
         if not (title and price):
             continue
         price_txt = _clean(price.group(1))
         m = re.search(r"([\d,]+)\s*원", price_txt)
         if not m:
             continue
+        text = _clean(chunk[:1200])
         out.append({
             "pid": pid.group(1) if pid else "",
             "platform": _clean(plat.group(1)) if plat else "",
@@ -98,6 +115,9 @@ def parse_cards(page):
             "spec": _clean(spec.group(1)) if spec else "",
             "unit": _clean(unit.group(1)) if unit else "",
             "checked": _clean(meta.group(1)) if meta else "",
+            "img": html_mod.unescape(img.group(1)) if img else "",
+            # 품절·판매중지·구매불가 표시가 있으면 후보에서 뺐다
+            "available": not any(w in text for w in UNAVAILABLE),
         })
     return out
 
@@ -135,6 +155,27 @@ def pack_grams(spec, name=None):
 
 def _bad_words(name):
     return [w for w in PROCESSED if w not in name]
+
+
+def thumb(img, size=COUPANG_THUMB):
+    """상품 사진을 작게(200x200) 받는 주소로 바꿔다. 쿠팡 CDN 은 크기별 주소를 준다."""
+    if not img:
+        return ""
+    if "coupangcdn.com" in img and "/thumbnails/" in img:
+        return re.sub(r"/thumbnails/(?:remote|image)/[^/]+/", "/thumbnails/remote/%s/" % size, img)
+    return img
+
+
+def img_ok(url, timeout=12):
+    """사진이 실제로 열리는지(404·깨짐) 확인. 핫링크는 Referer 없이도 열린다."""
+    if not url:
+        return False
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status == 200 and str(r.headers.get("Content-Type") or "").startswith("image")
+    except Exception:                                  # noqa: BLE001
+        return False
 
 
 def pick(name, cards):

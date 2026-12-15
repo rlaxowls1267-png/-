@@ -189,6 +189,9 @@ def clean_steps(steps, limit=8):
     return out
 
 
+NO_ITEM_NAMES = {"채소", "야채", "해물", "재료", "양념", "약간", "기", "스테비올배당체", "스테비아"}
+
+
 def build(dry=False, sample=None, only=None):
     menu = json.load(open(MENU, encoding="utf-8"))
     book = json.load(open(PRICES, encoding="utf-8"))
@@ -344,6 +347,8 @@ def build(dry=False, sample=None, only=None):
                   "prod": pr["prod"], "url": pr["url"], "src": "참고" if pr["price"] else None}
             if it["cost"] is None:
                 it.pop("cost")
+            if cn in NO_ITEM_NAMES:
+                continue
             items.append(it)
             use_of[cn] = (use, grams)
             stats["items"] += 1

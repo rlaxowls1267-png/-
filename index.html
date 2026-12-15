@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="밥값">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#c2342a">
+<meta name="description" content="유튜브 조회수 100만이 넘는 레시피에 재료비를 붙여 드립니다.">
 <title>밥값</title>
 <style>
   :root{
@@ -273,64 +276,115 @@
 .show-card summary{font-size:11.5px;font-weight:700;color:var(--sub);cursor:pointer}
 .show-card ol{margin:5px 0 0;padding-left:18px;font-size:12px;line-height:1.6}
 
+
+/* ── 사진 · 검색 카드 · 공유 카드 (2026-12-15) ── */
+.claim{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.claim b{display:block;font-size:14.5px;letter-spacing:-.2px}
+.claim span{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45}
+.hits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.hit{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper2);text-align:left;font-family:inherit;color:inherit;padding:0;cursor:pointer}
+.hit .ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#e9dcc4,#d8c7a8)}
+.hit .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hit .ph .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8b7c66}
+.hit .tx{padding:8px 10px 10px}
+.hit b{display:block;font-size:13.5px;line-height:1.3}
+.hit s{display:block;font-size:11px;color:var(--sub);text-decoration:none;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit .vchip{position:absolute;left:8px;top:8px;background:rgba(20,16,12,.72);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;font-family:var(--mono)}
+.hero{position:relative;margin:10px -2px 12px;border-radius:14px;overflow:hidden;background:var(--paper);aspect-ratio:16/10}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero figcaption{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;background:rgba(20,16,12,.55);padding:2px 7px;border-radius:999px;text-decoration:none}
+.vidwrap{text-align:center}
+.vidbadge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(194,52,42,.10);border:1px solid rgba(194,52,42,.25);border-radius:999px;padding:4px 10px;margin:2px auto 8px;text-decoration:none}
+.backbar{margin:0 0 8px}
+.backbtn{border:1px solid var(--line);background:var(--paper);color:var(--sub);font-family:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer}
+.row3{grid-template-columns:46px 1fr auto}
+.row3 .ith{grid-row:1 / span 2;width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--paper2);border:1px solid var(--line);display:block}
+.row3 .ith.empty{display:flex;align-items:center;justify-content:center;font-size:15px;color:#b6a68c;font-weight:700}
+.row3 .nm{grid-column:2}
+.row3 .won{grid-column:3}
+.row3 .meta{grid-column:2 / -1}
+.row3 .prod a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--line)}
+.sharebtn{display:block;width:100%;margin:14px 0 0;padding:12px;border-radius:12px;border:1px dashed var(--accent);background:rgba(194,52,42,.06);color:var(--accent);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.sharebtn[disabled]{opacity:.55}
+.instbar{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:12px;line-height:1.45}
+.instbar b{font-weight:700}
+.instbar button{border:0;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:12px;font-weight:700;background:var(--paper);color:var(--ink);cursor:pointer;flex:0 0 auto}
+.instbar .x{border:0;background:none;color:var(--paper);opacity:.7;font-size:16px;padding:0 2px;cursor:pointer;margin-left:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>밥값</h1>
-  <p class="lede">레시피를 고르면 재료 최저가와 <b>한 그릇 원가</b>를 계산해, 배달시키는 것과 비교해 드립니다.</p>
+  <p class="lede">먹고 싶은 요리를 고르면 <b>재료비</b>와 장 볼 금액을 계산해 드려요.</p>
+  <div class="claim">
+    <b>아무 레시피나 담지 않았습니다.</b>
+    <span>유튜브 조회수 100만이 넘는 영상만 · 201개 레시피 · 누적 6억 9,640만 회</span>
+  </div>
+  <div class="instbar" id="installBar" hidden>
+    <b>홈 화면에 담아 두고 쓰세요.</b>
+    <button id="installBtn" type="button">담기</button>
+    <button class="x" id="installClose" type="button" aria-label="닫기">×</button>
+  </div>
   <div class="nav-tabs" role="tablist">
-    <button class="nav-tab" id="tabRecipe" role="tab" aria-selected="true">🍳 요리 · 원가</button>
+    <button class="nav-tab" id="tabRecipe" role="tab" aria-selected="true">🍳 요리 찾기</button>
     <button class="nav-tab" id="tabLedger" role="tab" aria-selected="false">📒 가계부 <span class="badge" id="ledgerBadge">0원</span></button>
   </div>
   <div class="pending-banner" id="pendingBanner" hidden></div>
   <div id="viewRecipe">
   <section class="live" id="homeLife" hidden>
-    <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">집밥 소식</b><span class="live-src" id="homeLifeDate"></span></div>
+    <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">요즘 요리 이야기</b><span class="live-src" id="homeLifeDate"></span></div>
     <div class="news" id="homeLifeList"></div>
-    <p class="live-note">집에서 해 먹으며 아끼고 즐긴 이야기를 모아 옵니다.</p>
+    <p class="live-note">요즘 사람들이 하는 집밥 이야기를 모아 왔어요.</p>
   </section>
   <div class="search">
     <input id="q" type="search" inputmode="search" placeholder="재료로 찾기 — 새우, 두부, 김치…" autocomplete="off">
     <button id="qClear" aria-label="지우기">×</button>
   </div>
   <div class="hit-note" id="hitNote" hidden></div>
+  <div class="hits" id="hits" hidden></div>
   <div class="chips" id="chips"></div>
 
   <div class="grid2">
-    <div class="hint" id="hint">먹고 싶은 <b>재료</b>를 검색하거나 아래에서 골라 주세요. 그 재료로 만드는 요리와 한 그릇 원가를 계산해 드립니다.</div>
+    <div class="hint" id="hint"><b>재료</b>를 넣어 찾아보세요. 그 재료로 만드는 요리와 한 그릇 원가를 바로 보여 드려요.</div>
     <section class="receipt" id="receipt" hidden>
-      <div class="rhead">MARKET PRICE</div>
+      <div class="backbar" id="backBar" hidden><button class="backbtn" id="backBtn" type="button">← 검색 결과 보기</button></div>
+      <div class="rhead">오늘의 장보기</div>
       <h2 class="rdish" id="dishName">김치찌개</h2>
       <div class="rserv" id="serv">2인분 기준</div>
+      <div class="vidwrap" id="vidWrap" hidden></div>
+      <figure class="hero" id="dishHero" hidden>
+        <img id="dishHeroImg" alt="" loading="lazy">
+        <figcaption id="dishHeroSrc"></figcaption>
+      </figure>
       <hr class="dash">
       <div id="rows"></div>
       <hr class="dash">
-      <div class="total"><span class="lb">재료비 합계</span><span class="num" id="sum">-</span></div>
-      <div class="total"><span class="lb">1인분</span><span class="num" id="per" style="font-size:16px">-</span></div>
+      <div class="total"><span class="lb">재료비</span><span class="num" id="sum">-</span></div>
+      <div class="total"><span class="lb">한 그릇</span><span class="num" id="per" style="font-size:16px">-</span></div>
       <div class="coverbox" id="coverBox"></div>
       <p class="tool-hero" id="toolHero" hidden></p>
       <div id="toolsBox"></div>
       <div id="stepsBox"></div>
       <div id="reuseBox"></div>
       <div id="showsBox"></div>
+      <button class="sharebtn" id="shareCard" type="button">공유 카드 만들기</button>
     </section>
 
     <div>
       <div class="compare">
-        <div class="chead">배달 vs 직접</div>
+        <div class="chead">배달 vs 해먹기</div>
         <div class="bar">
-          <div class="top"><span>직접 해먹기 (1인분)</span><span id="diyWon">-</span></div>
+          <div class="top"><span>직접 해먹기 (한 그릇)</span><span id="diyWon">-</span></div>
           <div class="track"><div class="fill a" id="diyBar"></div></div>
         </div>
         <div class="bar">
-          <div class="top"><span id="delLabel">배달 (1인분 + 배달비)</span><span id="delWon">-</span></div>
+          <div class="top"><span id="delLabel">배달 (한 그릇 + 배달비)</span><span id="delWon">-</span></div>
           <div class="track"><div class="fill b" id="delBar"></div></div>
         </div>
       </div>
 
       <div class="verdict">
-        <div class="v1">결론</div>
+        <div class="v1">그래서</div>
         <div class="v2" id="v2">-</div>
         <div class="v3" id="v3"></div>
       </div>
@@ -345,14 +399,14 @@
     <div class="ledger-card">
       <div class="ledger-sum">
         <div>
-          <div style="font-size:12px;color:var(--sub);margin-bottom:2px">이번 달 구매 합계</div>
+          <div style="font-size:12px;color:var(--sub);margin-bottom:2px">이번 달 산 것</div>
           <div class="big" id="lMonthTotal">0원</div>
         </div>
         <div class="sub" id="lMonthCount">0건</div>
       </div>
       <div class="ledger-grid">
-        <div class="ledger-stat"><span>오늘 지출</span><b id="lTodayTotal">0원</b></div>
-        <div class="ledger-stat"><span>누적 전체 지출</span><b id="lAllTotal">0원</b></div>
+        <div class="ledger-stat"><span>오늘 쓴 돈</span><b id="lTodayTotal">0원</b></div>
+        <div class="ledger-stat"><span>지금까지 다 합쳐서</span><b id="lAllTotal">0원</b></div>
       </div>
       <div class="bar" style="margin-bottom:6px">
         <div class="top"><span>재료</span><span id="lIngWon">0원</span></div>
@@ -365,7 +419,7 @@
     </div>
 
     <div id="lPendingSec" hidden>
-      <div class="ledger-sec"><span>방금 누른 구매 링크 (확인 대기)</span></div>
+      <div class="ledger-sec"><span>방금 누른 링크 — 산 거 맞나요?</span></div>
       <div class="l-list" id="lPendingList" style="margin-bottom:14px"></div>
     </div>
 
@@ -374,7 +428,7 @@
       <div class="l-dish-chips" id="lDishChips"></div>
     </div>
 
-    <div class="ledger-sec"><span>직접 구매 내역 추가</span></div>
+    <div class="ledger-sec"><span>산 물건 직접 적기</span></div>
     <form class="l-form" id="lForm">
       <input id="lfName" type="text" placeholder="품목명 (예: 돼지 앞다리살)" required>
       <input id="lfPrice" type="number" inputmode="numeric" placeholder="결제 금액 (원)" required>
@@ -383,7 +437,7 @@
         <option value="재료">재료</option>
         <option value="조리도구">조리도구</option>
       </select>
-      <button type="submit">가계부에 기록하기</button>
+      <button type="submit">기록하기</button>
     </form>
 
     <div class="ledger-sec">
@@ -586,6 +640,9 @@ function render(key){
   $("hint").hidden = true;
   $("dishName").textContent = d.name;
   $("serv").textContent = d.serv;
+  $("dishHero").hidden = true;
+  $("vidWrap").hidden = true;
+  LAST_SHARE = null;
   $("stepsBox").innerHTML = "";
   $("reuseBox").innerHTML = "";
 
@@ -602,7 +659,7 @@ function render(key){
     const r = document.createElement("div");
     r.className = "row";
     r.innerHTML = `
-      <div class="nm">${it.n}<small>${useTxt(it)}</small>${it.src?"":'<em>가정</em>'}</div>
+      <div class="nm">${it.n}<small>${useTxt(it)}</small>${it.src?"":'<em>어림값</em>'}</div>
       <div class="won">${won(c)}</div>
       <div class="meta">
         <span class="prod">${it.prod} · ${won(it.price)}</span>
@@ -649,7 +706,7 @@ function render(key){
       markTools(dd.steps).map(t=>"<li>" + t + "</li>").join("") + "</ol>" +
       (dd.tip ? '<p class="tip-box"><b>꿀팁</b><span>' + dd.tip + '</span></p>' : '');
   }).catch(()=>{});
-  $("note").innerHTML = "<b>재료비만 계산한 값입니다.</b> 가스·전기·시간은 빼고, 양념은 1회 사용량으로 나눴습니다. 가격은 2026년 12월 15일에 확인한 값입니다. 실제 판매가는 바뀔 수 있습니다." + (key==="kimchi" ? "<br><b>김치 13,910원은 7,000원 쿠폰 적용가</b>입니다. 쿠폰 없이 사면 23,900원이라 1인분이 약 3,480원으로 올라갑니다." : "") + ((key==="chickenSalad"||key==="proteinShake"||key==="creatine") ? "<br>오른쪽 <b>리뷰 최다</b>는 판매량 1위 상품 기준입니다. 5개=80g·바나나 1개=120g은 표준 유통 크기로 잡은 값입니다." : "");
+  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. 값은 2026년 12월 15일에 확인했어요. 살 때는 달라질 수 있어요." + (key==="kimchi" ? "<br><b>김치 13,910원은 7,000원 쿠폰 적용가</b>입니다. 쿠폰 없이 사면 23,900원이라 1인분이 약 3,480원으로 올라갑니다." : "") + ((key==="chickenSalad"||key==="proteinShake"||key==="creatine") ? "<br>오른쪽 <b>리뷰 최다</b>는 가장 많이 팔린 상품 기준이에요. 5개 80g, 바나나 1개 120g처럼 흔한 크기로 잡았어요." : "");
   sessionStorage.setItem("dish", key);
 }
 
@@ -760,12 +817,12 @@ function makeLinks(it){
   a1.className = "lk low";
   a1.href = "https://www.coupang.com/np/search?q=" + q + "&sorter=salePriceAsc&lptag=AF0945470";
   a1.target = "_blank"; a1.rel = "noopener";
-  a1.textContent = "쿠팡 최저가";
+  a1.textContent = "최저가 보기";
   var a2 = document.createElement("a");
   a2.className = "lk pop";
   a2.href = "https://www.coupang.com/np/search?q=" + q + "&sorter=saleCountDesc&lptag=AF0945470";
   a2.target = "_blank"; a2.rel = "noopener";
-  a2.textContent = "판매 많은 상품";
+  a2.textContent = "잘 팔리는 것";
   box.appendChild(a1);
   box.appendChild(a2);
   return box;
@@ -817,7 +874,7 @@ const cutBox = name => {
     }
     const chips = CUTS[base].map(c => chip(c)).join("");
     return '<div class="cutwrap"><div class="cuts"><span class="cutlab">부위</span>' + chips + '</div>' +
-      '<p class="cutnote">부위마다 기름기와 씹는 맛이 다릅니다. 눌러서 그 부위 상품을 보세요.</p></div>';
+      '<p class="cutnote">부위마다 기름기와 씹는 맛이 달라요. 눌러서 그 부위를 보세요.</p></div>';
   }
   return "";
 };
@@ -863,34 +920,68 @@ async function doSearch(allowGen = false){
   if(list.length){
     const m = (window.__lastMode || "");
     note.textContent = m === "generated"
-      ? "'" + q + "' 자료가 없어 실제 레시피로 방금 만들었습니다 — 아래에서 눌러 보세요"
+      ? "'" + q + "'는 없어서 레시피를 찾아봤어요. 아래에서 눌러 보세요"
       : m === "sub"
-        ? "'" + q + "' 이(가) 주재료인 요리는 없고, 이런 요리에 들어갑니다"
-        : "'" + q + "' 로 만드는 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개");
+        ? "'" + q + "'가 주인 요리는 없고, 이런 요리에 들어가요"
+        : "'" + q + "'로 만드는 요리 " + (total > list.length ? list.length + "개 (전체 " + total + "개)" : list.length + "개");
   } else {
     const sg = (window.__lastSugg || []).map(x=>x.name).slice(0,5);
     if(!allowGen && q.length >= 2){
-      note.textContent = "'" + q + "' 레시피를 찾는 중입니다…";
+      note.textContent = "'" + q + " 레시피 찾는 중이에요…";
       genTimer = setTimeout(()=>{ if((qEl.value||"").trim() === q) doSearch(true); }, 700);
     } else {
       note.textContent = sg.length
-        ? "'" + q + "' 자료는 없습니다 — 혹시 이걸 찾으셨나요? " + sg.join(" · ")
-        : "'" + q + "' 자료는 없습니다. 다른 이름으로 한 번 더 찾아보세요.";
+        ? "'" + q + "'는 아직 없어요. 혹시 이걸 찾으셨나요? " + sg.join(" · ")
+        : "'" + q + "'는 아직 없어요. 다른 이름으로 찾아보세요.";
     }
   }
   chips.innerHTML = "";
+  LAST_HITS = list.slice();
+  hitsBox.innerHTML = "";
   list.forEach(x=>{
     const b = document.createElement("button");
-    b.className = "chip";
+    b.className = "hit";
     b.dataset.k = x.k;
     const sub = [];
     if(x.cuisine) sub.push(x.cuisine);
     if(x.main && x.main.length) sub.push(x.main.slice(0,2).join("·"));
-    if(x.per) sub.push("1인분 " + won(x.per));
-    b.innerHTML = "<b>" + x.name + "</b><s>" + sub.join(" · ") + "</s>";
+    if(x.per) sub.push("한 그릇 " + won(x.per));
+    const img = x.image_t || x.image || "";
+    const v = (x.video && x.video.views) ? '<span class="vchip">조회 ' + fmtViews(x.video.views) + '</span>' : "";
+    b.innerHTML =
+      '<div class="ph">' + v +
+        (img ? '<img loading="lazy" alt="" src="' + img + '" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">' +
+               '<span class="empty" hidden>사진 준비 중</span>'
+             : '<span class="empty">사진 준비 중</span>') +
+      '</div>' +
+      '<div class="tx"><b>' + x.name + '</b><s>' + sub.join(" · ") + '</s></div>';
     b.onclick = ()=> openDish(x);
-    chips.appendChild(b);
+    hitsBox.appendChild(b);
   });
+  hitsBox.hidden = !list.length;
+  chips.hidden = !!list.length;
+  if(list.length) showList();
+}
+
+let LAST_HITS = [];
+const hitsBox = $("hits"), backBar = $("backBar"), backBtn = $("backBtn");
+
+const fmtViews = v => {
+  const n = Number(v) || 0;
+  if(n >= 100000000) return (n/100000000).toFixed(1).replace(/\.0$/,"") + "억";
+  if(n >= 10000) return Math.round(n/10000).toLocaleString("ko-KR") + "만";
+  return n.toLocaleString("ko-KR");
+};
+
+function showList(){
+  hitsBox.hidden = !LAST_HITS.length;
+  $("hitNote").hidden = !LAST_HITS.length;
+  $("receipt").hidden = !!LAST_HITS.length;
+  backBar.hidden = true;
+}
+function showBack(){
+  backBar.hidden = !LAST_HITS.length;
+  if(LAST_HITS.length) backBtn.textContent = "← 검색 결과 " + hitsBox.children.length + "개 다시 보기";
 }
 
 function openDish(x){
@@ -898,10 +989,17 @@ function openDish(x){
   fetch("api/dish?k=" + encodeURIComponent(x.k))
     .then(r=> r.json())
     .then(d=>{
-      if(d && d.dish && ((d.dish.steps || []).length || (d.dish.items || []).length)) return renderData(d.dish);
-      if(x.local) render(x.k);
+      if(d && d.dish && ((d.dish.steps || []).length || (d.dish.items || []).length)){
+        renderData(d.dish);
+        hitsBox.hidden = true;
+        $("hitNote").hidden = true;
+        showBack();
+        $("receipt").scrollIntoView({block:"start"});
+        return;
+      }
+      if(x.local){ render(x.k); hitsBox.hidden = true; showBack(); }
     })
-    .catch(()=>{ if(x.local) render(x.k); });
+    .catch(()=>{ if(x.local){ render(x.k); hitsBox.hidden = true; showBack(); } });
 }
 
 /* ---------- 요리 상세 (데이터셋) ---------- */
@@ -911,6 +1009,10 @@ function renderData(d){
   $("dishName").textContent = d.name;
   const serv = d.servings || 2;
   $("serv").textContent = serv + "인분 기준";
+  LAST_DISH = d;
+  drawHero(d);
+  drawVideo(d);
+  $("shareCard").disabled = false;
   let refEl = document.getElementById("refLine");
   if(!refEl){
     refEl = document.createElement("div");
@@ -931,24 +1033,35 @@ function renderData(d){
     const c = costOf(it);
     sum += c;
     const r = document.createElement("div");
-    r.className = "row";
+    r.className = "row row3";
+    const cands = (it.cands && it.cands.length) ? it.cands
+                : (it.img ? [{img: it.img, url: it.url, prod: it.prod, price: it.price, pack: it.pack}] : []);
+    const thumb = cands.length
+      ? '<img class="ith" alt="" loading="lazy" src="' + cands[0].img + '" data-i="0" data-cands="' + escAttr(JSON.stringify(cands)) + '"' +
+        ' onerror="babgapImgFail(this)">'
+      : '<div class="ith empty">' + escHtml(String(it.n || "").slice(0, 1)) + '</div>';
+    const prodTxt = (it.pack || "") + (it.price ? (it.pack ? " · " : "") + won(it.price) : "");
+    const prodHtml = (it.url && prodTxt)
+      ? '<a href="' + it.url + '" target="_blank" rel="noopener">' + prodTxt + '</a>'
+      : prodTxt;
     r.innerHTML =
-      '<div class="nm">' + it.n + '<small>' + useTxt(it) + '</small>' + (it.est ? '<em>가정</em>' : '') + '</div>' +
+      thumb +
+      '<div class="nm">' + it.n + '<small>' + useTxt(it) + '</small>' + (it.est ? '<em>어림값</em>' : '') + '</div>' +
       '<div class="won">' + (it.price ? won(c) : "-") + '</div>' +
-      '<div class="meta"><span class="prod">' + (it.pack || "") + (it.price ? " · " + won(it.price) : "") + '</span>' +
+      '<div class="meta"><span class="prod">' + prodHtml + '</span>' +
         '<div class="links" data-slot="1"></div>' + cutBox(it.prod || it.n) + '</div>';
     const _slot = r.querySelector('.links[data-slot]');
     if(_slot) _slot.replaceWith(makeLinks(it));
     rows.appendChild(r);
   });
   if(!(d.items || []).length){
-    if((d.ing || []).length) rows.insertAdjacentHTML("afterbegin", '<div class="hit-note">재료마다 최저가·판매 많은 상품 링크를 답니다. 가격은 아직 조사 전입니다.</div>');
-    else rows.innerHTML = '<div class="hit-note">이 요리는 재료 가격을 아직 조사하지 않았습니다.</div>';
+    if((d.ing || []).length) rows.insertAdjacentHTML("afterbegin", '<div class="hit-note">재료마다 최저가·잘 팔리는 상품 링크를 답니다. 값은 아직 못 구했어요.</div>');
+    else rows.innerHTML = '<div class="hit-note">이 요리는 아직 재료 값을 못 구했어요.</div>';
   }
   // 재료 고르기·손질·보관 (재료 사전)
   const guide = _items.filter(it => it.pick || it.prep || it.keep);
   if(guide.length){
-    let g = '<div class="rsec" id="ingGuide">재료 고르기 · 손질 · 보관</div><div class="ingd">';
+    let g = '<div class="rsec" id="ingGuide">고르는 법 · 손질 · 보관</div><div class="ingd">';
     guide.forEach(it=>{
       g += '<div class="ingd-item"><b>' + it.n + '</b>' +
         (it.use ? '<i>' + useTxt(it) + '</i>' : '') +
@@ -992,8 +1105,9 @@ function renderData(d){
     perEl.parentElement.insertBefore(bEl, perEl.nextSibling);
   }
   bEl.textContent = basket
-    ? ("처음 장 볼 때 실제 결제 " + won(basketNoPantry) + " (양념·기본 재료 제외) · 전부 새로 사면 " + won(basket))
+    ? ("처음 장보면 약 " + won(basketNoPantry) + " (양념·기본 재료 빼고) · 전부 새로 사면 " + won(basket))
     : "";
+  LAST_SHARE = {name: d.name || "", basket: basketNoPantry, all: basket, per: per, serv: serv};
   $("coverBox").innerHTML = "";
 
   const sb = $("stepsBox");
@@ -1008,13 +1122,13 @@ function renderData(d){
   fetch("api/tools?k=" + encodeURIComponent(d.k || "")).then(r=>r.json()).then(o=>{
     const list = (o && o.tools) || [];
     if(!list.length) return;
-    let h = '<div class="rsec">필요한 조리도구</div><div class="tools">';
+    let h = '<div class="rsec">필요한 도구</div><div class="tools">';
     list.forEach(t=>{
       const l = (t.links || [])[0];
       h += '<div class="tool">' +
-        '<b>' + t.name + '</b>' + (t.essential ? '<i>필수</i>' : '') +
+        '<b>' + (t.name || t.n) + '</b>' + (t.essential ? '<i>꼭 필요</i>' : '') +
         (t.why ? '<s>' + t.why + '</s>' : '') +
-        '<div class="shops"><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(t.name) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가</a><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(t.name) + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">판매 많은 상품</a></div>' +
+        '<div class="shops"><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(t.name || t.n) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가 보기</a><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(t.name || t.n) + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">잘 팔리는 것</a></div>' +
         '</div>';
     });
     tb.innerHTML = h + '</div>';
@@ -1022,24 +1136,24 @@ function renderData(d){
     fetch("api/tools_top").then(r=>r.json()).then(x=>{
       const top = ((x && x.tools) || []).slice(0, 8);
       if(!top.length) return;
-      let t = '<div class="rsec">자주 쓰는 도구 순위</div><div class="tools">';
+      let t = '<div class="rsec">많이 쓰는 도구</div><div class="tools">';
       top.forEach((o, i)=>{
         const lk = (o.links || []).filter(y => y.shop === "coupang");
         t += '<div class="tool"><b>' + (i + 1) + '. ' + o.name + '</b>' +
-          (o.essential ? '<i>필수</i>' : '') +
+          (o.essential ? '<i>꼭 필요</i>' : '') +
           '<s>' + (o.used_in_dishes || 0) + '개 요리에서 사용</s>' +
-          '<div class="shops"><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(o.name) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가</a><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(o.name) + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">판매 많은 상품</a></div>' +
+          '<div class="shops"><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(o.name) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가 보기</a><a href="https://www.coupang.com/np/search?q=' + encodeURIComponent(o.name) + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">잘 팔리는 것</a></div>' +
           '</div>';
       });
       tb.insertAdjacentHTML("beforeend", t + '</div>');
     }).catch(()=>{});
     // 상단 요약
-    const ess = list.filter(t => t.essential).map(t => t.name);
+    const ess = list.filter(t => t.essential).map(t => (t.name || t.n));
     if(ess.length){
       const hero = $("toolHero");
       if(hero){
         hero.hidden = false;
-        hero.innerHTML = '<b>필수 도구</b> ' + ess.join(" · ") + ' <a href="#toolsBox">보기</a>';
+        hero.innerHTML = '<b>꼭 있어야 하는 도구</b> ' + ess.join(" · ") + ' <a href="#toolsBox">보기</a>';
       }
     }
   }).catch(()=>{});
@@ -1049,7 +1163,7 @@ function renderData(d){
   fetch("api/reuse?k=" + encodeURIComponent(d.k || "")).then(r=>r.json()).then(x=>{
     const list = (x && x.suggestions) || [];
     if(!list.length || !(d.items || []).length) return;
-    let html = '<div class="rsec">이 요리 하고 남은 재료로, 이것만 더 사면</div><div class="reuse">';
+    let html = '<div class="rsec">남은 재료로 한 끼 더 — 이것만 사면</div><div class="reuse">';
     list.forEach(it=>{
       const ex = it.extra.map(e=> '<a class="buy" href="' + (e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
         e.name + (e.use ? ' <small>' + e.use + '</small>' : "") + (e.price ? " " + won(e.price) : "") + '</a>').join(" ");
@@ -1077,7 +1191,7 @@ function renderData(d){
       const list = (o && o.shows) || [];
       if(!list.length) return;
       const fmtV = v => v >= 10000 ? Math.round(v / 10000) + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
-      let h = '<div class="rsec">방송 · 유튜브 100만+ 레시피</div><div class="shows-list">';
+      let h = '<div class="rsec">조회수 100만 넘는 영상</div><div class="shows-list">';
       list.slice(0, 4).forEach(x=>{
         const v = x.video || {};
         const sci = (x.science && x.science.claim) ? x.science.claim : "";
@@ -1086,8 +1200,8 @@ function renderData(d){
         h += '<div class="show-card">' +
           '<div class="sc-top"><b>' + (x.name || d.name) + '</b><span class="sc-views">조회 ' + fmtV(v.views || 0) + '</span></div>' +
           '<div class="sc-meta">' + [x.chef, x.show, x.episode].filter(Boolean).join(" · ") + '</div>' +
-          (sci ? '<div class="sc-sci"><b>조리 원리</b> ' + sci + '</div>' : '') +
-          (his ? '<div class="sc-sci"><b>유래</b> ' + his + '</div>' : '') +
+          (sci ? '<div class="sc-sci"><b>왜 이렇게 하나요</b> ' + sci + '</div>' : '') +
+          (his ? '<div class="sc-sci"><b>어디서 온 요리</b> ' + his + '</div>' : '') +
           st +
           (v.url ? '<a class="sc-link" href="' + v.url + '" target="_blank" rel="noopener">유튜브 영상 보기 →</a>' : '') +
           '</div>';
@@ -1110,13 +1224,14 @@ function renderData(d){
     $("v2").textContent = gap > 0 ? "직접 해먹으면 1인분 " + won(gap) + " 절약" : "이 요리는 사먹는 편이 낫습니다";
     $("v3").textContent = "배달 " + won(delMid) + " · 직접 " + won(per) + " (재료비만, " + serv + "인분 " + won(sum) + ")";
   }
-  $("note").innerHTML = "<b>재료비만 계산한 값입니다.</b> 가스·전기·시간은 빼고, 양념은 1회 사용량으로 나눴습니다. 가격은 2026년 12월 15일에 확인한 값입니다. 실제 판매가는 바뀔 수 있습니다." + (d.est ? "<br>배달가는 추정치입니다." : "");
+  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. 값은 2026년 12월 15일에 확인했어요. 살 때는 달라질 수 있어요." + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
 }
 
 function setQuery(v){
   qEl.value = v || "";
   doSearch(true);
 }
+backBtn.addEventListener("click", ()=>{ showList(); hitsBox.scrollIntoView({block:"nearest"}); });
 qEl.addEventListener("input", ()=>{
   clearTimeout(sTimer);
   sTimer = setTimeout(()=> doSearch(false), 200);
@@ -1138,7 +1253,7 @@ function drawHomeLife(d){
   const items = (d && d.items) || [];
   if(!items.length){ box.hidden = true; return; }
   box.hidden = false;
-  document.getElementById("homeLifeTitle").textContent = "집밥 소식";
+  document.getElementById("homeLifeTitle").textContent = "요즘 요리 이야기";
   document.getElementById("homeLifeDate").textContent = "6시간마다 갱신";
   list.innerHTML = "";
   items.slice(0, 4).forEach(n=>{
@@ -1158,6 +1273,190 @@ if(last && DISHES[last]) openDish({k:last, local:true});
 
 pullHomeLife();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") pullHomeLife(); });
+
+
+/* ---------- 사진 · 영상 배지 · 공유 카드 · 홈 화면 담기 (2026-12-15) ---------- */
+let LAST_DISH = null, LAST_SHARE = null;
+
+const escHtml = t => String(t == null ? "" : t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const escAttr = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtWon = n => (Number(n) || 0).toLocaleString("ko-KR") + "원";
+
+function drawHero(d){
+  const box = $("dishHero"), img = $("dishHeroImg"), cap = $("dishHeroSrc");
+  const src = d.image || "";
+  if(!src){ box.hidden = true; img.removeAttribute("src"); return; }
+  box.hidden = false;
+  img.onerror = () => { box.hidden = true; };
+  img.src = src;
+  img.alt = (d.name || "") + " 완성 사진";
+  const from = d.image_from || {};
+  cap.textContent = from.site ? "사진 · " + from.site : "";
+}
+
+function drawVideo(d){
+  const box = $("vidWrap");
+  const v = d.video;
+  if(!v || !v.views){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = '<a class="vidbadge" href="' + (v.url || "#") + '" target="_blank" rel="noopener">' +
+    '유튜브 ' + fmtViews(v.views) + '회 조회 · ' + escHtml(v.channel || "") + '</a>';
+}
+
+/* 재료 사진이 안 열리면 다음 후보 상품 사진으로 넘어간다 (사진·상품명·링크가 같이 움직인다) */
+function babgapImgFail(img){
+  let cands = [];
+  try { cands = JSON.parse(img.getAttribute("data-cands") || "[]"); } catch(e){ cands = []; }
+  const i = (parseInt(img.getAttribute("data-i") || "0", 10) || 0) + 1;
+  const row = img.closest(".row");
+  if(i < cands.length){
+    img.setAttribute("data-i", i);
+    img.setAttribute("data-cands", JSON.stringify(cands));
+    img.src = cands[i].img;
+    if(row){
+      const a = row.querySelector(".prod a");
+      if(a){
+        if(cands[i].url) a.href = cands[i].url;
+        a.textContent = (cands[i].pack || "") + (cands[i].price ? (cands[i].pack ? " · " : "") + fmtWon(cands[i].price) : "");
+      }
+    }
+    return;
+  }
+  const box = document.createElement("div");
+  box.className = "ith empty";
+  const nm = row && row.querySelector(".nm");
+  box.textContent = nm ? String(nm.textContent || "").trim().slice(0, 1) : "";
+  img.replaceWith(box);
+}
+
+function loadImage(url){
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    const t = setTimeout(() => rej(new Error("timeout")), 6000);
+    im.onload = () => { clearTimeout(t); res(im); };
+    im.onerror = () => { clearTimeout(t); rej(new Error("load")); };
+    im.src = url;
+  });
+}
+
+let SHARING = false;
+async function shareCard(){
+  if(SHARING || !LAST_DISH) return;
+  SHARING = true;
+  const btn = $("shareCard");
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "카드 만드는 중…";
+  try{
+    const cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1350;
+    const g = cv.getContext("2d");
+    g.fillStyle = "#fdf7ec";
+    g.fillRect(0, 0, 1080, 1350);
+
+    // 위쪽 사진 (안 열리면 색면)
+    const topH = 760;
+    let drew = false;
+    if(LAST_DISH.image){
+      try{
+        const im = await loadImage(LAST_DISH.image);
+        const s0 = Math.max(1080 / im.width, topH / im.height);
+        const w = im.width * s0, h = im.height * s0;
+        g.drawImage(im, (1080 - w) / 2, (topH - h) / 2, w, h);
+        drew = true;
+      }catch(e){ drew = false; }
+    }
+    if(!drew){
+      const grad = g.createLinearGradient(0, 0, 1080, topH);
+      grad.addColorStop(0, "#e8d8bc");
+      grad.addColorStop(1, "#c2342a");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 1080, topH);
+    }
+
+    const FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
+    g.fillStyle = "#241f1a";
+    g.textAlign = "center";
+    g.font = "700 82px " + FONT;
+    g.fillText(LAST_DISH.name || "", 540, 900, 900);
+
+    const share = (LAST_SHARE && LAST_SHARE.name === (LAST_DISH.name || "")) ? LAST_SHARE : {};
+    const amt = share.basket || 0;
+    g.fillStyle = "#c2342a";
+    g.font = "800 78px " + FONT;
+    g.fillText(amt ? fmtWon(amt) : "재료 값 확인 중", 540, 1030, 960);
+    g.fillStyle = "#241f1a";
+    g.font = "600 40px " + FONT;
+    g.fillText((LAST_DISH.servings || 2) + "인분 장보기", 540, 1090, 900);
+
+    g.fillStyle = "#8b7c66";
+    g.font = "400 30px " + FONT;
+    g.fillText("양념 · 기본 재료 빼고 계산했어요", 540, 1150, 900);
+
+    g.fillStyle = "#241f1a";
+    g.font = "800 52px " + FONT;
+    g.fillText("밥값", 540, 1250);
+    g.fillStyle = "#8b7c66";
+    g.font = "400 28px " + FONT;
+    g.fillText("babgap.onrender.com", 540, 1296);
+
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    if(!blob) throw new Error("no blob");
+    const file = new File([blob], "밥값_" + (LAST_DISH.name || "recipe") + ".png", {type: "image/png"});
+    if(navigator.canShare && navigator.canShare({files: [file]})){
+      await navigator.share({files: [file], title: "밥값 · " + LAST_DISH.name});
+    }else{
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  }catch(e){
+    alert("공유 카드를 만들지 못했어요. 한 번 더 눌러 주세요.");
+  }finally{
+    SHARING = false;
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+
+/* 홈 화면에 담기 */
+(function(){
+  const bar = $("installBar"), btn = $("installBtn"), close = $("installClose");
+  if(!bar) return;
+  let deferred = null;
+  const standalone = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const off = () => { try { return localStorage.getItem("installOff") === "1"; } catch(e){ return false; } };
+  const show = (html, withBtn) => {
+    if(standalone() || off()) return;
+    bar.innerHTML = html + '<button class="x" id="installClose" type="button" aria-label="닫기">×</button>';
+    bar.hidden = false;
+    const b = bar.querySelector("#installBtn"), x = bar.querySelector("#installClose");
+    if(x) x.onclick = () => { bar.hidden = true; try { localStorage.setItem("installOff", "1"); } catch(e){} };
+    if(b && withBtn) b.onclick = async () => {
+      if(!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null; bar.hidden = true;
+    };
+  };
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferred = e;
+    show('<b>홈 화면에 담아 두면 바로 열려요.</b><button id="installBtn" type="button">담기</button>', true);
+  });
+  if(isIOS()) show('<b>홈 화면에 담아 두면 바로 열려요.</b><span style="opacity:.8">공유 → 홈 화면에 추가</span>', false);
+})();
+
+$("shareCard").addEventListener("click", shareCard);
+
+/* 서비스 워커 — 홈 화면 앱처럼 열리게 */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
 
 /* ---------- 가계부 (구매 링크 추적 · 지출 기록) ---------- */
 const LEDGER_PREFIX = "ledger_item_";
@@ -1266,13 +1565,13 @@ function extractLinkMeta(a){
       const prodEl = row.querySelector(".prod");
       price = parsePriceFromText(a.textContent) || (prodEl ? parsePriceFromText(prodEl.textContent) : 0);
     }
-    mode = a.classList.contains("low") ? "최저가" : "판매 많은 상품";
+    mode = a.classList.contains("low") ? "최저가" : "잘 팔리는 것";
   } else if(a.closest(".tool")){
     const tEl = a.closest(".tool");
     const bEl = tEl.querySelector("b");
     name = bEl ? bEl.textContent.replace(/^\d+\.\s*/, "").trim() : "조리도구";
     kind = "조리도구";
-    mode = a.textContent.includes("최저가") ? "최저가" : (a.textContent.includes("리뷰") ? "판매 많은 상품" : "쿠팡");
+    mode = a.textContent.includes("최저가") ? "최저가" : (a.textContent.includes("리뷰") ? "잘 팔리는 것" : "쿠팡");
   } else if(a.classList.contains("toolmark")){
     name = a.textContent.trim();
     kind = "조리도구";
@@ -1426,7 +1725,7 @@ function renderLedger(){
   });
 
   if(!filtered.length){
-    listEl.innerHTML = '<div class="l-empty">아직 기록된 구매 내역이 없어요.<br>재료나 조리도구의 쿠팡 링크를 눌러 구매한 뒤<br>확인 버튼을 누르면 여기에 바로 쌓입니다.</div>';
+    listEl.innerHTML = '<div class="l-empty">아직 적은 게 없어요.<br>쿠팡 링크로 산 뒤<br>확인을 누르면 여기에 쌓여요.</div>';
   } else {
     listEl.innerHTML = "";
     filtered.forEach(it=>{

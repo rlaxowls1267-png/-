@@ -13,6 +13,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -29,6 +30,22 @@ MENU = os.path.join(HERE, "data", "menu.json")
 LIVE = os.path.join(HERE, "data", "live_prices.json")
 BOOK = os.path.join(HERE, "data", "prices.json")
 LPTAG = "AF0945470"
+# 물·얼음은 파는 상품이 아니어서 사진을 붙이지 않는다
+NO_PHOTO = {"물", "얼음", "끓는물", "뜨거운물", "찬물"}
+# 사람이 직접 확인해 '사진을 붙이면 안 되는' 재료 (data/photo_deny.json)
+DENY = {}
+
+
+def load_deny(path=None):
+    """data/photo_deny.json — 재료 → 사진을 붙이지 않는 이유. 검토 후 손으로 채운다."""
+    p = path or os.path.join(HERE, "data", "photo_deny.json")
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+        DENY.clear()
+        DENY.update({k: v for k, v in (d.get("deny") or {}).items()})
+    except Exception:                                   # noqa: BLE001
+        DENY.clear()
+    return DENY
 
 
 def target_grams(name):
@@ -44,6 +61,13 @@ def target_grams(name):
 
 
 REF_BOOK = {}
+# 재료 분류(ingredients.json cat) → 100g당 단가 상한. 이보다 비싼 상품은 '엉뚱한 대용량·가공품'으로 본다.
+CAT_CAP = {
+    "양념·소스": 8000, "채소": 3000, "과일·견과": 3500, "육류": 7000, "해산물": 9000, "곡물·면": 3000,
+    "유제품·계란": 3000, "장·소스": 4000, "양념·향신": 8000, "기름·오일": 7000,
+    "음료·주류": 5000, "기타": 9000,
+}
+CAT = {}
 
 
 def ref_unit(name):
@@ -52,13 +76,128 @@ def ref_unit(name):
     if v.get("price") and v.get("pack_g"):
         return v["price"] * 100.0 / v["pack_g"]
     return None
+PACK_PRICE_CAP = 30000          # 한 팩 가격 상한 (집밥 1~2인분 장보기 기준)
+# 분류별 한 팩 가격 상한 — 양념·소스·기름은 1~2인분 장보기에 큰 통이 필요 없다
+CAT_PRICE_CAP = {"양념·소스": 12000, "양념·향신": 12000, "장·소스": 15000, "기름·오일": 20000}
+# 사진도 가격도 붙이지 않는 두루뭉술한 재료 이름
+GENERIC = {"채소", "야채", "해물", "재료", "양념", "약간", "기", "스테비올배당체", "스테비아"}
+PACK_GRAMS_CAP = 10000          # 한 팩 용량 상한
+# 분류별 한 팩 용량 상한 — 1~2인분 장보기에 5kg 박스는 필요 없다
+CAT_GRAMS_CAP = {"양념·소스": 1000, "채소": 3000, "과일·견과": 3000, "육류": 3000, "해산물": 2000, "곡물·면": 5000,
+                 "양념·향신": 1000, "장·소스": 2000, "기름·오일": 2000, "유제품·계란": 3000}
+PER_USE_COST_CAP = 12000        # 한 번 쓸 때 드는 금액 상한
 
 
-def pick_small(name, cards, target):
+def load_cat():
+    try:
+        rows = json.load(open(os.path.join(HERE, "data", "ingredients.json"), encoding="utf-8"))
+        CAT.clear()
+        CAT.update({g["n"]: g.get("cat") or "기타" for g in rows if g.get("n")})
+    except Exception:                                   # noqa: BLE001
+        pass
+
+
+def _multipack(spec):
+    """'20g×100', '1kg×3', '500g, 4개' 같은 묶음 상품인가."""
+    s = str(spec or "")
+    for n in re.findall(r"[×xX*]\s*(\d+)", s):
+        if int(n) >= 3:
+            return True
+    for n in re.findall(r"(\d+)\s*개", s):
+        if int(n) >= 12:
+            return True
+    return False
+
+
+def sane(name, price, pg, spec, title=None):
+    """집밥 1~2인분 장보기에 말이 되는 상품인가.
+
+    · 한 팩 3만원·5kg·12개 이상 묶음은 뺀다 (대용량·박스)
+    · 상품명이 그 재료 그 자체인지(photo_ok)까지 본다 — 엉뚱한 가공식품 차단
+    """
+    if not price or not pg:
+        return False
+    if price > PACK_PRICE_CAP or pg > 5000:
+        return False
+    if _multipack(spec):
+        return False
+    if pg > CAT_GRAMS_CAP.get(CAT.get(name) or "", 5000):
+        return False
+    if title is not None and not photo_ok(name, title):
+        return False
+    return True
+
+
+def cand_row(name, c, pg=None):
+    """상품 카드 → 후보 한 건(사진·상품명·가격·링크가 같은 상품을 가리킨다)."""
+    pg = pg or ps.pack_grams(c["spec"], name) or 0
+    return {
+        "prod": c["title"],
+        "price": c["price"],
+        "pack": c["spec"],
+        "pack_g": int(round(pg)),
+        "img": ps.thumb(c.get("img") or ""),
+        "url": ("https://www.coupang.com/np/search?q="
+                + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
+        "pid": c.get("pid") or "",
+        "unit_price": int(round(c["price"] * 100.0 / pg)) if pg else None,
+        "checked": c.get("checked") or "",
+    }
+
+
+def _tail_is_spec(tail):
+    """이름 뒤에 남는 것이 수량·규격뿐인가. ' 300g, 1개' ✓ · ' 우유 41g' ✗ · ' 않은 1kg' ✗"""
+    s = re.sub(r"[\(\（\[][^)\)\]\）]*[)\)\]\）]", " ", str(tail))      # (냉동) 같은 괄호 설명
+    s = re.sub(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|mL|l|L|개입|개|입|구|팩|봉지|봉|매|장|미|마리|단|컵|모|포|캔|병|통|%|\+)",
+               " ", s)
+    s = re.sub(r"[\s,\)\]\}\.\-·/~]", "", s)
+    return s == ""
+
+
+def photo_ok(name, title):
+    """상품명이 그 재료 '그 자체'인지 — 사진과 가격을 붙여도 되는 확신이 있는지 본다.
+
+    재료 이름이 상품명의 머리(수량·규격 앞 마지막 낱말)에 와야 한다.
+      '백설 갈색설탕 1kg' ✓ · '곰곰 만능두부 300g, 1개' ✓ · '썰은김치 1.1kg' ✓
+      '들어가지 않은 다진마늘 1kg' ✗ · '소금집 잠봉 슬라이스' ✗ · '홈런볼 소금 우유' ✗
+    """
+    n = str(name or "").lower().strip()
+    t = str(title or "").lower()
+    if not n or n not in t:
+        return False
+    for m in re.finditer(re.escape(n), t):
+        j = m.end()
+        if j < len(t) and re.match(r"[가-힣a-z0-9]", t[j]):
+            continue                      # 이름 뒤에 다른 말이 붙음(소금집·양파링)
+        if _tail_is_spec(t[j:]):
+            return True
+        # 이름 바로 뒤에 수량·규격이 오면 그 상품으로 본다 ('가쓰오부시 500g 훈연…')
+        if re.match(r"[^0-9]{0,4}\d+(?:\.\d+)?\s*(?:kg|g|ml|mL|l|L|개|입|구|팩|봉|매|장|미|마리|단|컵|모)",
+                    t[j:]):
+            return True
+    return False
+
+
+def pick_cands(name, cards, target, want=3, max_head=8, relax=False):
+    """쿠팡 카드 → 1~3순위 후보(사진 포함).
+
+    가격·용량 고르는 규칙은 기존 것과 같고(소분 우선 → 결제금액 작은 순),
+    '사진이 열리고 그 재료가 맞는 상품'만 남긴다.
+    1순위 사진이 깨졌으면 다음 후보가 1순위로 올라온다(사진·상품명·가격·링크가 같이 움직인다).
+    """
+    if name in GENERIC:
+        return None
+    if name in NO_PHOTO or name in DENY:
+        base = _pick_price_only(name, cards, target, relax=relax)
+        if base:
+            base["img"] = ""
+        return base
     bad = [w for w in ps.PROCESSED if w not in name]
     rows = []
     for c in cards:
         if "쿠팡" not in c["platform"]:
+            continue
+        if not c.get("available", True):      # 품절·판매중지 표시가 있는 카드
             continue
         t = c["title"]
         if name not in t:
@@ -69,48 +208,136 @@ def pick_small(name, cards, target):
             continue
         if any(w in t for w in ("없이", "무첨가", "첨가", "풍미", "들어간", "사용한", "함유", "대신", "겸용")):
             continue
-        pg = ps.pack_grams(c["spec"], name) if hasattr(ps, "pack_grams") else ps.pack_grams(c["spec"])
+        pg = ps.pack_grams(c["spec"], name)
         if not pg:
             continue
         rows.append((pg, c["price"] * 100.0 / pg, c))
-    if not rows:
+    ordered = _order_rows(name, rows, target, relax=relax)
+    if not ordered:
         return None
-    # 1~2번 쓸 수 있는 소분 중 '실제 결제 금액'이 작은 것 → 남는 양·단가 순
+    cands, seen = [], set()
+    for pg, per100, c in ordered:
+        if len(cands) >= want:
+            break
+        if not photo_ok(name, c["title"]):
+            continue
+        key = (c.get("pid") or "") + "|" + c["title"]
+        if key in seen:
+            continue
+        seen.add(key)
+        row = cand_row(name, c, pg)
+        if not ps.img_ok(row["img"]):
+            continue
+        cands.append(row)
+    if not cands:
+        base = _pick_price_only(name, cards, target, relax=relax)
+        if base:
+            base["img"] = ""
+        return base
+    top = cands[0]
+    return {
+        "n": name,
+        "pack": top["pack"],
+        "pack_g": top["pack_g"],
+        "price": top["price"],
+        "prod": top["prod"],
+        "url": top["url"],
+        "img": top["img"],
+        "unit_price": top["unit_price"],
+        "leftover_uses": round(top["pack_g"] / max(1.0, target), 1),
+        "checked": top["checked"] or time.strftime("%m. %d."),
+        "src": "sikbisaver",
+        "via": "식비세이버 " + (top["pid"] or ""),
+        "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "cands": cands,
+    }
+
+
+def _order_rows(name, rows, target, allow_img=False, relax=False):
+    """소분 우선 → 결제금액 작은 순 (기존 pick_small 과 같은 규칙)."""
+    if relax:
+        # 한 단계 풀어 주되 '그 재료가 맞는 상품'만 — 2만원·3kg·제목 확인
+        rows = [r for r in rows if r[2]["price"] <= 20000 and r[0] <= 3000
+                and photo_ok(name, r[2]["title"])
+                and not any(w in r[2]["title"] for w in (w for w in ps.PROCESSED if w not in name))]
+    else:
+        rows = [r for r in rows if sane(name, r[2]["price"], r[0], r[2].get("spec"), r[2].get("title"))]
+    if not rows:
+        return []
     lo, hi = target * 1.2, target * 80
+
     def ok_price(r):
         return r[2]["price"] <= 30000
+
     small = [r for r in rows if lo <= r[0] <= hi and ok_price(r)]
     if small:
         small.sort(key=lambda r: (r[2]["price"], r[0], r[1]))
-        pg, per100, c = small[0]
+        ordered = small
     else:
         wide = [r for r in rows if lo <= r[0] <= hi]
         if wide:
             wide.sort(key=lambda r: (r[2]["price"], r[0]))
-            pg, per100, c = wide[0]
+            ordered = wide
         else:
-            rows.sort(key=lambda r: (r[2]["price"], r[0], r[1]))
-            pg, per100, c = rows[0]
+            ordered = sorted(rows, key=lambda r: (r[2]["price"], r[0], r[1]))
     ru = ref_unit(name)
-    if ru and not (ru * 0.35 <= per100 <= ru * 3.0):
+    ref = REF_BOOK.get(name) or {}
+    # 참고 단가표 값이 '소분·정상 상품'일 때만 단가를 견준다(대용량 박스가 기준이 되면 소분이 늘 비싸 보인다)
+    if ru and sane(name, ref.get("price"), ref.get("pack_g"), ref.get("pack"), ref.get("prod")):
+        if not (ru * 0.35 <= ordered[0][1] <= ru * 3.0):
+            return []
+    pg0, c0 = ordered[0][0], ordered[0][2]
+    if c0["price"] > 30000 and pg0 / max(1.0, target) > 40:
+        return []
+    return ordered
+
+
+def _pick_price_only(name, cards, target, relax=False):
+    """사진 없이 가격만 고르는 경로 — 단, '그 재료가 맞는 상품'이어야 한다."""
+    bad = [w for w in ps.PROCESSED if w not in name]
+    rows = []
+    for c in cards:
+        if "쿠팡" not in c["platform"]:
+            continue
+        if not c.get("available", True):
+            continue
+        t = c["title"]
+        if name not in t or t.find(name) > 30:
+            continue
+        if any(w in t for w in bad):
+            continue
+        if any(w in t for w in ("없이", "무첨가", "첨가", "풍미", "들어간", "사용한", "함유", "대신", "겸용")):
+            continue
+        pg = ps.pack_grams(c["spec"], name)
+        if not pg:
+            continue
+        rows.append((pg, c["price"] * 100.0 / pg, c))
+    ordered = _order_rows(name, rows, target, relax=relax)
+    if not ordered:
         return None
-    if c["price"] > 30000 and pg / max(1.0, target) > 40:
+    ordered = [r for r in ordered if photo_ok(name, r[2]["title"])]
+    if not ordered:
         return None
+    pg, per100, c = ordered[0]
     return {
-        "n": name,
-        "pack": c["spec"],
-        "pack_g": int(round(pg)),
-        "price": c["price"],
+        "n": name, "pack": c["spec"], "pack_g": int(round(pg)), "price": c["price"],
         "prod": c["title"],
-        "url": ("https://www.coupang.com/np/search?q="
-                + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
+        "url": ("https://www.coupang.com/np/search?q=" + urllib.parse.quote(c["title"])
+                + "&lptag=" + LPTAG),
         "unit_price": int(round(per100)),
         "leftover_uses": round(pg / max(1.0, target), 1),
         "checked": c.get("checked") or time.strftime("%m. %d."),
-        "src": "sikbisaver",
-        "via": "식비세이버 " + c["pid"],
-        "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "src": "sikbisaver", "via": "식비세이버 " + c.get("pid", ""),
+        "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "img": "",
     }
+
+
+def pick_small(name, cards, target):
+    """기존 호출부 호환: 1순위 후보 하나만."""
+    got = pick_cands(name, cards, target, want=1)
+    if got:
+        got.pop("cands", None)
+    return got
 
 
 def names_from_menu():
@@ -120,6 +347,8 @@ def names_from_menu():
 
 
 def collect(names, workers=3, delay=1.0, out=LIVE):
+    load_deny()
+    load_cat()
     try:
         REF_BOOK.update(json.load(open(BOOK, encoding="utf-8")))
     except Exception:
@@ -136,9 +365,14 @@ def collect(names, workers=3, delay=1.0, out=LIVE):
             got = None
             for q in [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else []):
                 page = ps.fetch(q)
-                got = pick_small(n if q == n else q, [dict(c, title=c["title"]) for c in ps.parse_cards(page)], target_grams(n))
+                cards = [dict(c, title=c["title"]) for c in ps.parse_cards(page)]
+                got = pick_cands(n if q == n else q, cards, target_grams(n), want=3)
                 if got:
                     got["n"] = n
+                    # 후보의 상품명·링크는 원래 재료 이름 기준으로 다시 만든다(별칭 검색 대비)
+                    for cd in got.get("cands") or []:
+                        cd["url"] = ("https://www.coupang.com/np/search?q="
+                                     + urllib.parse.quote(cd["prod"]) + "&lptag=" + LPTAG)
                     break
             time.sleep(delay)
             return n, got, None
@@ -178,11 +412,10 @@ def merge_book(out=LIVE, book_path=BOOK):
         cur = book.get(n) or {}
         if v.get("price") and v.get("pack_g"):
             book[n] = {
-                "n": n, "pack": v["pack"], "pack_g": v["pack_g"], "price": v["price"],
-                "prod": v["prod"], "url": v["url"], "src": "sikbisaver",
+                "n": n, "pack": v["pack"], "pack_g": v["pack_g"], "price": v["price"],                "prod": v["prod"], "url": v["url"], "src": "sikbisaver",
                 "checked": v.get("checked"), "unit_price": v.get("unit_price"),
                 "leftover_uses": v.get("leftover_uses"),
-                "via": v.get("via"),
+                "via": v.get("via"), "img": v.get("img") or "",
             }
             if (cur.get("price") != v["price"]) or (cur.get("pack") != v["pack"]):
                 changed += 1
@@ -197,13 +430,21 @@ def main():
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--no-merge", action="store_true")
+    ap.add_argument("--only-missing", action="store_true", help="사진이 아직 없는 재료만")
     a = ap.parse_args()
     if a.names:
         names = [x.strip() for x in a.names.split(",") if x.strip()]
     else:
         names = names_from_menu()
+    if a.only_missing:
+        try:
+            have = json.load(open(LIVE, encoding="utf-8")).get("items", {})
+        except Exception:                               # noqa: BLE001
+            have = {}
+        names = [n for n in names if not (have.get(n) or {}).get("img")]
     if a.limit:
         names = names[:a.limit]
+    print(f"대상 {len(names)}개", flush=True)
     ok, fail = collect(names, workers=a.workers, delay=a.delay)
     print(f"\n성공 {ok} · 실패 {len(fail)}")
     for n, why in fail[:40]:
