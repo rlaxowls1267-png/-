@@ -315,6 +315,12 @@
 .seacats .sm em{font-style:normal;font-size:8px;font-weight:800;color:#c2342a;letter-spacing:-.2px}
 .seacats .sm[aria-pressed="true"] em{color:#ffd9d1}
 .seacats .sm.now[aria-pressed="true"] em{color:#fff}
+.seakind{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:12px 0 0;padding:0 1px 3px;scrollbar-width:none}
+.seakind::-webkit-scrollbar{display:none}
+.seakind .sk{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#5a5a62;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.seakind .sk[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seakind .sk b{font-family:var(--mono);font-size:11px;font-weight:800;margin-left:4px;opacity:.72}
+.seakind .sk[aria-pressed="true"] b{opacity:.85}
 .seamonth{margin:14px 0 0;font-size:12px;color:var(--sub);line-height:1.6}
 .seamonth b{color:var(--ink);font-weight:800}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
@@ -324,9 +330,6 @@
 .scard .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .scard:active .ph img{transform:scale(1.03)}
 .scard .ph .mm{position:absolute;left:7px;top:7px;background:rgba(15,15,18,.7);color:#fff;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;font-family:var(--mono);letter-spacing:-.03em}
-.scard .bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:linear-gradient(135deg,#fff8f4,#ffeee6)}
-.scard .bar .e{font-size:20px;line-height:1}
-.scard .bar .ct{font-size:10px;font-weight:800;color:#c2342a;background:#fff;border:1px solid #ffd9d1;border-radius:999px;padding:2px 6px}
 .scard .tx{padding:9px 11px 11px;display:block}
 .scard b{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.32}
 .scard s{display:block;margin-top:4px;font-size:11px;color:var(--sub);text-decoration:none;line-height:1.45}
@@ -436,6 +439,49 @@
 .instclose{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px var(--shadow)}
 
 /* ── 요즘 요리 이야기 ──────────────────────────── */
+.storysum{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:#6c6c74;letter-spacing:-.2px}
+.storyhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.storyhead .mk{flex:0 0 auto}
+.storyhead .mk img{width:48px;height:48px;border-radius:14px;object-fit:contain;display:block}
+.storyhead h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
+.storyhead p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+.storylist{display:grid;gap:10px}
+.stcard{position:relative;text-align:left;font-family:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 13px;cursor:pointer;display:block;width:100%}
+.stcard:active{background:#fffdf9}
+.stcard .tg{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#c2342a;background:#fff6f2;border:1px solid #ffd9d1;border-radius:999px;padding:2px 8px;letter-spacing:-.2px}
+.stcard .no{font-family:var(--mono);font-size:10.5px;font-weight:800;color:#b4b4bc;margin-left:6px}
+.stcard h3{margin:9px 0 0;font-size:14.5px;font-weight:800;letter-spacing:-.45px;line-height:1.36}
+.stcard p{margin:6px 0 0;font-size:12px;color:#6c6c74;line-height:1.6}
+.stcard .meta{margin:9px 0 0;font-size:10.5px;color:#a0a0a8;font-family:var(--mono)}
+.stbody{margin:14px 0 0;font-size:14px;line-height:1.78;color:#2c2c33;letter-spacing:-.2px}
+.stbody p{margin:0 0 13px}
+.stbody p:last-child{margin-bottom:0}
+.sttip{margin:16px 0 0;background:#fffdf3;border:1px solid #f4e3b4;border-radius:14px;padding:13px 14px}
+.sttip b{display:block;font-size:11.5px;font-weight:900;color:#a97a10;letter-spacing:-.2px;margin-bottom:5px}
+.sttip span{display:block;font-size:12.5px;line-height:1.65;color:#4a4a51}
+.strel{margin:18px 0 0}
+.strel h4{margin:0 0 9px;font-size:12px;font-weight:900;letter-spacing:-.3px;color:#4a4a51}
+.strel .row{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;scrollbar-width:none}
+.strel .row::-webkit-scrollbar{display:none}
+.strel .sd2{flex:0 0 auto;width:96px;border:0;background:none;padding:0;font-family:inherit;color:inherit;text-align:center;cursor:pointer}
+.strel .sd2 img{width:96px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:var(--paper2)}
+.strel .sd2 b{display:block;margin-top:5px;font-size:11.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strel .sd2 s{display:block;font-size:10px;color:var(--sub);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strel .ings{display:flex;flex-wrap:wrap;gap:6px}
+.strel .ing2{border:1px solid var(--line);background:#fff;color:#57575f;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.stsrc{margin:20px 0 0;font-size:10.5px;line-height:1.7;color:#9c9ca4}
+.stsrc b{display:block;color:#6c6c74;font-size:11px;margin-bottom:4px}
+.stsrc a{display:block;color:#8d8d96;text-decoration:none;padding:2px 0}
+.storybox{margin:16px 0 0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fffdf9,#fff)}
+.storybox .storyhead2{display:flex;align-items:center;gap:8px}
+.storybox .storyhead2 b{font-size:15px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+.storybox .storyhead2 button{margin-left:auto;border:0;background:none;padding:0;font-family:inherit;font-size:11.5px;font-weight:800;color:#c2342a;cursor:pointer;white-space:nowrap}
+.storybox .rows{display:grid;gap:0;margin:8px 0 0}
+.storybox .sr{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;font-family:inherit;color:inherit;cursor:pointer}
+.storybox .sr:last-child{border-bottom:0;padding-bottom:2px}
+.storybox .sr em{font-style:normal;font-size:10px;font-weight:800;color:#c2342a;margin-right:5px}
+.storybox .sr b{font-size:13px;font-weight:800;letter-spacing:-.35px;line-height:1.4}
+.storybox .sr s{display:block;margin-top:3px;font-size:11px;color:var(--sub);text-decoration:none;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .live{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 15px 13px;margin:0}
 .live-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
 .live-head b{font-size:14.5px;font-weight:800;letter-spacing:-.3px}
@@ -483,7 +529,7 @@
     <div class="utils">
       <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 음식"><img class="bdg" src="/static/badges/seasonal.png" alt=""><span>제철</span></button>
       <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 꿀조합"><img class="bdg" src="/static/badges/conv.png" alt=""><span>편의점</span></button>
-      <button class="util" id="tabStory" type="button" aria-selected="false">요즘 요리 이야기</button>
+      <button class="util" id="tabStory" type="button" aria-selected="false" aria-label="요즘 요리 이야기"><img class="bdg" src="/static/badges/story.png" alt=""><span>요리이야기</span></button>
     </div>
   </header>
 
@@ -513,6 +559,13 @@
       </div>
       <div class="pickrow" id="pickRow"></div>
       <p class="picknote" id="pickNote">농촌진흥청·농림축산식품부·해양수산부 자료로 그 달에 제철인 재료만 모았어요.</p>
+    </section>
+    <section class="storybox" id="storyBox" hidden>
+      <div class="storyhead2">
+        <b><img class="bdg" src="/static/badges/story.png" alt=""><span>요즘 요리 이야기</span></b>
+        <button id="storyAll" type="button">10편 모두 보기 ›</button>
+      </div>
+      <div class="rows" id="storyRows"></div>
     </section>
     <section class="rankbox" id="rankBox" hidden>
       <div class="rankhead">
@@ -668,6 +721,7 @@
       </div>
     </div>
     <div class="seacats" id="seasonMonths"></div>
+    <div class="seakind" id="seasonKinds"></div>
     <p class="seamonth" id="seasonNote"></p>
     <div class="sgrid" id="seasonHits"></div>
     <p class="none" id="seasonNone" hidden></p>
@@ -706,10 +760,39 @@
   <!-- 요즘 요리 이야기 -->
   <section class="view" id="viewStory" hidden>
     <div class="backrow"><button class="backhome" id="storyBack" type="button">← 홈으로</button></div>
-    <section class="live" id="homeLife" hidden>
-      <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">요즘 요리 이야기</b><span class="live-src" id="homeLifeDate">6시간마다 새로</span></div>
+    <div class="storyhead">
+      <span class="mk" aria-hidden="true"><img src="/static/badges/story.png" alt=""></span>
+      <div>
+        <h1>요즘 요리 이야기</h1>
+        <p id="storyLead">고기·양념·불조절, 왜 그렇게 하는지 10가지</p>
+      </div>
+    </div>
+    <div class="storylist" id="storyList"></div>
+    <p class="none" id="storyNone" hidden>이야기를 불러오는 중이에요.</p>
+    <section class="live" id="homeLife" hidden style="margin-top:18px">
+      <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">집밥 소식</b><span class="live-src" id="homeLifeDate">6시간마다 새로</span></div>
       <div class="news" id="homeLifeList"></div>
-      <p class="live-note">요즘 사람들이 하는 집밥 이야기를 모아 왔어요.</p>
+      <p class="live-note">요즘 사람들이 하는 집밥 이야기를 뉴스에서 모아 왔어요.</p>
+    </section>
+  </section>
+
+  <!-- 요즘 요리 이야기 — 한 편 -->
+  <section class="view" id="viewStoryItem" hidden>
+    <div class="backrow">
+      <button class="backbtn" id="storyItemBack" type="button">← 요리 이야기 목록</button>
+      <button class="backhome" id="storyItemHome" type="button">← 홈으로</button>
+    </div>
+    <section class="receipt" id="storyReceipt">
+      <div class="rhead"><img class="chbdg" src="/static/badges/story.png" alt=""> 요즘 요리 이야기</div>
+      <div class="rserv" id="storyTag">고기</div>
+      <h2 class="rdish" id="storyTitle">이야기</h2>
+      <p class="storysum" id="storySum"></p>
+      <div class="stbody" id="storyBody"></div>
+      <div class="sttip" id="storyTipBox" hidden><b>그래서 이렇게</b><span id="storyTip"></span></div>
+      <div class="strel" id="storyDishBox" hidden><h4>이 이야기에 나온 요리</h4><div class="row" id="storyDishes"></div></div>
+      <div class="strel" id="storyIngBox" hidden><h4>이 재료로 찾아보기</h4><div class="ings" id="storyIngs"></div></div>
+      <p class="stsrc" id="storySrc"></p>
+      <button class="seamore" id="storyNext" type="button" hidden>다음 이야기 ›</button>
     </section>
   </section>
 
@@ -837,11 +920,12 @@ function setView(v){
   $("viewResults").hidden = v !== "results";
   $("viewDetail").hidden = v !== "detail";
   $("viewStory").hidden = v !== "story";
+  if($("viewStoryItem")) $("viewStoryItem").hidden = v !== "storyitem";
   if($("viewConv")) $("viewConv").hidden = v !== "conv";
   if($("viewConvDetail")) $("viewConvDetail").hidden = v !== "convdetail";
   if($("viewSeason")) $("viewSeason").hidden = v !== "season";
   if($("viewSeasonItem")) $("viewSeasonItem").hidden = v !== "seasonitem";
-  $("tabStory").setAttribute("aria-selected", String(v === "story"));
+  $("tabStory").setAttribute("aria-selected", String(v === "story" || v === "storyitem"));
   if($("tabSeason")) $("tabSeason").setAttribute("aria-selected", String(v === "season" || v === "seasonitem"));
   if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
   try { sessionStorage.setItem("view", v); } catch(e){}
@@ -1117,8 +1201,9 @@ function openConvDish(k){
 }
 
 /* ---------- 제철 음식 (농사로·농정원·해양수산부 자료) ---------- */
-const SEASON = {data: null, m: 0, now: 0};
+const SEASON = {data: null, m: 0, now: 0, kind: "전체"};
 const SEA_EMOJI = {"채소": "🥬", "과일": "🍎", "수산물": "🐟"};
+const SEA_KINDS = ["전체", "채소", "과일", "수산물"];
 
 function seasonEmoji(cat){ return SEA_EMOJI[cat] || "🥕"; }
 
@@ -1153,7 +1238,7 @@ function drawHomePick(d){
     b.className = "pk";
     b.type = "button";
     b.innerHTML = '<span class="ph"><img loading="lazy" alt="" src="' + escAttr(it.img) + '"></span>' +
-      '<b>' + escHtml(it.n) + '</b><s>' + escHtml(it.cat) + ' · 요리 ' + (it.n_dish || 0) + '</s>';
+      '<b>' + escHtml(it.n) + '</b><s>' + (it.n_dish ? '이 재료로 만드는 요리 ' + it.n_dish + '개' : '요리 준비 중') + '</s>';
     b.onclick = () => openSeasonItem(it.n);
     row.appendChild(b);
   });
@@ -1174,7 +1259,29 @@ function drawSeasonMonths(){
     '" aria-pressed="' + (SEASON.m === x.m ? "true" : "false") + '">' +
     '<span>' + x.m + '월</span>' + (x.m === d.now ? '<em>이번 달</em>' : '') + '</button>').join("");
   box.querySelectorAll("[data-m]").forEach(b => {
-    b.onclick = () => { SEASON.m = Number(b.dataset.m); drawSeasonMonths(); drawSeasonMonth(); };
+    b.onclick = () => { SEASON.m = Number(b.dataset.m); drawSeasonMonths(); drawSeasonKinds(); drawSeasonMonth(); };
+  });
+}
+
+function seasonCounts(){
+  const mm = seasonMonth(SEASON.m);
+  const c = {"전체": 0, "채소": 0, "과일": 0, "수산물": 0};
+  (mm.items || []).forEach(it => {
+    c["전체"]++;
+    if(c[it.cat] != null) c[it.cat]++;
+  });
+  return c;
+}
+
+function drawSeasonKinds(){
+  const box = $("seasonKinds");
+  if(!box) return;
+  const c = seasonCounts();
+  box.innerHTML = SEA_KINDS.map(k =>
+    '<button class="sk" type="button" data-k="' + k + '" aria-pressed="' + (SEASON.kind === k ? "true" : "false") + '">' +
+    k + '<b>' + c[k] + '</b></button>').join("");
+  box.querySelectorAll("[data-k]").forEach(b => {
+    b.onclick = () => { SEASON.kind = b.dataset.k; drawSeasonKinds(); drawSeasonMonth(); };
   });
 }
 
@@ -1185,8 +1292,6 @@ function seaCard(it){
   b.innerHTML =
     '<span class="ph"><span class="mm">' + escHtml(it.label || "") + '</span>' +
       '<img loading="lazy" alt="" src="' + escAttr(it.img) + '"></span>' +
-    '<span class="bar"><span class="e" aria-hidden="true">' + seasonEmoji(it.cat) + '</span>' +
-      '<span class="ct">' + escHtml(it.cat) + '</span></span>' +
     '<span class="tx"><b>' + escHtml(it.n) + '</b>' +
       '<s class="it">' + (it.n_dish ? '이 재료로 만드는 요리 ' + it.n_dish + '개' : '요리 준비 중') + '</s></span>';
   b.onclick = () => openSeasonItem(it.n);
@@ -1196,18 +1301,24 @@ function seaCard(it){
 function drawSeasonMonth(){
   const d = SEASON.data || {};
   const mm = seasonMonth(SEASON.m);
+  const all = mm.items || [];
+  const shown = SEASON.kind === "전체" ? all : all.filter(it => it.cat === SEASON.kind);
   const box = $("seasonHits");
   box.innerHTML = "";
-  (mm.items || []).forEach(it => box.appendChild(seaCard(it)));
-  box.hidden = !(mm.items || []).length;
+  shown.forEach(it => box.appendChild(seaCard(it)));
+  box.hidden = !shown.length;
   const none = $("seasonNone");
-  none.hidden = !!(mm.items || []).length;
-  if(!(mm.items || []).length) none.textContent = "이 달은 자료를 확인 중이에요.";
-  const cats = (mm.items || []).reduce((a, it) => { a[it.cat] = (a[it.cat] || 0) + 1; return a; }, {});
+  none.hidden = !!shown.length;
+  if(!shown.length) none.textContent = all.length
+    ? SEASON.m + "월에는 " + SEASON.kind + " 품목이 없어요. '전체'를 눌러 보세요."
+    : "이 달은 자료를 확인 중이에요.";
+  const cats = all.reduce((a, it) => { a[it.cat] = (a[it.cat] || 0) + 1; return a; }, {});
   const parts = ["채소", "과일", "수산물"].filter(c => cats[c]).map(c => c + " " + cats[c]);
-  $("seasonNote").innerHTML = "<b>" + SEASON.m + "월</b> 제철 " + (mm.items || []).length + "가지" +
-    (parts.length ? " · " + parts.join(" · ") : "");
-  $("seasonLead").textContent = "그 달에 제철인 채소·과일·수산물 " + (mm.items || []).length +
+  $("seasonNote").innerHTML = SEASON.kind === "전체"
+    ? "<b>" + SEASON.m + "월</b> 제철 " + all.length + "가지" + (parts.length ? " · " + parts.join(" · ") : "")
+    : "<b>" + SEASON.m + "월</b> 제철 " + SEASON.kind + " " + shown.length + "가지 <i style=\"font-style:normal;color:#b4b4bc\">(전체 " + all.length + "가지)"
+    ;
+  $("seasonLead").textContent = "그 달에 제철인 채소·과일·수산물 " + all.length +
     "가지 · 재료를 누르면 그 재료로 만드는 요리가 나와요";
   $("seasonSrc").innerHTML = "제철 월과 품목은 농촌진흥청 농사로(이달의 식재료·이달의 수산물), 농림축산식품부·농식품정보누리(제철농식품·이달의 제철농산물), 해양수산부(이달의 수산물) 자료에서 그 달에 꼽힌 것만 모았습니다. 확인일 " + escHtml((d.at || ""));
 }
@@ -1217,7 +1328,111 @@ async function goSeason(){
   setView("season");
   await loadSeason();
   drawSeasonMonths();
+  drawSeasonKinds();
   drawSeasonMonth();
+}
+
+/* ---------- 요즘 요리 이야기 (조리 원리·상식 10편) ---------- */
+const STORY = {data: null, cur: 0};
+
+async function loadStories(){
+  if(STORY.data) return STORY.data;
+  try{
+    const r = await fetch("api/stories");
+    STORY.data = await r.json();
+  }catch(e){ STORY.data = {items: []}; }
+  return STORY.data;
+}
+
+function drawStoryHome(d){
+  const box = $("storyBox"), rows = $("storyRows");
+  if(!box || !rows) return;
+  const items = (d && d.items) || [];
+  box.hidden = !items.length;
+  if(!items.length) return;
+  rows.innerHTML = "";
+  items.slice(0, 3).forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "sr"; b.type = "button";
+    b.innerHTML = "<em>" + escHtml(s.tag) + "</em><b>" + escHtml(s.title) + "</b><s>" + escHtml(s.sum) + "</s>";
+    b.onclick = () => openStory(i);
+    rows.appendChild(b);
+  });
+  if($("storyAll")) $("storyAll").textContent = items.length + "편 모두 보기 ›";
+}
+
+async function loadStoryHome(){
+  const d = await loadStories();
+  drawStoryHome(d);
+}
+
+function storyCard(s, i){
+  const b = document.createElement("button");
+  b.className = "stcard"; b.type = "button";
+  b.innerHTML = '<span class="tg">' + escHtml(s.tag) + '</span>' +
+    '<span class="no">' + String(i + 1).padStart(2, "0") + '</span>' +
+    '<h3>' + escHtml(s.title) + '</h3>' +
+    '<p>' + escHtml(s.sum) + '</p>' +
+    '<div class="meta">요리 ' + (s.dishes || []).length + '개 · 재료 ' + (s.ings || []).length + '개 연결</div>';
+  b.onclick = () => openStory(i);
+  return b;
+}
+
+async function drawStoryList(){
+  const d = await loadStories();
+  const items = d.items || [];
+  const list = $("storyList");
+  list.innerHTML = "";
+  items.forEach((s, i) => list.appendChild(storyCard(s, i)));
+  $("storyNone").hidden = !!items.length;
+  if(!items.length) $("storyNone").textContent = "이야기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";
+  $("storyLead").textContent = items.length
+    ? "고기·양념·불조절, 왜 그렇게 하는지 " + items.length + "가지" : "";
+}
+
+async function openStory(idx){
+  TRACK.send("ev", {name: "story_item"});
+  const d = await loadStories();
+  const items = d.items || [];
+  if(!items.length) return;
+  STORY.cur = Math.max(0, Math.min(Number(idx) || 0, items.length - 1));
+  const s = items[STORY.cur];
+  $("storyTag").textContent = s.tag || "요리 이야기";
+  $("storyTitle").textContent = s.title || "";
+  $("storySum").textContent = s.sum || "";
+  $("storyBody").innerHTML = (s.body || []).map(p => "<p>" + escHtml(p) + "</p>").join("");
+  $("storyTip").textContent = s.tip || "";
+  $("storyTipBox").hidden = !s.tip;
+  const db = $("storyDishes");
+  db.innerHTML = "";
+  (s.dishes || []).forEach(x => {
+    const b = document.createElement("button");
+    b.className = "sd2"; b.type = "button";
+    b.innerHTML = (x.image_t
+      ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">'
+      : '<img alt="">') +
+      "<b>" + escHtml(x.name) + "</b><s>" + (x.per ? "한 그릇 " + won(x.per) : "") + "</s>";
+    b.onclick = () => openDish({k: x.k, name: x.name});
+    db.appendChild(b);
+  });
+  $("storyDishBox").hidden = !(s.dishes || []).length;
+  const ib = $("storyIngs");
+  ib.innerHTML = "";
+  (s.ings || []).forEach(n => {
+    const b = document.createElement("button");
+    b.className = "ing2"; b.type = "button";
+    b.textContent = n;
+    b.onclick = () => runSearch(n, true);
+    ib.appendChild(b);
+  });
+  $("storyIngBox").hidden = !(s.ings || []).length;
+  $("storySrc").innerHTML = (s.src || []).length
+    ? "<b>근거 자료</b>" + s.src.map(x => '<a href="' + escAttr(x.u) + '" target="_blank" rel="noopener">' + escHtml(x.t) + "</a>").join("")
+    : "";
+  const nx = $("storyNext");
+  nx.hidden = STORY.cur >= items.length - 1;
+  nx.textContent = "다음 이야기 " + (STORY.cur + 2) + "/" + items.length + " ›";
+  setView("storyitem");
 }
 
 /* 이 재료로 만드는 요리 — 처음 12개를 보여 주고 '더 보기'로 12개씩 이어 붙인다 */
@@ -1504,7 +1719,11 @@ $("footHome").onclick = (e) => { e.preventDefault(); goHome(); };
 $("backHome").onclick = () => goHome();
 $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
-$("tabStory").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); pullHomeLife(); };
+$("tabStory").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); drawStoryList(); pullHomeLife(); };
+if($("storyAll")) $("storyAll").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); drawStoryList(); pullHomeLife(); };
+if($("storyItemBack")) $("storyItemBack").onclick = () => { setView("story"); drawStoryList(); };
+if($("storyItemHome")) $("storyItemHome").onclick = () => goHome();
+if($("storyNext")) $("storyNext").onclick = () => openStory(STORY.cur + 1);
 $("tabConv").onclick = () => goConv();
 $("tabSeason").onclick = () => goSeason();
 $("seasonBack").onclick = () => goHome();
@@ -2416,6 +2635,7 @@ document.addEventListener("click", e=>{
 /* ---------- 시작 ---------- */
 loadTrending();
 loadHomePick();
+loadStoryHome();
 setView("home");
 TRACK.send("pv");
 fetch("api/convenience?limit=1").then(r => r.json()).then(d => {

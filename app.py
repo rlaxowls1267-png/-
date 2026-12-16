@@ -2357,6 +2357,57 @@ def api_seasonal_dishes():
                    dishes=out, sources=srcs[:6])
 
 
+# ── 요즘 요리 이야기 (data/stories.json) ──────────────────────────
+# 제목·한 줄 요약·본문·꿀팁·근거 자료를 사람이 쓴 글 10편. 요리·재료는 이름으로 연결한다.
+_STORY = {"data": None, "at": 0.0, "by_name": None}
+
+
+def stories_data():
+    now = datetime.now(KST).timestamp()
+    if _STORY["data"] is None or now - _STORY["at"] > 600:
+        _STORY["data"] = _read_json("stories.json") or {"items": []}
+        _STORY["at"] = now
+    return _STORY["data"]
+
+
+def _story_index():
+    """요리 이름 → index 행 (이름이 정확히 같은 것만)."""
+    if _STORY["by_name"] is None:
+        idx = {}
+        for r in menu_rows():
+            idx.setdefault(str(r.get("name") or ""), r)
+        _STORY["by_name"] = idx
+    return _STORY["by_name"]
+
+
+@app.get("/api/stories")
+def api_stories():
+    """요즘 요리 이야기 — 글 10편과 글마다 연결한 우리 요리·재료."""
+    data = stories_data()
+    idx = _story_index()
+    out = []
+    for it in (data.get("items") or []):
+        dishes, seen = [], set()
+        for name in (it.get("dishes") or []):
+            r = idx.get(str(name))
+            if not r or str(r.get("k")) in seen:
+                continue
+            seen.add(str(r.get("k")))
+            dishes.append({"k": r.get("k"), "name": r.get("name"),
+                           "image_t": r.get("image_t") or r.get("image") or "",
+                           "per": r.get("per") or 0})
+        out.append({
+            "id": it.get("id") or "", "tag": it.get("tag") or "",
+            "title": it.get("title") or "", "sum": it.get("sum") or "",
+            "body": it.get("body") or [], "tip": it.get("tip") or "",
+            "dishes": dishes, "ings": it.get("ings") or [],
+            "src": [{"t": s.get("t") or "", "u": s.get("u") or ""}
+                    for s in (it.get("src") or []) if s.get("u")],
+        })
+    return jsonify(at=data.get("at"), note=data.get("note") or "",
+                   total=len(out), items=out)
+
+
 @app.get("/api/cuts")
 def api_cuts():
     """요리별 고기 부위 추천 (recipes/data/cuts.json)."""

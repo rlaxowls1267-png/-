@@ -12,7 +12,10 @@
 // v11: 유입 경로(채널별) 추적 추가 — Referer·utm_source·ref 를 세션 첫 진입 기준으로 /api/track 에 전달 (2026-12-16)
 // v12: 🏪 편의점 꿀조합 79개 전부에 실제 완성 사진 추가 — 저장소에 포함한 로컬 사진(static/dish_imgs)으로 서빙, 목록 카드·상세 대표 사진 (2026-12-16)
 // v13: 🍂 제철 음식 섹션 — 1~12월 제철 채소·과일·수산물(농사로·농정원·해양수산부 자료)과 그 재료로 만드는 요리 연결 (2026-12-16)
-const CACHE = "babgap-v16";
+// v17: 🍂 제철 화면에 전체·채소·과일·수산물 분류 탭(N개) 추가, 카드 사진 아래 분홍 분류 띠 제거,
+//     📖 요즘 요리 이야기를 조리 원리·상식 10편(제목·한 줄 요약·본문·꿀팁·근거 자료·요리 연결)으로 확장하고
+//     요리이야기 배지(v3_cand1_story)를 상단 탭·홈·섹션 헤더에 적용 (2026-12-16)
+const CACHE = "babgap-v17";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
