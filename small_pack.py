@@ -776,6 +776,15 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
                 break
     if not chosen:
         return None
+    # 상식 단가·오매칭 규칙(price_rules.py)에 걸리는 상품은 매일 갱신에서도 쓰지 않는다
+    try:
+        import price_rules as _pr
+        keep = [(pg, price, per100, c) for pg, price, per100, c in chosen
+                if not _pr.problems(name, {"prod": c.get("title"), "price": price, "pack_g": pg}, cat)]
+        if keep:
+            chosen = keep
+    except Exception:                                  # noqa: BLE001
+        pass
     cands, seen = [], set()
     for pg, price, per100, c in chosen:
         key = (c.get("pid") or "") + "|" + c["title"]

@@ -83,7 +83,7 @@ def main():
         sub_rules = json.load(open(SUB_RULES, encoding="utf-8"))
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
-                              "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane",
+                              "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
@@ -193,6 +193,8 @@ def main():
             if "200x200" not in v["img"] and "thumb" in v["img"]:
                 errors["ing_photo"].append(f"{nm}: 썸네일 크기 아님")
         for c in cands:
+            if not c.get("img") and not v.get("img"):
+                continue        # 상품 사진 자체가 없는 재료(식비세이버 카드에 사진 없음)는 넘어간다
             if not c.get("img") or not c.get("url"):
                 errors["ing_photo"].append(f"{nm}: 후보에 사진·링크 없음")
             elif LPTAG not in c["url"]:
@@ -202,16 +204,39 @@ def main():
         if cands and v.get("img") and cands[0].get("img") != v.get("img"):
             errors["ing_photo"].append(f"{nm}: 1순위 사진과 대표 사진 불일치")
     # 10-1) 가격 상식 (엉뚱한 대용량·가공품)
+    #   한 팩 상한은 분류마다 다르다 — 통배추 3포기·생물 꼴뚜기 1kg·숄더랙 양갈비처럼
+    #   집에서 사는 단위가 큰 재료가 있다.
+    try:
+        _cat = json.load(open(os.path.join(HERE, "data", "ing_cat.json"), encoding="utf-8"))
+    except Exception:                                  # noqa: BLE001
+        _cat = {}
+    CAP_PRICE = {"채소": 20000, "과일·견과": 30000, "육류": 40000, "해산물": 40000,
+                 "곡물·면": 25000, "양념·소스": 15000, "양념·향신": 22000, "장·소스": 15000,
+                 "기름·오일": 25000, "유제품·계란": 25000, "음료·주류": 30000, "기타": 40000}
+    CAP_GRAM = {"채소": 10000, "음료·주류": 9000, "과일·견과": 8000}
     for nm, v in live.items():
         price, pg = v.get("price"), v.get("pack_g") or 0
         if not price:
             continue
-        if price > 30000:
-            errors["price_sane"].append(f"{nm}: 한 팩 {price:,}원")
-        if pg > 6000:
-            errors["price_sane"].append(f"{nm}: {pg:,}g 대용량")
+        c = _cat.get(nm, "기타")
+        if price > CAP_PRICE.get(c, 40000):
+            errors["price_sane"].append(f"{nm}: 한 팩 {price:,}원 ({c})")
+        if pg > CAP_GRAM.get(c, 6000):
+            errors["price_sane"].append(f"{nm}: {pg:,}g 대용량 ({c})")
         if pg and price * 100.0 / pg > 60000:
             errors["price_sane"].append(f"{nm}: 100g당 {price*100/pg:,.0f}원")
+
+    # 10-2) 재료 단가 상식·오매칭 (price_rules.py) — prices.json 과 live_prices.json 둘 다
+    try:
+        import price_rules as PR
+        cat = json.load(open(os.path.join(HERE, "data", "ing_cat.json"), encoding="utf-8"))
+        book = json.load(open(os.path.join(HERE, "data", "prices.json"), encoding="utf-8"))
+        for label, src in (("단가표", book), ("오늘가격", live)):
+            for nm, v in (src or {}).items():
+                for msg in PR.problems(nm, v, cat.get(nm)):
+                    errors["price_rule"].append(f"[{label}] {nm}: {msg}")
+    except Exception as e:                             # noqa: BLE001
+        errors["price_rule"].append(f"price_rules 검사 실패 {e!r}")
 
     # 11) 도구 이름 (name·n 둘 다)
     for d in menu:

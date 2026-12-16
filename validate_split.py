@@ -48,10 +48,16 @@ def parse_use(use):
 
 
 def main():
+    import price_rules as _PR
+    try:
+        _cat = json.load(open(os.path.join(DATA, "ing_cat.json"), encoding="utf-8"))
+    except Exception:                                 # noqa: BLE001
+        _cat = {}
+    _seen_rule = set()
     want_json = "--json" in sys.argv
     index = json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))
     errs = {k: [] for k in ["count", "key", "chunk", "empty_items", "ing_mismatch",
-                            "cost", "link", "photo", "per", "field", "dup_name"]}
+                            "cost", "link", "photo", "per", "field", "dup_name", "price_rule"]}
     by_k = {}
     total = 0
     for c in range(PARTS):
@@ -94,6 +100,12 @@ def main():
                                             % (name, sorted(set(ns) - set(ing))[:3],
                                                sorted(set(ing) - set(ns))[:3]))
             for it in items:
+                nm_it = it.get("n")
+                if nm_it not in _seen_rule and it.get("price") and it.get("pack_g"):
+                    _seen_rule.add(nm_it)
+                    for msg in _PR.problems(nm_it, {"prod": it.get("prod"), "price": it.get("price"),
+                                                    "pack_g": it.get("pack_g")}, _cat.get(nm_it)):
+                        errs["price_rule"].append("%s: %s" % (nm_it, msg))
                 pu = parse_use(it.get("use"))
                 if pu and it.get("price") and it.get("pack_g") and it.get("cost") is not None:
                     g = rs.grams_of(it.get("n"), pu[0], pu[1], Q)
