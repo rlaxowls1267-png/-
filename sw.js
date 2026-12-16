@@ -21,7 +21,10 @@
 // v18: 🍳 주방꿀템 탭 신설 — 요리 상세의 뻔한 조리도구(식칼·냄비) 섹션을 빼고, 시간·손품을 줄여 주는
 //     도구 7종을 실사진·쿠팡 링크와 함께 별도 화면으로 모았다. 🏪 편의점 카드 밑 분홍 분류 띠도 제거.
 //     🎄 크리스마스 테마(눈·등불 가랜드·산타모자·선물)는 한국시간 12/1~12/25에만 켜지고 12/26 0시에 자동 복귀 (2026-12-16)
-const CACHE = "babgap-v19";
+// v20: 홈 간판을 확정된 3D 밥값 로고(도자기 밥그릇·가격표 + 코랄 오렌지/딥 차콜 매트 서체)로 교체,
+//     간판 아래 메인 부제 '이제는 집밥이 대세!' 추가, 어색한 SVG 산타모자·선물 제거,
+//     내장 CATMAP 오분류(나물·해산물 등)를 ing_cat.json 과 일치시킴, 아이콘·OG 이미지도 새 로고로 (2026-12-17)
+const CACHE = "babgap-v20";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

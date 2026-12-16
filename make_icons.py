@@ -1,7 +1,7 @@
 """밥값 아이콘·파비콘·링크 미리보기 이미지를 새 로고에서 다시 만든다.
 
-    python make_icons.py            # marketing/babgap-profile-logo.png, babgap-sign.png 로 생성
-    python make_icons.py --logo ../marketing/babgap-profile-logo.png --sign babgap-sign.png
+    python make_icons.py            # marketing/babgap-profile-logo-3d.png, babgap-sign.png 로 생성
+    python make_icons.py --logo ../marketing/babgap-profile-logo-3d.png --sign babgap-sign.png
 
 규칙
 - 홈 화면 아이콘(icon-512 / icon-192 / apple-touch-icon)은 로고 전체(밥그릇 + '밥값' 글씨)를
@@ -16,7 +16,7 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEF_LOGO = os.path.join(HERE, "..", "marketing", "babgap-profile-logo.png")
+DEF_LOGO = os.path.join(HERE, "..", "marketing", "babgap-profile-logo-3d.png")
 DEF_SIGN = os.path.join(HERE, "babgap-sign.png")
 WHITE = (255, 255, 255)
 

@@ -539,10 +539,17 @@ def main():
     try:
         html_k = open(INDEX, encoding="utf-8").read()
         for need in ('id="viewKit"', 'id="tabKit"', 'id="kitList"', "주방꿀템",
-                     "/static/badges/kit.png", "xmasOn", 'id="xmasHat"', 'id="xmasGift"',
+                     "/static/badges/kit.png", "xmasOn",
                      ".snow", "pointer-events:none"):
             if need not in html_k:
                 errors["kit"].append(f"index.html 에 {need} 없음")
+        # 산타모자·선물 SVG 는 어색하다는 지적으로 제거됨(12/25까지 눈·가랜드·배지만 유지)
+        for gone in ('id="xmasHat"', 'id="xmasGift"', 'class="xhat"', 'class="xgift"'):
+            if gone in html_k:
+                errors["kit"].append(f"index.html 에 제거한 장식 {gone} 이 남아 있음")
+        # 새 로고 아래 메인 부제
+        if 'class="sign-lead"' not in html_k or not re.search(r'이제는\s*(<[^>]+>)?집밥(<[^>]+>)?이 대세!', html_k):
+            errors["kit"].append("index.html 에 메인 부제 '이제는 집밥이 대세!' 없음")
         if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
             errors["kit"].append("static/badges/kit.png 없음")
         kit_dir = os.path.join(HERE, "static", "kit")
