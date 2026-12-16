@@ -2200,8 +2200,8 @@ function drawHomeLife(d){
   const items = (d && d.items) || [];
   if(!items.length){ box.hidden = true; return; }
   box.hidden = false;
-  document.getElementById("homeLifeTitle").textContent = "요즘 요리 이야기";
-  document.getElementById("homeLifeDate").textContent = "6시간마다 새로";
+  document.getElementById("homeLifeTitle").textContent = "집밥 소식";
+  document.getElementById("homeLifeDate").textContent = "뉴스 · 6시간마다";
   list.innerHTML = "";
   items.slice(0, 4).forEach(n=>{
     const a = document.createElement("a");
