@@ -12,7 +12,7 @@
 // v11: 유입 경로(채널별) 추적 추가 — Referer·utm_source·ref 를 세션 첫 진입 기준으로 /api/track 에 전달 (2026-12-16)
 // v12: 🏪 편의점 꿀조합 79개 전부에 실제 완성 사진 추가 — 저장소에 포함한 로컬 사진(static/dish_imgs)으로 서빙, 목록 카드·상세 대표 사진 (2026-12-16)
 // v13: 🍂 제철 음식 섹션 — 1~12월 제철 채소·과일·수산물(농사로·농정원·해양수산부 자료)과 그 재료로 만드는 요리 연결 (2026-12-16)
-const CACHE = "babgap-v14";
+const CACHE = "babgap-v15";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

@@ -301,11 +301,14 @@
 .seasonhead .mk{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#fff6ec,#ffe7d3);border:1px solid #ffd9bd;display:flex;align-items:center;justify-content:center;font-size:24px}
 .seasonhead h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
 .seasonhead p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
-.seacats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:4px 0 0;padding:0 1px 3px;scrollbar-width:none}
-.seacats::-webkit-scrollbar{display:none}
-.seacats .sm{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#5a5a62;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.seacats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 0}
+.seacats .sm{display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#5a5a62;border-radius:11px;padding:7px 0 6px;font-size:12.5px;font-weight:800;line-height:1.1;cursor:pointer;font-family:inherit;letter-spacing:-.4px}
 .seacats .sm[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.seacats .sm em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:1px 5px;margin-left:4px}
+.seacats .sm.now{border-color:#ffd9d1;background:#fff6f2;color:#c2342a}
+.seacats .sm.now[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seacats .sm em{font-style:normal;font-size:8px;font-weight:800;color:#c2342a;letter-spacing:-.2px}
+.seacats .sm[aria-pressed="true"] em{color:#ffd9d1}
+.seacats .sm.now[aria-pressed="true"] em{color:#fff}
 .seamonth{margin:14px 0 0;font-size:12px;color:var(--sub);line-height:1.6}
 .seamonth b{color:var(--ink);font-weight:800}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
@@ -330,13 +333,25 @@
 .seameta span{font-size:11.5px;font-weight:800;color:#57575f;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .seameta span.hl{background:rgba(255,74,45,.08);border-color:#ffd9d1;color:var(--accent)}
 .seatip{margin:0 0 12px;font-size:13px;line-height:1.6;color:#3d3d44}
-.seadishes{display:flex;gap:9px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
-.seadishes::-webkit-scrollbar{display:none}
-.seadishes .sd{flex:0 0 auto;width:150px;display:flex;flex-direction:column;gap:4px;text-align:left;font-family:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 0 10px;overflow:hidden;cursor:pointer}
+.seadishes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 0 0}
+@media(min-width:520px){.seadishes{grid-template-columns:repeat(4,1fr)}}
+.seadishes .sd{display:flex;flex-direction:column;gap:3px;text-align:left;font-family:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 0 9px;overflow:hidden;cursor:pointer}
 .seadishes .sd:active{transform:scale(.985)}
-.seadishes .sd img{width:100%;height:84px;object-fit:cover;background:var(--paper2);display:block}
-.seadishes .sd b{padding:0 10px;font-size:12.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
-.seadishes .sd s{padding:0 10px;font-size:10.5px;color:var(--sub);text-decoration:none}
+.seadishes .sd img{width:100%;height:74px;object-fit:cover;background:var(--paper2);display:block}
+.seadishes .sd b{padding:0 8px;font-size:11.5px;font-weight:800;letter-spacing:-.3px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seadishes .sd s{padding:0 8px;font-size:10px;color:var(--sub);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seamore{display:block;width:100%;margin:10px 0 0;padding:12px;border:1px solid #ffd9d1;background:#fff6f2;border-radius:13px;font-family:inherit;font-size:12.5px;font-weight:800;color:#c2342a;cursor:pointer}
+.seamore:disabled{opacity:.55;cursor:default}
+.seablocks{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
+.seablock{position:relative;padding:11px 13px 12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.seablock::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#ffd9d1}
+.seablock.s1::before{background:#ffb59f}
+.seablock.s2::before{background:#ffd7a8}
+.seablock.s3::before{background:#c8e6c9}
+.seablock b{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:#c2342a;letter-spacing:-.3px;margin:0 0 5px}
+.seablock.s2 b{color:#b26a13}.seablock.s3 b{color:#2f7d4f}
+.seablock p{margin:0;font-size:12.5px;line-height:1.68;color:#3d3d44;letter-spacing:-.2px}
+.seablock p:empty{display:none}
 .seasrc{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:#8f8f97}
 .seasrc a{color:#6a6a72;text-decoration:underline;text-underline-offset:2px}
 
@@ -668,10 +683,15 @@
         <figcaption id="seaHeroCredit"></figcaption>
       </figure>
       <div class="seameta" id="seaMeta"></div>
-      <p class="seatip" id="seaTip"></p>
+      <div class="seablocks">
+        <div class="seablock s1" id="seaWhyBox" hidden><b>🍂 지금이 제철인 이유</b><p id="seaWhy"></p></div>
+        <div class="seablock s2" id="seaNutriBox" hidden><b>💪 대표 영양분과 효능</b><p id="seaNutri"></p></div>
+        <div class="seablock s3" id="seaTipBox" hidden><b>🛒 싱싱한 것 고르는 법</b><p id="seaTip"></p></div>
+      </div>
       <hr class="dash">
       <div class="rsec" id="seaDishTitle">이 재료로 만드는 요리</div>
       <div class="seadishes" id="seaDishes"></div>
+      <button class="seamore" id="seaMore" type="button" hidden>더 보기</button>
       <p class="none" id="seaDishNone" hidden>아직 이 재료를 쓰는 요리가 없어요.</p>
       <p class="seasrc" id="seaSrc"></p>
     </section>
@@ -716,6 +736,22 @@ const $ = id => document.getElementById(id);
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
+  /* ?notrack=1 로 들어오면 이 브라우저는 이용 집계를 아예 보내지 않는다(내부 점검·검증용).
+     ?notrack=0 으로 들어오면 해제. 설정은 localStorage/sessionStorage 에 남겨 새로고침에도 유지된다. */
+  const NTKEY = "bg_notrack";
+  const NOTRACK = (() => {
+    try {
+      const v = new URLSearchParams(location.search).get("notrack");
+      if(v === "1" || v === "true"){
+        localStorage.setItem(NTKEY, "1"); sessionStorage.setItem(NTKEY, "1"); return true;
+      }
+      if(v === "0" || v === "false"){
+        localStorage.removeItem(NTKEY); sessionStorage.removeItem(NTKEY); return false;
+      }
+      if(sessionStorage.getItem(NTKEY) === "1") return true;
+      return localStorage.getItem(NTKEY) === "1";
+    } catch(e){ return false; }
+  })();
   const VKEY = "bg_vid", SKEY = "bg_sid";
   const rnd = () => {
     try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, "").slice(0, 20); } catch(e){}
@@ -757,6 +793,7 @@ const TRACK = (() => {
   const q = [];
   let timer = null;
   function flush(beacon){
+    if(NOTRACK){ q.length = 0; return; }
     if(!q.length) return;
     clearTimeout(timer); timer = null;
     while(q.length){
@@ -773,6 +810,7 @@ const TRACK = (() => {
     }
   }
   function send(ev, data){
+    if(NOTRACK) return;
     q.push(Object.assign({ ev: ev }, data || {}));
     if(q.length >= 8){ flush(false); return; }
     if(!timer) timer = setTimeout(() => { timer = null; flush(false); }, 600);
@@ -1126,13 +1164,12 @@ function drawSeasonMonths(){
   if(!box) return;
   const d = SEASON.data || {};
   box.innerHTML = (d.months || []).map(x =>
-    '<button class="sm" type="button" data-m="' + x.m + '" aria-pressed="' + (SEASON.m === x.m ? "true" : "false") + '">' +
-    x.m + '월' + (x.m === d.now ? '<em>이번 달</em>' : '') + '</button>').join("");
+    '<button class="sm' + (x.m === d.now ? ' now' : '') + '" type="button" data-m="' + x.m +
+    '" aria-pressed="' + (SEASON.m === x.m ? "true" : "false") + '">' +
+    '<span>' + x.m + '월</span>' + (x.m === d.now ? '<em>이번 달</em>' : '') + '</button>').join("");
   box.querySelectorAll("[data-m]").forEach(b => {
     b.onclick = () => { SEASON.m = Number(b.dataset.m); drawSeasonMonths(); drawSeasonMonth(); };
   });
-  const on = box.querySelector('[aria-pressed="true"]');
-  if(on && on.scrollIntoView) on.scrollIntoView({block: "nearest", inline: "center"});
 }
 
 function seaCard(it){
@@ -1177,6 +1214,47 @@ async function goSeason(){
   drawSeasonMonth();
 }
 
+/* 이 재료로 만드는 요리 — 처음 12개를 보여 주고 '더 보기'로 12개씩 이어 붙인다 */
+let SEA_ITEM = {n: "", total: 0, shown: 0, busy: false};
+
+function seaDishCard(x){
+  const b = document.createElement("button");
+  b.className = "sd";
+  b.type = "button";
+  b.innerHTML = (x.image_t ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
+    '<b>' + escHtml(x.name) + '</b>' +
+    '<s>' + (x.per ? "한 그릇 " + won(x.per) : escHtml(x.cat || "")) + (x.main ? " · 주재료" : "") + '</s>';
+  b.onclick = () => openDish({k: x.k, name: x.name});
+  return b;
+}
+
+function drawSeaMore(){
+  const more = $("seaMore");
+  if(!more) return;
+  const left = Math.max(0, (SEA_ITEM.total || 0) - SEA_ITEM.shown);
+  more.hidden = left <= 0;
+  more.disabled = !!SEA_ITEM.busy;
+  more.textContent = SEA_ITEM.busy ? "불러오는 중…" : "더 보기 (남은 " + left.toLocaleString() + "개)";
+}
+
+async function loadMoreSeasonDishes(){
+  if(SEA_ITEM.busy || SEA_ITEM.shown >= SEA_ITEM.total) return;
+  SEA_ITEM.busy = true; drawSeaMore();
+  try{
+    const r = await fetch("api/seasonal/dishes?n=" + encodeURIComponent(SEA_ITEM.n) +
+      "&limit=12&offset=" + SEA_ITEM.shown);
+    const d = await r.json();
+    const list = (d && d.dishes) || [];
+    const box = $("seaDishes");
+    list.forEach(x => box.appendChild(seaDishCard(x)));
+    SEA_ITEM.shown += list.length;
+    if(d && d.total) SEA_ITEM.total = d.total;
+    if(!list.length) SEA_ITEM.shown = SEA_ITEM.total;
+  }catch(e){}
+  SEA_ITEM.busy = false;
+  drawSeaMore();
+}
+
 async function openSeasonItem(name){
   if(!name) return;
   await loadSeason();
@@ -1204,23 +1282,25 @@ async function openSeasonItem(name){
   meta.innerHTML = '<span class="hl">제철 ' + escHtml(row.label || "") + '</span>' +
     '<span>' + escHtml(row.cat || "") + '</span>' +
     (row.n_dish ? '<span>우리 요리 ' + row.n_dish + '개</span>' : '');
-  $("seaTip").textContent = row.tip || "";
-  $("seaTip").hidden = !row.tip;
+  const setBlock = (boxId, textId, txt) => {
+    const bx = $(boxId), tx = $(textId);
+    if(!bx || !tx) return;
+    tx.textContent = txt || "";
+    bx.hidden = !txt;
+  };
+  setBlock("seaWhyBox", "seaWhy", row.why || "");
+  setBlock("seaNutriBox", "seaNutri", row.nutri || "");
+  setBlock("seaTipBox", "seaTip", row.tip || "");
   $("seaDishTitle").textContent = "이 재료로 만드는 요리 " + ((d && d.total) || row.n_dish || 0) + "개";
   const box = $("seaDishes");
   box.innerHTML = "";
-  ((d && d.dishes) || []).forEach(x => {
-    const b = document.createElement("button");
-    b.className = "sd";
-    b.type = "button";
-    b.innerHTML = (x.image_t ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
-      '<b>' + escHtml(x.name) + '</b>' +
-      '<s>' + (x.per ? "한 그릇 " + won(x.per) : escHtml(x.cat || "")) + (x.main ? " · 주재료" : "") + '</s>';
-    b.onclick = () => openDish({k: x.k, name: x.name});
-    box.appendChild(b);
-  });
-  box.hidden = !((d && d.dishes) || []).length;
-  $("seaDishNone").hidden = !box.hidden;
+  const first = (d && d.dishes) || [];
+  SEA_ITEM = {n: name, total: (d && d.total) || first.length, shown: 0, busy: false};
+  first.forEach(x => box.appendChild(seaDishCard(x)));
+  SEA_ITEM.shown = first.length;
+  box.hidden = !first.length;
+  $("seaDishNone").hidden = !!first.length;
+  drawSeaMore();
   const seenOrg = new Set();
   const srcs = ((d && d.sources) || []).filter(s => {
     const key = s.org || s.url;
@@ -1420,6 +1500,8 @@ $("tabConv").onclick = () => goConv();
 $("tabSeason").onclick = () => goSeason();
 $("seasonBack").onclick = () => goHome();
 $("seaItemBack").onclick = () => setView("season");
+if($("seaMore")) $("seaMore").onclick = loadMoreSeasonDishes;
+if($("seaItemHome")) $("seaItemHome").onclick = () => goHome();
 $("seaItemHome").onclick = () => goHome();
 $("pickAll").onclick = () => goSeason();
 $("convBack").onclick = () => goHome();

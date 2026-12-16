@@ -1554,5 +1554,999 @@
     "month": 6
    }
   ]
- }
+ },
+ "images": {
+  "시금치": {
+   "file": "/static/season/시금치.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Spinach leaves.jpg",
+   "author": "Nillerdk",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
+  },
+  "미나리": {
+   "site": "Openverse · wikimedia",
+   "title": "Oenanthe javanica iNat-153293280-4",
+   "author": "Yung-Lun Lin",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=192109083",
+   "file": "/static/season/미나리.jpg"
+  },
+  "냉이": {
+   "file": "/static/season/냉이.jpg",
+   "site": "Openverse · geographorguk",
+   "title": "Shepherd's purse (Capsella bursa-pastoris)",
+   "author": "Evelyn Simak",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.geograph.org.uk/photo/5393888"
+  },
+  "달래": {
+   "site": "Wikimedia Commons",
+   "title": "File:Allium monanthum 4.jpg",
+   "author": "Moosimi",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Allium_monanthum_4.jpg",
+   "file": "/static/season/달래.jpg"
+  },
+  "쑥": {
+   "file": "/static/season/쑥.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Artemisia douglasiana 90.jpg",
+   "author": "Jerry Kirkhart from Los Osos, Calif.",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Artemisia_douglasiana_90.jpg"
+  },
+  "두릅": {
+   "file": "/static/season/두릅.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Aralia_elata_en_fleur4081.jpg",
+   "author": "‘Uncle Carl’ (カールおじさん).",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Aralia_elata_en_fleur4081.jpg"
+  },
+  "죽순": {
+   "file": "/static/season/죽순.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Bamboo Shoot.jpg",
+   "author": "Gaurav Dhwaj Khadka",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bamboo_Shoot.jpg"
+  },
+  "참외": {
+   "file": "/static/season/참외.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Starr-100611-6922-Cucumis melo-Korean melon fruit-Olinda-Maui (24413100703).jpg",
+   "author": "Forest and Kim Starr",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Starr-100611-6922-Cucumis_melo-Korean_melon_fruit-Olinda-Maui_(24413100703).jpg"
+  },
+  "오이": {
+   "site": "Openverse · flickr",
+   "title": "half-sour pickles",
+   "author": "Muffet",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/53133240@N00/7308126710",
+   "file": "/static/season/오이.jpg"
+  },
+  "토마토": {
+   "file": "/static/season/토마토.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Tomato.jpg",
+   "author": "Fir0002",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tomato.jpg"
+  },
+  "상추": {
+   "file": "/static/season/상추.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Lactuca sativa.jpg",
+   "author": "Green Mostaza",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hot_pot_(8),_AA_Yau_Tsim_Mong_2013.jpg"
+  },
+  "마늘": {
+   "file": "/static/season/마늘.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Garlic bulbs and cloves.jpg",
+   "author": "Ivar Leidus",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"
+  },
+  "양배추": {
+   "file": "/static/season/양배추.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Green cabbage.jpg",
+   "author": "Camilopiz",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Green_cabbage.jpg"
+  },
+  "방울토마토": {
+   "file": "/static/season/방울토마토.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Tomates_cerises_Luc_Viatour.jpg",
+   "author": "Luc Viatour",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tomates_cerises_Luc_Viatour.jpg"
+  },
+  "비트": {
+   "file": "/static/season/비트.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Beta vulgaris.jpg",
+   "author": "Kagor",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Beta_vulgaris.jpg"
+  },
+  "아스파라거스": {
+   "file": "/static/season/아스파라거스.jpg",
+   "site": "Openverse",
+   "title": "asparagus",
+   "author": "Muffet",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/53133240@N00/6251277"
+  },
+  "씀바귀": {
+   "file": "/static/season/씀바귀.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Ixeris chinensis 2.JPG",
+   "author": "Dalgial",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ixeris_chinensis_2.JPG"
+  },
+  "머위": {
+   "file": "/static/season/머위.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:FukiJI1.jpg",
+   "author": "Joi Ito",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:FukiJI1.jpg"
+  },
+  "취나물": {
+   "file": "/static/season/취나물.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Aster scaber 01.JPG",
+   "author": "Dalgial",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Aster_scaber_01.JPG"
+  },
+  "세발나물": {
+   "file": "/static/season/세발나물.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Lesser Sea-spurrey (Spergularia marina) - geograph.org.uk - 215994.jpg",
+   "author": "Anne Burgess",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lesser_Sea-spurrey_(Spergularia_marina)_-_geograph.org.uk_-_215994.jpg"
+  },
+  "감자": {
+   "file": "/static/season/감자.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Potatoes.jpg",
+   "author": "",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Potatoes.jpg"
+  },
+  "양파": {
+   "file": "/static/season/양파.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Onion.jpg",
+   "author": "Donovan Govan.",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Onion.jpg"
+  },
+  "가지": {
+   "file": "/static/season/가지.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Aubergine-Varianten.JPG",
+   "author": "Grey Geezer",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Aubergine-Varianten.JPG"
+  },
+  "옥수수": {
+   "file": "/static/season/옥수수.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Sweet corn.jpg",
+   "author": "Challiyil Eswaramangalath Vipin from Chalakudy, India",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sweet_corn.jpg"
+  },
+  "애호박": {
+   "site": "Wikimedia Commons",
+   "title": "File:Zucchini 21 cm lang, pro Frucht ca. 235 g-2-Josef Schlaghecken.jpg",
+   "author": "Schlaghecken Josef",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Zucchini_21_cm_lang,_pro_Frucht_ca._235_g-2-Josef_Schlaghecken.jpg",
+   "file": "/static/season/애호박.jpg"
+  },
+  "참나물": {
+   "file": "/static/season/참나물.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Chamnamul flower (Pimpinella brachycarpa).jpg",
+   "author": "솔트",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chamnamul_flower_(Pimpinella_brachycarpa).jpg"
+  },
+  "연근": {
+   "file": "/static/season/연근.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Lotus root.jpg",
+   "author": "FotoosRobin",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg"
+  },
+  "풋고추": {
+   "file": "/static/season/풋고추.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Green chili peppers.jpg",
+   "author": "Shalu Sharma",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Green_chili_peppers.jpg"
+  },
+  "표고버섯": {
+   "site": "Wikimedia Commons",
+   "title": "File:Fruits and Vegetables (20161028-AMS-LSC-0344).jpg",
+   "author": "USDAgov",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_(20161028-AMS-LSC-0344).jpg",
+   "file": "/static/season/표고버섯.jpg"
+  },
+  "대파": {
+   "file": "/static/season/대파.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Scallions at a farmers' market.jpg",
+   "author": "Rhett Maxwell",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Scallions_at_a_farmers%27_market.jpg"
+  },
+  "늙은호박": {
+   "file": "/static/season/늙은호박.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Cheongdung-hobak.jpg",
+   "author": "하얀나래",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Cheongdung-hobak.jpg"
+  },
+  "새송이버섯": {
+   "site": "Wikimedia Commons",
+   "title": "File:Fungi - Pleurotus eryngii - 2.jpg",
+   "author": "Emőke Dénes",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fungi_-_Pleurotus_eryngii_-_2.jpg",
+   "file": "/static/season/새송이버섯.jpg"
+  },
+  "청경채": {
+   "file": "/static/season/청경채.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Baby Pak Choi (01).JPG",
+   "author": "Karl-Heinz Wellmann",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Baby_Pak_Choi_(01).JPG"
+  },
+  "배추": {
+   "file": "/static/season/배추.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Napa cabbage.jpg",
+   "author": "Sous Chef",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Napa_cabbage.jpg"
+  },
+  "무": {
+   "file": "/static/season/무.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Daikon.Japan.jpg",
+   "author": "Chris 73",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Daikon.Japan.jpg"
+  },
+  "단호박": {
+   "file": "/static/season/단호박.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Kabocha.jpg",
+   "author": "Cota",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Kabocha.jpg"
+  },
+  "총각무": {
+   "file": "/static/season/총각무.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:서산_9품_알타리무.jpg",
+   "author": "Seosan City Government",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%82%B0_9%ED%92%88_%EC%95%8C%ED%83%80%EB%A6%AC%EB%AC%B4.jpg"
+  },
+  "콜라비": {
+   "file": "/static/season/콜라비.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Kohlrabi.jpg",
+   "author": "Ross Burgess",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kohlrabi.jpg"
+  },
+  "브로콜리": {
+   "file": "/static/season/브로콜리.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Broccoli.jpg",
+   "author": "USDA  Lance Cheung",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Broccoli.jpg"
+  },
+  "생강": {
+   "file": "/static/season/생강.jpg",
+   "site": "Openverse · wikimedia",
+   "title": "Liat Portal for Foodie Disorder - Fresh ginger root from San Francisco farmers market",
+   "author": "HaJunkiyada",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/183820854"
+  },
+  "콜리플라워": {
+   "file": "/static/season/콜리플라워.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Cauliflower.jpg",
+   "author": "",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cauliflower.jpg"
+  },
+  "당근": {
+   "file": "/static/season/당근.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Carrots.jpg",
+   "author": "Medved'",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Carrots.jpg"
+  },
+  "고구마": {
+   "file": "/static/season/고구마.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Ipomoea batatas 006.JPG",
+   "author": "Llez",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
+  },
+  "우엉": {
+   "file": "/static/season/우엉.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Burdock root 2.jpg",
+   "author": "국립국어원",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Burdock_root_2.jpg"
+  },
+  "더덕": {
+   "file": "/static/season/더덕.jpg",
+   "site": "Openverse · wikimedia",
+   "title": "Deodeok",
+   "author": "Joyakdol",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=72573582"
+  },
+  "도라지": {
+   "file": "/static/season/도라지.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Root of platycodon grandiflorus.jpg",
+   "author": "Asfreeas",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Root_of_platycodon_grandiflorus.jpg"
+  },
+  "레드향": {
+   "file": "/static/season/레드향.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:귤과_레드향.jpg",
+   "author": "Scudsvlad",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%EA%B7%A4%EA%B3%BC_%EB%A0%88%EB%93%9C%ED%96%A5.jpg"
+  },
+  "한라봉": {
+   "file": "/static/season/한라봉.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Dekopon.jpg",
+   "author": "Laitr Keiows",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dekopon.jpg"
+  },
+  "귤": {
+   "file": "/static/season/귤.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Citrus unshiu.jpg",
+   "author": "국립국어원",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu.jpg"
+  },
+  "레몬": {
+   "file": "/static/season/레몬.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Lemons.jpg",
+   "author": "Andrew Comings",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lemons.jpg"
+  },
+  "딸기": {
+   "file": "/static/season/딸기.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Strawberries.jpg",
+   "author": "Brian Prechtel",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Strawberries.jpg"
+  },
+  "봄동": {
+   "file": "/static/season/봄동.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Bomdong_cabbage.jpg",
+   "author": "semizzang",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bomdong_cabbage.jpg"
+  },
+  "유채나물": {
+   "site": "Wikimedia Commons",
+   "title": "File:Brassica napus 12 ies.jpg",
+   "author": "Frank Vincentz",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Brassica_napus_12_ies.jpg",
+   "file": "/static/season/유채나물.jpg"
+  },
+  "고사리": {
+   "file": "/static/season/고사리.jpg",
+   "site": "Openverse",
+   "title": "Pteridium aquilinum subsp. decompositum",
+   "author": "D.Eickhoff",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/50823119@N08/4943209526"
+  },
+  "시래기": {
+   "file": "/static/season/시래기.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Siraegi.jpg",
+   "author": "국립국어원",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Siraegi.jpg"
+  },
+  "곤드레": {
+   "file": "/static/season/곤드레.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Gondre.jpg",
+   "author": "Hyeon-Jeong Suk",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gondre.jpg"
+  },
+  "오디": {
+   "file": "/static/season/오디.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Morus alba (White mulberry).jpg",
+   "author": "Chiring chandan",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Morus_alba_(White_mulberry).jpg"
+  },
+  "체리": {
+   "file": "/static/season/체리.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Cherries.jpg",
+   "author": "Sujit kumar",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cherries.jpg"
+  },
+  "살구": {
+   "file": "/static/season/살구.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Apricots.jpg",
+   "author": "Fir0002",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Apricots.jpg"
+  },
+  "블루베리": {
+   "file": "/static/season/블루베리.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Aberdeenshire blueberries.jpg",
+   "author": "Mx. Granger",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Aberdeenshire_blueberries.jpg"
+  },
+  "복숭아": {
+   "file": "/static/season/복숭아.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Hillview Farms peaches in a basket.jpg",
+   "author": "Tomwsulcer",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hillview_Farms_peaches_in_a_basket.jpg"
+  },
+  "수박": {
+   "file": "/static/season/수박.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Watermelon001.jpg",
+   "author": "Don miraj",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Watermelon001.jpg"
+  },
+  "포도": {
+   "file": "/static/season/포도.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Abhar-iran.JPG",
+   "author": "Dragonflyir hassanahmadi",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Abhar-iran.JPG"
+  },
+  "멜론": {
+   "file": "/static/season/멜론.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Cantaloupe.jpg",
+   "author": "Renee Comet (Photographer)",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Cantaloupe.jpg"
+  },
+  "사과": {
+   "file": "/static/season/사과.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Apple fruit in illorin.jpg",
+   "author": "Eunice Ameh",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Apple_fruit_in_illorin.jpg"
+  },
+  "배": {
+   "file": "/static/season/배.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Golden Asian Pear 2.png",
+   "author": "TylerMascola",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Golden_Asian_Pear_2.png"
+  },
+  "무화과": {
+   "file": "/static/season/무화과.jpg",
+   "site": "Openverse",
+   "title": "Fresh Figs from my volunteer tree",
+   "author": "Living in Monrovia",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/69166981@N00/3812455440"
+  },
+  "자두": {
+   "file": "/static/season/자두.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Plums.jpg",
+   "author": "Fir0002",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Plums.jpg"
+  },
+  "키위": {
+   "file": "/static/season/키위.jpg",
+   "site": "Openverse",
+   "title": "Kiwi",
+   "author": "justusbluemer",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/39828563@N02/6042943659"
+  },
+  "단감": {
+   "file": "/static/season/단감.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Fuyu Persimmon (Diospyros Kaki).jpg",
+   "author": "Joe Ravi",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fuyu_Persimmon_(Diospyros_Kaki).jpg"
+  },
+  "유자": {
+   "file": "/static/season/유자.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Citrus junos fruits.jpg",
+   "author": "경빈마마",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Citrus_junos_fruits.jpg"
+  },
+  "대추": {
+   "file": "/static/season/대추.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Jujube fruit.jpg",
+   "author": "Jacqueline Gabardy",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jujube_fruit.jpg"
+  },
+  "석류": {
+   "file": "/static/season/석류.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Pomegranate_Juice_(2019).jpg",
+   "author": "Augustus Binu : flickr",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
+  },
+  "굴": {
+   "file": "/static/season/굴.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Oysters (3212023782).jpg",
+   "author": "pelican from Tokyo, Japan",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Oysters_(3212023782).jpg"
+  },
+  "홍어": {
+   "site": "Wikimedia Commons",
+   "title": "File:Hongeo 2.jpg",
+   "author": "자유로",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hongeo_2.jpg",
+   "file": "/static/season/홍어.jpg"
+  },
+  "서대": {
+   "file": "/static/season/서대.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Eopsetta jordani.jpg",
+   "author": "Ben P",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eopsetta_jordani.jpg"
+  },
+  "숭어": {
+   "file": "/static/season/숭어.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Mugil cephalus Mexico.jpg",
+   "author": "alboertoalcala",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mugil_cephalus_Mexico.jpg"
+  },
+  "명태": {
+   "file": "/static/season/명태.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Gadus_chalcogrammus_01.jpg",
+   "author": "Σ64",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gadus_chalcogrammus_01.jpg"
+  },
+  "도미": {
+   "file": "/static/season/도미.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Pagrus major.jpg",
+   "author": "국립국어원",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Pagrus_major.jpg"
+  },
+  "가자미": {
+   "file": "/static/season/가자미.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Flatfish-lefteyed-flounder.jpg",
+   "author": "yamada taro",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Flatfish-lefteyed-flounder.jpg"
+  },
+  "대구": {
+   "site": "Wikimedia Commons",
+   "title": "File:Gadus morhua.jpg",
+   "author": "Hans Hillewaert",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gadus_morhua.jpg",
+   "file": "/static/season/대구.jpg"
+  },
+  "대게": {
+   "file": "/static/season/대게.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Chionoecetes opilio.jpg",
+   "author": "Takaaki Nishioka",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chionoecetes_opilio.jpg"
+  },
+  "백합": {
+   "file": "/static/season/백합.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Meretrix lusoria.jpg",
+   "author": "self",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Meretrix_lusoria.jpg"
+  },
+  "김": {
+   "file": "/static/season/김.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Korean_laver-Gim-01.jpg",
+   "author": "by david&amp;alina at Flickr",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Korean_laver-Gim-01.jpg"
+  },
+  "도다리": {
+   "file": "/static/season/도다리.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Pleuronichthys_cornutus_at_Osaka_aquarium.jpg",
+   "author": "Syrio",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleuronichthys_cornutus_at_Osaka_aquarium.jpg"
+  },
+  "조기": {
+   "file": "/static/season/조기.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Frozen fresh organic deep water old yellow croaker.jpg",
+   "author": "Fumikas Sagisavas",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Frozen_fresh_organic_deep_water_old_yellow_croaker.jpg"
+  },
+  "바지락": {
+   "file": "/static/season/바지락.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Ruditapes_philippinarum.jpg",
+   "author": "",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg"
+  },
+  "미역": {
+   "site": "Wikimedia Commons",
+   "title": "File:Dried miyeok.jpg",
+   "author": "freddy an",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Dried_miyeok.jpg",
+   "file": "/static/season/미역.jpg"
+  },
+  "주꾸미": {
+   "file": "/static/season/주꾸미.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Octopus_ocellatus_Miyajima2.jpg",
+   "author": "Totti",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Octopus_ocellatus_Miyajima2.jpg"
+  },
+  "멸치": {
+   "file": "/static/season/멸치.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Anchovy_closeup.jpg",
+   "author": "",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Anchovy_closeup.jpg"
+  },
+  "준치": {
+   "file": "/static/season/준치.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Ilisha elongata.jpg",
+   "author": "BEDO (Thailand)",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ilisha_elongata.jpg"
+  },
+  "농어": {
+   "file": "/static/season/농어.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Suzuki201302.jpg",
+   "author": "Izuzuki",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Suzuki201302.jpg"
+  },
+  "꽃게": {
+   "file": "/static/season/꽃게.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Portunus_trituberculatus.jpg",
+   "author": "self",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Portunus_trituberculatus.jpg"
+  },
+  "오징어": {
+   "site": "Wikimedia Commons",
+   "title": "File:Jagalchi Market - Squid Stall.JPG",
+   "author": "Czolya",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jagalchi_Market_-_Squid_Stall.JPG",
+   "file": "/static/season/오징어.jpg"
+  },
+  "병어": {
+   "file": "/static/season/병어.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Pampus_argenteus_Saigon_market.JPG",
+   "author": "Takeaway",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pampus_argenteus_Saigon_market.JPG"
+  },
+  "성게": {
+   "file": "/static/season/성게.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Fresh Sea Urchin (2678940158).jpg",
+   "author": "Naotake Murayama from San Francisco, CA, USA",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Sea_Urchin_(2678940158).jpg"
+  },
+  "민어": {
+   "file": "/static/season/민어.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Miichthys miiuy at Sinan in 2026 (3).jpg",
+   "author": "Sadopaul",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Miichthys_miiuy_at_Sinan_in_2026_(3).jpg"
+  },
+  "전복": {
+   "file": "/static/season/전복.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:AbaloneOutside.jpg",
+   "author": "Kowloonese",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:AbaloneOutside.jpg"
+  },
+  "장어": {
+   "file": "/static/season/장어.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Anguilla_japonica.jpg",
+   "author": "opencage",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Anguilla_japonica.jpg"
+  },
+  "새우": {
+   "file": "/static/season/새우.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Liat Portal for Foodie Disorder - Fresh shrimp from San Francisco farmers market.jpg",
+   "author": "HaJunkiyada",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fresh_shrimp_from_San_Francisco_farmers_market.jpg"
+  },
+  "낙지": {
+   "file": "/static/season/낙지.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Octopus_minor_by_OpenCage.jpg",
+   "author": "",
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Octopus_minor_by_OpenCage.jpg"
+  },
+  "전어": {
+   "file": "/static/season/전어.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Konosirus_punctatus_in_store.jpg",
+   "author": "Jjw",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Konosirus_punctatus_in_store.jpg"
+  },
+  "갈치": {
+   "file": "/static/season/갈치.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Dried Trichiurus lepturus at Cox's Bazar 2.jpg",
+   "author": "Rht bd",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dried_Trichiurus_lepturus_at_Cox%27s_Bazar_2.jpg"
+  },
+  "고등어": {
+   "file": "/static/season/고등어.jpg",
+   "site": "Openverse",
+   "title": "to catch a mackerel",
+   "author": "jenny downing",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/7941044@N06/10883280024"
+  },
+  "미꾸라지": {
+   "file": "/static/season/미꾸라지.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Misgurnus_fossilis_2009_G1.jpg",
+   "author": "George Chernilevsky",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Misgurnus_fossilis_2009_G1.jpg"
+  },
+  "꼬막": {
+   "file": "/static/season/꼬막.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Coque_blanche_(Cerastoderma_edule).jpg",
+   "author": "Féron Benjamin",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg"
+  },
+  "삼치": {
+   "file": "/static/season/삼치.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Scomberomorus niphonius.jpg",
+   "author": "re_nebel",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Scomberomorus_niphonius.jpg"
+  },
+  "가리비": {
+   "file": "/static/season/가리비.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Scallop_weathervane.jpg",
+   "author": "",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Scallop_weathervane.jpg"
+  },
+  "다시마": {
+   "file": "/static/season/다시마.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Kombu.jpg",
+   "author": "Alice Wiegand, (Lyzzy)",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kombu.jpg"
+  },
+  "키조개": {
+   "file": "/static/season/키조개.jpg",
+   "site": "Wikimedia Commons",
+   "title": "File:Pen_shells.jpg",
+   "author": "국립국어원",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Pen_shells.jpg"
+  }
+ },
+ "image_note": "제철 재료 사진은 Wikimedia Commons와 Openverse(Flickr 등)에서 CC0·퍼블릭도메인·CC BY·CC BY-SA 라이선스만 골라 실제 식재료 사진으로 교체했습니다. 저작자와 라이선스는 items 각 항목의 credit(및 images)에 적었습니다.",
+ "content_note": "제철 이유·대표 영양분과 효능·고르는 법은 농촌진흥청 농사로(이달의 식재료·이달의 수산물), 농림축산식품부·농식품정보누리(제철농식품), 해양수산부(이달의 수산물) 자료와 국가표준식품성분표의 성분 정보를 바탕으로 정리했습니다."
 }

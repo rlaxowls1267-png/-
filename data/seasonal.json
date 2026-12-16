@@ -13,7 +13,7 @@
     12
    ],
    "img": "/static/season/시금치.jpg",
-   "tip": "잎이 두껍고 진한 녹색에 윤기가 도는 것, 뿌리가 붉고 선명한 것.",
+   "tip": "잎이 두껍고 진한 녹색에 윤기가 돌며, 뿌리가 붉고 선명한 것을 고르세요.",
    "n_dish": 127,
    "alias": [
     "시금치",
@@ -60,7 +60,9 @@
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
    },
-   "label": "11~2월 · 5월"
+   "label": "11~2월 · 5월",
+   "why": "11월부터 2월까지 겨울 시금치가 가장 맛있습니다. 찬 바람을 맞고 자란 시금치는 잎이 두껍고 단맛이 강하며 떫은맛이 적습니다.",
+   "nutri": "철분과 엽산이 풍부해 빈혈 예방에 좋고, 비타민A·C와 루테인이 들어 있어 눈 건강에도 도움이 됩니다."
   },
   "미나리": {
    "n": "미나리",
@@ -71,7 +73,7 @@
     4
    ],
    "img": "/static/season/미나리.jpg",
-   "tip": "줄기에 탄력이 있고 잎이 시들지 않은 것.",
+   "tip": "줄기에 탄력이 있고 잎이 시들지 않았으며, 향이 진한 것을 고르세요.",
    "n_dish": 123,
    "alias": [
     "미나리"
@@ -97,14 +99,16 @@
     }
    ],
    "credit": {
-    "site": "Wikimedia Commons",
-    "title": "File:Oenanthe_javanica1.jpg",
-    "author": "KENPEI",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Oenanthe_javanica1.jpg"
+    "site": "Openverse · wikimedia",
+    "title": "Oenanthe javanica iNat-153293280-4",
+    "author": "Yung-Lun Lin",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=192109083"
    },
-   "label": "1월 · 3·4월"
+   "label": "1월 · 3·4월",
+   "why": "1월과 3~4월이 제철입니다. 봄 미나리는 향이 진하고 줄기가 연해 쌈이나 겉절이로 먹기 좋습니다.",
+   "nutri": "비타민C와 칼륨이 풍부하고 식이섬유가 많아 부종과 변비 관리에 도움이 됩니다."
   },
   "냉이": {
    "n": "냉이",
@@ -113,7 +117,7 @@
     3
    ],
    "img": "/static/season/냉이.jpg",
-   "tip": "잎이 짙고 뿌리가 통통하며 향이 강한 봄 냉이.",
+   "tip": "잎이 짙고 뿌리가 통통하며 향이 강한 봄 냉이를 고르세요.",
    "n_dish": 42,
    "alias": [
     "냉이"
@@ -127,14 +131,16 @@
     }
    ],
    "credit": {
-    "site": "Wikimedia Commons",
-    "title": "File:Capsella bursa-pastoris.jpg",
-    "author": "Tocekas",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Capsella_bursa-pastoris.jpg"
+    "site": "Openverse · geographorguk",
+    "title": "Shepherd's purse (Capsella bursa-pastoris)",
+    "author": "Evelyn Simak",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://www.geograph.org.uk/photo/5393888"
    },
-   "label": "3월"
+   "label": "3월",
+   "why": "3월 봄이 되면 냉이가 나옵니다. 봄 냉이는 향이 강하고 뿌리가 통통해 국이나 된장찌개에 넣으면 향이 살아납니다.",
+   "nutri": "비타민A·C와 칼슘이 풍부하고, 특유의 향 성분이 식욕과 소화를 돕습니다."
   },
   "달래": {
    "n": "달래",
@@ -144,7 +150,7 @@
     4
    ],
    "img": "/static/season/달래.jpg",
-   "tip": "알뿌리가 통통하고 잎이 연한 것.",
+   "tip": "알뿌리가 통통하고 잎이 시들지 않았으며, 향이 진한 것을 고르세요.",
    "n_dish": 38,
    "alias": [
     "달래"
@@ -165,13 +171,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Allium_monanthum.jpg",
+    "title": "File:Allium monanthum 4.jpg",
     "author": "Moosimi",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Allium_monanthum.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Allium_monanthum_4.jpg"
    },
-   "label": "3·4월"
+   "label": "3·4월",
+   "why": "3~4월 봄에만 짧게 나옵니다. 봄 달래는 알뿌리가 통통하고 향이 강해 양념장이나 된장찌개에 넣으면 좋습니다.",
+   "nutri": "비타민C와 칼슘, 철분이 풍부하고 알리신 성분이 들어 있어 해독 작용을 돕습니다."
   },
   "쑥": {
    "n": "쑥",
@@ -181,7 +189,7 @@
     4
    ],
    "img": "/static/season/쑥.jpg",
-   "tip": "잎 뒷면이 흰빛이고 향이 진한 어린 쑥.",
+   "tip": "잎이 연하고 연한 녹색을 띠며, 향이 진하고 줄기가 질기지 않은 것을 고르세요.",
    "n_dish": 25,
    "alias": [
     "쑥"
@@ -202,13 +210,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Wormwood2.jpg",
-    "author": "Asfreeas",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Wormwood2.jpg"
+    "title": "File:Artemisia douglasiana 90.jpg",
+    "author": "Jerry Kirkhart from Los Osos, Calif.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Artemisia_douglasiana_90.jpg"
    },
-   "label": "3·4월"
+   "label": "3·4월",
+   "why": "3~4월 봄 쑥이 부드럽고 향이 좋습니다. 이 시기 쑥은 잎이 연하고 향이 진해 떡이나 국에 넣으면 향이 살아납니다.",
+   "nutri": "비타민A·C와 칼슘, 철분이 풍부하고, 특유의 향 성분이 소화와 혈액 순환을 돕습니다."
   },
   "두릅": {
    "n": "두릅",
@@ -217,7 +227,7 @@
     5
    ],
    "img": "/static/season/두릅.jpg",
-   "tip": "순이 통통하고 가시가 연한 것.",
+   "tip": "순이 통통하고 잎이 마르지 않았으며, 줄기가 연하고 향이 진한 것을 고르세요.",
    "n_dish": 12,
    "alias": [
     "두릅",
@@ -239,7 +249,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Aralia_elata_en_fleur4081.jpg"
    },
-   "label": "5월"
+   "label": "5월",
+   "why": "5월 봄 두릅은 순이 부드럽고 향이 강합니다. 이 시기 두릅은 숙취 해소와 입맛 돋우는 봄나물로 인기입니다.",
+   "nutri": "비타민C와 칼륨이 풍부하고, 사포닌과 특유의 향 성분이 피로 회복과 혈당 관리에 도움이 됩니다."
   },
   "죽순": {
    "n": "죽순",
@@ -248,7 +260,7 @@
     5
    ],
    "img": "/static/season/죽순.jpg",
-   "tip": "껍질이 촉촉하고 속이 꽉 찬 것.",
+   "tip": "껍질에 윤기가 돌고 들었을 때 무거우며, 잘랐을 때 속이 하얗고 촉촉한 것을 고르세요.",
    "n_dish": 22,
    "alias": [
     "죽순"
@@ -263,13 +275,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Bamboo shoot.jpg",
-    "author": "Tangopaso",
-    "license": "Public domain",
-    "license_url": "",
-    "page": "https://commons.wikimedia.org/wiki/File:Bamboo_shoot.jpg"
+    "title": "File:Bamboo Shoot.jpg",
+    "author": "Gaurav Dhwaj Khadka",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bamboo_Shoot.jpg"
    },
-   "label": "5월"
+   "label": "5월",
+   "why": "5월 봄 죽순은 살이 부드럽고 아삭합니다. 이 시기 죽순은 떫은맛이 적어 데쳐서 나물이나 국에 쓰기 좋습니다.",
+   "nutri": "식이섬유가 풍부해 장 건강에 좋고, 칼륨과 비타민B군이 들어 있습니다."
   },
   "참외": {
    "n": "참외",
@@ -279,7 +293,7 @@
     7
    ],
    "img": "/static/season/참외.jpg",
-   "tip": "꼭지가 싱싱하고 껍질 줄무늬가 선명하며 묵직한 것.",
+   "tip": "꼭지가 마르지 않고 배꼽(꽃자리)이 크게 벌어진 것, 껍질의 노란 줄무늬가 선명하고 향이 진한 것을 고르세요.",
    "n_dish": 11,
    "alias": [
     "참외"
@@ -300,13 +314,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Korean melon-Chamoe-01.jpg",
-    "author": "hutch",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Korean_melon-Chamoe-01.jpg"
+    "title": "File:Starr-100611-6922-Cucumis melo-Korean melon fruit-Olinda-Maui (24413100703).jpg",
+    "author": "Forest and Kim Starr",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Starr-100611-6922-Cucumis_melo-Korean_melon_fruit-Olinda-Maui_(24413100703).jpg"
    },
-   "label": "5월 · 7월"
+   "label": "5월 · 7월",
+   "why": "5월 하우스 참외로 시작해 7월 노지 참외가 가장 달아집니다. 여름 햇볕을 오래 받은 참외는 당도가 12브릭스 안팎까지 오르고 아삭한 식감도 살아납니다.",
+   "nutri": "수분이 90% 가까워 갈증을 풀어 주고, 비타민C와 칼륨, 베타카로틴이 들어 있어 여름철 피부와 피로 관리에 좋습니다."
   },
   "오이": {
    "n": "오이",
@@ -318,7 +334,7 @@
     8
    ],
    "img": "/static/season/오이.jpg",
-   "tip": "꼭지가 싱싱하고 과육이 단단하며 모양이 반듯한 것.",
+   "tip": "표면 가시가 살아 있고 껍질에 윤기가 돌며, 들었을 때 무겁고 단단한 것을 고르세요.",
    "n_dish": 655,
    "alias": [
     "오이",
@@ -354,14 +370,16 @@
     }
    ],
    "credit": {
-    "site": "Openverse",
+    "site": "Openverse · flickr",
     "title": "half-sour pickles",
     "author": "Muffet",
-    "license": "BY",
+    "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://www.flickr.com/photos/53133240@N00/7308126710"
    },
-   "label": "5~8월"
+   "label": "5~8월",
+   "why": "5~8월 여름 오이가 수분이 많고 아삭합니다. 더울수록 오이가 잘 자라 갈증 해소에 좋습니다.",
+   "nutri": "수분이 95% 가까워 갈증을 풀고, 칼륨이 많아 나트륨 배출과 부종 관리에 도움이 됩니다."
   },
   "토마토": {
    "n": "토마토",
@@ -371,7 +389,7 @@
     7
    ],
    "img": "/static/season/토마토.jpg",
-   "tip": "꼭지가 마르지 않고 껍질에 윤기가 도는 것.",
+   "tip": "꼭지가 붙어 있고 색이 고르게 붉으며, 들었을 때 무겁고 단단한 것을 고르세요.",
    "n_dish": 337,
    "alias": [
     "토마토"
@@ -398,7 +416,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Tomato.jpg"
    },
-   "label": "5월 · 7월"
+   "label": "5월 · 7월",
+   "why": "5월과 7월 햇볕을 많이 받은 토마토가 당도가 높습니다. 여름 토마토는 색이 진하고 과즙이 많습니다.",
+   "nutri": "라이코펜이 풍부해 항산화와 혈관 건강에 좋고, 비타민C와 칼륨이 들어 있습니다."
   },
   "상추": {
    "n": "상추",
@@ -410,7 +430,7 @@
     8
    ],
    "img": "/static/season/상추.jpg",
-   "tip": "잎이 두껍고 잎맥이 선명하며 물기를 머금은 것.",
+   "tip": "잎이 탄력 있고 잎맥이 선명하며, 끝이 마르지 않고 싱싱한 것을 고르세요.",
    "n_dish": 152,
    "alias": [
     "상추",
@@ -450,7 +470,9 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Hot_pot_(8),_AA_Yau_Tsim_Mong_2013.jpg"
    },
-   "label": "5~8월"
+   "label": "5~8월",
+   "why": "5~8월 여름 상추가 잎이 부드럽고 아삭합니다. 더위에 잘 자라 쌈으로 가장 많이 먹는 시기입니다.",
+   "nutri": "비타민A·C와 엽산이 풍부하고, 식이섬유가 많아 장 건강에 도움이 됩니다."
   },
   "마늘": {
    "n": "마늘",
@@ -461,7 +483,7 @@
     5
    ],
    "img": "/static/season/마늘.jpg",
-   "tip": "알이 단단하고 껍질이 얇게 붙은 것.",
+   "tip": "알이 단단하고 껍질에 윤기가 돌며, 싹이 나지 않고 들었을 때 무거운 것을 고르세요.",
    "n_dish": 1537,
    "alias": [
     "마늘",
@@ -497,7 +519,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"
    },
-   "label": "3~5월"
+   "label": "3~5월",
+   "why": "3~5월 봄 햇마늘은 알이 연하고 매운맛이 덜합니다. 이 시기 마늘은 장아찌나 구이로 먹기 좋습니다.",
+   "nutri": "알리신 성분이 풍부해 살균과 면역력에 좋고, 비타민B6와 셀레늄이 들어 있습니다."
   },
   "양배추": {
    "n": "양배추",
@@ -507,7 +531,7 @@
     6
    ],
    "img": "/static/season/양배추.jpg",
-   "tip": "겉잎이 연한 녹색이고 들었을 때 단단하고 묵직한 것.",
+   "tip": "잎이 단단하게 겹쳐 있고 들었을 때 무거우며, 겉잎에 윤기가 도는 것을 고르세요.",
    "n_dish": 437,
    "alias": [
     "양배추"
@@ -534,7 +558,9 @@
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Green_cabbage.jpg"
    },
-   "label": "3월 · 6월"
+   "label": "3월 · 6월",
+   "why": "3월과 6월이 제철입니다. 봄·초여름 양배추는 잎이 부드럽고 단맛이 있어 생채나 쌈으로 먹기 좋습니다.",
+   "nutri": "비타민C와 비타민U(캐베진)가 풍부해 위 점막 보호에 좋고, 식이섬유가 많습니다."
   },
   "방울토마토": {
    "n": "방울토마토",
@@ -543,7 +569,7 @@
     3
    ],
    "img": "/static/season/방울토마토.jpg",
-   "tip": "알이 고르고 꼭지가 붙어 있으며 단단한 것.",
+   "tip": "꼭지가 붙어 있고 껍질에 윤기가 돌며, 알이 단단하고 갈라진 곳이 없는 것을 고르세요.",
    "n_dish": 226,
    "alias": [
     "방울토마토"
@@ -564,7 +590,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Tomates_cerises_Luc_Viatour.jpg"
    },
-   "label": "3월"
+   "label": "3월",
+   "why": "3월 봄 방울토마토가 당도가 높습니다. 하우스에서 자란 봄 방울토마토는 껍질이 탱탱하고 단맛이 강합니다.",
+   "nutri": "라이코펜과 비타민C가 풍부해 항산화에 좋고, 칼륨이 들어 있어 부종 관리에 도움이 됩니다."
   },
   "비트": {
    "n": "비트",
@@ -576,7 +604,7 @@
     6
    ],
    "img": "/static/season/비트.jpg",
-   "tip": "표면이 매끄럽고 단단하며 잎이 싱싱한 것.",
+   "tip": "표면이 매끈하고 단단하며, 줄기와 잎이 싱싱하게 붙어 있는 것을 고르세요.",
    "n_dish": 25,
    "alias": [
     "비트"
@@ -615,7 +643,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Beta_vulgaris.jpg"
    },
-   "label": "3~6월"
+   "label": "3~6월",
+   "why": "3~6월 봄·초여름 비트가 부드럽고 당도가 높습니다. 이 시기 비트는 흙냄새가 적고 과육이 연합니다.",
+   "nutri": "베타인과 엽산, 철분이 풍부해 혈액 순환과 빈혈 관리에 좋고, 식이섬유가 많습니다."
   },
   "아스파라거스": {
    "n": "아스파라거스",
@@ -625,7 +655,7 @@
     5
    ],
    "img": "/static/season/아스파라거스.jpg",
-   "tip": "줄기가 곧고 마디가 촘촘하며 색이 선명한 것.",
+   "tip": "순이 곧고 봉오리가 단단히 닫혀 있으며, 줄기에 윤기가 도는 것을 고르세요.",
    "n_dish": 36,
    "alias": [
     "아스파라거스"
@@ -648,11 +678,13 @@
     "site": "Openverse",
     "title": "asparagus",
     "author": "Muffet",
-    "license": "BY",
+    "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://www.flickr.com/photos/53133240@N00/6251277"
    },
-   "label": "4·5월"
+   "label": "4·5월",
+   "why": "4~5월 봄 아스파라거스가 연하고 단맛이 강합니다. 이 시기 순은 섬유질이 적어 부드럽습니다.",
+   "nutri": "아스파라긴산이 풍부해 피로 회복과 숙취 해소에 좋고, 엽산과 비타민K가 들어 있습니다."
   },
   "씀바귀": {
    "n": "씀바귀",
@@ -662,7 +694,7 @@
     4
    ],
    "img": "/static/season/씀바귀.jpg",
-   "tip": "잎이 연하고 줄기가 통통한 것.",
+   "tip": "잎이 연하고 줄기가 질기지 않으며, 꽃대가 올라오지 않은 것을 고르세요.",
    "n_dish": 7,
    "alias": [
     "씀바귀"
@@ -683,13 +715,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Ixeris_dentata1.jpg",
-    "author": "Sphl",
+    "title": "File:Ixeris chinensis 2.JPG",
+    "author": "Dalgial",
     "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Ixeris_dentata1.jpg"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ixeris_chinensis_2.JPG"
    },
-   "label": "3·4월"
+   "label": "3·4월",
+   "why": "3~4월 봄 씀바귀가 연하고 쓴맛이 은은합니다. 봄나물로 입맛을 돋우는 이 시기에만 즐길 수 있습니다.",
+   "nutri": "비타민C와 칼륨이 풍부하고, 쓴맛 성분이 소화를 돕고 식욕을 살립니다."
   },
   "머위": {
    "n": "머위",
@@ -699,7 +733,7 @@
     4
    ],
    "img": "/static/season/머위.jpg",
-   "tip": "잎자루가 굵고 껍질이 연한 것.",
+   "tip": "잎이 연하고 잎자루가 통통하며, 향이 진하고 시든 잎이 없는 것을 고르세요.",
    "n_dish": 15,
    "alias": [
     "머위",
@@ -721,13 +755,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Petasites_japonicus_001.jpg",
-    "author": "Kropsoq",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Petasites_japonicus_001.jpg"
+    "title": "File:FukiJI1.jpg",
+    "author": "Joi Ito",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:FukiJI1.jpg"
    },
-   "label": "3·4월"
+   "label": "3·4월",
+   "why": "3~4월 봄 머위가 부드럽고 향이 좋습니다. 이 시기 머위는 잎자루가 연해 나물이나 된장국에 알맞습니다.",
+   "nutri": "비타민A·C와 칼륨이 풍부하고, 특유의 향 성분이 기침과 가래를 완화하는 데 도움이 됩니다."
   },
   "취나물": {
    "n": "취나물",
@@ -738,7 +774,7 @@
     5
    ],
    "img": "/static/season/취나물.jpg",
-   "tip": "잎이 연하고 향이 은은한 것.",
+   "tip": "잎이 연하고 진한 녹색이며, 줄기가 질기지 않고 향이 좋은 것을 고르세요.",
    "n_dish": 14,
    "alias": [
     "취나물"
@@ -765,13 +801,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Korean_cuisine-Namul-06.jpg",
-    "author": "hellaOAKLAND at Flickr",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Namul-06.jpg"
+    "title": "File:Aster scaber 01.JPG",
+    "author": "Dalgial",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aster_scaber_01.JPG"
    },
-   "label": "3~5월"
+   "label": "3~5월",
+   "why": "3~5월 봄 취나물이 연하고 향이 좋습니다. 이 시기 취나물은 잎이 부드러워 나물로 먹기 좋습니다.",
+   "nutri": "비타민A·C와 칼슘, 철분이 풍부하고 식이섬유가 많아 장 건강에 도움이 됩니다."
   },
   "세발나물": {
    "n": "세발나물",
@@ -783,7 +821,7 @@
     12
    ],
    "img": "/static/season/세발나물.jpg",
-   "tip": "가느다란 줄기가 물기를 머금고 짙은 녹색인 것.",
+   "tip": "잎이 가늘고 연하며, 줄기가 질기지 않고 짙은 녹색을 띠는 것을 고르세요.",
    "n_dish": 15,
    "alias": [
     "세발나물"
@@ -816,13 +854,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Salicornia europaea.jpg",
-    "author": "M.Buschmann",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Salicornia_europaea.jpg"
+    "title": "File:Lesser Sea-spurrey (Spergularia marina) - geograph.org.uk - 215994.jpg",
+    "author": "Anne Burgess",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lesser_Sea-spurrey_(Spergularia_marina)_-_geograph.org.uk_-_215994.jpg"
    },
-   "label": "12~3월"
+   "label": "12~3월",
+   "why": "12월부터 3월까지 겨울~초봄 세발나물이 부드럽고 짭짤합니다. 갯벌에서 자란 이 시기 나물이 향이 좋습니다.",
+   "nutri": "비타민C와 칼슘, 철분이 풍부하고 식이섬유가 많아 장 건강에 도움이 됩니다."
   },
   "감자": {
    "n": "감자",
@@ -831,7 +871,7 @@
     6
    ],
    "img": "/static/season/감자.jpg",
-   "tip": "표면이 매끄럽고 싹이 나지 않은 것.",
+   "tip": "표면이 매끄럽고 싹이 나지 않았으며, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 602,
    "alias": [
     "감자",
@@ -849,12 +889,14 @@
    "credit": {
     "site": "Wikimedia Commons",
     "title": "File:Potatoes.jpg",
-    "author": "",
+    "author": "Wikimedia Commons",
     "license": "Public domain",
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Potatoes.jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 햇감자가 수분이 많고 부드럽습니다. 이 시기 감자는 전분이 적어 삶아 먹으면 포슬포슬합니다.",
+   "nutri": "칼륨이 풍부해 나트륨 배출과 혈압 관리에 좋고, 비타민C가 들어 있어 피로 회복에 도움이 됩니다."
   },
   "양파": {
    "n": "양파",
@@ -863,7 +905,7 @@
     6
    ],
    "img": "/static/season/양파.jpg",
-   "tip": "껍질이 얇고 단단하며 목이 잘록한 것.",
+   "tip": "껍질이 잘 마르고 단단하며, 꼭지가 마르지 않고 무거운 것을 고르세요.",
    "n_dish": 3198,
    "alias": [
     "양파"
@@ -884,7 +926,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Onion.jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 햇양파가 수분이 많고 매운맛이 덜합니다. 이 시기 양파는 생으로 먹어도 달고 아삭합니다.",
+   "nutri": "알리신과 케르세틴이 풍부해 혈관 건강과 항산화에 좋고, 비타민C와 식이섬유가 들어 있습니다."
   },
   "가지": {
    "n": "가지",
@@ -893,7 +937,7 @@
     6
    ],
    "img": "/static/season/가지.jpg",
-   "tip": "껍질에 윤기가 나고 꼭지가 가시와 함께 싱싱한 것.",
+   "tip": "껍질에 윤기가 돌고 들었을 때 무거우며, 꼭지가 싱싱하고 단단한 것을 고르세요.",
    "n_dish": 152,
    "alias": [
     "가지"
@@ -908,13 +952,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Eggplant.jpg",
-    "author": "rdesai",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Eggplant.jpg"
+    "title": "File:Aubergine-Varianten.JPG",
+    "author": "Grey Geezer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aubergine-Varianten.JPG"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 여름 가지가 부드럽고 단맛이 좋습니다. 더위에 잘 자라 이 시기 가지는 껍질이 얇고 과육이 연합니다.",
+   "nutri": "안토시아닌(나스닌)이 껍질에 많아 항산화에 좋고, 칼륨과 식이섬유가 들어 있습니다."
   },
   "옥수수": {
    "n": "옥수수",
@@ -923,7 +969,7 @@
     7
    ],
    "img": "/static/season/옥수수.jpg",
-   "tip": "껍질이 녹색이고 수염이 갈색으로 마른 것.",
+   "tip": "껍질이 초록으로 싱싱하고 수염이 갈색으로 마르며, 알을 눌렀을 때 탄력 있는 것을 고르세요.",
    "n_dish": 134,
    "alias": [
     "옥수수",
@@ -946,7 +992,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Sweet_corn.jpg"
    },
-   "label": "7월"
+   "label": "7월",
+   "why": "7월 여름 옥수수가 당도가 가장 높습니다. 수확 후 시간이 지나면 당이 줄기 때문에 이 시기 바로 삶는 것이 좋습니다.",
+   "nutri": "식이섬유와 비타민B1이 풍부해 피로 회복과 장 건강에 좋고, 옥수수수염에는 이뇨 성분이 들어 있습니다."
   },
   "애호박": {
    "n": "애호박",
@@ -956,7 +1004,7 @@
     7
    ],
    "img": "/static/season/애호박.jpg",
-   "tip": "껍질이 연하고 윤기가 돌며 들었을 때 묵직한 것.",
+   "tip": "껍질이 연한 녹색으로 윤기가 돌고 단단하며, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 286,
    "alias": [
     "애호박"
@@ -977,13 +1025,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Zucchini in basket 2021 G1.jpg",
-    "author": "George Chernilevsky",
+    "title": "File:Zucchini 21 cm lang, pro Frucht ca. 235 g-2-Josef Schlaghecken.jpg",
+    "author": "Schlaghecken Josef",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Zucchini_in_basket_2021_G1.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Zucchini_21_cm_lang,_pro_Frucht_ca._235_g-2-Josef_Schlaghecken.jpg"
    },
-   "label": "6·7월"
+   "label": "6·7월",
+   "why": "6~7월 초여름 애호박이 부드럽고 씨가 연합니다. 이 시기 애호박은 껍질이 얇아 껍질째 조리할 수 있습니다.",
+   "nutri": "칼륨과 비타민C가 풍부하고 식이섬유가 많아 부종과 장 건강 관리에 도움이 됩니다."
   },
   "참나물": {
    "n": "참나물",
@@ -995,7 +1045,7 @@
     8
    ],
    "img": "/static/season/참나물.jpg",
-   "tip": "잎과 줄기가 연하고 향이 상큼한 것.",
+   "tip": "잎이 연하고 줄기에 탄력이 있으며, 향이 진한 것을 고르세요.",
    "n_dish": 25,
    "alias": [
     "참나물"
@@ -1028,13 +1078,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Chamnamul_flower_(Pimpinella_brachycarpa).jpg",
+    "title": "File:Chamnamul flower (Pimpinella brachycarpa).jpg",
     "author": "솔트",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Chamnamul_flower_(Pimpinella_brachycarpa).jpg"
    },
-   "label": "5~8월"
+   "label": "5~8월",
+   "why": "5~8월 참나물이 향이 좋고 부드럽습니다. 특유의 향이 강해 이 시기 생채나 겉절이로 즐깁니다.",
+   "nutri": "비타민A·C와 칼슘이 풍부하고, 특유의 향 성분이 소화와 식욕을 돕습니다."
   },
   "연근": {
    "n": "연근",
@@ -1049,7 +1101,7 @@
     12
    ],
    "img": "/static/season/연근.jpg",
-   "tip": "표면이 매끄럽고 구멍이 고르며 흙이 묻은 것.",
+   "tip": "표면이 매끄럽고 흙이 묻은 채 단단하며, 잘랐을 때 구멍이 깨끗한 것을 고르세요.",
    "n_dish": 30,
    "alias": [
     "연근"
@@ -1106,7 +1158,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg"
    },
-   "label": "9~3월"
+   "label": "9~3월",
+   "why": "9월부터 12월까지 연근이 살이 통통합니다. 겨울 연근은 전분이 많아 조리하면 포슬포슬합니다.",
+   "nutri": "식이섬유와 비타민C가 풍부하고, 뮤신 성분이 위 점막을 보호하는 데 도움이 됩니다."
   },
   "풋고추": {
    "n": "풋고추",
@@ -1115,7 +1169,7 @@
     8
    ],
    "img": "/static/season/풋고추.jpg",
-   "tip": "껍질에 윤기가 돌고 단단한 것.",
+   "tip": "껍질에 윤기가 돌고 꼭지가 초록으로 싱싱하며, 만졌을 때 단단한 것을 고르세요.",
    "n_dish": 1906,
    "alias": [
     "풋고추",
@@ -1140,7 +1194,9 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Green_chili_peppers.jpg"
    },
-   "label": "8월"
+   "label": "8월",
+   "why": "8월 여름 풋고추가 아삭하고 매운맛이 은은합니다. 이 시기 고추는 껍질이 얇고 향이 좋습니다.",
+   "nutri": "비타민C가 풍부하고 캡사이신 성분이 신진대사를 돕습니다."
   },
   "표고버섯": {
    "n": "표고버섯",
@@ -1150,7 +1206,7 @@
     10
    ],
    "img": "/static/season/표고버섯.jpg",
-   "tip": "갓이 두툼하고 밑면 살이 희며 향이 좋은 것.",
+   "tip": "갓이 두툼하고 갈색이 진하며, 밑면의 주름이 하얗고 기둥이 단단한 것을 고르세요.",
    "n_dish": 355,
    "alias": [
     "표고버섯",
@@ -1172,13 +1228,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Shiitake.jpg",
-    "author": "Original uploader was Lbgcogumelos at pt.wikipedia",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Shiitake.jpg"
+    "title": "File:Fruits and Vegetables (20161028-AMS-LSC-0344).jpg",
+    "author": "USDAgov",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_(20161028-AMS-LSC-0344).jpg"
    },
-   "label": "9·10월"
+   "label": "9·10월",
+   "why": "9~10월 가을 표고버섯이 향이 진하고 갓이 두툼합니다. 이 시기 표고는 말리면 향이 더 강해집니다.",
+   "nutri": "식이섬유와 비타민D 전구체(에르고스테롤)가 풍부하고, 구아닐산 성분이 감칠맛을 냅니다."
   },
   "대파": {
    "n": "대파",
@@ -1190,7 +1248,7 @@
     12
    ],
    "img": "/static/season/대파.jpg",
-   "tip": "잎이 고르게 녹색이고 줄기가 곧게 뻗은 것.",
+   "tip": "흰 부분이 길고 단단하며, 잎이 초록으로 싱싱하고 시든 곳이 없는 것을 고르세요.",
    "n_dish": 2223,
    "alias": [
     "대파"
@@ -1223,13 +1281,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Welsh onion.jpg",
-    "author": "Farm",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Welsh_onion.jpg"
+    "title": "File:Scallions at a farmers' market.jpg",
+    "author": "Rhett Maxwell",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Scallions_at_a_farmers%27_market.jpg"
    },
-   "label": "9~12월"
+   "label": "9~12월",
+   "why": "9월부터 12월까지 대파가 단맛이 강하고 향이 좋습니다. 겨울 대파는 잎이 두껍고 흰 부분이 길어 국물이 진합니다.",
+   "nutri": "알리신 성분이 풍부해 혈액 순환과 감기 예방에 좋고, 비타민C와 식이섬유가 들어 있습니다."
   },
   "늙은호박": {
    "n": "늙은호박",
@@ -1239,7 +1299,7 @@
     11
    ],
    "img": "/static/season/늙은호박.jpg",
-   "tip": "껍질이 단단하고 들었을 때 묵직하며 꼭지가 마른 것.",
+   "tip": "표면이 단단하고 들었을 때 무거우며, 꼭지가 마르고 색이 진한 것을 고르세요.",
    "n_dish": 146,
    "alias": [
     "늙은호박",
@@ -1261,13 +1321,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Pumpkin.jpg",
-    "author": "Fredde 99",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin.jpg"
+    "title": "File:Cheongdung-hobak.jpg",
+    "author": "하얀나래",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Cheongdung-hobak.jpg"
    },
-   "label": "10·11월"
+   "label": "10·11월",
+   "why": "10~11월 늙은호박이 완숙되어 당도가 높습니다. 겨울에 저장하며 전분이 당으로 바뀌어 더 달아집니다.",
+   "nutri": "베타카로틴이 풍부해 눈과 피부 건강에 좋고, 식이섬유와 칼륨이 들어 있습니다."
   },
   "새송이버섯": {
    "n": "새송이버섯",
@@ -1276,7 +1338,7 @@
     10
    ],
    "img": "/static/season/새송이버섯.jpg",
-   "tip": "갓이 두툼하고 대가 굵으며 색이 흰 것.",
+   "tip": "갓이 두툼하고 기둥이 굵으며, 표면이 하얗고 마른 곳이 없는 것을 고르세요.",
    "n_dish": 208,
    "alias": [
     "새송이버섯",
@@ -1291,14 +1353,16 @@
     }
    ],
    "credit": {
-    "site": "Openverse",
-    "title": "King Oyster Mushrooms and Fiddlehead Ferns",
-    "author": "Kevin Prichard Photography",
-    "license": "BY-SA",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "page": "https://www.flickr.com/photos/18081829@N00/7277468868"
+    "site": "Wikimedia Commons",
+    "title": "File:Fungi - Pleurotus eryngii - 2.jpg",
+    "author": "Emőke Dénes",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fungi_-_Pleurotus_eryngii_-_2.jpg"
    },
-   "label": "10월"
+   "label": "10월",
+   "why": "10월 가을 새송이버섯이 갓이 두툼하고 향이 좋습니다. 이 시기 버섯은 조직이 단단해 구이에 알맞습니다.",
+   "nutri": "식이섬유와 비타민D 전구체가 풍부하고, 저칼로리 고단백 식품으로 다이어트에 좋습니다."
   },
   "청경채": {
    "n": "청경채",
@@ -1307,7 +1371,7 @@
     10
    ],
    "img": "/static/season/청경채.jpg",
-   "tip": "잎이 연한 녹색이고 줄기가 통통한 것.",
+   "tip": "잎이 초록으로 싱싱하고 줄기가 통통하며, 밑동이 단단한 것을 고르세요.",
    "n_dish": 93,
    "alias": [
     "청경채"
@@ -1322,13 +1386,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Bok choy.jpg",
-    "author": "MikeCamps",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Bok_choy.jpg"
+    "title": "File:Baby Pak Choi (01).JPG",
+    "author": "Karl-Heinz Wellmann",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baby_Pak_Choi_(01).JPG"
    },
-   "label": "10월"
+   "label": "10월",
+   "why": "10월 가을 청경채가 잎이 부드럽고 단맛이 있습니다. 이 시기 청경채는 줄기가 통통해 볶음에 알맞습니다.",
+   "nutri": "비타민A·C와 칼슘이 풍부하고 식이섬유가 많아 장 건강에 도움이 됩니다."
   },
   "배추": {
    "n": "배추",
@@ -1337,7 +1403,7 @@
     11
    ],
    "img": "/static/season/배추.jpg",
-   "tip": "잎이 노랗고 속이 꽉 차며 묵직한 것.",
+   "tip": "잎이 단단하게 겹쳐 있고 들었을 때 무거우며, 밑동이 단단하고 잎이 노랗게 변하지 않은 것을 고르세요.",
    "n_dish": 109,
    "alias": [
     "배추",
@@ -1360,7 +1426,9 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Napa_cabbage.jpg"
    },
-   "label": "11월"
+   "label": "11월",
+   "why": "11월 겨울 배추가 단맛이 강하고 잎이 두툼합니다. 김장철에 맞춰 찬 바람을 맞고 자란 배추가 가장 맛있습니다.",
+   "nutri": "비타민C와 식이섬유가 풍부하고, 칼륨이 들어 있어 부종 관리에 도움이 됩니다."
   },
   "무": {
    "n": "무",
@@ -1371,7 +1439,7 @@
     12
    ],
    "img": "/static/season/무.jpg",
-   "tip": "표면이 매끄럽고 단단하며 잔뿌리가 적은 것.",
+   "tip": "표면이 매끄럽고 들었을 때 무거우며, 잎이 붙어 있고 단단한 것을 고르세요.",
    "n_dish": 514,
    "alias": [
     "무",
@@ -1401,13 +1469,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Daikon.jpg",
-    "author": "",
-    "license": "Public domain",
-    "license_url": "",
-    "page": "https://commons.wikimedia.org/wiki/File:Daikon.jpg"
+    "title": "File:Daikon.Japan.jpg",
+    "author": "Chris 73",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Daikon.Japan.jpg"
    },
-   "label": "10~12월"
+   "label": "10~12월",
+   "why": "10~12월 겨울 무가 단맛이 강합니다. 찬 바람을 맞은 무는 매운맛이 줄고 수분이 많아 국이나 깍두기에 알맞습니다.",
+   "nutri": "소화효소(디아스타아제)가 풍부해 소화를 돕고, 비타민C와 식이섬유가 들어 있습니다."
   },
   "단호박": {
    "n": "단호박",
@@ -1417,7 +1487,7 @@
     11
    ],
    "img": "/static/season/단호박.jpg",
-   "tip": "껍질이 짙은 녹색이고 눌렀을 때 단단한 것.",
+   "tip": "껍질이 짙은 녹색으로 단단하고 무거우며, 꼭지가 마르고 잘린 면이 노란 것을 고르세요.",
    "n_dish": 80,
    "alias": [
     "단호박"
@@ -1444,7 +1514,9 @@
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Kabocha.jpg"
    },
-   "label": "10·11월"
+   "label": "10·11월",
+   "why": "10~11월 단호박이 완숙되어 당도가 높습니다. 수확 후 두면 전분이 당으로 바뀌어 더 달아집니다.",
+   "nutri": "베타카로틴과 비타민C가 풍부해 항산화에 좋고, 식이섬유가 많아 포만감을 줍니다."
   },
   "총각무": {
    "n": "총각무",
@@ -1455,7 +1527,7 @@
     12
    ],
    "img": "/static/season/총각무.jpg",
-   "tip": "잎이 싱싱하고 무가 작고 단단한 것.",
+   "tip": "알이 통통하고 매끈하며, 잎이 싱싱하게 붙어 있는 것을 고르세요.",
    "n_dish": 8,
    "alias": [
     "총각무",
@@ -1489,7 +1561,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%82%B0_9%ED%92%88_%EC%95%8C%ED%83%80%EB%A6%AC%EB%AC%B4.jpg"
    },
-   "label": "10~12월"
+   "label": "10~12월",
+   "why": "10~12월 총각무가 단맛이 좋고 알이 탱탱합니다. 이 시기 총각무는 매운맛이 적어 김치로 담그기 좋습니다.",
+   "nutri": "비타민C와 식이섬유가 풍부하고, 소화효소가 들어 있어 소화에 도움이 됩니다."
   },
   "콜라비": {
    "n": "콜라비",
@@ -1499,7 +1573,7 @@
     12
    ],
    "img": "/static/season/콜라비.jpg",
-   "tip": "표면이 매끄럽고 단단하며 잎이 붙어 있는 것.",
+   "tip": "표면이 매끄럽고 단단하며, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 10,
    "alias": [
     "콜라비"
@@ -1526,7 +1600,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Kohlrabi.jpg"
    },
-   "label": "11·12월"
+   "label": "11·12월",
+   "why": "11~12월 콜라비가 수분이 많고 단맛이 좋습니다. 이 시기 콜라비는 무처럼 단단하고 아삭합니다.",
+   "nutri": "비타민C가 풍부하고 식이섬유가 많아 장 건강에 좋으며, 칼륨이 들어 있습니다."
   },
   "브로콜리": {
    "n": "브로콜리",
@@ -1538,7 +1614,7 @@
     12
    ],
    "img": "/static/season/브로콜리.jpg",
-   "tip": "꽃봉오리가 촘촘하고 짙은 녹색인 것.",
+   "tip": "송이가 단단히 뭉쳐 있고 짙은 녹색이며, 꽃이 피지 않고 줄기가 단단한 것을 고르세요.",
    "n_dish": 146,
    "alias": [
     "브로콜리",
@@ -1578,7 +1654,9 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Broccoli.jpg"
    },
-   "label": "9~12월"
+   "label": "9~12월",
+   "why": "9월부터 12월까지 브로콜리가 송이가 단단하고 짙은 녹색입니다. 찬 날씨에 자란 브로콜리가 가장 맛있습니다.",
+   "nutri": "비타민C와 설포라판이 풍부해 항산화와 면역력에 좋고, 식이섬유와 엽산이 들어 있습니다."
   },
   "생강": {
    "n": "생강",
@@ -1589,7 +1667,7 @@
     12
    ],
    "img": "/static/season/생강.jpg",
-   "tip": "조직이 단단하고 껍질이 얇은 황토색인 것.",
+   "tip": "알이 굵고 단단하며, 껍질이 매끈하고 싹이 나지 않은 것을 고르세요.",
    "n_dish": 588,
    "alias": [
     "생강"
@@ -1615,14 +1693,16 @@
     }
    ],
    "credit": {
-    "site": "Wikimedia Commons",
-    "title": "File:Ginger root.jpg",
-    "author": "BogTar201213",
+    "site": "Openverse · wikimedia",
+    "title": "Liat Portal for Foodie Disorder - Fresh ginger root from San Francisco farmers market",
+    "author": "HaJunkiyada",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Ginger_root.jpg"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/183820854"
    },
-   "label": "10~12월"
+   "label": "10~12월",
+   "why": "10~12월 생강이 알이 굵고 매운맛이 강합니다. 이 시기 생강은 수분이 많아 차나 조리용으로 쓰기 좋습니다.",
+   "nutri": "진저롤 성분이 몸을 따뜻하게 하고 소화를 도우며, 매운맛이 혈액 순환을 돕습니다."
   },
   "콜리플라워": {
    "n": "콜리플라워",
@@ -1634,7 +1714,7 @@
     12
    ],
    "img": "/static/season/콜리플라워.jpg",
-   "tip": "꽃송이가 단단하고 흰색이 선명한 것.",
+   "tip": "송이가 하얗고 단단히 뭉쳐 있으며, 갈색으로 변한 곳이 없는 것을 고르세요.",
    "n_dish": 7,
    "alias": [
     "콜리플라워"
@@ -1668,12 +1748,14 @@
    "credit": {
     "site": "Wikimedia Commons",
     "title": "File:Cauliflower.jpg",
-    "author": "",
+    "author": "Wikimedia Commons",
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Cauliflower.jpg"
    },
-   "label": "9~12월"
+   "label": "9~12월",
+   "why": "9~12월 콜리플라워가 송이가 단단하고 하얗습니다. 찬 날씨에 자란 것이 가장 맛있습니다.",
+   "nutri": "비타민C가 풍부하고 식이섬유가 많아 장 건강에 좋으며, 저칼로리 식품입니다."
   },
   "당근": {
    "n": "당근",
@@ -1684,7 +1766,7 @@
     12
    ],
    "img": "/static/season/당근.jpg",
-   "tip": "색이 진하고 표면이 매끄러우며 검은 빛이 없는 것.",
+   "tip": "표면이 매끄럽고 단단하며, 흠집이 적고 색이 진한 것을 고르세요.",
    "n_dish": 1251,
    "alias": [
     "당근"
@@ -1717,7 +1799,9 @@
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Carrots.jpg"
    },
-   "label": "10~12월"
+   "label": "10~12월",
+   "why": "10~12월 당근이 단맛이 강하고 아삭합니다. 겨울 당근은 저장되며 당도가 올라 생으로도 달콤합니다.",
+   "nutri": "베타카로틴이 풍부해 눈과 피부 건강에 좋고, 식이섬유와 칼륨이 들어 있습니다."
   },
   "고구마": {
    "n": "고구마",
@@ -1729,7 +1813,7 @@
     12
    ],
    "img": "/static/season/고구마.jpg",
-   "tip": "표면이 매끄럽고 조직이 단단한 것.",
+   "tip": "표면이 매끄럽고 단단하며, 흠집이나 싹이 나지 않은 것을 고르세요.",
    "n_dish": 172,
    "alias": [
     "고구마",
@@ -1757,14 +1841,16 @@
     }
    ],
    "credit": {
-    "site": "Openverse",
-    "title": "Baked sweet potato",
-    "author": "matsuyuki",
-    "license": "BY-SA",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "page": "https://www.flickr.com/photos/12173213@N00/3289583349"
+    "site": "Wikimedia Commons",
+    "title": "File:Ipomoea batatas 006.JPG",
+    "author": "Llez",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
    },
-   "label": "9~12월"
+   "label": "9~12월",
+   "why": "9~12월 고구마가 당도가 가장 높습니다. 수확 후 저장하며 전분이 당으로 바뀌어 더 달아집니다.",
+   "nutri": "식이섬유와 베타카로틴이 풍부하고, 칼륨이 많아 나트륨 배출과 변비 관리에 도움이 됩니다."
   },
   "우엉": {
    "n": "우엉",
@@ -1775,7 +1861,7 @@
     3
    ],
    "img": "/static/season/우엉.jpg",
-   "tip": "표면이 매끄럽고 단단하며 흙 냄새가 나는 것.",
+   "tip": "표면이 매끄럽고 굵기가 고르며, 잘랐을 때 속이 하얗고 단단한 것을 고르세요.",
    "n_dish": 52,
    "alias": [
     "우엉",
@@ -1805,11 +1891,13 @@
     "site": "Wikimedia Commons",
     "title": "File:Burdock root 2.jpg",
     "author": "국립국어원",
-    "license": "CC BY-SA 2.0 kr",
+    "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Burdock_root_2.jpg"
    },
-   "label": "1~3월"
+   "label": "1~3월",
+   "why": "1~3월 겨울 우엉이 단단하고 향이 좋습니다. 이 시기 우엉은 뿌리가 굵고 식감이 아삭합니다.",
+   "nutri": "식이섬유(이눌린)가 풍부해 장 건강과 혈당 관리에 좋고, 칼륨과 철분이 들어 있습니다."
   },
   "더덕": {
    "n": "더덕",
@@ -1818,7 +1906,7 @@
     1
    ],
    "img": "/static/season/더덕.jpg",
-   "tip": "껍질이 연하고 뿌리가 굵으며 향이 강한 것.",
+   "tip": "뿌리가 굵고 단단하며, 껍질에 주름이 적고 향이 진한 것을 고르세요.",
    "n_dish": 12,
    "alias": [
     "더덕"
@@ -1832,14 +1920,16 @@
     }
    ],
    "credit": {
-    "site": "Wikimedia Commons",
-    "title": "File:Korean cuisine-Deodeok gui-01.jpg",
-    "author": "Alan Chan",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Deodeok_gui-01.jpg"
+    "site": "Openverse · wikimedia",
+    "title": "Deodeok",
+    "author": "Joyakdol",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=72573582"
    },
-   "label": "1월"
+   "label": "1월",
+   "why": "1월 겨울 더덕이 뿌리가 굵고 향이 강합니다. 이 시기 더덕은 쫄깃하고 쓴맛이 은은해 구이에 알맞습니다.",
+   "nutri": "사포닌과 식이섬유가 풍부하고 칼슘이 들어 있어 기력 보충과 기관지 건강에 도움이 됩니다."
   },
   "도라지": {
    "n": "도라지",
@@ -1849,7 +1939,7 @@
     10
    ],
    "img": "/static/season/도라지.jpg",
-   "tip": "뿌리가 굵고 껍질이 희며 단단한 것.",
+   "tip": "뿌리가 굵고 단단하며, 껍질에 흠이 적고 잘랐을 때 속이 하얀 것을 고르세요.",
    "n_dish": 21,
    "alias": [
     "도라지"
@@ -1870,13 +1960,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Doraji.jpg",
-    "author": "ally j",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "page": "https://commons.wikimedia.org/wiki/File:Doraji.jpg"
+    "title": "File:Root of platycodon grandiflorus.jpg",
+    "author": "Asfreeas",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Root_of_platycodon_grandiflorus.jpg"
    },
-   "label": "1월 · 10월"
+   "label": "1월 · 10월",
+   "why": "1월과 10월이 제철입니다. 겨울 도라지는 뿌리가 굵고 쓴맛이 강해 나물이나 차로 쓰기 좋습니다.",
+   "nutri": "사포닌과 식이섬유가 풍부해 기관지 건강과 기력 보충에 좋고, 칼륨이 들어 있습니다."
   },
   "레드향": {
    "n": "레드향",
@@ -1887,7 +1979,7 @@
     3
    ],
    "img": "/static/season/레드향.jpg",
-   "tip": "껍질이 얇고 붉은 빛이 선명하며 묵직한 것.",
+   "tip": "껍질이 붉게 물들고 윤기가 도는 것, 들었을 때 무겁고 껍질이 단단하게 붙은 것을 고르세요.",
    "n_dish": 3,
    "alias": [
     "레드향"
@@ -1920,7 +2012,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:%EA%B7%A4%EA%B3%BC_%EB%A0%88%EB%93%9C%ED%96%A5.jpg"
    },
-   "label": "1~3월"
+   "label": "1~3월",
+   "why": "한라봉과 귤을 교배한 만감류로 1~3월이 가장 맛있는 시기입니다. 겨울 저온에서 산미가 줄고 당도가 오르며 과육이 부드러워집니다.",
+   "nutri": "비타민C가 풍부하고 껍질과 과육 사이의 헤스페리딘 같은 플라보노이드가 들어 있어 겨울철 감기 관리에 도움이 됩니다."
   },
   "한라봉": {
    "n": "한라봉",
@@ -1932,7 +2026,7 @@
     12
    ],
    "img": "/static/season/한라봉.jpg",
-   "tip": "껍질이 얇고 들뜸이 적으며 꼭지가 싱싱한 것.",
+   "tip": "꼭지 쪽이 볼록하게 솟고 껍질에 윤기가 흐르는 것, 같은 크기라면 무거운 것을 고르세요.",
    "n_dish": 8,
    "alias": [
     "한라봉"
@@ -1971,7 +2065,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Dekopon.jpg"
    },
-   "label": "12~3월"
+   "label": "12~3월",
+   "why": "12월에 수확해 1~3월까지 저장하며 익힙니다. 저장하는 동안 산미가 빠지고 당도가 올라 1~2월에 가장 달콤해집니다.",
+   "nutri": "비타민C와 식이섬유(펙틴)가 많아 면역력과 장 건강에 좋고, 꼭지 부분의 볼록한 과육은 당도가 특히 높습니다."
   },
   "귤": {
    "n": "귤",
@@ -1985,7 +2081,7 @@
     12
    ],
    "img": "/static/season/귤.jpg",
-   "tip": "껍질이 얇고 탄력이 있으며 색이 선명한 주황색인 것.",
+   "tip": "껍질이 얇고 단단하게 붙어 있으며 꼭지가 붙어 있는 것, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 15,
    "alias": [
     "귤",
@@ -2033,11 +2129,13 @@
     "site": "Wikimedia Commons",
     "title": "File:Citrus unshiu.jpg",
     "author": "국립국어원",
-    "license": "CC BY-SA 2.0 kr",
+    "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu.jpg"
    },
-   "label": "10~3월"
+   "label": "10~3월",
+   "why": "10월 말부터 노지 감귤이 나오고 12월까지 당도가 올라갑니다. 저장 감귤은 껍질이 얇아지며 산미가 줄고 단맛이 진해집니다.",
+   "nutri": "비타민C가 풍부해 겨울철 감기 예방에 좋고, 흰 껍질의 헤스페리딘과 식이섬유가 혈관 건강을 돕습니다."
   },
   "레몬": {
    "n": "레몬",
@@ -2049,7 +2147,7 @@
     12
    ],
    "img": "/static/season/레몬.jpg",
-   "tip": "껍질에 윤기가 돌고 들었을 때 묵직한 것.",
+   "tip": "껍질에 탄력이 있고 알이 고르며, 들었을 때 무거운 것(과즙이 많은 것)을 고르세요.",
    "n_dish": 141,
    "alias": [
     "레몬"
@@ -2088,7 +2186,9 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Lemons.jpg"
    },
-   "label": "10~1월"
+   "label": "10~1월",
+   "why": "겨울철에 향과 산미가 가장 살아납니다. 기온이 낮을수록 껍질의 정유 성분이 진해져 향이 강하고 과즙도 많아집니다.",
+   "nutri": "비타민C와 구연산이 풍부해 피로 회복과 철분 흡수를 돕고, 껍질의 리모넨이 상큼한 향을 냅니다."
   },
   "딸기": {
    "n": "딸기",
@@ -2101,7 +2201,7 @@
     5
    ],
    "img": "/static/season/딸기.jpg",
-   "tip": "꼭지가 파랗고 알이 고르며 윤기가 도는 것.",
+   "tip": "꼭지가 파랗고 씨알이 고르게 박혔으며, 꼭지 쪽까지 붉게 익고 표면에 윤기가 도는 것을 고르세요.",
    "n_dish": 119,
    "alias": [
     "딸기"
@@ -2146,7 +2246,9 @@
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Strawberries.jpg"
    },
-   "label": "1~5월"
+   "label": "1~5월",
+   "why": "12월부터 5월까지가 제철로, 겨울 저온에서 자란 딸기가 당도가 높고 과육이 단단합니다. 봄으로 갈수록 향이 진해집니다.",
+   "nutri": "비타민C가 과일 중에서도 손꼽히게 많아 면역력과 피부 미용에 좋고, 안토시아닌과 엽산이 함께 들어 있습니다."
   },
   "봄동": {
    "n": "봄동",
@@ -2157,7 +2259,7 @@
     3
    ],
    "img": "/static/season/봄동.jpg",
-   "tip": "잎이 연한 노란빛을 띠고 속이 꽉 찬 것.",
+   "tip": "잎이 연하고 노란빛이 돌며, 밑동이 단단하고 겉잎이 마르지 않은 것을 고르세요.",
    "n_dish": 18,
    "alias": [
     "봄동"
@@ -2190,7 +2292,9 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Bomdong_cabbage.jpg"
    },
-   "label": "1~3월"
+   "label": "1~3월",
+   "why": "1~3월 겨울 봄동이 단맛이 강하고 잎이 부드럽습니다. 추위를 견디며 자란 봄동은 얼었다 녹으며 당도가 올라갑니다.",
+   "nutri": "비타민C와 식이섬유가 풍부하고 칼슘이 들어 있어 겨울철 건강 관리에 좋습니다."
   },
   "유채나물": {
    "n": "유채나물",
@@ -2200,7 +2304,7 @@
     3
    ],
    "img": "/static/season/유채나물.jpg",
-   "tip": "줄기가 연하고 잎이 싱싱한 것.",
+   "tip": "잎이 연하고 줄기가 가느다라며, 꽃대가 올라오지 않은 것을 고르세요.",
    "n_dish": 13,
    "alias": [
     "유채",
@@ -2221,14 +2325,16 @@
     }
    ],
    "credit": {
-    "site": "Openverse",
-    "title": "KAI-LAN",
-    "author": "whologwhy",
-    "license": "BY",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://www.flickr.com/photos/60417477@N00/8540984928"
+    "site": "Wikimedia Commons",
+    "title": "File:Brassica napus 12 ies.jpg",
+    "author": "Frank Vincentz",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Brassica_napus_12_ies.jpg"
    },
-   "label": "2·3월"
+   "label": "2·3월",
+   "why": "2~3월 초봄 유채나물이 부드럽고 향이 좋습니다. 꽃대가 올라오기 전 연한 잎과 줄기를 먹습니다.",
+   "nutri": "비타민C와 엽산, 칼슘이 풍부하고 식이섬유가 많아 봄철 건강 관리에 도움이 됩니다."
   },
   "고사리": {
    "n": "고사리",
@@ -2237,7 +2343,7 @@
     2
    ],
    "img": "/static/season/고사리.jpg",
-   "tip": "줄기가 굵고 곱게 말린 것.",
+   "tip": "줄기가 통통하고 연하며, 갈색 털이 붙어 있고 마르지 않은 것을 고르세요.",
    "n_dish": 37,
    "alias": [
     "고사리",
@@ -2255,11 +2361,13 @@
     "site": "Openverse",
     "title": "Pteridium aquilinum subsp. decompositum",
     "author": "D.Eickhoff",
-    "license": "BY",
+    "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://www.flickr.com/photos/50823119@N08/4943209526"
    },
-   "label": "2월"
+   "label": "2월",
+   "why": "2월 겨울 고사리가 뿌리가 통통하고 향이 좋습니다. 이 시기 고사리는 삶아서 나물로 먹으면 쫄깃합니다.",
+   "nutri": "식이섬유와 칼륨이 풍부하고, 철분이 들어 있어 빈혈 관리에 도움이 됩니다."
   },
   "시래기": {
    "n": "시래기",
@@ -2268,7 +2376,7 @@
     2
    ],
    "img": "/static/season/시래기.jpg",
-   "tip": "잎이 검푸르고 줄기가 부드러운 것.",
+   "tip": "잎이 검푸르고 줄기가 부드러우며, 눅눅하지 않고 마른 향이 좋은 것을 고르세요.",
    "n_dish": 32,
    "alias": [
     "시래기",
@@ -2286,11 +2394,13 @@
     "site": "Wikimedia Commons",
     "title": "File:Siraegi.jpg",
     "author": "국립국어원",
-    "license": "CC BY-SA 2.0 kr",
+    "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Siraegi.jpg"
    },
-   "label": "2월"
+   "label": "2월",
+   "why": "2월 겨울 시래기가 단맛이 깊고 부드럽습니다. 늦가을 무청을 말려 겨울 내내 국이나 된장찌개에 넣어 먹습니다.",
+   "nutri": "식이섬유와 칼슘이 풍부하고, 비타민A가 들어 있어 겨울철 건강 관리에 도움이 됩니다."
   },
   "곤드레": {
    "n": "곤드레",
@@ -2299,7 +2409,7 @@
     6
    ],
    "img": "/static/season/곤드레.jpg",
-   "tip": "잎이 연하고 향이 은은한 것.",
+   "tip": "잎이 연하고 진한 녹색이며, 마른 것은 색이 고르고 눅눅하지 않은 것을 고르세요.",
    "n_dish": 10,
    "alias": [
     "곤드레"
@@ -2314,13 +2424,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Dried gondre.jpg",
-    "author": "산삼이",
-    "license": "CC BY 2.0 kr",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
-    "page": "https://commons.wikimedia.org/wiki/File:Dried_gondre.jpg"
+    "title": "File:Gondre.jpg",
+    "author": "Hyeon-Jeong Suk",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gondre.jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 초여름 곤드레가 잎이 연하고 향이 좋습니다. 이 시기 잎을 말려 두었다가 겨울 나물밥으로 즐깁니다.",
+   "nutri": "식이섬유와 칼슘이 풍부하고, 특유의 향 성분이 소화와 식욕을 돕습니다."
   },
   "오디": {
    "n": "오디",
@@ -2329,7 +2441,7 @@
     6
    ],
    "img": "/static/season/오디.jpg",
-   "tip": "알이 탱탱하고 윤기가 검붉은 것.",
+   "tip": "열매가 검붉게 익고 윤기가 나며, 꼭지가 마르지 않은 것을 고르세요. 무르기 쉬워 사흘 안에 드세요.",
    "n_dish": 2,
    "alias": [
     "오디"
@@ -2344,13 +2456,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Mulberries.jpg",
-    "author": "Saankav",
+    "title": "File:Morus alba (White mulberry).jpg",
+    "author": "Chiring chandan",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Mulberries.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Morus_alba_(White_mulberry).jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 초여름에만 짧게 나옵니다. 완전히 익은 오디는 새콤달콤하고 즙이 많아 이 시기를 놓치면 맛보기 어렵습니다.",
+   "nutri": "안토시아닌(C3G)이 풍부해 눈 건강과 혈관에 좋고, 철분과 칼슘, 비타민C도 함께 들어 있습니다."
   },
   "체리": {
    "n": "체리",
@@ -2359,7 +2473,7 @@
     6
    ],
    "img": "/static/season/체리.jpg",
-   "tip": "꼭지가 마르지 않고 알이 단단한 것.",
+   "tip": "꼭지가 초록으로 싱싱하고 표면에 윤기가 돌며, 눌렀을 때 단단한 것을 고르세요.",
    "n_dish": 16,
    "alias": [
     "체리"
@@ -2380,7 +2494,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Cherries.jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월이 제철로, 이 시기 체리는 과육이 단단하고 당도가 높습니다. 여름 초입의 일교차가 단맛을 끌어올립니다.",
+   "nutri": "안토시아닌과 칼륨이 많아 혈압 관리와 피로 회복에 좋고, 멜라토닌 성분이 숙면을 돕는다는 연구도 있습니다."
   },
   "살구": {
    "n": "살구",
@@ -2390,7 +2506,7 @@
     7
    ],
    "img": "/static/season/살구.jpg",
-   "tip": "색이 주황으로 고르고 단단하며 향이 좋은 것.",
+   "tip": "붉은 홍조가 고르게 든 것, 살짝 눌렀을 때 탄력이 있고 꼭지 쪽에서 향이 나는 것을 고르세요.",
    "n_dish": 9,
    "alias": [
     "살구"
@@ -2411,13 +2527,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Apricot.jpg",
-    "author": "Scott Bauer, USDA",
-    "license": "Public domain",
-    "license_url": "",
-    "page": "https://commons.wikimedia.org/wiki/File:Apricot.jpg"
+    "title": "File:Apricots.jpg",
+    "author": "Fir0002",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Apricots.jpg"
    },
-   "label": "6·7월"
+   "label": "6·7월",
+   "why": "6~7월 초여름에 나는 살구는 이때만 향이 강하고 과육이 부드럽습니다. 완숙되면 꿀 같은 단맛과 은은한 산미가 어우러집니다.",
+   "nutri": "베타카로틴(비타민A)과 칼륨이 풍부해 눈과 피부 건강, 나트륨 배출에 도움이 됩니다."
   },
   "블루베리": {
    "n": "블루베리",
@@ -2428,7 +2546,7 @@
     9
    ],
    "img": "/static/season/블루베리.jpg",
-   "tip": "알이 탱탱하고 흰 분이 고루 묻은 것.",
+   "tip": "표면에 흰 가루(블룸)가 남아 있고 알이 단단하며 크기가 고른 것을 고르세요.",
    "n_dish": 52,
    "alias": [
     "블루베리"
@@ -2455,13 +2573,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Blueberries.jpg",
-    "author": "The original Uploader was Oven Fresh at English Wikipedia",
-    "license": "Public domain",
-    "license_url": "",
-    "page": "https://commons.wikimedia.org/wiki/File:Blueberries.jpg"
+    "title": "File:Aberdeenshire blueberries.jpg",
+    "author": "Mx. Granger",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Aberdeenshire_blueberries.jpg"
    },
-   "label": "7~9월"
+   "label": "7~9월",
+   "why": "7~9월 여름이 제철입니다. 햇볕을 많이 받은 열매는 당도가 높고 껍질이 탱탱하며, 이때 수확해 냉동하면 1년 내내 먹을 수 있습니다.",
+   "nutri": "안토시아닌이 과일 중에서도 많아 눈 피로와 노화 방지에 좋고, 비타민C·K와 식이섬유도 풍부합니다."
   },
   "복숭아": {
    "n": "복숭아",
@@ -2471,7 +2591,7 @@
     8
    ],
    "img": "/static/season/복숭아.jpg",
-   "tip": "향이 좋고 껍질에 솜털이 고른 것.",
+   "tip": "골(봉선)을 따라 붉은 빛이 고르게 들고 꼭지에서 달콤한 향이 나며, 살짝 눌렀을 때 탄력 있는 것을 고르세요.",
    "n_dish": 45,
    "alias": [
     "복숭아",
@@ -2493,13 +2613,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Peach fruit.jpg",
-    "author": "Prianxi",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Peach_fruit.jpg"
+    "title": "File:Hillview Farms peaches in a basket.jpg",
+    "author": "Tomwsulcer",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Hillview_Farms_peaches_in_a_basket.jpg"
    },
-   "label": "7·8월"
+   "label": "7·8월",
+   "why": "7~8월 한여름 햇볕을 받아 당도가 가장 높아집니다. 이 시기 복숭아는 향이 진하고 과즙이 많아 물복숭아로 즐기기 좋습니다.",
+   "nutri": "비타민C와 칼륨, 식이섬유가 많아 피로 회복과 장 건강에 좋고, 붉은 껍질에는 안토시아닌이 들어 있습니다."
   },
   "수박": {
    "n": "수박",
@@ -2508,7 +2630,7 @@
     7
    ],
    "img": "/static/season/수박.jpg",
-   "tip": "표시된 당도와 함께 들었을 때 묵직하고 배꼽이 작은 것.",
+   "tip": "배꼽(꽃자리)이 작고 단단하며, 두드렸을 때 통통한 소리가 나고 같은 크기라면 무거운 것을 고르세요.",
    "n_dish": 15,
    "alias": [
     "수박"
@@ -2522,14 +2644,16 @@
     }
    ],
    "credit": {
-    "site": "Openverse",
-    "title": "Mystery Melon",
-    "author": "John Loo",
-    "license": "BY",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://www.flickr.com/photos/8510225@N07/3756887708"
+    "site": "Wikimedia Commons",
+    "title": "File:Watermelon001.jpg",
+    "author": "Don miraj",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Watermelon001.jpg"
    },
-   "label": "7월"
+   "label": "7월",
+   "why": "7월 한여름이 제철입니다. 이 시기 수박은 수분과 당도가 함께 올라 갈증 해소에 가장 좋습니다.",
+   "nutri": "수분이 90% 이상이고 라이코펜과 시트룰린이 들어 있어 이뇨 작용과 혈압 관리에 도움이 됩니다."
   },
   "포도": {
    "n": "포도",
@@ -2540,7 +2664,7 @@
     10
    ],
    "img": "/static/season/포도.jpg",
-   "tip": "알이 고르고 탱탱하며 흰 과분이 고루 묻은 것.",
+   "tip": "송이 축이 초록으로 싱싱하고 알에 흰 가루가 묻어 있으며, 알이 꽉 차고 흔들어도 잘 떨어지지 않는 것을 고르세요.",
    "n_dish": 21,
    "alias": [
     "포도",
@@ -2575,7 +2699,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Abhar-iran.JPG"
    },
-   "label": "8~10월"
+   "label": "8~10월",
+   "why": "8월부터 10월까지가 제철입니다. 가을 햇볕에 당도가 오르고 산미가 줄어 캠벨과 샤인머스캣 모두 이때 가장 달콤합니다.",
+   "nutri": "폴리페놀과 안토시아닌이 껍질에 많아 항산화에 좋고, 칼륨과 비타민C도 들어 있습니다."
   },
   "멜론": {
    "n": "멜론",
@@ -2584,7 +2710,7 @@
     8
    ],
    "img": "/static/season/멜론.jpg",
-   "tip": "꼭지 부분이 살짝 무르고 향이 퍼지는 것.",
+   "tip": "꼭지 반대편을 살짝 눌렀을 때 약간 들어가고, 껍질에 그물무늬가 촘촘하며 향이 진한 것을 고르세요.",
    "n_dish": 6,
    "alias": [
     "멜론"
@@ -2605,7 +2731,9 @@
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Cantaloupe.jpg"
    },
-   "label": "8월"
+   "label": "8월",
+   "why": "8월이 제철로, 이때 머스크 향이 가장 진하고 당도가 높습니다. 수확 후에도 향이 퍼져 실온에서 하루 이틀 두면 더 달아집니다.",
+   "nutri": "비타민A·C와 칼륨이 풍부해 피부와 혈압 관리에 좋고, 수분이 많아 갈증 해소에 도움이 됩니다."
   },
   "사과": {
    "n": "사과",
@@ -2615,7 +2743,7 @@
     10
    ],
    "img": "/static/season/사과.jpg",
-   "tip": "꼭지가 마르지 않고 단단히 붙은 것.",
+   "tip": "껍질에 윤기가 흐르고 단단하며, 들었을 때 무거운 것, 꼭지가 붙어 있는 것을 고르세요.",
    "n_dish": 190,
    "alias": [
     "사과",
@@ -2638,13 +2766,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Apples fruit.jpg",
-    "author": "safaritravelplus",
+    "title": "File:Apple fruit in illorin.jpg",
+    "author": "Eunice Ameh",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "page": "https://commons.wikimedia.org/wiki/File:Apples_fruit.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Apple_fruit_in_illorin.jpg"
    },
-   "label": "9·10월"
+   "label": "9·10월",
+   "why": "9~10월에 수확한 사과가 가장 맛있습니다. 저장하는 동안 전분이 당으로 바뀌어 10월 이후 더 달콤해집니다.",
+   "nutri": "펙틴 등 식이섬유와 폴리페놀이 풍부해 장 건강과 항산화에 좋고, 껍질에 영양이 많아 껍질째 먹는 것이 좋습니다."
   },
   "배": {
    "n": "배",
@@ -2654,7 +2784,7 @@
     10
    ],
    "img": "/static/season/배.jpg",
-   "tip": "표면이 매끄럽고 들었을 때 묵직한 것.",
+   "tip": "껍질이 매끈하고 울퉁불퉁한 흠이 적으며, 들었을 때 무겁고 단단한 것을 고르세요.",
    "n_dish": 88,
    "alias": [
     "배"
@@ -2675,13 +2805,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Korean pear.jpg",
-    "author": "Phasmatisnox",
-    "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Korean_pear.jpg"
+    "title": "File:Golden Asian Pear 2.png",
+    "author": "TylerMascola",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Golden_Asian_Pear_2.png"
    },
-   "label": "9·10월"
+   "label": "9·10월",
+   "why": "9~10월 수확한 배가 수분이 가장 많고 단맛이 깊습니다. 저장하면 과육이 부드러워지고 당도가 오릅니다.",
+   "nutri": "식이섬유와 칼륨이 풍부해 변비와 부종 관리에 좋고, 숙취 해소에 도움을 주는 아스파르트산도 들어 있습니다."
   },
   "무화과": {
    "n": "무화과",
@@ -2690,7 +2822,7 @@
     9
    ],
    "img": "/static/season/무화과.jpg",
-   "tip": "꼭지가 마르지 않고 들어 올렸을 때 묵직한 것.",
+   "tip": "꼭지가 마르지 않고 껍질에 잔주름이 생기며, 만졌을 때 살짝 말랑하고 달콤한 향이 나는 것을 고르세요.",
    "n_dish": 20,
    "alias": [
     "무화과"
@@ -2707,11 +2839,13 @@
     "site": "Openverse",
     "title": "Fresh Figs from my volunteer tree",
     "author": "Living in Monrovia",
-    "license": "BY-SA",
+    "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "page": "https://www.flickr.com/photos/69166981@N00/3812455440"
    },
-   "label": "9월"
+   "label": "9월",
+   "why": "9월에 익는 무화과는 꿀처럼 달고 부드럽습니다. 완숙되면 쉽게 무르기 때문에 제철 짧은 기간에 즐겨야 합니다.",
+   "nutri": "식이섬유가 많아 장 운동을 돕고, 칼슘과 칼륨이 들어 있어 뼈와 혈압 관리에 좋습니다."
   },
   "자두": {
    "n": "자두",
@@ -2720,7 +2854,7 @@
     9
    ],
    "img": "/static/season/자두.jpg",
-   "tip": "표면의 하얀 분이 고르고 단단한 것.",
+   "tip": "표면에 흰 가루가 남아 있고 알이 단단하며, 살짝 눌렀을 때 탄력 있는 것을 고르세요.",
    "n_dish": 11,
    "alias": [
     "자두"
@@ -2741,7 +2875,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Plums.jpg"
    },
-   "label": "9월"
+   "label": "9월",
+   "why": "9월 초가을 자두가 산미와 단맛의 균형이 좋습니다. 노란 자두와 붉은 자두 모두 이 시기에 당도가 올라갑니다.",
+   "nutri": "식이섬유와 칼륨이 많아 장 건강과 나트륨 배출에 좋고, 껍질의 안토시아닌이 항산화 작용을 합니다."
   },
   "키위": {
    "n": "키위",
@@ -2752,7 +2888,7 @@
     12
    ],
    "img": "/static/season/키위.jpg",
-   "tip": "껍질에 솜털이 고르고 들어 올렸을 때 묵직한 것.",
+   "tip": "표면의 털이 고르게 나 있고 알이 단단한 것, 흠집이나 물러진 곳이 없는 것을 고르세요.",
    "n_dish": 25,
    "alias": [
     "키위",
@@ -2784,11 +2920,13 @@
     "site": "Openverse",
     "title": "Kiwi",
     "author": "justusbluemer",
-    "license": "BY",
+    "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://www.flickr.com/photos/39828563@N02/6042943659"
    },
-   "label": "10~12월"
+   "label": "10~12월",
+   "why": "10~12월 수확한 키위가 저장되며 익어 겨울에 가장 맛있습니다. 단단할 때 사서 사과와 함께 두면 빨리 익습니다.",
+   "nutri": "비타민C가 레몬보다 많고 액티니딘 성분이 단백질 소화를 도와 고기를 먹은 뒤에 좋습니다."
   },
   "단감": {
    "n": "단감",
@@ -2798,7 +2936,7 @@
     11
    ],
    "img": "/static/season/단감.jpg",
-   "tip": "꼭지가 마르지 않고 껍질이 매끄러우며 들었을 때 묵직한 것.",
+   "tip": "꼭지가 붙어 있고 껍질이 매끈하게 광택이 나며, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 12,
    "alias": [
     "단감",
@@ -2820,13 +2958,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Diospyros kaki fruit.jpg",
-    "author": "Stan Shebs",
+    "title": "File:Fuyu Persimmon (Diospyros Kaki).jpg",
+    "author": "Joe Ravi",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Diospyros_kaki_fruit.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Fuyu_Persimmon_(Diospyros_Kaki).jpg"
    },
-   "label": "10·11월"
+   "label": "10·11월",
+   "why": "10~11월 서리 전후에 수확한 단감이 당도가 가장 높습니다. 이 시기를 지나면 과육이 물러지고 단맛이 흐려집니다.",
+   "nutri": "비타민C가 풍부하고 탄닌과 식이섬유가 들어 있어 감기 예방과 장 건강에 도움이 됩니다."
   },
   "유자": {
    "n": "유자",
@@ -2836,7 +2976,7 @@
     12
    ],
    "img": "/static/season/유자.jpg",
-   "tip": "껍질이 단단하고 향이 강하며 무거운 것.",
+   "tip": "껍질이 울퉁불퉁하고 알이 단단하며, 들었을 때 무겁고 향이 강한 것을 고르세요.",
    "n_dish": 7,
    "alias": [
     "유자"
@@ -2857,13 +2997,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Yuzu.jpg",
-    "author": "Davidals",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Yuzu.jpg"
+    "title": "File:Citrus junos fruits.jpg",
+    "author": "경빈마마",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Citrus_junos_fruits.jpg"
    },
-   "label": "11·12월"
+   "label": "11·12월",
+   "why": "11~12월에 익는 유자가 향과 산미가 가장 강합니다. 찬 기운을 받으며 껍질의 정유가 진해져 유자차·청에 알맞습니다.",
+   "nutri": "비타민C가 레몬보다 많고 껍질의 리모넨이 향을 내며, 헤스페리딘이 들어 있어 감기 관리에 좋습니다."
   },
   "대추": {
    "n": "대추",
@@ -2872,7 +3014,7 @@
     11
    ],
    "img": "/static/season/대추.jpg",
-   "tip": "알이 고르고 주름이 잔 편이며 윤기가 흐르는 것.",
+   "tip": "껍질의 주름이 적고 붉은 광택이 돌며, 알이 단단하고 크기가 고른 것을 고르세요.",
    "n_dish": 108,
    "alias": [
     "대추",
@@ -2894,7 +3036,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Jujube_fruit.jpg"
    },
-   "label": "11월"
+   "label": "11월",
+   "why": "11월에 붉게 익은 대추를 말려 저장합니다. 완숙 대추는 당도가 높고 말리면 단맛이 더 진해집니다.",
+   "nutri": "철분과 칼륨, 식이섬유가 많아 빈혈과 부종 관리에 좋고, 한방에서는 기력을 보하는 재료로 씁니다."
   },
   "석류": {
    "n": "석류",
@@ -2903,7 +3047,7 @@
     12
    ],
    "img": "/static/season/석류.jpg",
-   "tip": "껍질이 팽팽하고 들었을 때 묵직한 것.",
+   "tip": "껍질이 팽팽하고 붉은 빛이 진하며, 들었을 때 무겁고 꼭지가 붙어 있는 것을 고르세요.",
    "n_dish": 8,
    "alias": [
     "석류"
@@ -2924,7 +3068,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
    },
-   "label": "12월"
+   "label": "12월",
+   "why": "12월에 익는 석류는 알이 붉고 과즙이 많습니다. 늦가을 찬 바람을 맞으며 당도가 올라 겨울철 대표 과일이 됩니다.",
+   "nutri": "안토시아닌과 엘라그산이 풍부해 항산화와 혈관 건강에 좋고, 여성 호르몬과 유사한 성분이 들어 있다고 알려집니다."
   },
   "굴": {
    "n": "굴",
@@ -2934,7 +3080,7 @@
     12
    ],
    "img": "/static/season/굴.jpg",
-   "tip": "겨울 굴은 글리코겐이 늘어 맛이 진하다(해양수산부).",
+   "tip": "껍질이 단단히 닫혀 있고 들었을 때 무거운 것, 깬 굴은 살이 통통하고 투명하며 비린내가 없는 것을 고르세요.",
    "n_dish": 111,
    "alias": [
     "굴",
@@ -2956,13 +3102,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:DFC 0810 Crispy pan-fried oyster omelette topped with fresh bean sprouts and chopped scallions served sizzling on a hot cast-iron plate.jpg",
-    "author": "PattayaPatrol",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:DFC_0810_Crispy_pan-fried_oyster_omelette_topped_with_fresh_bean_sprouts_and_chopped_scallions_served_sizzling_on_a_hot_cast-iron_plate.jpg"
+    "title": "File:Oysters (3212023782).jpg",
+    "author": "pelican from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Oysters_(3212023782).jpg"
    },
-   "label": "12·1월"
+   "label": "12·1월",
+   "why": "12월부터 1월까지가 제철입니다. 찬 바닷물에서 자란 굴은 살이 두껍고 단맛이 강하며, 여름철 산란기에는 살이 빠지고 맛이 떨어집니다.",
+   "nutri": "아연과 타우린, 철분이 풍부해 피로 회복과 면역력에 좋고, 글리코겐이 많아 원기 회복에 도움이 됩니다."
   },
   "홍어": {
    "n": "홍어",
@@ -2972,7 +3120,7 @@
     12
    ],
    "img": "/static/season/홍어.jpg",
-   "tip": "냄새가 적고 살이 단단한 것.",
+   "tip": "살이 희고 탄력이 있으며 뼈와 살이 잘 붙어 있는 것, 비린내가 지나치게 강하지 않은 것을 고르세요.",
    "n_dish": 4,
    "alias": [
     "홍어"
@@ -2993,13 +3141,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Skate wing.jpg",
-    "author": "\"Made by Alexander Nevzorov in 2006.\"",
-    "license": "Public domain",
-    "license_url": "",
-    "page": "https://commons.wikimedia.org/wiki/File:Skate_wing.jpg"
+    "title": "File:Hongeo 2.jpg",
+    "author": "자유로",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Hongeo_2.jpg"
    },
-   "label": "4월 · 12월"
+   "label": "4월 · 12월",
+   "why": "4월과 12월에 잡히는 홍어가 제철입니다. 삭히는 동안 암모니아 향이 생기지만 제철 홍어는 살이 탱탱하고 쫄깃합니다.",
+   "nutri": "저지방 고단백 식품으로 단백질과 칼슘이 풍부하고, 콘드로이틴 성분이 관절 건강에 도움이 됩니다."
   },
   "서대": {
    "n": "서대",
@@ -3008,7 +3158,7 @@
     12
    ],
    "img": "/static/season/서대.jpg",
-   "tip": "살이 두툼하고 비늘이 고른 것.",
+   "tip": "눈이 맑고 아가미가 붉으며, 살에 탄력이 있고 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 2,
    "alias": [
     "서대",
@@ -3030,7 +3180,9 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Eopsetta_jordani.jpg"
    },
-   "label": "12월"
+   "label": "12월",
+   "why": "12월 겨울이 제철입니다. 찬 바닷물에서 살이 두꺼워지고 기름기가 올라 쪄서 먹으면 부드럽고 담백합니다.",
+   "nutri": "단백질과 칼슘, 비타민D가 들어 있어 뼈 건강에 좋고, 지방이 적어 담백한 식단에 알맞습니다."
   },
   "숭어": {
    "n": "숭어",
@@ -3040,7 +3192,7 @@
     12
    ],
    "img": "/static/season/숭어.jpg",
-   "tip": "겨울 숭어는 기름이 올라 맛이 좋다(해양수산부).",
+   "tip": "눈이 투명하고 아가미가 선홍색이며, 살에 탄력이 있고 비린내가 적은 것을 고르세요.",
    "n_dish": 1,
    "alias": [
     "숭어"
@@ -3067,7 +3219,9 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Mugil_cephalus_Mexico.jpg"
    },
-   "label": "6월 · 12월"
+   "label": "6월 · 12월",
+   "why": "6월과 12월, 특히 겨울 숭어가 기름이 올라 맛있습니다. 바다와 민물을 오르며 살이 단단해집니다.",
+   "nutri": "단백질과 비타민B군이 풍부하고, 회로 먹으면 오메가3 지방산을 함께 섭취할 수 있습니다."
   },
   "명태": {
    "n": "명태",
@@ -3076,7 +3230,7 @@
     1
    ],
    "img": "/static/season/명태.jpg",
-   "tip": "아가미가 붉고 살이 탄력 있는 것.",
+   "tip": "눈이 맑고 아가미가 붉은 것, 살이 단단하고 배가 부풀지 않은 것을 고르세요.",
    "n_dish": 30,
    "alias": [
     "명태",
@@ -3101,7 +3255,9 @@
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Gadus_chalcogrammus_01.jpg"
    },
-   "label": "1월"
+   "label": "1월",
+   "why": "1월 겨울 명태가 알을 배고 살이 두툼합니다. 이 시기 잡은 명태를 말려 황태를 만들면 맛이 가장 좋습니다.",
+   "nutri": "고단백 저지방 식품으로 단백질과 비타민B12가 풍부하고, 간에서 얻는 명태유에는 비타민A·D가 많습니다."
   },
   "도미": {
    "n": "도미",
@@ -3110,7 +3266,7 @@
     1
    ],
    "img": "/static/season/도미.jpg",
-   "tip": "눈이 맑고 비늘에 윤기가 도는 것.",
+   "tip": "몸빛이 붉고 선명하며 눈이 맑은 것, 살에 탄력이 있고 비린내가 없는 것을 고르세요.",
    "n_dish": 6,
    "alias": [
     "도미",
@@ -3126,13 +3282,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:South Coast Sea Bream - Fish Market - New Street - London 2025-02-14.jpg",
-    "author": "Haydn Blackey",
+    "title": "File:Pagrus major.jpg",
+    "author": "국립국어원",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:South_Coast_Sea_Bream_-_Fish_Market_-_New_Street_-_London_2025-02-14.jpg"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Pagrus_major.jpg"
    },
-   "label": "1월"
+   "label": "1월",
+   "why": "1월 겨울 참돔이 기름이 올라 가장 맛있습니다. 산란을 앞둔 겨울 도미는 살이 탄력 있고 단맛이 강합니다.",
+   "nutri": "단백질과 타우린이 풍부하고 비타민B군이 들어 있어 피로 회복과 간 건강에 도움이 됩니다."
   },
   "가자미": {
    "n": "가자미",
@@ -3142,7 +3300,7 @@
     4
    ],
    "img": "/static/season/가자미.jpg",
-   "tip": "눈이 맑고 살이 두툼한 것.",
+   "tip": "눈이 맑고 등 쪽 껍질이 짙은 것, 살에 탄력이 있고 배가 물러지지 않은 것을 고르세요.",
    "n_dish": 20,
    "alias": [
     "가자미",
@@ -3165,13 +3323,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Pleuronectes_platessa.jpg",
-    "author": "Hans Hillewaert",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Pleuronectes_platessa.jpg"
+    "title": "File:Flatfish-lefteyed-flounder.jpg",
+    "author": "yamada taro",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Flatfish-lefteyed-flounder.jpg"
    },
-   "label": "2월 · 4월"
+   "label": "2월 · 4월",
+   "why": "2월과 4월이 제철입니다. 겨울~초봄 가자미는 살이 두툼하고 기름기가 적당해 담백합니다.",
+   "nutri": "저지방 고단백 식품으로 단백질과 칼슘이 풍부하고, 비타민B12와 셀레늄이 들어 있습니다."
   },
   "대구": {
    "n": "대구",
@@ -3180,7 +3340,7 @@
     2
    ],
    "img": "/static/season/대구.jpg",
-   "tip": "아가미가 붉고 살이 희며 탄력 있는 것.",
+   "tip": "눈이 맑고 아가미가 붉으며, 살이 단단하고 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 19,
    "alias": [
     "대구",
@@ -3203,7 +3363,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Gadus_morhua.jpg"
    },
-   "label": "2월"
+   "label": "2월",
+   "why": "2월 겨울 대구가 가장 맛있습니다. 이 시기 대구는 알과 간이 차오르고 살이 희고 부드럽습니다.",
+   "nutri": "고단백 저지방 식품으로 단백질과 비타민B12가 풍부하고, 대구 간에는 비타민A·D가 많습니다."
   },
   "대게": {
    "n": "대게",
@@ -3212,7 +3374,7 @@
     2
    ],
    "img": "/static/season/대게.jpg",
-   "tip": "다리가 단단하고 들었을 때 묵직한 것.",
+   "tip": "다리를 들었을 때 무겁고 단단하며, 배딱지가 단단하고 냄새가 비리지 않은 것을 고르세요.",
    "n_dish": 3,
    "alias": [
     "대게"
@@ -3233,7 +3395,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Chionoecetes_opilio.jpg"
    },
-   "label": "2월"
+   "label": "2월",
+   "why": "2월 겨울 대게가 살이 꽉 차고 단맛이 강합니다. 수온이 낮을수록 살이 탱탱해지고 속이 비지 않습니다.",
+   "nutri": "단백질과 칼슘, 타우린이 풍부하고 지방이 적어 담백하게 즐길 수 있습니다."
   },
   "백합": {
    "n": "백합",
@@ -3242,7 +3406,7 @@
     2
    ],
    "img": "/static/season/백합.jpg",
-   "tip": "껍질이 닫혀 있고 들었을 때 무거운 것.",
+   "tip": "입을 다물고 있고 깨졌을 때 살이 투명하며 비린내가 없는 것, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 8,
    "alias": [
     "백합"
@@ -3263,7 +3427,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Meretrix_lusoria.jpg"
    },
-   "label": "2월"
+   "label": "2월",
+   "why": "2월 겨울 백합이 살이 통통하고 단맛이 좋습니다. 찬 바닷물에서 조개가 살을 찌워 국물이 진해집니다.",
+   "nutri": "단백질과 타우린, 철분이 들어 있어 피로 회복에 좋고, 지방이 적어 담백합니다."
   },
   "김": {
    "n": "김",
@@ -3272,7 +3438,7 @@
     2
    ],
    "img": "/static/season/김.jpg",
-   "tip": "겨울 김은 두껍고 기름기가 적다.",
+   "tip": "구웠을 때 짙은 녹색을 띠고 기름이 고르게 오른 것, 눅눅하지 않고 바삭한 것을 고르세요.",
    "n_dish": 355,
    "alias": [
     "김",
@@ -3295,7 +3461,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Korean_laver-Gim-01.jpg"
    },
-   "label": "2월"
+   "label": "2월",
+   "why": "2월 겨울 김은 찬 바닷물에서 자라 두껍고 향이 진합니다. 이 시기 김은 단맛이 강해 김밥용으로도 좋습니다.",
+   "nutri": "단백질과 식이섬유, 요오드가 풍부하고 비타민A와 철분이 들어 있어 빈혈 관리에 도움이 됩니다."
   },
   "도다리": {
    "n": "도다리",
@@ -3304,7 +3472,7 @@
     3
    ],
    "img": "/static/season/도다리.jpg",
-   "tip": "3월 도다리는 알이 차고 살이 부드럽다.",
+   "tip": "눈이 맑고 몸통이 두툼하며 살에 탄력이 있는 것, 껍질이 벗겨지지 않은 것을 고르세요.",
    "n_dish": 8,
    "alias": [
     "도다리"
@@ -3325,7 +3493,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Pleuronichthys_cornutus_at_Osaka_aquarium.jpg"
    },
-   "label": "3월"
+   "label": "3월",
+   "why": "3월 봄 도다리가 살이 부드럽고 기름이 오릅니다. 이 시기 도다리는 회로 먹으면 쫄깃한 식감이 좋습니다.",
+   "nutri": "단백질과 칼슘이 풍부하고 지방이 적어 담백하며, 비타민B군이 들어 있습니다."
   },
   "조기": {
    "n": "조기",
@@ -3334,7 +3504,7 @@
     3
    ],
    "img": "/static/season/조기.jpg",
-   "tip": "비늘에 금빛이 돌고 눈이 맑은 것.",
+   "tip": "눈이 맑고 비늘에 윤기가 돌며, 배가 부르고 살에 탄력이 있는 것을 고르세요.",
    "n_dish": 9,
    "alias": [
     "조기",
@@ -3356,7 +3526,9 @@
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Frozen_fresh_organic_deep_water_old_yellow_croaker.jpg"
    },
-   "label": "3월"
+   "label": "3월",
+   "why": "3월 봄 조기가 알을 배고 기름이 오릅니다. 이 시기 조기는 굽거나 찜으로 먹으면 살이 부드럽습니다.",
+   "nutri": "단백질과 칼슘, 오메가3가 들어 있고, 비타민B군이 풍부해 피로 회복에 도움이 됩니다."
   },
   "바지락": {
    "n": "바지락",
@@ -3366,7 +3538,7 @@
     5
    ],
    "img": "/static/season/바지락.jpg",
-   "tip": "껍질이 닫혀 있고 깨진 데가 없는 것.",
+   "tip": "입을 다물고 있고 물속에서 살짝 열면 건드렸을 때 닫는 것, 깨졌을 때 살이 투명한 것을 고르세요.",
    "n_dish": 81,
    "alias": [
     "바지락",
@@ -3389,12 +3561,14 @@
    "credit": {
     "site": "Wikimedia Commons",
     "title": "File:Ruditapes_philippinarum.jpg",
-    "author": "",
+    "author": "Wikimedia Commons",
     "license": "Public domain",
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg"
    },
-   "label": "3월 · 5월"
+   "label": "3월 · 5월",
+   "why": "3월과 5월이 제철입니다. 봄 바지락은 살이 통통하고 단맛이 강해 국이나 칼국수 국물이 진합니다.",
+   "nutri": "타우린과 철분, 비타민B12가 풍부해 피로 회복과 빈혈 관리에 좋고, 저지방 고단백입니다."
   },
   "미역": {
    "n": "미역",
@@ -3403,7 +3577,7 @@
     3
    ],
    "img": "/static/season/미역.jpg",
-   "tip": "줄기가 두툼하고 색이 짙은 봄 미역.",
+   "tip": "잎이 두툼하고 짙은 갈색을 띠며, 마른 것은 부스러기가 적고 바삭한 것을 고르세요.",
    "n_dish": 115,
    "alias": [
     "미역",
@@ -3419,13 +3593,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg",
-    "author": "division, CSIRO",
-    "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg"
+    "title": "File:Dried miyeok.jpg",
+    "author": "freddy an",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_miyeok.jpg"
    },
-   "label": "3월"
+   "label": "3월",
+   "why": "3월 봄 미역이 가장 부드럽고 향이 좋습니다. 이 시기 미역은 잎이 두껍고 끓이면 국물이 진합니다.",
+   "nutri": "요오드와 알긴산이 풍부해 혈중 콜레스테롤 배출과 장 건강을 돕고, 칼슘과 식이섬유가 많습니다."
   },
   "주꾸미": {
    "n": "주꾸미",
@@ -3434,7 +3610,7 @@
     4
    ],
    "img": "/static/season/주꾸미.jpg",
-   "tip": "머리가 작고 다리에 힘이 있는 것.",
+   "tip": "몸통이 통통하고 빨판이 촘촘하며, 만졌을 때 탄력 있고 비린내가 적은 것을 고르세요.",
    "n_dish": 30,
    "alias": [
     "주꾸미"
@@ -3455,7 +3631,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Octopus_ocellatus_Miyajima2.jpg"
    },
-   "label": "4월"
+   "label": "4월",
+   "why": "4월 봄 주꾸미가 알을 배고 살이 부드럽습니다. 봄 주꾸미는 쫄깃한 식감과 단맛이 좋아 볶음에 알맞습니다.",
+   "nutri": "타우린과 단백질이 풍부해 피로 회복에 좋고, 지방이 적어 담백합니다."
   },
   "멸치": {
    "n": "멸치",
@@ -3465,7 +3643,7 @@
     10
    ],
    "img": "/static/season/멸치.jpg",
-   "tip": "봄·가을 멸치는 살이 올라 기름이 좋다.",
+   "tip": "눈이 맑고 몸이 통통하며, 말린 것은 색이 은백색으로 고른 것, 눅눅하지 않은 것을 고르세요.",
    "n_dish": 291,
    "alias": [
     "멸치",
@@ -3489,12 +3667,14 @@
    "credit": {
     "site": "Wikimedia Commons",
     "title": "File:Anchovy_closeup.jpg",
-    "author": "",
+    "author": "Wikimedia Commons",
     "license": "Public domain",
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Anchovy_closeup.jpg"
    },
-   "label": "4월 · 10월"
+   "label": "4월 · 10월",
+   "why": "4월 봄 멸치와 10월 가을 멸치가 제철입니다. 봄 멸치는 알이 차고, 가을 멸치는 기름이 올라 국물용으로 좋습니다.",
+   "nutri": "칼슘과 단백질이 풍부해 뼈 건강에 좋고, 타우린과 DHA가 들어 있어 혈관 건강에 도움이 됩니다."
   },
   "준치": {
    "n": "준치",
@@ -3503,7 +3683,7 @@
     5
    ],
    "img": "/static/season/준치.jpg",
-   "tip": "살이 희고 비늘이 반짝이며 뼈가 많아 회로 즐긴다.",
+   "tip": "눈이 맑고 몸에 윤기가 돌며, 살에 탄력이 있고 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 1,
    "alias": [
     "준치"
@@ -3524,7 +3704,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ilisha_elongata.jpg"
    },
-   "label": "5월"
+   "label": "5월",
+   "why": "5월 봄 준치가 살이 두툼하고 기름이 오릅니다. 가시가 많지만 이 시기 살은 부드러워 회로도 즐깁니다.",
+   "nutri": "단백질과 지방(오메가3)이 들어 있어 고소하고, 비타민B군이 풍부합니다."
   },
   "농어": {
    "n": "농어",
@@ -3533,7 +3715,7 @@
     5
    ],
    "img": "/static/season/농어.jpg",
-   "tip": "눈이 맑고 아가미가 붉은 것.",
+   "tip": "몸빛이 은백색으로 선명하고 눈이 맑은 것, 살에 탄력이 있고 아가미가 붉은 것을 고르세요.",
    "n_dish": 8,
    "alias": [
     "농어"
@@ -3554,7 +3736,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Suzuki201302.jpg"
    },
-   "label": "5월"
+   "label": "5월",
+   "why": "5월 봄 농어가 살이 탱탱하고 기름이 오릅니다. 이 시기 농어는 회나 구이로 먹으면 쫄깃하고 단맛이 납니다.",
+   "nutri": "단백질과 오메가3가 풍부하고 비타민B군, 칼슘이 들어 있어 피로 회복에 도움이 됩니다."
   },
   "꽃게": {
    "n": "꽃게",
@@ -3563,7 +3747,7 @@
     5
    ],
    "img": "/static/season/꽃게.jpg",
-   "tip": "등딱지가 단단하고 들었을 때 묵직한 봄 꽃게.",
+   "tip": "배딱지가 단단하고 다리를 들었을 때 무거운 것, 껍질에 윤기가 있고 비린내가 없는 것을 고르세요.",
    "n_dish": 33,
    "alias": [
     "꽃게"
@@ -3584,7 +3768,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Portunus_trituberculatus.jpg"
    },
-   "label": "5월"
+   "label": "5월",
+   "why": "5월 봄 꽃게가 알을 배고 살이 차오릅니다. 봄 꽃게는 단맛이 강해 찜과 게장에 가장 좋습니다.",
+   "nutri": "단백질과 칼슘, 타우린이 풍부하고 키토산 성분이 들어 있어 담백한 고단백 식품입니다."
   },
   "오징어": {
    "n": "오징어",
@@ -3593,7 +3779,7 @@
     6
    ],
    "img": "/static/season/오징어.jpg",
-   "tip": "몸통에 반점이 또렷하고 표피가 매끈한 것.",
+   "tip": "몸통에 윤기가 돌고 눈이 맑으며, 다리를 잡아당겼을 때 탄력이 있고 비린내가 없는 것을 고르세요.",
    "n_dish": 132,
    "alias": [
     "오징어",
@@ -3609,13 +3795,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:DFC 3953 Skewered pieces of fresh squid ready for grilling at a busy seafood market.jpg",
-    "author": "PattayaPatrol",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:DFC_3953_Skewered_pieces_of_fresh_squid_ready_for_grilling_at_a_busy_seafood_market.jpg"
+    "title": "File:Jagalchi Market - Squid Stall.JPG",
+    "author": "Czolya",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jagalchi_Market_-_Squid_Stall.JPG"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 초여름 오징어가 살이 부드럽고 단맛이 좋습니다. 이 시기 오징어는 다리가 짧고 몸통이 탱탱합니다.",
+   "nutri": "타우린과 단백질이 풍부해 피로 회복에 좋고, 지방이 적어 다이어트 식단에 알맞습니다."
   },
   "병어": {
    "n": "병어",
@@ -3624,7 +3812,7 @@
     6
    ],
    "img": "/static/season/병어.jpg",
-   "tip": "몸이 은빛으로 맑고 살이 단단한 것.",
+   "tip": "몸이 두툼하고 은백색 윤기가 돌며, 살에 탄력이 있고 눈이 맑은 것을 고르세요.",
    "n_dish": 3,
    "alias": [
     "병어"
@@ -3645,7 +3833,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Pampus_argenteus_Saigon_market.JPG"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 초여름 병어가 기름이 오르고 살이 부드럽습니다. 이 시기 병어는 구이나 조림으로 먹으면 고소합니다.",
+   "nutri": "단백질과 지방(오메가3)이 들어 있어 고소하고, 칼슘과 비타민B군이 풍부합니다."
   },
   "성게": {
    "n": "성게",
@@ -3654,7 +3844,7 @@
     6
    ],
    "img": "/static/season/성게.jpg",
-   "tip": "알이 노랗고 알이 고른 것.",
+   "tip": "알이 노랗고 입자가 고르게 붙어 있으며, 물이 흐르지 않고 비린내가 적은 것을 고르세요.",
    "n_dish": 4,
    "alias": [
     "성게"
@@ -3675,7 +3865,9 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Fresh_Sea_Urchin_(2678940158).jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 초여름 성게가 알을 가득 배웁니다. 이 시기 성게알은 진한 노란색으로 단맛과 향이 가장 좋습니다.",
+   "nutri": "단백질과 아연, 비타민A가 풍부하고, 특유의 감칠맛 성분이 들어 있어 소량으로도 풍미가 좋습니다."
   },
   "민어": {
    "n": "민어",
@@ -3684,7 +3876,7 @@
     7
    ],
    "img": "/static/season/민어.jpg",
-   "tip": "살이 희고 탄력 있으며 여름 민어는 기름이 좋다.",
+   "tip": "몸빛이 노란빛을 띠고 눈이 맑으며, 살에 탄력이 있고 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 6,
    "alias": [
     "민어"
@@ -3699,13 +3891,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:민어 부레 회.jpg",
+    "title": "File:Miichthys miiuy at Sinan in 2026 (3).jpg",
     "author": "Sadopaul",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:%EB%AF%BC%EC%96%B4_%EB%B6%80%EB%A0%88_%ED%9A%8C.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Miichthys_miiuy_at_Sinan_in_2026_(3).jpg"
    },
-   "label": "7월"
+   "label": "7월",
+   "why": "7월 여름 민어가 살이 두툼하고 부드럽습니다. 여름 민어는 회와 스테이크로 먹으면 담백하고 달큰합니다.",
+   "nutri": "단백질과 칼슘, 비타민B군이 풍부하고 지방이 적어 담백한 고단백 식품입니다."
   },
   "전복": {
    "n": "전복",
@@ -3714,7 +3908,7 @@
     7
    ],
    "img": "/static/season/전복.jpg",
-   "tip": "껍질에 윤기가 돌고 살이 오물거리면 신선한 것.",
+   "tip": "껍질에 윤기가 돌고 살이 탱탱하며, 만졌을 때 움직이는 것(살아 있는 것)을 고르세요.",
    "n_dish": 41,
    "alias": [
     "전복"
@@ -3735,7 +3929,9 @@
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:AbaloneOutside.jpg"
    },
-   "label": "7월"
+   "label": "7월",
+   "why": "7월 여름 전복이 살이 탱탱하고 단맛이 강합니다. 이 시기 전복은 구이나 찜으로 먹으면 쫄깃합니다.",
+   "nutri": "타우린과 단백질, 아연이 풍부해 피로 회복과 원기 보충에 좋고, 지방이 적습니다."
   },
   "장어": {
    "n": "장어",
@@ -3745,7 +3941,7 @@
     8
    ],
    "img": "/static/season/장어.jpg",
-   "tip": "살이 탄력 있고 몸이 미끈한 것.",
+   "tip": "몸통이 통통하고 표피에 윤기가 돌며, 만졌을 때 탄력 있는 것을 고르세요.",
    "n_dish": 19,
    "alias": [
     "장어",
@@ -3773,7 +3969,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
     "page": "https://commons.wikimedia.org/wiki/File:Anguilla_japonica.jpg"
    },
-   "label": "7·8월"
+   "label": "7·8월",
+   "why": "7~8월 여름 장어가 기름이 올라 힘이 좋습니다. 더위에 기운이 빠질 때 먹는 보양식으로 이 시기가 제철입니다.",
+   "nutri": "단백질과 비타민A·E, EPA·DHA가 풍부해 기력 회복과 피부 건강에 도움이 됩니다."
   },
   "새우": {
    "n": "새우",
@@ -3783,7 +3981,7 @@
     9
    ],
    "img": "/static/season/새우.jpg",
-   "tip": "꼭지가 붙어 있고 몸이 탄력 있는 것.",
+   "tip": "머리가 몸에 단단히 붙어 있고 껍질에 윤기가 돌며, 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 377,
    "alias": [
     "새우",
@@ -3807,13 +4005,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Palaemon serratus.jpg",
-    "author": "Enrique Dans (edans) from Madrid, Spain",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Palaemon_elegans1.jpg"
+    "title": "File:Liat Portal for Foodie Disorder - Fresh shrimp from San Francisco farmers market.jpg",
+    "author": "HaJunkiyada",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fresh_shrimp_from_San_Francisco_farmers_market.jpg"
    },
-   "label": "8·9월"
+   "label": "8·9월",
+   "why": "8~9월 여름 새우가 살이 탱탱하고 단맛이 강합니다. 이 시기 새우는 알을 배고 기름이 올라 맛이 좋습니다.",
+   "nutri": "단백질과 타우린, 아연이 풍부하고 껍질에는 아스타잔틴이 들어 있어 항산화에 도움이 됩니다."
   },
   "낙지": {
    "n": "낙지",
@@ -3822,7 +4022,7 @@
     9
    ],
    "img": "/static/season/낙지.jpg",
-   "tip": "다리에 힘이 있고 몸이 미끈한 것.",
+   "tip": "머리에 윤기가 돌고 다리가 탄력 있으며, 만졌을 때 움직이고 비린내가 적은 것을 고르세요.",
    "n_dish": 30,
    "alias": [
     "낙지"
@@ -3838,12 +4038,14 @@
    "credit": {
     "site": "Wikimedia Commons",
     "title": "File:Octopus_minor_by_OpenCage.jpg",
-    "author": "",
+    "author": "Wikimedia Commons",
     "license": "CC BY-SA 2.5",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
     "page": "https://commons.wikimedia.org/wiki/File:Octopus_minor_by_OpenCage.jpg"
    },
-   "label": "9월"
+   "label": "9월",
+   "why": "9월 가을 낙지가 살이 탱탱하고 단맛이 좋습니다. 이 시기 낙지는 다리가 길고 빨판이 촘촘합니다.",
+   "nutri": "타우린과 단백질이 풍부해 피로 회복에 좋고, 지방이 적어 담백합니다."
   },
   "전어": {
    "n": "전어",
@@ -3853,7 +4055,7 @@
     10
    ],
    "img": "/static/season/전어.jpg",
-   "tip": "가을 전어는 기름이 올라 맛이 좋다.",
+   "tip": "몸에 윤기가 흐르고 배가 부르며, 살에 탄력이 있고 눈이 맑은 것을 고르세요.",
    "n_dish": 3,
    "alias": [
     "전어"
@@ -3880,7 +4082,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Konosirus_punctatus_in_store.jpg"
    },
-   "label": "9·10월"
+   "label": "9·10월",
+   "why": "9~10월 가을 전어가 기름이 가장 많이 오릅니다. '집 나간 며느리도 돌아온다'는 말이 이 시기 전어에서 나왔습니다.",
+   "nutri": "불포화지방산(오메가3)과 단백질이 풍부하고, 칼슘과 비타민B군이 들어 있습니다."
   },
   "갈치": {
    "n": "갈치",
@@ -3889,7 +4093,7 @@
     10
    ],
    "img": "/static/season/갈치.jpg",
-   "tip": "은빛이 선명하고 살이 단단한 것.",
+   "tip": "은빛 광택이 선명하고 몸에 탄력이 있으며, 배가 터지지 않고 눈이 맑은 것을 고르세요.",
    "n_dish": 21,
    "alias": [
     "갈치"
@@ -3904,13 +4108,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Trichiurus lepturus.jpg",
-    "author": "",
-    "license": "Public domain",
-    "license_url": "",
-    "page": "https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus.jpg"
+    "title": "File:Dried Trichiurus lepturus at Cox's Bazar 2.jpg",
+    "author": "Rht bd",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_Trichiurus_lepturus_at_Cox%27s_Bazar_2.jpg"
    },
-   "label": "10월"
+   "label": "10월",
+   "why": "10월 가을 갈치가 기름이 올라 고소합니다. 이 시기 갈치는 몸이 두툼하고 은빛 광택이 선명합니다.",
+   "nutri": "단백질과 지방(오메가3)이 풍부하고, 칼슘과 비타민A가 들어 있습니다."
   },
   "고등어": {
    "n": "고등어",
@@ -3919,7 +4125,7 @@
     10
    ],
    "img": "/static/season/고등어.jpg",
-   "tip": "등무늬가 선명하고 눈이 맑은 것.",
+   "tip": "등이 짙은 청색이고 배에 윤기가 돌며, 살에 탄력이 있고 눈이 맑은 것을 고르세요.",
    "n_dish": 55,
    "alias": [
     "고등어",
@@ -3937,11 +4143,13 @@
     "site": "Openverse",
     "title": "to catch a mackerel",
     "author": "jenny downing",
-    "license": "BY",
+    "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "page": "https://www.flickr.com/photos/7941044@N06/10883280024"
    },
-   "label": "10월"
+   "label": "10월",
+   "why": "10월 가을 고등어가 기름이 가장 많이 오릅니다. 등 푸른 생선의 대표로 이 시기에는 구우면 기름이 흘러내립니다.",
+   "nutri": "EPA·DHA 등 오메가3가 풍부해 혈관 건강과 두뇌에 좋고, 비타민D와 B12가 들어 있습니다."
   },
   "미꾸라지": {
    "n": "미꾸라지",
@@ -3951,7 +4159,7 @@
     11
    ],
    "img": "/static/season/미꾸라지.jpg",
-   "tip": "가을 미꾸라지는 기름이 올라 살이 통통하다.",
+   "tip": "몸이 통통하고 표면에 윤기가 돌며, 살아서 움직이는 것을 고르세요.",
    "n_dish": 1,
    "alias": [
     "미꾸라지"
@@ -3978,7 +4186,9 @@
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Misgurnus_fossilis_2009_G1.jpg"
    },
-   "label": "10·11월"
+   "label": "10·11월",
+   "why": "10~11월 가을 미꾸라지가 살이 두툼하고 기름이 오릅니다. 이 시기 미꾸라지탕이 가장 진합니다.",
+   "nutri": "단백질과 칼슘, 비타민B군이 풍부해 기력 회복에 좋고, 지방이 적어 담백합니다."
   },
   "꼬막": {
    "n": "꼬막",
@@ -3987,7 +4197,7 @@
     11
    ],
    "img": "/static/season/꼬막.jpg",
-   "tip": "껍질이 두툼하고 닫혀 있으며 무거운 것.",
+   "tip": "껍질에 깊은 골이 선명하고 입을 다물고 있으며, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 11,
    "alias": [
     "꼬막"
@@ -4008,7 +4218,9 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg"
    },
-   "label": "11월"
+   "label": "11월",
+   "why": "11월 가을 꼬막이 살이 꽉 차고 단맛이 강합니다. 벌교 꼬막으로 유명한 이 시기가 가장 맛있는 때입니다.",
+   "nutri": "단백질과 타우린, 철분이 풍부해 빈혈과 피로 회복에 좋고, 지방이 적습니다."
   },
   "삼치": {
    "n": "삼치",
@@ -4017,7 +4229,7 @@
     11
    ],
    "img": "/static/season/삼치.jpg",
-   "tip": "겨울 삼치는 살이 흴 뿐 아니라 고소하다.",
+   "tip": "등이 짙은 청색이고 몸에 윤기가 돌며, 살에 탄력이 있고 눈이 맑은 것을 고르세요.",
    "n_dish": 11,
    "alias": [
     "삼치"
@@ -4038,7 +4250,9 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Scomberomorus_niphonius.jpg"
    },
-   "label": "11월"
+   "label": "11월",
+   "why": "11월 가을 삼치가 기름이 올라 부드럽습니다. 이 시기 삼치는 살이 두툼해 구이나 조림에 알맞습니다.",
+   "nutri": "단백질과 오메가3가 풍부하고 비타민B군이 들어 있어 피로 회복에 도움이 됩니다."
   },
   "가리비": {
    "n": "가리비",
@@ -4047,7 +4261,7 @@
     11
    ],
    "img": "/static/season/가리비.jpg",
-   "tip": "껍질이 닫혀 있고 껍데깃빛이 선명한 것.",
+   "tip": "껍질이 단단히 닫혀 있고 들었을 때 무거운 것, 살이 노란빛을 띠는 것을 고르세요.",
    "n_dish": 15,
    "alias": [
     "가리비"
@@ -4063,12 +4277,14 @@
    "credit": {
     "site": "Wikimedia Commons",
     "title": "File:Scallop_weathervane.jpg",
-    "author": "",
+    "author": "Wikimedia Commons",
     "license": "Public domain",
     "license_url": "",
     "page": "https://commons.wikimedia.org/wiki/File:Scallop_weathervane.jpg"
    },
-   "label": "11월"
+   "label": "11월",
+   "why": "11월 가을 가리비가 살이 통통하고 단맛이 강합니다. 이 시기 가리비는 알을 배고 패주가 두툼합니다.",
+   "nutri": "단백질과 타우린, 비타민B12가 풍부해 피로 회복에 좋고, 지방이 적어 담백합니다."
   },
   "다시마": {
    "n": "다시마",
@@ -4077,7 +4293,7 @@
     5
    ],
    "img": "/static/season/다시마.jpg",
-   "tip": "두툼하고 짙은 갈색이며 잘 마른 것.",
+   "tip": "표면이 매끈하고 짙은 갈색을 띠며, 마른 것은 두껍고 바삭한 것을 고르세요.",
    "n_dish": 335,
    "alias": [
     "다시마"
@@ -4092,13 +4308,15 @@
    ],
    "credit": {
     "site": "Wikimedia Commons",
-    "title": "File:Dasima_2.jpg",
-    "author": "freddy an",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "page": "https://commons.wikimedia.org/wiki/File:Dasima_2.jpg"
+    "title": "File:Kombu.jpg",
+    "author": "Alice Wiegand, (Lyzzy)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Kombu.jpg"
    },
-   "label": "5월"
+   "label": "5월",
+   "why": "5월 봄 다시마가 가장 부드럽고 감칠맛(글루탐산)이 강합니다. 이 시기 채취한 다시마가 국물용으로 좋습니다.",
+   "nutri": "요오드와 알긴산이 풍부해 혈중 콜레스테롤 배출을 돕고, 칼슘과 식이섬유가 많습니다."
   },
   "키조개": {
    "n": "키조개",
@@ -4107,7 +4325,7 @@
     6
    ],
    "img": "/static/season/키조개.jpg",
-   "tip": "관자살이 통통하고 껍질이 단단한 것.",
+   "tip": "껍질이 닫혀 있고 살에 탄력이 있으며, 관자 부분이 두툼하고 투명한 것을 고르세요.",
    "n_dish": 3,
    "alias": [
     "키조개"
@@ -4124,11 +4342,13 @@
     "site": "Wikimedia Commons",
     "title": "File:Pen_shells.jpg",
     "author": "국립국어원",
-    "license": "CC BY-SA 2.0 kr",
+    "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
     "page": "https://commons.wikimedia.org/wiki/File:Pen_shells.jpg"
    },
-   "label": "6월"
+   "label": "6월",
+   "why": "6월 초여름 키조개가 살이 통통하고 단맛이 좋습니다. 관자살이 크고 탄력 있어 회나 구이에 알맞습니다.",
+   "nutri": "단백질과 타우린, 아연이 풍부하고 지방이 적어 담백한 고단백 식품입니다."
   }
  },
  "months": {

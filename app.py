@@ -2293,6 +2293,8 @@ def _season_item(name):
         "months": it.get("months") or [],
         "label": it.get("label") or "",
         "img": it.get("img") or "",
+        "why": it.get("why") or "",
+        "nutri": it.get("nutri") or "",
         "tip": it.get("tip") or "",
         "n_dish": it.get("n_dish") or 0,
         "credit": it.get("credit") or {},
@@ -2322,9 +2324,15 @@ def api_seasonal_dishes():
     if not it:
         return jsonify(item=None, dishes=[]), 404
     try:
-        limit = int(request.args.get("limit") or 60)
+        limit = int(request.args.get("limit") or 12)
     except Exception:
-        limit = 60
+        limit = 12
+    try:
+        offset = int(request.args.get("offset") or 0)
+    except Exception:
+        offset = 0
+    limit = max(1, min(limit, 120))
+    offset = max(0, offset)
     idx = seasonal_by_ing()
     seen, rows = set(), []
     for alias in (it.get("alias") or [name]):
@@ -2342,10 +2350,11 @@ def api_seasonal_dishes():
         "image_t": r.get("image_t") or r.get("image") or "",
         "per": r.get("per") or 0, "steps": r.get("steps") or 0,
         "main": bool(main_names & set(r.get("main") or [])),
-    } for r in rows[:max(1, min(limit, 120))]]
+    } for r in rows[offset:offset + limit]]
     srcs = [{"org": s.get("org"), "title": s.get("title"), "url": s.get("url")}
             for s in (it.get("src") or []) if s.get("url")]
-    return jsonify(item=_season_item(name), total=len(rows), dishes=out, sources=srcs[:6])
+    return jsonify(item=_season_item(name), total=len(rows), offset=offset, limit=limit,
+                   dishes=out, sources=srcs[:6])
 
 
 @app.get("/api/cuts")
@@ -2389,6 +2398,11 @@ def api_track():
     _an_boot()
     if _an_bot(request.headers.get("User-Agent", "")):
         return jsonify(ok=True, ignored="bot", n=0)
+    # 내부 점검·검증 접속은 방문자 집계에서 뺀다 (?notrack=1, X-Babgap-Bot, 본문 notrack).
+    if (request.args.get("notrack") in ("1", "true", "yes")
+            or (request.headers.get("X-Babgap-Bot") or "").strip()
+            or (request.headers.get("X-Notrack") or "").strip()):
+        return jsonify(ok=True, ignored=True, n=0)
     if (request.content_length or 0) > 24000:
         return jsonify(ok=False, error="too_large", n=0), 413
     data = request.get_json(silent=True)
@@ -2399,6 +2413,8 @@ def api_track():
             data = None
     if not isinstance(data, dict):
         return jsonify(ok=False, error="bad_json", n=0), 400
+    if str(data.get("notrack") if data.get("notrack") is not None else "").lower() in ("1", "true", "yes"):
+        return jsonify(ok=True, ignored=True, n=0)
     events = data.get("events")
     if not isinstance(events, list):
         events = [data]
