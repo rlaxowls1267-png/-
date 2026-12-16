@@ -302,12 +302,13 @@ def apply_live(items):
 # 생성분은 재배포해도 사라지지 않도록 외부(GitHub 저장소)에 원본을 둔다.
 # 환경변수에 토큰이 없으면 조용히 로컬 파일만 쓰고(예전과 같이 동작), 상태는 /api/_store 로 보인다.
 #   GH_TOKEN 또는 GITHUB_TOKEN  — repo contents 쓰기 권한 토큰 (Render Environment에만)
-#   GH_REPO   기본 rlaxowls1267-png/-
+#   GH_REPO   기본 rlaxowls1267-png/babgap-data-store — 커뮤니티 글·이용 통계가 들어가는
+#             비공개(PRIVATE) 전용 저장소. 공개 저장소(-)에는 커뮤니티·통계 백업을 두지 않는다.
 #   GH_BRANCH 기본 data-store  — 본 배포 브랜치(main)가 아닌 저장 브랜치에 커밋해 재배포를 불러일으키지 않는다
 GEN_PATH = os.path.join(DATA_DIR, "data", "generated.json")
 GEN_PATH_PENDING = os.path.join(DATA_DIR, "data", "generated.pending.json")
 GEN_REMOTE_PATH = "data/generated.json"
-GH_REPO = os.environ.get("GH_REPO") or "rlaxowls1267-png/-"
+GH_REPO = os.environ.get("GH_REPO") or "rlaxowls1267-png/babgap-data-store"
 GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 GH_BRANCH = os.environ.get("GH_BRANCH") or "data-store"
 _GEN = {"at": 0.0, "data": None}
