@@ -84,7 +84,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
-                              "pwa", "shows", "copy", "conv", "season", "kit", "community"]}
+                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -444,6 +444,32 @@ def main():
                 errors["community"].append(f"index.html 에 감출 출처 표기 남음: {bad_src}")
         if "\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c" in app_cm:
             errors["community"].append("app.py 에 감출 출처 이름이 글자로 남아 있음")
+        # 15-2) v26 — 푸터 안내 6종(소개·레시피 기준·이용안내·이용약관·개인정보 처리방침·제휴·문의) 내용 점검
+        for need in ('data-doc="about"', 'data-doc="basis"', 'data-doc="guide"', 'data-doc="terms"',
+                     'data-doc="privacy"', 'data-doc="contact"'):
+            if need not in html_cm:
+                errors["docs"].append(f"푸터 안내에 {need} 버튼 없음")
+        doc_need = {
+            "개인정보 처리방침": ["활동 닉네임", "게시글", "댓글", "음식 사진", "로컬 스토리지",
+                          "이용 통계", "공개", "쿠팡 파트너스", "유튜브", "삭제"],
+            "이용약관": ["커뮤니티 게시물 작성 기준", "저작권", "비방", "광고", "삭제", "이용을 제한",
+                    "가격 정보와 제휴", "시행일"],
+        }
+        for title, needles in doc_need.items():
+            key = "privacy" if title.startswith("개인정보") else "terms"
+            m = re.search(r"%s:\s*\{t:\s*\"%s\",\s*h:\s*`(.*?)`\}" % (key, title), html_cm, re.S)
+            if not m:
+                errors["docs"].append(f"{title} 모달 본문을 찾지 못함")
+                continue
+            body = m.group(1)
+            for n in needles:
+                if n not in body:
+                    errors["docs"].append(f"{title} 에 '{n}' 없음")
+        for bad in ("모으는 것", "모으지 않습니다", "화면 기억", "기기에 저장되는 값(화면 기억 등)"):
+            if bad in html_cm:
+                errors["docs"].append(f"어색한 안내 문구가 남아 있음: {bad}")
+        if html_cm.count("mailto:jinmillion@naver.com") < 3:
+            errors["docs"].append("문의·약관·개인정보 모달에 메일 링크가 모두 있지 않음")
         cm_file = os.path.join(HERE, "data", "community.json")
         if os.path.exists(cm_file):
             seeds = json.load(open(cm_file, encoding="utf-8")).get("posts") or []
@@ -633,8 +659,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v25' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v25 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v26' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v26 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
