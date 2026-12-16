@@ -703,7 +703,7 @@
 "unit_price": 796,
 "leftover_uses": 10.0,
 "via": "식비세이버 쿠팡 · p-e361e1f8f1",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/b863/0d7036899f66c3fda35e92e8c092024551b1e62d82b66199d567ba01a6ff.jpg"
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/9ffd/c6147b34c6381ac964a03c8cc6a9e5066f150de1f96b9e650abd8d23f372.jpg"
 },
 "대추": {
 "n": "대추",
@@ -3215,7 +3215,7 @@
 "unit_price": 865,
 "leftover_uses": 12.5,
 "via": "식비세이버 11번가 · p-aac5f6963d",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/13aa/7ffc9d4dd1c51c3acd1f94368f645238670e594fb026828a7f04c7b587ad.jpg"
+"img": "/static/ing_imgs/seoritae.jpg"
 },
 "콩가루": {
 "n": "콩가루",
@@ -4135,7 +4135,7 @@
 "unit_price": 995,
 "leftover_uses": 3.3,
 "via": "식비세이버 11번가 · p-e1904b4a65",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/prod/386a29b2-e1dd-5539-8c96-c82d99f7397f.png"
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/iwgt223g/e55da5de0aa74c1b9ce1a24f21446377.jpg"
 },
 "사각어묵": {
 "n": "사각어묵",
@@ -9303,7 +9303,7 @@
 "src": "시세 어림값",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 1380,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/ad73/00ee360ce5061de5ad53f4affe052c73d9ef2e8be5c5cb9ed29653eca1f3.jpg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "est": 1
 },
 "전복": {
@@ -9994,7 +9994,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 865,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/stage/manual/5766da1a-84cd-415f-a262-24210f66c2e3_1761204836578.jpeg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "from": "콩"
 },
 "토마토페이스트": {
@@ -10606,7 +10606,7 @@
 "src": "시세 어림값",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 1250,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/13aa/7ffc9d4dd1c51c3acd1f94368f645238670e594fb026828a7f04c7b587ad.jpg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "est": 1
 },
 "오크라": {
@@ -12455,7 +12455,7 @@
 "src": "시세 어림값",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 1380,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/prod/386a29b2-e1dd-5539-8c96-c82d99f7397f.png",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/iwgt223g/e55da5de0aa74c1b9ce1a24f21446377.jpg",
 "est": 1
 },
 "말린고추": {
@@ -12949,7 +12949,7 @@
 "src": "시세 어림값",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 1580,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/prod/386a29b2-e1dd-5539-8c96-c82d99f7397f.png",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/112817898415364-15d3549b-8c8f-4dfb-885e-44b422ab9d29.jpg",
 "est": 1
 },
 "생마늘": {
@@ -14367,7 +14367,7 @@
 "src": "시세 어림값",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 1980,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/prod/386a29b2-e1dd-5539-8c96-c82d99f7397f.png",
+"img": "https://static.coupangcdn.com/image/vendor_inventory/5aad/7a764143eda13fe51c5cf8a6daf08ba842a5912bc883fc30ebd9dca7a570.png",
 "est": 1
 },
 "대구알": {
@@ -14862,7 +14862,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 995,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/prod/386a29b2-e1dd-5539-8c96-c82d99f7397f.png",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/112817898415364-15d3549b-8c8f-4dfb-885e-44b422ab9d29.jpg",
 "from": "바지락"
 },
 "미역귀": {
@@ -15801,7 +15801,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 784,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/75b1/85572b7b324536fc2a02499586e63a5d5f409e9b1186be77124303395ca8.jpg",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/812994067413786-abeab002-28f6-45f3-a997-c6a0c8157688.jpg",
 "from": "갓김치"
 },
 "황석어젓": {
@@ -15879,7 +15879,7 @@
 "src": "시세 어림값",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 1780,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/prod/386a29b2-e1dd-5539-8c96-c82d99f7397f.png",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/112817898415364-15d3549b-8c8f-4dfb-885e-44b422ab9d29.jpg",
 "est": 1
 },
 "훠궈소스": {
@@ -16153,7 +16153,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 865,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/13aa/7ffc9d4dd1c51c3acd1f94368f645238670e594fb026828a7f04c7b587ad.jpg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "from": "콩"
 },
 "실치": {
@@ -16270,7 +16270,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 865,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/13aa/7ffc9d4dd1c51c3acd1f94368f645238670e594fb026828a7f04c7b587ad.jpg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "from": "콩"
 },
 "소라살": {
@@ -16908,7 +16908,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 865,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/ebc5/4fd998a9962fe5ef6bc841243bf55f285e23850753836a424de651181684.jpg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "from": "콩"
 },
 "민트가루": {
@@ -17454,7 +17454,7 @@
 "src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
 "unit_price": 865,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/3930/050bc478fd48cf5592cfefe5e6397943cd87c94db37c2973fbf6e6f69b61.jpg",
+"img": "/static/ing_imgs/seoritae.jpg",
 "from": "콩"
 },
 "에담치즈": {
