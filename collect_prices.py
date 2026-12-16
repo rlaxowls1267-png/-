@@ -456,11 +456,25 @@ def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
 
     def work(n):
         try:
+            exist = items.get(n) or {}
+            import small_pack as _spk
+            if n in _spk.GENERIC_NAMES or n in _spk.NO_PRICE or n in GENERIC or n in DENY:
+                return n, None, "SKIP_GENERIC"        # '나물'·'기름'에 숙주나물·참기름을 붙이지 않는다
+            # 2차는 '값이 비어 있는 재료'만 (2026-12-16 태진님 지시) — 이미 값이 있던 재료를
+            # 넓힌 창의 큰 팩으로 덮어쓰지 않는다(고구마 500g→3kg·참깨 1kg→1kg 등).
+            if second_only and exist.get("price") and exist.get("pack_g"):
+                return n, None, "SKIP_HAVE_VALUE"
             got = None
             last = None                              # (검색에 쓴 이름, 카드) — 2차 탐색에 다시 쓴다
             tgt = target_grams(n)
             if not second_only:
-                for q in [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else []):
+                import small_pack as _spk
+                try:
+                    variants = _spk.queries(n, CAT.get(n))[:3]
+                except Exception:                       # noqa: BLE001
+                    variants = [n]
+                first_q = [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else [])
+                for q in first_q + [v for v in variants if v not in first_q]:
                     page = ps.fetch(q)
                     cards = [dict(c, title=c["title"]) for c in ps.parse_cards(page)]
                     last = (q, cards)
@@ -480,6 +494,8 @@ def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
                     got = pick_wide(n, n, ps.parse_cards(page), tgt)
                     time.sleep(delay)
             if got:
+                if got.get("tier") == 2 and exist.get("price") and exist.get("pack_g"):
+                    return n, None, "SKIP_HAVE_VALUE"      # 안전장치: 2차 결과로 기존 값 덮지 않음
                 got["n"] = n
                 # 후보의 상품명·링크는 원래 재료 이름 기준으로 다시 만든다(별칭 검색 대비)
                 for cd in got.get("cands") or []:
@@ -501,6 +517,8 @@ def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
                 stage = " [2차·넓힌 창]" if got.get("tier") == 2 else ""
                 print(f"[{i}/{len(names)}] {n}: {got['price']}원 {got['pack']} "
                       f"({got['unit_price']}원/100g, 약 {got['leftover_uses']}회분){stage}", flush=True)
+            elif err == "SKIP_HAVE_VALUE":
+                print(f"[{i}/{len(names)}] {n}: 이미 값 있음 — 2차 대상 아님", flush=True)
             else:
                 fail.append((n, err or ("쿠팡 카드 없음/용량 파싱 실패" if not second_only
                                         else "2차 넓힌 창에도 맞는 상품 없음")))
@@ -637,6 +655,8 @@ def main():
         try:
             names = [x["n"] for x in json.load(open(os.path.join(HERE, "data", "price_fail.json"),
                                                     encoding="utf-8")) if x.get("n")]
+            have = json.load(open(LIVE, encoding="utf-8")).get("items", {})
+            names = [n for n in names if not (have.get(n) or {}).get("price")]
         except Exception:                               # noqa: BLE001
             print("price_fail.json 이 없습니다")
             return

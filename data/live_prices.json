@@ -1,22 +1,33 @@
 {
-"at": "2026-12-16T11:19:44",
+"at": "2026-12-16T12:49:45",
 "src": "sikbisaver",
 "items": {
 "가리비": {
 "n": "가리비",
-"pack": "2kg",
-"pack_g": 2000,
-"price": 13900,
-"prod": "어부심 고흥 통통하게 살이오른 제철 가리비 (냉장), 2kg, 1개",
-"url": "https://www.coupang.com/np/search?q=%EC%96%B4%EB%B6%80%EC%8B%AC%20%EA%B3%A0%ED%9D%A5%20%ED%86%B5%ED%86%B5%ED%95%98%EA%B2%8C%20%EC%82%B4%EC%9D%B4%EC%98%A4%EB%A5%B8%20%EC%A0%9C%EC%B2%A0%20%EA%B0%80%EB%A6%AC%EB%B9%84%20%28%EB%83%89%EC%9E%A5%29%2C%202kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/pbs6ilki/8e7482f6f0a44bd8820dc19077814122.jpg",
-"unit_price": 695,
-"leftover_uses": 20.0,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 12:59 확인",
+"pack": "1kg",
+"pack_g": 1000,
+"price": 12000,
+"prod": "국내산 참가리비 1kg | 강원도 고성 생물가리비 조개구이 캠핑용 산지직송",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%EC%B0%B8%EA%B0%80%EB%A6%AC%EB%B9%84%201kg%20%7C%20%EA%B0%95%EC%9B%90%EB%8F%84%20%EA%B3%A0%EC%84%B1%20%EC%83%9D%EB%AC%BC%EA%B0%80%EB%A6%AC%EB%B9%84%20%EC%A1%B0%EA%B0%9C%EA%B5%AC%EC%9D%B4%20%EC%BA%A0%ED%95%91%EC%9A%A9%20%EC%82%B0%EC%A7%80%EC%A7%81%EC%86%A1&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/d9fd/ce96317a734e6fcd0d54d108ca3a5169ad0b183308b56fa0a33f0321facd.jpg",
+"unit_price": 1200,
+"leftover_uses": 10.0,
+"checked": "12. 10. 오후 08:09 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-dda1cba373",
+"via": "식비세이버 p-1d1d1a3972",
+"at": "2026-12-15T23:38:44",
 "cands": [
+{
+"prod": "국내산 참가리비 1kg | 강원도 고성 생물가리비 조개구이 캠핑용 산지직송",
+"price": 12000,
+"pack": "1kg",
+"pack_g": 1000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/d9fd/ce96317a734e6fcd0d54d108ca3a5169ad0b183308b56fa0a33f0321facd.jpg",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%EC%B0%B8%EA%B0%80%EB%A6%AC%EB%B9%84%201kg%20%7C%20%EA%B0%95%EC%9B%90%EB%8F%84%20%EA%B3%A0%EC%84%B1%20%EC%83%9D%EB%AC%BC%EA%B0%80%EB%A6%AC%EB%B9%84%20%EC%A1%B0%EA%B0%9C%EA%B5%AC%EC%9D%B4%20%EC%BA%A0%ED%95%91%EC%9A%A9%20%EC%82%B0%EC%A7%80%EC%A7%81%EC%86%A1&lptag=AF0945470",
+"pid": "p-1d1d1a3972",
+"unit_price": 1200,
+"checked": "12. 10. 오후 08:09 확인 · 가격 확인이 오래됐어요"
+},
 {
 "prod": "어부심 고흥 통통하게 살이오른 제철 가리비 (냉장), 2kg, 1개",
 "price": 13900,
@@ -26,11 +37,9 @@
 "url": "https://www.coupang.com/np/search?q=%EC%96%B4%EB%B6%80%EC%8B%AC%20%EA%B3%A0%ED%9D%A5%20%ED%86%B5%ED%86%B5%ED%95%98%EA%B2%8C%20%EC%82%B4%EC%9D%B4%EC%98%A4%EB%A5%B8%20%EC%A0%9C%EC%B2%A0%20%EA%B0%80%EB%A6%AC%EB%B9%84%20%28%EB%83%89%EC%9E%A5%29%2C%202kg%2C%201%EA%B0%9C&lptag=AF0945470",
 "pid": "p-dda1cba373",
 "unit_price": 695,
-"checked": "12. 16. 오전 12:59 확인"
+"checked": "12. 15. 오전 01:09 확인"
 }
-],
-"at": "2026-12-16T10:55:16",
-"tier": 2
+]
 },
 "간장": {
 "n": "간장",
@@ -71,10 +80,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/56077502431321-94b5b551-cd9c-40ef-a83e-73f0ba62f2f8.jpg",
 "unit_price": 4300,
 "leftover_uses": 1.0,
-"pack_tier": "가정용",
 "checked": "12. 12. 오전 07:29 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-0c977ce7ad",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "제주갈치 (냉동), 1개, 300g",
@@ -87,39 +96,35 @@
 "unit_price": 4300,
 "checked": "12. 12. 오전 07:29 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:55:23",
-"tier": 2
+]
 },
 "감자": {
 "n": "감자",
-"pack": "2kg",
-"pack_g": 2000,
-"price": 8480,
-"prod": "미국산 러셋 감자, 1개, 2kg",
-"url": "https://www.coupang.com/np/search?q=%EB%AF%B8%EA%B5%AD%EC%82%B0%20%EB%9F%AC%EC%85%8B%20%EA%B0%90%EC%9E%90%2C%201%EA%B0%9C%2C%202kg&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1764266320281665-8391184b-fe3e-4e1b-a84f-4e09a7748f96.jpg",
-"unit_price": 424,
-"leftover_uses": 6.7,
-"pack_tier": "가정용",
-"checked": "12. 14. 오후 07:43 확인 · 가격 확인이 오래됐어요",
+"pack": "500g",
+"pack_g": 500,
+"price": 5290,
+"prod": "친환경 깐감자(햇), 500g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EC%B9%9C%ED%99%98%EA%B2%BD%20%EA%B9%90%EA%B0%90%EC%9E%90%28%ED%96%87%29%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/166942634117824-31e111ff-8597-4c42-949c-622c13ff26fb.jpg",
+"unit_price": 1058,
+"leftover_uses": 1.7,
+"checked": "12. 14. 오후 08:15 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-5be6de3480",
+"via": "식비세이버 p-5541398bdf",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "미국산 러셋 감자, 1개, 2kg",
-"price": 8480,
-"pack": "2kg",
-"pack_g": 2000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1764266320281665-8391184b-fe3e-4e1b-a84f-4e09a7748f96.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%AF%B8%EA%B5%AD%EC%82%B0%20%EB%9F%AC%EC%85%8B%20%EA%B0%90%EC%9E%90%2C%201%EA%B0%9C%2C%202kg&lptag=AF0945470",
-"pid": "p-5be6de3480",
-"unit_price": 424,
-"checked": "12. 14. 오후 07:43 확인 · 가격 확인이 오래됐어요"
+"prod": "친환경 깐감자(햇), 500g, 1개",
+"price": 5290,
+"pack": "500g",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/166942634117824-31e111ff-8597-4c42-949c-622c13ff26fb.jpg",
+"url": "https://www.coupang.com/np/search?q=%EC%B9%9C%ED%99%98%EA%B2%BD%20%EA%B9%90%EA%B0%90%EC%9E%90%28%ED%96%87%29%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-5541398bdf",
+"unit_price": 1058,
+"checked": "12. 14. 오후 08:15 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:55:23",
-"tier": 2
+]
 },
 "감자전분": {
 "n": "감자전분",
@@ -375,33 +380,31 @@
 },
 "고구마": {
 "n": "고구마",
-"pack": "3kg",
-"pack_g": 3000,
-"price": 10350,
-"prod": "파머스넷 세척 무농약 꿀고구마 정품, 3kg 대 (300g이상), 1개",
-"url": "https://www.coupang.com/np/search?q=%ED%8C%8C%EB%A8%B8%EC%8A%A4%EB%84%B7%20%EC%84%B8%EC%B2%99%20%EB%AC%B4%EB%86%8D%EC%95%BD%20%EA%BF%80%EA%B3%A0%EA%B5%AC%EB%A7%88%20%EC%A0%95%ED%92%88%2C%203kg%20%EB%8C%80%20%28300g%EC%9D%B4%EC%83%81%29%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/aaf5/bb1054927ae11ca099b5fd56f87436fa234446cc33f85a1da68be092bad2.jpg",
-"unit_price": 345,
-"leftover_uses": 7.5,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 03:16 확인",
+"pack": "500g",
+"pack_g": 500,
+"price": 2780,
+"prod": "국내산 한입 햇 호박고구마, 500g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%ED%95%9C%EC%9E%85%20%ED%96%87%20%ED%98%B8%EB%B0%95%EA%B3%A0%EA%B5%AC%EB%A7%88%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/1bd5/c54c4d09938caab23578ae10df176b9ecb59b422e7e527a96e41145b6a99.jpg",
+"unit_price": 556,
+"leftover_uses": 1.2,
+"checked": "12. 14. 오후 06:57 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-43f4bde730",
+"via": "식비세이버 p-d768026397",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "파머스넷 세척 무농약 꿀고구마 정품, 3kg 대 (300g이상), 1개",
-"price": 10350,
-"pack": "3kg",
-"pack_g": 3000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/aaf5/bb1054927ae11ca099b5fd56f87436fa234446cc33f85a1da68be092bad2.jpg",
-"url": "https://www.coupang.com/np/search?q=%ED%8C%8C%EB%A8%B8%EC%8A%A4%EB%84%B7%20%EC%84%B8%EC%B2%99%20%EB%AC%B4%EB%86%8D%EC%95%BD%20%EA%BF%80%EA%B3%A0%EA%B5%AC%EB%A7%88%20%EC%A0%95%ED%92%88%2C%203kg%20%EB%8C%80%20%28300g%EC%9D%B4%EC%83%81%29%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-43f4bde730",
-"unit_price": 345,
-"checked": "12. 16. 오전 03:16 확인"
+"prod": "국내산 한입 햇 호박고구마, 500g, 1개",
+"price": 2780,
+"pack": "500g",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/1bd5/c54c4d09938caab23578ae10df176b9ecb59b422e7e527a96e41145b6a99.jpg",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%ED%95%9C%EC%9E%85%20%ED%96%87%20%ED%98%B8%EB%B0%95%EA%B3%A0%EA%B5%AC%EB%A7%88%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-d768026397",
+"unit_price": 556,
+"checked": "12. 14. 오후 06:57 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:55:35",
-"tier": 2
+]
 },
 "고등어": {
 "n": "고등어",
@@ -1350,33 +1353,31 @@
 },
 "단호박": {
 "n": "단호박",
-"pack": "1.5kg",
-"pack_g": 1500,
-"price": 4990,
-"prod": "국내산 킹단호박, 1.5kg, 1개",
-"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%ED%82%B9%EB%8B%A8%ED%98%B8%EB%B0%95%2C%201.5kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/182154014068037-ca4ae6a0-10d4-4d15-bbda-a55df628558c.jpg",
-"unit_price": 333,
-"leftover_uses": 5.0,
-"pack_tier": "가정용",
+"pack": "300g×2",
+"pack_g": 600,
+"price": 5990,
+"prod": "프리미엄 국내산 미니단호박, 300g, 2개입, 1개",
+"url": "https://www.coupang.com/np/search?q=%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EA%B5%AD%EB%82%B4%EC%82%B0%20%EB%AF%B8%EB%8B%88%EB%8B%A8%ED%98%B8%EB%B0%95%2C%20300g%2C%202%EA%B0%9C%EC%9E%85%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/996871824452707-f1153ffb-7537-4f5a-a8bb-0c9969cafa62.jpg",
+"unit_price": 998,
+"leftover_uses": 2.0,
 "checked": "12. 12. 오전 07:13 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-4907b19942",
+"via": "식비세이버 p-c867ab5ad7",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "국내산 킹단호박, 1.5kg, 1개",
-"price": 4990,
-"pack": "1.5kg",
-"pack_g": 1500,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/182154014068037-ca4ae6a0-10d4-4d15-bbda-a55df628558c.jpg",
-"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%ED%82%B9%EB%8B%A8%ED%98%B8%EB%B0%95%2C%201.5kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-4907b19942",
-"unit_price": 333,
+"prod": "프리미엄 국내산 미니단호박, 300g, 2개입, 1개",
+"price": 5990,
+"pack": "300g×2",
+"pack_g": 600,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/996871824452707-f1153ffb-7537-4f5a-a8bb-0c9969cafa62.jpg",
+"url": "https://www.coupang.com/np/search?q=%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EA%B5%AD%EB%82%B4%EC%82%B0%20%EB%AF%B8%EB%8B%88%EB%8B%A8%ED%98%B8%EB%B0%95%2C%20300g%2C%202%EA%B0%9C%EC%9E%85%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-c867ab5ad7",
+"unit_price": 998,
 "checked": "12. 12. 오전 07:13 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:56:52",
-"tier": 2
+]
 },
 "달걀": {
 "n": "달걀",
@@ -1706,33 +1707,31 @@
 },
 "대추": {
 "n": "대추",
-"pack": "1kg",
-"pack_g": 1000,
-"price": 12280,
-"prod": "농촌남자 경산 햇 대추, 1kg(특초), 1개",
-"url": "https://www.coupang.com/np/search?q=%EB%86%8D%EC%B4%8C%EB%82%A8%EC%9E%90%20%EA%B2%BD%EC%82%B0%20%ED%96%87%20%EB%8C%80%EC%B6%94%2C%201kg%28%ED%8A%B9%EC%B4%88%29%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/bb80/a2ff6ca5c73fa2dca3f8ece02683f742dda4bfe41e04d21f4ebc9c029097.jpg",
-"unit_price": 1228,
-"leftover_uses": 20.8,
-"pack_tier": "가정용",
-"checked": "12. 14. 오전 02:15 확인 · 가격 확인이 오래됐어요",
+"pack": "150g",
+"pack_g": 150,
+"price": 5240,
+"prod": "[로켓프레시] 몸애조화 제수용 건대추 특초, 150g, 1개",
+"url": "https://www.coupang.com/np/search?q=%5B%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C%5D%20%EB%AA%B8%EC%95%A0%EC%A1%B0%ED%99%94%20%EC%A0%9C%EC%88%98%EC%9A%A9%20%EA%B1%B4%EB%8C%80%EC%B6%94%20%ED%8A%B9%EC%B4%88%2C%20150g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2022/08/08/14/3/bd3ebeea-7d9f-4615-97d7-2c88c1b3ec7f.jpg",
+"unit_price": 3493,
+"leftover_uses": 3.1,
+"checked": "12. 14. 오전 06:48 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-ab554cc3fc",
+"via": "식비세이버 p-73b98650ec",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "농촌남자 경산 햇 대추, 1kg(특초), 1개",
-"price": 12280,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/bb80/a2ff6ca5c73fa2dca3f8ece02683f742dda4bfe41e04d21f4ebc9c029097.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%86%8D%EC%B4%8C%EB%82%A8%EC%9E%90%20%EA%B2%BD%EC%82%B0%20%ED%96%87%20%EB%8C%80%EC%B6%94%2C%201kg%28%ED%8A%B9%EC%B4%88%29%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-ab554cc3fc",
-"unit_price": 1228,
-"checked": "12. 14. 오전 02:15 확인 · 가격 확인이 오래됐어요"
+"prod": "[로켓프레시] 몸애조화 제수용 건대추 특초, 150g, 1개",
+"price": 5240,
+"pack": "150g",
+"pack_g": 150,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2022/08/08/14/3/bd3ebeea-7d9f-4615-97d7-2c88c1b3ec7f.jpg",
+"url": "https://www.coupang.com/np/search?q=%5B%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C%5D%20%EB%AA%B8%EC%95%A0%EC%A1%B0%ED%99%94%20%EC%A0%9C%EC%88%98%EC%9A%A9%20%EA%B1%B4%EB%8C%80%EC%B6%94%20%ED%8A%B9%EC%B4%88%2C%20150g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-73b98650ec",
+"unit_price": 3493,
+"checked": "12. 14. 오전 06:48 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:57:04",
-"tier": 2
+]
 },
 "대파": {
 "n": "대파",
@@ -1874,73 +1873,47 @@
 },
 "돼지고기": {
 "n": "돼지고기",
-"pack": "1kg",
-"pack_g": 1000,
-"price": 11900,
-"prod": "미트코리아 돼지고기 목전지 제육볶음용 3mm (냉동), 1kg, 1개",
-"url": "https://www.coupang.com/np/search?q=%EB%AF%B8%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%8F%BC%EC%A7%80%EA%B3%A0%EA%B8%B0%20%EB%AA%A9%EC%A0%84%EC%A7%80%20%EC%A0%9C%EC%9C%A1%EB%B3%B6%EC%9D%8C%EC%9A%A9%203mm%20%28%EB%83%89%EB%8F%99%29%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/339720235773283-225dc49d-0ad5-49c9-b27d-6df0477defc8.jpg",
-"unit_price": 1190,
-"leftover_uses": 4.0,
-"pack_tier": "가정용",
-"checked": "12. 15. 오전 03:15 확인 · 가격 확인이 오래됐어요",
+"pack": "500g",
+"pack_g": 500,
+"price": 4900,
+"prod": "농협 포크빌 한돈 뒷다리살 찌개용, 500g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EB%86%8D%ED%98%91%20%ED%8F%AC%ED%81%AC%EB%B9%8C%20%ED%95%9C%EB%8F%88%20%EB%92%B7%EB%8B%A4%EB%A6%AC%EC%82%B4%20%EC%B0%8C%EA%B0%9C%EC%9A%A9%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/320198350161718-2a0dd94a-4ce2-436b-b17d-1c1ee7586c6b.jpg",
+"unit_price": 980,
+"leftover_uses": 2.0,
+"checked": "12. 16. 오전 02:11 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-e4a37ca8ed",
+"via": "식비세이버 p-52b555dbc8",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "미트코리아 돼지고기 목전지 제육볶음용 3mm (냉동), 1kg, 1개",
-"price": 11900,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/339720235773283-225dc49d-0ad5-49c9-b27d-6df0477defc8.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%AF%B8%ED%8A%B8%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%8F%BC%EC%A7%80%EA%B3%A0%EA%B8%B0%20%EB%AA%A9%EC%A0%84%EC%A7%80%20%EC%A0%9C%EC%9C%A1%EB%B3%B6%EC%9D%8C%EC%9A%A9%203mm%20%28%EB%83%89%EB%8F%99%29%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-e4a37ca8ed",
-"unit_price": 1190,
-"checked": "12. 15. 오전 03:15 확인 · 가격 확인이 오래됐어요"
-},
-{
-"prod": "[오늘출고] 한돈 앞다리살 보쌈용 수육용 1kg 돼지고기 우시산한돈 냉장",
-"price": 14900,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/4f47/4bd4c7ff1de891ceb52736346d0b14a9a5a55cb0483d544f8145d2ead15d.jpg",
-"url": "https://www.coupang.com/np/search?q=%5B%EC%98%A4%EB%8A%98%EC%B6%9C%EA%B3%A0%5D%20%ED%95%9C%EB%8F%88%20%EC%95%9E%EB%8B%A4%EB%A6%AC%EC%82%B4%20%EB%B3%B4%EC%8C%88%EC%9A%A9%20%EC%88%98%EC%9C%A1%EC%9A%A9%201kg%20%EB%8F%BC%EC%A7%80%EA%B3%A0%EA%B8%B0%20%EC%9A%B0%EC%8B%9C%EC%82%B0%ED%95%9C%EB%8F%88%20%EB%83%89%EC%9E%A5&lptag=AF0945470",
-"pid": "p-0ec946e35d",
-"unit_price": 1490,
-"checked": "12. 15. 오전 10:12 확인 · 가격 확인이 오래됐어요"
-},
-{
-"prod": "더푸드마켓 세계3대 돼지고기 듀록 구이용 삼겹살 1kg (2cm), 1개, 구이용 1kg(두께2cm)",
-"price": 16300,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/56ae/ae4a255ec5f21ad0f1e0b02cac9eb0adbf0c103bea99e796f465f56c1b57.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%8D%94%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%B8%EA%B3%843%EB%8C%80%20%EB%8F%BC%EC%A7%80%EA%B3%A0%EA%B8%B0%20%EB%93%80%EB%A1%9D%20%EA%B5%AC%EC%9D%B4%EC%9A%A9%20%EC%82%BC%EA%B2%B9%EC%82%B4%201kg%20%282cm%29%2C%201%EA%B0%9C%2C%20%EA%B5%AC%EC%9D%B4%EC%9A%A9%201kg%28%EB%91%90%EA%BB%982cm%29&lptag=AF0945470",
-"pid": "p-8f697f15c1",
-"unit_price": 1630,
-"checked": "12. 14. 오전 05:13 확인 · 가격 확인이 오래됐어요"
+"prod": "농협 포크빌 한돈 뒷다리살 찌개용, 500g, 1개",
+"price": 4900,
+"pack": "500g",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/320198350161718-2a0dd94a-4ce2-436b-b17d-1c1ee7586c6b.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%86%8D%ED%98%91%20%ED%8F%AC%ED%81%AC%EB%B9%8C%20%ED%95%9C%EB%8F%88%20%EB%92%B7%EB%8B%A4%EB%A6%AC%EC%82%B4%20%EC%B0%8C%EA%B0%9C%EC%9A%A9%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-52b555dbc8",
+"unit_price": 980,
+"checked": "12. 16. 오전 02:11 확인"
 }
-],
-"at": "2026-12-16T11:19:43",
-"tier": 2
+]
 },
 "된장": {
 "n": "된장",
-"pack": "900g",
-"pack_g": 900,
-"price": 8690,
-"prod": "해찬들 100% 국산된장 900g",
-"url": "https://www.coupang.com/np/search?q=%ED%95%B4%EC%B0%AC%EB%93%A4%20100%25%20%EA%B5%AD%EC%82%B0%EB%90%9C%EC%9E%A5%20900g&lptag=AF0945470",
+"pack": "500g",
+"pack_g": 500,
+"price": 3500,
+"prod": "해찬들 구수한 가정식 집된장, 500g, 1개",
+"url": "https://www.coupang.com/np/search?q=%ED%95%B4%EC%B0%AC%EB%93%A4%20%EA%B5%AC%EC%88%98%ED%95%9C%20%EA%B0%80%EC%A0%95%EC%8B%9D%20%EC%A7%91%EB%90%9C%EC%9E%A5%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
 "img": "",
-"unit_price": 966,
-"leftover_uses": 30.0,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 07:18 확인",
+"unit_price": 700,
+"leftover_uses": 16.7,
+"checked": "12. 14. 오후 11:36 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-22600ccb66",
-"cands": [],
-"at": "2026-12-16T10:57:14",
-"tier": 2
+"via": "식비세이버 p-739e3f561c",
+"at": "2026-12-15T23:38:44",
+"cands": []
 },
 "두부": {
 "n": "두부",
@@ -2897,44 +2870,42 @@
 },
 "망고": {
 "n": "망고",
-"pack": "2kg",
-"pack_g": 2000,
-"price": 9020,
-"prod": "베리밸리 애플망고 (냉동), 2kg, 1개",
-"url": "https://www.coupang.com/np/search?q=%EB%B2%A0%EB%A6%AC%EB%B0%B8%EB%A6%AC%20%EC%95%A0%ED%94%8C%EB%A7%9D%EA%B3%A0%20%28%EB%83%89%EB%8F%99%29%2C%202kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/59049028689322-021e999d-0eed-431b-b2e3-d9f808591c13.jpg",
-"unit_price": 451,
-"leftover_uses": 10.0,
-"pack_tier": "가정용",
-"checked": "12. 15. 오후 02:57 확인",
+"pack": "500g",
+"pack_g": 500,
+"price": 5700,
+"prod": "베트남산 냉동 스위트망고, 500g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EB%B2%A0%ED%8A%B8%EB%82%A8%EC%82%B0%20%EB%83%89%EB%8F%99%20%EC%8A%A4%EC%9C%84%ED%8A%B8%EB%A7%9D%EA%B3%A0%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2022/06/29/14/6/cba6594e-3a9f-4af1-a61e-8af9cb3e5f8e.jpg",
+"unit_price": 1140,
+"leftover_uses": 2.5,
+"checked": "12. 14. 오전 07:59 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-422505bee7",
+"via": "식비세이버 p-0d2f563a48",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "베리밸리 애플망고 (냉동), 2kg, 1개",
-"price": 9020,
-"pack": "2kg",
-"pack_g": 2000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/59049028689322-021e999d-0eed-431b-b2e3-d9f808591c13.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%B2%A0%EB%A6%AC%EB%B0%B8%EB%A6%AC%20%EC%95%A0%ED%94%8C%EB%A7%9D%EA%B3%A0%20%28%EB%83%89%EB%8F%99%29%2C%202kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-422505bee7",
-"unit_price": 451,
-"checked": "12. 15. 오후 02:57 확인"
+"prod": "베트남산 냉동 스위트망고, 500g, 1개",
+"price": 5700,
+"pack": "500g",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2022/06/29/14/6/cba6594e-3a9f-4af1-a61e-8af9cb3e5f8e.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%B2%A0%ED%8A%B8%EB%82%A8%EC%82%B0%20%EB%83%89%EB%8F%99%20%EC%8A%A4%EC%9C%84%ED%8A%B8%EB%A7%9D%EA%B3%A0%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-0d2f563a48",
+"unit_price": 1140,
+"checked": "12. 14. 오전 07:59 확인 · 가격 확인이 오래됐어요"
 },
 {
-"prod": "수플린 베트남산 망고 4개입, 1개, 1.3kg",
-"price": 14790,
-"pack": "1.3kg",
-"pack_g": 1300,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/xvkgv4nn/064982fa15394711863657dd65b10454.jpg",
-"url": "https://www.coupang.com/np/search?q=%EC%88%98%ED%94%8C%EB%A6%B0%20%EB%B2%A0%ED%8A%B8%EB%82%A8%EC%82%B0%20%EB%A7%9D%EA%B3%A0%204%EA%B0%9C%EC%9E%85%2C%201%EA%B0%9C%2C%201.3kg&lptag=AF0945470",
-"pid": "p-27771f1383",
-"unit_price": 1138,
-"checked": "12. 15. 오후 02:57 확인"
+"prod": "수플린 골드망고, 1개, 300g",
+"price": 11900,
+"pack": "300g",
+"pack_g": 300,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/4628517589489-4f3f3a85-0395-444c-90cb-75433c6f6433.jpg",
+"url": "https://www.coupang.com/np/search?q=%EC%88%98%ED%94%8C%EB%A6%B0%20%EA%B3%A8%EB%93%9C%EB%A7%9D%EA%B3%A0%2C%201%EA%B0%9C%2C%20300g&lptag=AF0945470",
+"pid": "p-4b148e9443",
+"unit_price": 3967,
+"checked": "12. 13. 오전 11:40 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:57:58",
-"tier": 2
+]
 },
 "매실청": {
 "n": "매실청",
@@ -3758,10 +3729,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/be62f348-681e-4844-a846-12355dfde64d5490583220201467504.png",
 "unit_price": 3880,
 "leftover_uses": 2.0,
-"pack_tier": "가정용",
 "checked": "11. 28. 오전 09:31 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-e17bfc6543",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "푸르디 건조 바질잎, 100g, 2개",
@@ -3774,9 +3745,7 @@
 "unit_price": 3880,
 "checked": "11. 28. 오전 09:31 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:58:38",
-"tier": 2
+]
 },
 "밤": {
 "n": "밤",
@@ -3975,10 +3944,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/394044184278623-97778f98-75ea-4957-a4a0-acf87d0bbdf9.jpg",
 "unit_price": 658,
 "leftover_uses": 266.7,
-"pack_tier": "가정용",
 "checked": "12. 14. 오후 03:47 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-afd1a85568",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "오뚜기 베이킹소다, 400g, 2개",
@@ -3991,9 +3960,7 @@
 "unit_price": 658,
 "checked": "12. 14. 오후 03:47 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:58:53",
-"tier": 2
+]
 },
 "베이킹파우더": {
 "n": "베이킹파우더",
@@ -5481,44 +5448,31 @@
 },
 "쌀": {
 "n": "쌀",
-"pack": "2kg",
-"pack_g": 2000,
-"price": 13900,
-"prod": "명천 유기농 인증 쌀, 2kg, 1개, 상",
-"url": "https://www.coupang.com/np/search?q=%EB%AA%85%EC%B2%9C%20%EC%9C%A0%EA%B8%B0%EB%86%8D%20%EC%9D%B8%EC%A6%9D%20%EC%8C%80%2C%202kg%2C%201%EA%B0%9C%2C%20%EC%83%81&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/714305676179072-d3ffd439-337a-464e-81a2-1535bd30806b.jpg",
-"unit_price": 695,
-"leftover_uses": 10.0,
-"pack_tier": "가정용",
-"checked": "12. 14. 오후 07:00 확인 · 가격 확인이 오래됐어요",
+"pack": "1kg",
+"pack_g": 1000,
+"price": 6980,
+"prod": "Prime Field 2026년산 햅쌀 고시히카리 백미 특등급, 1kg, 1개",
+"url": "https://www.coupang.com/np/search?q=Prime%20Field%202026%EB%85%84%EC%82%B0%20%ED%96%85%EC%8C%80%20%EA%B3%A0%EC%8B%9C%ED%9E%88%EC%B9%B4%EB%A6%AC%20%EB%B0%B1%EB%AF%B8%20%ED%8A%B9%EB%93%B1%EA%B8%89%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/d612/3080c902c2792801f05538174ee01f0d76d8626ab2ff422515b18414ff03.jpg",
+"unit_price": 698,
+"leftover_uses": 5.0,
+"checked": "12. 15. 오전 07:33 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-c137694fa4",
+"via": "식비세이버 p-e96f125ada",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "명천 유기농 인증 쌀, 2kg, 1개, 상",
-"price": 13900,
-"pack": "2kg",
-"pack_g": 2000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/714305676179072-d3ffd439-337a-464e-81a2-1535bd30806b.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%AA%85%EC%B2%9C%20%EC%9C%A0%EA%B8%B0%EB%86%8D%20%EC%9D%B8%EC%A6%9D%20%EC%8C%80%2C%202kg%2C%201%EA%B0%9C%2C%20%EC%83%81&lptag=AF0945470",
-"pid": "p-c137694fa4",
-"unit_price": 695,
-"checked": "12. 14. 오후 07:00 확인 · 가격 확인이 오래됐어요"
-},
-{
-"prod": "떡안애 퓨전 쌀 치즈떡 2kg (1kgX2개)",
-"price": 13920,
-"pack": "2kg",
-"pack_g": 2000,
-"img": "https://static.coupangcdn.com/image/vendor_inventory/6ef2/7a4da89a16e07c6ab233c843ec5e6023a597b19e279192a7b7200b006c35.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%96%A1%EC%95%88%EC%95%A0%20%ED%93%A8%EC%A0%84%20%EC%8C%80%20%EC%B9%98%EC%A6%88%EB%96%A1%202kg%20%281kgX2%EA%B0%9C%29&lptag=AF0945470",
-"pid": "p-1e7493b51f",
-"unit_price": 696,
-"checked": "12. 13. 오후 04:27 확인 · 가격 확인이 오래됐어요"
+"prod": "Prime Field 2026년산 햅쌀 고시히카리 백미 특등급, 1kg, 1개",
+"price": 6980,
+"pack": "1kg",
+"pack_g": 1000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/d612/3080c902c2792801f05538174ee01f0d76d8626ab2ff422515b18414ff03.jpg",
+"url": "https://www.coupang.com/np/search?q=Prime%20Field%202026%EB%85%84%EC%82%B0%20%ED%96%85%EC%8C%80%20%EA%B3%A0%EC%8B%9C%ED%9E%88%EC%B9%B4%EB%A6%AC%20%EB%B0%B1%EB%AF%B8%20%ED%8A%B9%EB%93%B1%EA%B8%89%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-e96f125ada",
+"unit_price": 698,
+"checked": "12. 15. 오전 07:33 확인"
 }
-],
-"at": "2026-12-16T11:00:04",
-"tier": 2
+]
 },
 "쌀가루": {
 "n": "쌀가루",
@@ -6174,10 +6128,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/4594070362867723-ce67017a-8ec4-4733-9af5-e94a9743501b.jpg",
 "unit_price": 990,
 "leftover_uses": 10.0,
-"pack_tier": "가정용",
 "checked": "12. 13. 오전 03:35 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-f21976a56b",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "국내산 연근, 1kg, 1개",
@@ -6189,10 +6143,19 @@
 "pid": "p-f21976a56b",
 "unit_price": 990,
 "checked": "12. 13. 오전 03:35 확인 · 가격 확인이 오래됐어요"
+},
+{
+"prod": "[울팜] 국내산 밀양 흙연근 통연근, 1개, 연근 3kg",
+"price": 24900,
+"pack": "3kg",
+"pack_g": 3000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/5aac/f90cefaef6337e3e151598f81a77cb146d172da97cc49846c02e8c23838d.jpg",
+"url": "https://www.coupang.com/np/search?q=%5B%EC%9A%B8%ED%8C%9C%5D%20%EA%B5%AD%EB%82%B4%EC%82%B0%20%EB%B0%80%EC%96%91%20%ED%9D%99%EC%97%B0%EA%B7%BC%20%ED%86%B5%EC%97%B0%EA%B7%BC%2C%201%EA%B0%9C%2C%20%EC%97%B0%EA%B7%BC%203kg&lptag=AF0945470",
+"pid": "p-55b824c94f",
+"unit_price": 830,
+"checked": "12. 13. 오전 11:57 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:00:30",
-"tier": 2
+]
 },
 "연어": {
 "n": "연어",
@@ -6346,10 +6309,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/6f90/1643df9514d89a05e42059ec41efd81f175fc67bb41fd993b48da0d921ce.jpg",
 "unit_price": 677,
 "leftover_uses": 5.0,
-"pack_tier": "가정용",
 "checked": "12. 15. 오후 02:56 확인",
 "src": "sikbisaver",
 "via": "식비세이버 p-efe013875b",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "프레시몬 호주산 오렌지, 1개, 1.8kg",
@@ -6372,10 +6335,19 @@
 "pid": "p-dbe7cfc62f",
 "unit_price": 516,
 "checked": "12. 15. 오후 01:56 확인"
+},
+{
+"prod": "PSK 호주산 네이블 오렌지, 3kg, 1개",
+"price": 18900,
+"pack": "3kg",
+"pack_g": 3000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/95090744333928-a90c2a4c-4ee7-48f5-829c-5f297fc24df7.jpg",
+"url": "https://www.coupang.com/np/search?q=PSK%20%ED%98%B8%EC%A3%BC%EC%82%B0%20%EB%84%A4%EC%9D%B4%EB%B8%94%20%EC%98%A4%EB%A0%8C%EC%A7%80%2C%203kg%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-4358d9ca68",
+"unit_price": 630,
+"checked": "12. 15. 오후 04:00 확인"
 }
-],
-"at": "2026-12-16T11:00:40",
-"tier": 2
+]
 },
 "오렌지주스": {
 "n": "오렌지주스",
@@ -6387,10 +6359,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/592594552750716-e6bd3b26-0cf0-493c-b8ab-ac353baf7c29.jpg",
 "unit_price": 368,
 "leftover_uses": 18.0,
-"pack_tier": "가정용",
 "checked": "12. 7. 오후 08:31 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-68e68b1631",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "파스퇴르 발렌시아 오렌지주스, 1개, 1.8L",
@@ -6403,9 +6375,7 @@
 "unit_price": 368,
 "checked": "12. 7. 오후 08:31 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:00:41",
-"tier": 2
+]
 },
 "오리": {
 "n": "오리",
@@ -6535,33 +6505,31 @@
 },
 "오징어채": {
 "n": "오징어채",
-"pack": "400g",
-"pack_g": 400,
-"price": 19590,
-"prod": "주문진어시장건어물 백진미 오징어채 (냉동), 1개, 400g",
-"url": "https://www.coupang.com/np/search?q=%EC%A3%BC%EB%AC%B8%EC%A7%84%EC%96%B4%EC%8B%9C%EC%9E%A5%EA%B1%B4%EC%96%B4%EB%AC%BC%20%EB%B0%B1%EC%A7%84%EB%AF%B8%20%EC%98%A4%EC%A7%95%EC%96%B4%EC%B1%84%20%28%EB%83%89%EB%8F%99%29%2C%201%EA%B0%9C%2C%20400g&lptag=AF0945470",
-"img": "https://image.coupangcdn.com/image/coupang/rds/logo/xhdpi/logo_fresh_medium.png",
-"unit_price": 4898,
-"leftover_uses": 8.0,
-"pack_tier": "가정용",
-"checked": "12. 15. 오후 05:48 확인",
+"pack": "180g",
+"pack_g": 180,
+"price": 7900,
+"prod": "더주조미오징어채 블랙, 180g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EB%8D%94%EC%A3%BC%EC%A1%B0%EB%AF%B8%EC%98%A4%EC%A7%95%EC%96%B4%EC%B1%84%20%EB%B8%94%EB%9E%99%2C%20180g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://image.coupangcdn.com/image/coupang/rds/logo/xhdpi/logo_rocket_medium.png",
+"unit_price": 4389,
+"leftover_uses": 3.6,
+"checked": "12. 15. 오전 05:27 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-5867929ce1",
+"via": "식비세이버 p-38c79e9eee",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "주문진어시장건어물 백진미 오징어채 (냉동), 1개, 400g",
-"price": 19590,
-"pack": "400g",
-"pack_g": 400,
-"img": "https://image.coupangcdn.com/image/coupang/rds/logo/xhdpi/logo_fresh_medium.png",
-"url": "https://www.coupang.com/np/search?q=%EC%A3%BC%EB%AC%B8%EC%A7%84%EC%96%B4%EC%8B%9C%EC%9E%A5%EA%B1%B4%EC%96%B4%EB%AC%BC%20%EB%B0%B1%EC%A7%84%EB%AF%B8%20%EC%98%A4%EC%A7%95%EC%96%B4%EC%B1%84%20%28%EB%83%89%EB%8F%99%29%2C%201%EA%B0%9C%2C%20400g&lptag=AF0945470",
-"pid": "p-5867929ce1",
-"unit_price": 4898,
-"checked": "12. 15. 오후 05:48 확인"
+"prod": "더주조미오징어채 블랙, 180g, 1개",
+"price": 7900,
+"pack": "180g",
+"pack_g": 180,
+"img": "https://image.coupangcdn.com/image/coupang/rds/logo/xhdpi/logo_rocket_medium.png",
+"url": "https://www.coupang.com/np/search?q=%EB%8D%94%EC%A3%BC%EC%A1%B0%EB%AF%B8%EC%98%A4%EC%A7%95%EC%96%B4%EC%B1%84%20%EB%B8%94%EB%9E%99%2C%20180g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-38c79e9eee",
+"unit_price": 4389,
+"checked": "12. 15. 오전 05:27 확인"
 }
-],
-"at": "2026-12-16T11:00:46",
-"tier": 2
+]
 },
 "옥수수전분": {
 "n": "옥수수전분",
@@ -6749,19 +6717,41 @@
 },
 "우유": {
 "n": "우유",
-"pack": "1.8L",
-"pack_g": 1800,
-"price": 5870,
-"prod": "서울우유 나100% 저지방우유, 1개, 1.8L",
-"url": "https://www.coupang.com/np/search?q=%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0%20%EB%82%98100%25%20%EC%A0%80%EC%A7%80%EB%B0%A9%EC%9A%B0%EC%9C%A0%2C%201%EA%B0%9C%2C%201.8L&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/79zvmezr/838fe857b84549178bcc7e7126122492.jpg",
-"unit_price": 326,
-"leftover_uses": 4.5,
-"pack_tier": "가정용",
-"checked": "12. 12. 오전 08:03 확인 · 가격 확인이 오래됐어요",
+"pack": "1L",
+"pack_g": 1000,
+"price": 5290,
+"prod": "밀키요 시그니처 우유, 1L, 1개",
+"url": "https://www.coupang.com/np/search?q=%EB%B0%80%ED%82%A4%EC%9A%94%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EC%9A%B0%EC%9C%A0%2C%201L%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2023/01/31/14/8/86fa0b33-b9bf-4ddf-9f18-72f5de39fffa.jpg",
+"unit_price": 529,
+"leftover_uses": 2.5,
+"checked": "12. 15. 오전 02:56 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-70f4927f07",
+"via": "식비세이버 p-6598d40f39",
+"at": "2026-12-15T23:38:44",
 "cands": [
+{
+"prod": "밀키요 시그니처 우유, 1L, 1개",
+"price": 5290,
+"pack": "1L",
+"pack_g": 1000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2023/01/31/14/8/86fa0b33-b9bf-4ddf-9f18-72f5de39fffa.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%B0%80%ED%82%A4%EC%9A%94%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EC%9A%B0%EC%9C%A0%2C%201L%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-6598d40f39",
+"unit_price": 529,
+"checked": "12. 15. 오전 02:56 확인"
+},
+{
+"prod": "백미당 유기농 우유, 750ml, 1개",
+"price": 5580,
+"pack": "750ml",
+"pack_g": 750,
+"img": "https://thumbnail6.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/51554254511115-92d214df-ccde-47d4-9fe0-6781d038ff2f.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%B0%B1%EB%AF%B8%EB%8B%B9%20%EC%9C%A0%EA%B8%B0%EB%86%8D%20%EC%9A%B0%EC%9C%A0%2C%20750ml%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-4ff25ce2b3",
+"unit_price": 744,
+"checked": "12. 15. 오후 04:55 확인"
+},
 {
 "prod": "서울우유 나100% 저지방우유, 1개, 1.8L",
 "price": 5870,
@@ -6772,32 +6762,8 @@
 "pid": "p-70f4927f07",
 "unit_price": 326,
 "checked": "12. 12. 오전 08:03 확인 · 가격 확인이 오래됐어요"
-},
-{
-"prod": "서울우유 나 100% 우유, 1L, 2개",
-"price": 5940,
-"pack": "1L×2",
-"pack_g": 2000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1343362878923216-460e6d04-61e9-405e-9f08-4c7e80dcdacf.png",
-"url": "https://www.coupang.com/np/search?q=%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0%20%EB%82%98%20100%25%20%EC%9A%B0%EC%9C%A0%2C%201L%2C%202%EA%B0%9C&lptag=AF0945470",
-"pid": "p-5292b8a2e9",
-"unit_price": 297,
-"checked": "12. 16. 오전 07:18 확인"
-},
-{
-"prod": "서울우유 나100% 저지방우유, 2.3L, 1개",
-"price": 6360,
-"pack": "2.3L",
-"pack_g": 2300,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/product/image/vendoritem/2018/10/31/3930089870/6873370f-8dbb-4bff-a402-bf5bf89c40d5.jpg",
-"url": "https://www.coupang.com/np/search?q=%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0%20%EB%82%98100%25%20%EC%A0%80%EC%A7%80%EB%B0%A9%EC%9A%B0%EC%9C%A0%2C%202.3L%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-2193cc5897",
-"unit_price": 277,
-"checked": "12. 16. 오전 07:18 확인"
 }
-],
-"at": "2026-12-16T11:01:07",
-"tier": 2
+]
 },
 "월계수잎": {
 "n": "월계수잎",
@@ -6809,13 +6775,11 @@
 "img": "",
 "unit_price": 2809,
 "leftover_uses": 230.0,
-"pack_tier": "가정용",
 "checked": "12. 14. 오전 06:02 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-3e9673abbc",
-"cands": [],
-"at": "2026-12-16T11:01:07",
-"tier": 2
+"at": "2026-12-15T23:38:44",
+"cands": []
 },
 "유부": {
 "n": "유부",
@@ -7359,31 +7323,29 @@
 "n": "참깨",
 "pack": "1kg",
 "pack_g": 1000,
-"price": 8600,
+"price": 8300,
 "prod": "소담숲 볶음참깨, 1kg, 1개",
 "url": "https://www.coupang.com/np/search?q=%EC%86%8C%EB%8B%B4%EC%88%B2%20%EB%B3%B6%EC%9D%8C%EC%B0%B8%EA%B9%A8%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/5dd6/d1a9663dda59de579cb8220b442bb0dcf8f015b40a3d15ece0d8351efb7d.png",
-"unit_price": 860,
+"unit_price": 830,
 "leftover_uses": 333.3,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 03:29 확인",
+"checked": "12. 15. 오전 05:30 확인",
 "src": "sikbisaver",
 "via": "식비세이버 p-9319896ee8",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "소담숲 볶음참깨, 1kg, 1개",
-"price": 8600,
+"price": 8300,
 "pack": "1kg",
 "pack_g": 1000,
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/5dd6/d1a9663dda59de579cb8220b442bb0dcf8f015b40a3d15ece0d8351efb7d.png",
 "url": "https://www.coupang.com/np/search?q=%EC%86%8C%EB%8B%B4%EC%88%B2%20%EB%B3%B6%EC%9D%8C%EC%B0%B8%EA%B9%A8%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
 "pid": "p-9319896ee8",
-"unit_price": 860,
-"checked": "12. 16. 오전 03:29 확인"
+"unit_price": 830,
+"checked": "12. 15. 오전 05:30 확인"
 }
-],
-"at": "2026-12-16T11:01:41",
-"tier": 2
+]
 },
 "참치": {
 "n": "참치",
@@ -7898,19 +7860,30 @@
 },
 "카라멜": {
 "n": "카라멜",
-"pack": "1kg",
-"pack_g": 1000,
-"price": 14560,
-"prod": "마산땅콩 카라멜 500g, 500g, 2개",
-"url": "https://www.coupang.com/np/search?q=%EB%A7%88%EC%82%B0%EB%95%85%EC%BD%A9%20%EC%B9%B4%EB%9D%BC%EB%A9%9C%20500g%2C%20500g%2C%202%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/c71e/614321b7ddf27968fe44002d775f036b5b695234be20c216a161c8cad8de.jpg",
-"unit_price": 1456,
-"leftover_uses": 33.3,
-"pack_tier": "가정용",
-"checked": "12. 13. 오후 06:13 확인 · 가격 확인이 오래됐어요",
+"pack": "50g",
+"pack_g": 50,
+"price": 1000,
+"prod": "롯데웰푸드 밀크카라멜, 50g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EB%A1%AF%EB%8D%B0%EC%9B%B0%ED%91%B8%EB%93%9C%20%EB%B0%80%ED%81%AC%EC%B9%B4%EB%9D%BC%EB%A9%9C%2C%2050g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2022/12/22/11/3/63201a5a-709d-4496-b10c-75e6759e7334.jpg",
+"unit_price": 2000,
+"leftover_uses": 1.7,
+"checked": "12. 15. 오전 12:29 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-c2732f1c9b",
+"via": "식비세이버 p-a222b9083e",
+"at": "2026-12-15T23:38:44",
 "cands": [
+{
+"prod": "롯데웰푸드 밀크카라멜, 50g, 1개",
+"price": 1000,
+"pack": "50g",
+"pack_g": 50,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2022/12/22/11/3/63201a5a-709d-4496-b10c-75e6759e7334.jpg",
+"url": "https://www.coupang.com/np/search?q=%EB%A1%AF%EB%8D%B0%EC%9B%B0%ED%91%B8%EB%93%9C%20%EB%B0%80%ED%81%AC%EC%B9%B4%EB%9D%BC%EB%A9%9C%2C%2050g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-a222b9083e",
+"unit_price": 2000,
+"checked": "12. 15. 오전 12:29 확인"
+},
 {
 "prod": "마산땅콩 카라멜 500g, 500g, 2개",
 "price": 14560,
@@ -7922,9 +7895,7 @@
 "unit_price": 1456,
 "checked": "12. 13. 오후 06:13 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:02:04",
-"tier": 2
+]
 },
 "칼국수면": {
 "n": "칼국수면",
@@ -7976,10 +7947,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/image_audit/stage/manual/cda5ac99599368ed144c3f01715b4a8203e8a56d99214b89b9cfbb5776e9_1769652785770.jpg",
 "unit_price": 1260,
 "leftover_uses": 95.0,
-"pack_tier": "가정용",
 "checked": "12. 14. 오전 06:01 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-001ef86622",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "델리시아스케이퍼, 950g, 1개",
@@ -8003,9 +7974,7 @@
 "unit_price": 1335,
 "checked": "12. 14. 오전 03:27 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:02:13",
-"tier": 2
+]
 },
 "케첩": {
 "n": "케첩",
@@ -8278,55 +8247,31 @@
 },
 "쿠키": {
 "n": "쿠키",
-"pack": "800g",
-"pack_g": 800,
-"price": 12000,
-"prod": "밀크쿠키, 1개, 800g",
-"url": "https://www.coupang.com/np/search?q=%EB%B0%80%ED%81%AC%EC%BF%A0%ED%82%A4%2C%201%EA%B0%9C%2C%20800g&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/79f0/169bb56483d771c85eb09097da449396bf3878d1d15a3a77c5dac6ca5a5f.jpg",
-"unit_price": 1500,
-"leftover_uses": 10.0,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 02:57 확인",
+"pack": "334.8g",
+"pack_g": 335,
+"price": 9900,
+"prod": "모리나가 초코칩 쿠키, 3개, 111.6g",
+"url": "https://www.coupang.com/np/search?q=%EB%AA%A8%EB%A6%AC%EB%82%98%EA%B0%80%20%EC%B4%88%EC%BD%94%EC%B9%A9%20%EC%BF%A0%ED%82%A4%2C%203%EA%B0%9C%2C%20111.6g&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/fdc9/9f3bf1d0b4c26ec75d6bd4916175d5fd3076594fc17bd45da445f9dd225a.png",
+"unit_price": 2957,
+"leftover_uses": 4.2,
+"checked": "12. 15. 오전 03:14 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-0ef4258a39",
+"via": "식비세이버 p-b409ad9a08",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "밀크쿠키, 1개, 800g",
-"price": 12000,
-"pack": "800g",
-"pack_g": 800,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/79f0/169bb56483d771c85eb09097da449396bf3878d1d15a3a77c5dac6ca5a5f.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%B0%80%ED%81%AC%EC%BF%A0%ED%82%A4%2C%201%EA%B0%9C%2C%20800g&lptag=AF0945470",
-"pid": "p-0ef4258a39",
-"unit_price": 1500,
-"checked": "12. 16. 오전 02:57 확인"
-},
-{
-"prod": "쿠쉘 고메 프렌치 버터쿠키, 1개, 700g",
-"price": 12500,
-"pack": "700g",
-"pack_g": 700,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/326859575073018-24e63c35-369c-4200-9391-d4569ff5ba44.jpg",
-"url": "https://www.coupang.com/np/search?q=%EC%BF%A0%EC%89%98%20%EA%B3%A0%EB%A9%94%20%ED%94%84%EB%A0%8C%EC%B9%98%20%EB%B2%84%ED%84%B0%EC%BF%A0%ED%82%A4%2C%201%EA%B0%9C%2C%20700g&lptag=AF0945470",
-"pid": "p-1a7e7a41d9",
-"unit_price": 1786,
-"checked": "12. 15. 오후 02:03 확인"
-},
-{
-"prod": "쁘띠델리스 사브레 버터쿠키, 1개, 800g",
-"price": 12860,
-"pack": "800g",
-"pack_g": 800,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/404888252390023-9e3a77bc-a3a8-4eb3-94ef-cd218eeff0d0.jpg",
-"url": "https://www.coupang.com/np/search?q=%EC%81%98%EB%9D%A0%EB%8D%B8%EB%A6%AC%EC%8A%A4%20%EC%82%AC%EB%B8%8C%EB%A0%88%20%EB%B2%84%ED%84%B0%EC%BF%A0%ED%82%A4%2C%201%EA%B0%9C%2C%20800g&lptag=AF0945470",
-"pid": "p-3fab099d96",
-"unit_price": 1608,
-"checked": "12. 16. 오전 07:18 확인"
+"prod": "모리나가 초코칩 쿠키, 3개, 111.6g",
+"price": 9900,
+"pack": "334.8g",
+"pack_g": 335,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/fdc9/9f3bf1d0b4c26ec75d6bd4916175d5fd3076594fc17bd45da445f9dd225a.png",
+"url": "https://www.coupang.com/np/search?q=%EB%AA%A8%EB%A6%AC%EB%82%98%EA%B0%80%20%EC%B4%88%EC%BD%94%EC%B9%A9%20%EC%BF%A0%ED%82%A4%2C%203%EA%B0%9C%2C%20111.6g&lptag=AF0945470",
+"pid": "p-b409ad9a08",
+"unit_price": 2957,
+"checked": "12. 15. 오전 03:14 확인"
 }
-],
-"at": "2026-12-16T11:02:29",
-"tier": 2
+]
 },
 "크래커": {
 "n": "크래커",
@@ -8378,10 +8323,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1616693593083576-b643cf7b-6391-4f1d-9622-c5f5f9bf065f.jpg",
 "unit_price": 3475,
 "leftover_uses": 4.0,
-"pack_tier": "가정용",
 "checked": "12. 14. 오후 07:59 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-f6ffbe95ca",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "[로켓프레시] 끼리 소프트 크림치즈, 200g, 1개입, 2개",
@@ -8393,10 +8338,19 @@
 "pid": "p-f6ffbe95ca",
 "unit_price": 3475,
 "checked": "12. 14. 오후 07:59 확인 · 가격 확인이 오래됐어요"
+},
+{
+"prod": "[로켓프레시] 비욘드 베이컨대파 크림치즈, 1kg, 1개, 1개입",
+"price": 19900,
+"pack": "1kg",
+"pack_g": 1000,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/41853736971849-79bdb3d6-a5e4-4205-a145-4464d6b3640a.jpg",
+"url": "https://www.coupang.com/np/search?q=%5B%EB%A1%9C%EC%BC%93%ED%94%84%EB%A0%88%EC%8B%9C%5D%20%EB%B9%84%EC%9A%98%EB%93%9C%20%EB%B2%A0%EC%9D%B4%EC%BB%A8%EB%8C%80%ED%8C%8C%20%ED%81%AC%EB%A6%BC%EC%B9%98%EC%A6%88%2C%201kg%2C%201%EA%B0%9C%2C%201%EA%B0%9C%EC%9E%85&lptag=AF0945470",
+"pid": "p-3ff489827b",
+"unit_price": 1990,
+"checked": "12. 15. 오후 06:00 확인"
 }
-],
-"at": "2026-12-16T11:02:35",
-"tier": 2
+]
 },
 "키위": {
 "n": "키위",
@@ -8506,10 +8460,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/301c4301-2388-4e53-8fda-8d3c5ed76c6e15631149003264966541.png",
 "unit_price": 1456,
 "leftover_uses": 2.7,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 05:18 확인",
+"checked": "12. 14. 오후 02:28 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-d8f2b58f9a",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "프레고 머쉬룸 토마토소스, 680g, 1개",
@@ -8520,11 +8474,9 @@
 "url": "https://www.coupang.com/np/search?q=%ED%94%84%EB%A0%88%EA%B3%A0%20%EB%A8%B8%EC%89%AC%EB%A3%B8%20%ED%86%A0%EB%A7%88%ED%86%A0%EC%86%8C%EC%8A%A4%2C%20680g%2C%201%EA%B0%9C&lptag=AF0945470",
 "pid": "p-d8f2b58f9a",
 "unit_price": 1456,
-"checked": "12. 16. 오전 05:18 확인"
+"checked": "12. 14. 오후 02:28 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:02:46",
-"tier": 2
+]
 },
 "튀김가루": {
 "n": "튀김가루",
@@ -8579,33 +8531,53 @@
 },
 "파": {
 "n": "파",
-"pack": "1.5kg",
-"pack_g": 1500,
-"price": 10300,
-"prod": "국산 대파 한단 손질대파 1단 2kg내외, 1개, 1.5kg",
-"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EC%82%B0%20%EB%8C%80%ED%8C%8C%20%ED%95%9C%EB%8B%A8%20%EC%86%90%EC%A7%88%EB%8C%80%ED%8C%8C%201%EB%8B%A8%202kg%EB%82%B4%EC%99%B8%2C%201%EA%B0%9C%2C%201.5kg&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/cc43/89099b08b1268f95bc3fbc2764e8bd22e5db3a0b5edc7d2ea91b088d3f09.jpg",
-"unit_price": 687,
-"leftover_uses": 50.0,
-"pack_tier": "가정용",
-"checked": "12. 15. 오전 10:29 확인 · 가격 확인이 오래됐어요",
+"pack": "300g",
+"pack_g": 300,
+"price": 2990,
+"prod": "국내산 무농약 대파, 300g, 1개",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%EB%AC%B4%EB%86%8D%EC%95%BD%20%EB%8C%80%ED%8C%8C%2C%20300g%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/882074722413031-009b947d-d91b-453b-b8fd-e935cb6ccb17.jpg",
+"unit_price": 997,
+"leftover_uses": 10.0,
+"checked": "12. 14. 오후 07:30 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-41b62f8d78",
+"via": "식비세이버 p-9e6ce8cce6",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "국산 대파 한단 손질대파 1단 2kg내외, 1개, 1.5kg",
-"price": 10300,
-"pack": "1.5kg",
-"pack_g": 1500,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/cc43/89099b08b1268f95bc3fbc2764e8bd22e5db3a0b5edc7d2ea91b088d3f09.jpg",
-"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EC%82%B0%20%EB%8C%80%ED%8C%8C%20%ED%95%9C%EB%8B%A8%20%EC%86%90%EC%A7%88%EB%8C%80%ED%8C%8C%201%EB%8B%A8%202kg%EB%82%B4%EC%99%B8%2C%201%EA%B0%9C%2C%201.5kg&lptag=AF0945470",
-"pid": "p-41b62f8d78",
-"unit_price": 687,
-"checked": "12. 15. 오전 10:29 확인 · 가격 확인이 오래됐어요"
+"prod": "국내산 무농약 대파, 300g, 1개",
+"price": 2990,
+"pack": "300g",
+"pack_g": 300,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/882074722413031-009b947d-d91b-453b-b8fd-e935cb6ccb17.jpg",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%EB%AC%B4%EB%86%8D%EC%95%BD%20%EB%8C%80%ED%8C%8C%2C%20300g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-9e6ce8cce6",
+"unit_price": 997,
+"checked": "12. 14. 오후 07:30 확인 · 가격 확인이 오래됐어요"
+},
+{
+"prod": "국내산 친환경 대파, 500g, 1개",
+"price": 3000,
+"pack": "500g",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/971150111708085-a9e6e00a-522f-471d-9787-e54ae2ed122c.jpg",
+"url": "https://www.coupang.com/np/search?q=%EA%B5%AD%EB%82%B4%EC%82%B0%20%EC%B9%9C%ED%99%98%EA%B2%BD%20%EB%8C%80%ED%8C%8C%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-1849d431c8",
+"unit_price": 600,
+"checked": "12. 15. 오후 05:14 확인"
+},
+{
+"prod": "친환경 인증 프리미엄 절단대파, 500g, 1개",
+"price": 6790,
+"pack": "500g",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/459642399241020-48134b29-9098-452a-9b55-955a012f4e19.jpg",
+"url": "https://www.coupang.com/np/search?q=%EC%B9%9C%ED%99%98%EA%B2%BD%20%EC%9D%B8%EC%A6%9D%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%20%EC%A0%88%EB%8B%A8%EB%8C%80%ED%8C%8C%2C%20500g%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-9c502c04ba",
+"unit_price": 1358,
+"checked": "12. 15. 오후 05:14 확인"
 }
-],
-"at": "2026-12-16T11:02:51",
-"tier": 2
+]
 },
 "파래김": {
 "n": "파래김",
@@ -8915,28 +8887,14 @@
 "price": 14500,
 "prod": "[치즈파티]세피 페코리노 로마노 300g, 1개, 300g",
 "url": "https://www.coupang.com/np/search?q=%5B%EC%B9%98%EC%A6%88%ED%8C%8C%ED%8B%B0%5D%EC%84%B8%ED%94%BC%20%ED%8E%98%EC%BD%94%EB%A6%AC%EB%85%B8%20%EB%A1%9C%EB%A7%88%EB%85%B8%20300g%2C%201%EA%B0%9C%2C%20300g&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/2c80/72706e393c0916dfd13981bd4484936e8b0081b527699a8c0729f2af569a.jpg",
+"img": "",
 "unit_price": 4833,
 "leftover_uses": 15.0,
-"pack_tier": "가정용",
 "checked": "11. 28. 오전 05:58 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-e1eccd94d5",
-"cands": [
-{
-"prod": "[치즈파티]세피 페코리노 로마노 300g, 1개, 300g",
-"price": 14500,
-"pack": "300g",
-"pack_g": 300,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/2c80/72706e393c0916dfd13981bd4484936e8b0081b527699a8c0729f2af569a.jpg",
-"url": "https://www.coupang.com/np/search?q=%5B%EC%B9%98%EC%A6%88%ED%8C%8C%ED%8B%B0%5D%EC%84%B8%ED%94%BC%20%ED%8E%98%EC%BD%94%EB%A6%AC%EB%85%B8%20%EB%A1%9C%EB%A7%88%EB%85%B8%20300g%2C%201%EA%B0%9C%2C%20300g&lptag=AF0945470",
-"pid": "p-e1eccd94d5",
-"unit_price": 4833,
-"checked": "11. 28. 오전 05:58 확인 · 가격 확인이 오래됐어요"
-}
-],
-"at": "2026-12-16T11:03:04",
-"tier": 2
+"at": "2026-12-15T23:38:44",
+"cands": []
 },
 "포도": {
 "n": "포도",
@@ -9273,10 +9231,10 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/images/bcf0f1c3-ca4e-4fb8-ada7-f2c7ec3fcd015832454415813805260.jpg",
 "unit_price": 1004,
 "leftover_uses": 40.0,
-"pack_tier": "가정용",
 "checked": "12. 13. 오후 02:29 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-eeb70fbe6c",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
 "prod": "리아펫 프리미엄 해바라기씨, 400g, 2개",
@@ -9289,9 +9247,7 @@
 "unit_price": 1004,
 "checked": "12. 13. 오후 02:29 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:03:31",
-"tier": 2
+]
 },
 "햄": {
 "n": "햄",
@@ -9324,33 +9280,31 @@
 },
 "호두": {
 "n": "호두",
-"pack": "1kg",
-"pack_g": 1000,
-"price": 12900,
-"prod": "해맑음푸드 넛츠하우스 호두, 1kg, 1개",
-"url": "https://www.coupang.com/np/search?q=%ED%95%B4%EB%A7%91%EC%9D%8C%ED%91%B8%EB%93%9C%20%EB%84%9B%EC%B8%A0%ED%95%98%EC%9A%B0%EC%8A%A4%20%ED%98%B8%EB%91%90%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/98968194487569-203ebc6c-b725-46be-bcb6-a66233415a4d.jpg",
-"unit_price": 1290,
-"leftover_uses": 33.3,
-"pack_tier": "가정용",
-"checked": "12. 16. 오전 07:19 확인",
+"pack": "200g",
+"pack_g": 200,
+"price": 2600,
+"prod": "호두 1/4태 200g 경동시장 미국산 껍질 깐호두",
+"url": "https://www.coupang.com/np/search?q=%ED%98%B8%EB%91%90%201/4%ED%83%9C%20200g%20%EA%B2%BD%EB%8F%99%EC%8B%9C%EC%9E%A5%20%EB%AF%B8%EA%B5%AD%EC%82%B0%20%EA%BB%8D%EC%A7%88%20%EA%B9%90%ED%98%B8%EB%91%90&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/5fe3/d36159e3d7dcddca54cc6b16fc7aa05290c376fd57665de858d454c0cedd.png",
+"unit_price": 1300,
+"leftover_uses": 6.7,
+"checked": "12. 14. 오후 02:56 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-0c6cc40aad",
+"via": "식비세이버 p-4f459077d2",
+"at": "2026-12-15T23:38:44",
 "cands": [
 {
-"prod": "해맑음푸드 넛츠하우스 호두, 1kg, 1개",
-"price": 12900,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/98968194487569-203ebc6c-b725-46be-bcb6-a66233415a4d.jpg",
-"url": "https://www.coupang.com/np/search?q=%ED%95%B4%EB%A7%91%EC%9D%8C%ED%91%B8%EB%93%9C%20%EB%84%9B%EC%B8%A0%ED%95%98%EC%9A%B0%EC%8A%A4%20%ED%98%B8%EB%91%90%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-0c6cc40aad",
-"unit_price": 1290,
-"checked": "12. 16. 오전 07:19 확인"
+"prod": "호두 1/4태 200g 경동시장 미국산 껍질 깐호두",
+"price": 2600,
+"pack": "200g",
+"pack_g": 200,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/5fe3/d36159e3d7dcddca54cc6b16fc7aa05290c376fd57665de858d454c0cedd.png",
+"url": "https://www.coupang.com/np/search?q=%ED%98%B8%EB%91%90%201/4%ED%83%9C%20200g%20%EA%B2%BD%EB%8F%99%EC%8B%9C%EC%9E%A5%20%EB%AF%B8%EA%B5%AD%EC%82%B0%20%EA%BB%8D%EC%A7%88%20%EA%B9%90%ED%98%B8%EB%91%90&lptag=AF0945470",
+"pid": "p-4f459077d2",
+"unit_price": 1300,
+"checked": "12. 14. 오후 02:56 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:03:37",
-"tier": 2
+]
 },
 "호박": {
 "n": "호박",
@@ -9888,7 +9842,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/80205185222871-8c387a2a-bdb6-49b8-83e1-0bc703eee06f.jpg",
 "unit_price": 933,
 "leftover_uses": 6.0,
-"pack_tier": "가정용",
 "checked": "12. 15. 오후 02:39 확인",
 "src": "sikbisaver",
 "via": "식비세이버 p-286d35ac97",
@@ -9904,9 +9857,7 @@
 "unit_price": 933,
 "checked": "12. 15. 오후 02:39 확인"
 }
-],
-"at": "2026-12-16T10:59:14",
-"tier": 2
+]
 },
 "슬라이스치즈": {
 "n": "슬라이스치즈",
@@ -10143,7 +10094,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/8ea2/4d058ac7b3620590f6b016290513475e5781601c510c34a3070a7df85a7a.jpg",
 "unit_price": 1280,
 "leftover_uses": 12.5,
-"pack_tier": "가정용",
 "checked": "12. 14. 오전 05:32 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-65fad6be04",
@@ -10159,9 +10109,7 @@
 "unit_price": 1280,
 "checked": "12. 14. 오전 05:32 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:58:18",
-"tier": 2
+]
 },
 "옥수수": {
 "n": "옥수수",
@@ -10194,30 +10142,18 @@
 },
 "삼겹살": {
 "n": "삼겹살",
-"pack": "800g",
-"pack_g": 800,
-"price": 9510,
-"prod": "대패킹 진짜 정삼겹 대패삼겹살 (냉동), 800g, 1개",
-"url": "https://www.coupang.com/np/search?q=%EB%8C%80%ED%8C%A8%ED%82%B9%20%EC%A7%84%EC%A7%9C%20%EC%A0%95%EC%82%BC%EA%B2%B9%20%EB%8C%80%ED%8C%A8%EC%82%BC%EA%B2%B9%EC%82%B4%20%28%EB%83%89%EB%8F%99%29%2C%20800g%2C%201%EA%B0%9C&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/6m5auxt5/583eafc7e1904d74884be27c88f62b1f.jpg",
-"unit_price": 1189,
-"leftover_uses": 8.0,
-"pack_tier": "가정용",
-"checked": "12. 15. 오후 02:42 확인",
+"pack": "1kg",
+"pack_g": 1000,
+"price": 11300,
+"prod": "동원 옛날 삼겹살 (냉동), 1kg, 1개",
+"url": "https://www.coupang.com/np/search?q=%EB%8F%99%EC%9B%90%20%EC%98%9B%EB%82%A0%20%EC%82%BC%EA%B2%B9%EC%82%B4%20%28%EB%83%89%EB%8F%99%29%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/9c06/48d999b68bda91a0bd6d8ada52861e5b76fe275d7928e6a9ffba0e94f435.jpg",
+"unit_price": 1130,
+"leftover_uses": 10.0,
+"checked": "12. 15. 오후 01:56 확인",
 "src": "sikbisaver",
-"via": "식비세이버 p-e4d602c39c",
+"via": "식비세이버 p-e848d75e3e",
 "cands": [
-{
-"prod": "대패킹 진짜 정삼겹 대패삼겹살 (냉동), 800g, 1개",
-"price": 9510,
-"pack": "800g",
-"pack_g": 800,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/6m5auxt5/583eafc7e1904d74884be27c88f62b1f.jpg",
-"url": "https://www.coupang.com/np/search?q=%EB%8C%80%ED%8C%A8%ED%82%B9%20%EC%A7%84%EC%A7%9C%20%EC%A0%95%EC%82%BC%EA%B2%B9%20%EB%8C%80%ED%8C%A8%EC%82%BC%EA%B2%B9%EC%82%B4%20%28%EB%83%89%EB%8F%99%29%2C%20800g%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-e4d602c39c",
-"unit_price": 1189,
-"checked": "12. 15. 오후 02:42 확인"
-},
 {
 "prod": "동원 옛날 삼겹살 (냉동), 1kg, 1개",
 "price": 11300,
@@ -10229,9 +10165,7 @@
 "unit_price": 1130,
 "checked": "12. 15. 오후 01:56 확인"
 }
-],
-"at": "2026-12-16T10:59:20",
-"tier": 2
+]
 },
 "올리브": {
 "n": "올리브",
@@ -10447,21 +10381,17 @@
 },
 "땅콩": {
 "n": "땅콩",
-"pack": "1kg",
-"pack_g": 1000,
-"price": 11500,
-"prod": "볶음 알 큰 땅콩 볶음땅콩 1kg (500g+500g)",
-"url": "https://www.coupang.com/np/search?q=%EB%B3%B6%EC%9D%8C%20%EC%95%8C%20%ED%81%B0%20%EB%95%85%EC%BD%A9%20%EB%B3%B6%EC%9D%8C%EB%95%85%EC%BD%A9%201kg%20%28500g%2B500g%29&lptag=AF0945470",
-"img": "",
-"unit_price": 1150,
-"leftover_uses": 25.0,
-"pack_tier": "가정용",
-"checked": "12. 15. 오후 08:59 확인",
+"pack": "500g",
+"pack_g": 500,
+"price": 7900,
+"prod": "신선한 생땅콩 500g 알땅콩 볶음용 조림용, 1개, 500g",
+"url": "https://www.coupang.com/np/search?q=%EC%8B%A0%EC%84%A0%ED%95%9C%20%EC%83%9D%EB%95%85%EC%BD%A9%20500g%20%EC%95%8C%EB%95%85%EC%BD%A9%20%EB%B3%B6%EC%9D%8C%EC%9A%A9%20%EC%A1%B0%EB%A6%BC%EC%9A%A9%2C%201%EA%B0%9C%2C%20500g&lptag=AF0945470",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/48b3/f55c6cbdff753da3129ac502c8272b60c872c01104d00495158c105b82ef.jpg",
+"unit_price": 1580,
+"leftover_uses": 12.5,
+"checked": "12. 15. 오전 02:01 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
-"via": "식비세이버 p-8fddc77816",
-"cands": [],
-"at": "2026-12-16T10:57:20",
-"tier": 2
+"via": "식비세이버 p-73a48f9e27"
 },
 "메이플시럽": {
 "n": "메이플시럽",
@@ -10502,7 +10432,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/bcc0/73f675051ca6903504ebd9bc03d5ac4abe261614e37b3f1bec7d655b5805.jpg",
 "unit_price": 493,
 "leftover_uses": 18.0,
-"pack_tier": "가정용",
 "checked": "12. 12. 오전 12:08 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-9f41b4dee5",
@@ -10518,9 +10447,7 @@
 "unit_price": 493,
 "checked": "12. 12. 오전 12:08 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:02:02",
-"tier": 2
+]
 },
 "생강청": {
 "n": "생강청",
@@ -10559,7 +10486,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/6m5auxt5/583eafc7e1904d74884be27c88f62b1f.jpg",
 "unit_price": 1189,
 "leftover_uses": 8.0,
-"pack_tier": "가정용",
 "checked": "12. 15. 오후 02:42 확인",
 "src": "sikbisaver",
 "via": "식비세이버 p-e4d602c39c",
@@ -10575,9 +10501,7 @@
 "unit_price": 1189,
 "checked": "12. 15. 오후 02:42 확인"
 }
-],
-"at": "2026-12-16T10:57:05",
-"tier": 2
+]
 },
 "사과식초": {
 "n": "사과식초",
@@ -10895,7 +10819,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/c442/c7edf92082d59806e7866785b6be1b937b9d0f4414506c08653e161055e7.png",
 "unit_price": 890,
 "leftover_uses": 12.5,
-"pack_tier": "가정용",
 "checked": "12. 14. 오전 02:40 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-b949f1d79e",
@@ -10911,9 +10834,7 @@
 "unit_price": 890,
 "checked": "12. 14. 오전 02:40 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:58:55",
-"tier": 2
+]
 },
 "파스타소스": {
 "n": "파스타소스",
@@ -11111,7 +11032,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/af02/516e2d02391a507ccb60927448fc29fee538a0614e0917406166e265bb50.png",
 "unit_price": 508,
 "leftover_uses": 33.3,
-"pack_tier": "가정용",
 "checked": "12. 13. 오후 07:12 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-efb73656bd",
@@ -11127,9 +11047,7 @@
 "unit_price": 508,
 "checked": "12. 13. 오후 07:12 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:59:01",
-"tier": 2
+]
 },
 "모시조개": {
 "n": "모시조개",
@@ -11806,7 +11724,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/621e/aaf17bd0033984836537b01a3c06d5c4d2f69aea6046715dc5c45d0a8875.png",
 "unit_price": 340,
 "leftover_uses": 20.0,
-"pack_tier": "가정용",
 "checked": "12. 13. 오후 03:13 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-683515323d",
@@ -11822,9 +11739,7 @@
 "unit_price": 340,
 "checked": "12. 13. 오후 03:13 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T11:02:21",
-"tier": 2
+]
 },
 "메밀국수": {
 "n": "메밀국수",
@@ -12161,7 +12076,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/c953/81b01b57aef089322b640f854cb1f809a1c4f27fe14b2f7eb1584d85bd44.jpg",
 "unit_price": 1250,
 "leftover_uses": 10.0,
-"pack_tier": "가정용",
 "checked": "12. 15. 오후 09:00 확인",
 "src": "sikbisaver",
 "via": "식비세이버 p-58bd00c125",
@@ -12177,9 +12091,7 @@
 "unit_price": 1250,
 "checked": "12. 15. 오후 09:00 확인"
 }
-],
-"at": "2026-12-16T10:57:59",
-"tier": 2
+]
 },
 "초당옥수수": {
 "n": "초당옥수수",
@@ -15095,7 +15007,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/5dd6/d1a9663dda59de579cb8220b442bb0dcf8f015b40a3d15ece0d8351efb7d.png",
 "unit_price": 860,
 "leftover_uses": 333.3,
-"pack_tier": "가정용",
 "checked": "12. 16. 오전 03:29 확인",
 "src": "sikbisaver",
 "via": "식비세이버 p-9319896ee8",
@@ -15110,21 +15021,8 @@
 "pid": "p-9319896ee8",
 "unit_price": 860,
 "checked": "12. 16. 오전 03:29 확인"
-},
-{
-"prod": "영광 떡의 명가 깨(흑임자) 모시송편 20개1kg",
-"price": 10900,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/e9c9/a2df3f7af85231068986a0e182fe1c974e7d47600722bd08ddb37aedaec3.jpg",
-"url": "https://www.coupang.com/np/search?q=%EC%98%81%EA%B4%91%20%EB%96%A1%EC%9D%98%20%EB%AA%85%EA%B0%80%20%EA%B9%A8%28%ED%9D%91%EC%9E%84%EC%9E%90%29%20%EB%AA%A8%EC%8B%9C%EC%86%A1%ED%8E%B8%2020%EA%B0%9C1kg&lptag=AF0945470",
-"pid": "p-9f1a39a801",
-"unit_price": 1090,
-"checked": "11. 27. 오후 04:44 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:56:31",
-"tier": 2
+]
 },
 "닭가슴살": {
 "n": "닭가슴살",
@@ -15136,7 +15034,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/2f05/118123b2383855baeb8dbe3b36643d6bbd3de336bba3995325f2f4d87de4.jpg",
 "unit_price": 754,
 "leftover_uses": 5.0,
-"pack_tier": "가정용",
 "checked": "12. 15. 오전 02:08 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-617a520bd2",
@@ -15151,32 +15048,8 @@
 "pid": "p-617a520bd2",
 "unit_price": 754,
 "checked": "12. 15. 오전 02:08 확인 · 가격 확인이 오래됐어요"
-},
-{
-"prod": "곰곰 급속 냉동 닭가슴살, 1kg, 1개",
-"price": 9690,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/25fe/6704dbe05fe29ad0200b89b2a53d7187d3dda0189e8590a69ee157d72889.jpg",
-"url": "https://www.coupang.com/np/search?q=%EA%B3%B0%EA%B3%B0%20%EA%B8%89%EC%86%8D%20%EB%83%89%EB%8F%99%20%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%2C%201kg%2C%201%EA%B0%9C&lptag=AF0945470",
-"pid": "p-281daa1749",
-"unit_price": 969,
-"checked": "12. 14. 오후 06:03 확인 · 가격 확인이 오래됐어요"
-},
-{
-"prod": "하림 무항생제IFF 닭가슴살 1kg",
-"price": 9900,
-"pack": "1kg",
-"pack_g": 1000,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/e46e/eeb2789c54a15d29be201e059e717d7044365f2c3100e32dbc098c766a4a.jpg",
-"url": "https://www.coupang.com/np/search?q=%ED%95%98%EB%A6%BC%20%EB%AC%B4%ED%95%AD%EC%83%9D%EC%A0%9CIFF%20%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%201kg&lptag=AF0945470",
-"pid": "p-a8372921f8",
-"unit_price": 990,
-"checked": "12. 13. 오후 07:13 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:56:53",
-"tier": 2
+]
 },
 "가지": {
 "n": "가지",
@@ -15188,7 +15061,6 @@
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/278834279812760-9c7b31fb-709f-4e7b-8bc6-62a56b8794f9.jpg",
 "unit_price": 598,
 "leftover_uses": 5.0,
-"pack_tier": "가정용",
 "checked": "12. 12. 오전 07:18 확인 · 가격 확인이 오래됐어요",
 "src": "sikbisaver",
 "via": "식비세이버 p-95ea5fbdbb",
@@ -15204,9 +15076,7 @@
 "unit_price": 598,
 "checked": "12. 12. 오전 07:18 확인 · 가격 확인이 오래됐어요"
 }
-],
-"at": "2026-12-16T10:55:20",
-"tier": 2
+]
 },
 "굴": {
 "n": "굴",
