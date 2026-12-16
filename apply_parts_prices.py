@@ -42,6 +42,12 @@ def coupang_img(url):
     return "coupangcdn.com" in str(url or "")
 
 
+def ok_ing_img(url):
+    """재료 사진으로 써도 되는 주소 — 쿠팡 CDN 사진 또는 앱이 직접 서빙하는 대체 사진."""
+    u = str(url or "")
+    return "coupangcdn.com" in u or u.startswith("/static/ing_imgs/")
+
+
 def cost_of(name, use, price, pg):
     """validate_split.py 와 같은 식으로 금액을 계산한다."""
     pu = vsplit.parse_use(use)
@@ -94,11 +100,11 @@ def main():
                 it["prod"], it["url"] = prod, url
                 it["src"] = "참고"
                 img = v.get("img") or ""
-                if coupang_img(img):
+                if ok_ing_img(img):
                     if it.get("img") != img:
                         stat["photo"] += 1
                     it["img"] = img
-                elif it.get("img") and not coupang_img(it["img"]):
+                elif it.get("img") and not ok_ing_img(it["img"]):
                     it.pop("img", None)
                     stat["photo_clear"] += 1
                 cost = cost_of(n, it.get("use"), price, pg)

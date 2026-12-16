@@ -7,7 +7,8 @@
 // v8: 상세 화면에 '배달 vs 집밥' 충격 비교 배너, 주재료가 겹치는 '이 재료로 내일 또' 연관 요리,
 //     재료비·한 그릇 라벨 글씨를 키움. 공유 카드에 절약 차액을 가장 크게. 간판 배경을 순백으로.
 //     홈의 중복 편의점 카드를 뺐다(상단 🏪 편의점 버튼으로 들어간다) (2026-12-16)
-const CACHE = "babgap-v8";
+// v9: 음식 사진 누락·깨짐 전수 복구(작은 사진 로컬 서빙 포함) · 재료 사진 보완 · 홈 요리 수 문구 10,560개 · 확인 날짜 기준일 표시 (2026-12-16)
+const CACHE = "babgap-v9";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

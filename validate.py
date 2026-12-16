@@ -184,8 +184,10 @@ def main():
     for nm, v in live.items():
         cands = v.get("cands") or []
         if v.get("img"):
-            if "coupangcdn.com" not in v["img"] and "coupang" not in v["img"]:
-                errors["ing_photo"].append(f"{nm}: 쿠팡 사진이 아님 {v['img'][:40]}")
+            _u = str(v["img"])
+            if ("coupangcdn.com" not in _u and "coupang" not in _u
+                    and not _u.startswith("/static/ing_imgs/")):
+                errors["ing_photo"].append(f"{nm}: 쿠팡 사진이 아님 {_u[:40]}")
             if "200x200" not in v["img"] and "thumb" in v["img"]:
                 errors["ing_photo"].append(f"{nm}: 썸네일 크기 아님")
         for c in cands:
@@ -382,8 +384,8 @@ def main():
         if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
             errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v8"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v8 이 아님")
+        if 'CACHE = "babgap-v9"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v9 이 아님")
         if "/babgap-sign.png" not in sw_src:
             errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
         for need in ('"/babgap-sign.png"',):

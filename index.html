@@ -392,7 +392,7 @@
     <div class="signwrap">
       <img class="signimg" src="/babgap-sign.png" alt="밥값" width="880" height="366">
       <p class="sign-line">유튜브 100만+ 레시피와 쿠팡 장보기를 한 번에</p>
-      <p class="sign-stat" id="homeStat">요리 970개 · 100만+ 영상 705개</p>
+      <p class="sign-stat" id="homeStat">요리 10,560개 · 100만+ 영상 705개</p>
     </div>
     <form class="searchbar" id="searchForm" role="search" autocomplete="off">
       <input id="q" type="search" inputmode="search" placeholder="음식·재료 검색" aria-label="음식 또는 재료 검색">
@@ -1445,7 +1445,10 @@ function renderData(d){
     $("v2").textContent = gap > 0 ? won(gap) + " 절약" : "이 요리는 사먹는 편이 낫습니다";
     $("v3").textContent = "한 그릇 기준 — 배달 " + won(delMid) + " · 직접 " + won(per) + " (2인분 재료비 " + won(sum) + ")";
   }
-  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. 값은 2026년 12월 15일에 확인했어요. 살 때는 달라질 수 있어요." + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
+  const _asofParts = String(d.price_asof || "").split(".");
+  const _asof = (_asofParts.length === 3 && _asofParts[0].length === 4)
+    ? _asofParts[0] + "년 " + Number(_asofParts[1]) + "월 " + Number(_asofParts[2]) + "일" : "";
+  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. " + (_asof ? "값은 " + _asof + "에 확인했어요. " : "") + "살 때는 달라질 수 있어요." + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
 }
 
 function drawHomeLife(d){
