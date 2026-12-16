@@ -708,20 +708,72 @@ def rows_of(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), 
     return [r for r in out if r[0] >= need], lo, hi
 
 
+# ── 양념·조미료는 '가정용 규격 + 100g당 단가' 로 고른다 (2026-12-16 태진님 지적) ──
+# "고춧가루 3스푼에 1,780원이 말이 되니?" — 120g 소포장(100g당 7,408원)을 사면 한 숟갈 값이
+# 2~4배로 뛴다. 한 번에 한 숟갈씩 오래 쓰는 재료라, 소분 대신 가정용 규격 중 100g당 단가가
+# 가장 싼 상품을 쓴다. 값 범위는 국내 가정용 정상 판매대(2026-12 기준)로, 이 밖은 특수품이다.
+# 이름: (최소 규격 g/ml, 최대 규격, 100g당 단가 하한, 상한)
+NAME_HOUSEHOLD = {
+    "고춧가루": (400, 1200, 1200, 2600), "청양고추가루": (200, 1000, 1500, 4000),
+    "참기름": (300, 700, 2800, 6000), "들기름": (300, 700, 2500, 6000),
+    "멸치액젓": (800, 2000, 500, 1600), "까나리액젓": (800, 2000, 500, 1600),
+    "새우젓": (300, 1000, 1000, 3500), "후추": (100, 500, 1500, 4000),
+    "마요네즈": (500, 1200, 500, 1100), "케첩": (500, 1200, 500, 1100),
+    "간장": (900, 2000, 350, 900), "진간장": (900, 2000, 350, 900),
+    "국간장": (700, 2000, 400, 1200), "맛간장": (700, 2000, 500, 1500),
+    "고추장": (500, 1500, 700, 1100), "된장": (500, 1500, 550, 900),
+    "굴소스": (300, 1000, 700, 1400), "참치액": (400, 1200, 700, 1600),
+}
+
+
+def household_rows(name, cards, hh, processed=()):
+    """양념·조미료: 가정용 규격 창 + 100g당 정상 단가대에 드는 상품만. 값 상한은 두지 않는다."""
+    import price_source as ps
+    h_lo, h_hi, u_lo, u_hi = hh
+    out = []
+    for c in cards if isinstance(cards, list) else []:
+        if "쿠팡" not in (c.get("platform") or ""):
+            continue
+        if not c.get("available", True):
+            continue
+        t = c.get("title") or ""
+        if not title_ok(name, t):
+            continue
+        if bad_title(name, t, processed):
+            continue
+        if _multipack(c.get("spec")):
+            continue
+        pg = pack_g(c.get("spec") or t, name)
+        price = c.get("price") or 0
+        if not pg or not price or not (h_lo <= pg <= h_hi):
+            continue
+        per100 = price * 100.0 / pg
+        if not (u_lo <= per100 <= u_hi):
+            continue
+        out.append((pg, price, per100, c))
+    return out
+
+
 def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), want=3, tier=0):
     """소분 창 안에서 결제금액이 싼 순 → 창을 못 지키면 한 단계만 넓힌다.
 
     tier=1 이면 가정용 기본 규격(900ml·1.8L·1kg 등) 창으로 같은 규칙을 다시 본다.
     """
     import price_source as ps
-    rows, lo, hi = rows_of(name, cat, cards, use_g, ref_unit, cat_cap, processed, tier=tier)
+    hh = NAME_HOUSEHOLD.get(name)
     chosen = []
-    for lo_m, hi_m in RELAX_STEPS:
-        band = [r for r in rows if lo * lo_m <= r[0] <= hi * hi_m]
-        if band:
-            band.sort(key=lambda r: (r[1], r[2], r[0]))
-            chosen = band
-            break
+    if hh:
+        chosen = sorted(household_rows(name, cards, hh, processed), key=lambda r: (r[2], r[0]))
+        rows, lo, hi = chosen, 0, 0
+    else:
+        rows, lo, hi = rows_of(name, cat, cards, use_g, ref_unit, cat_cap, processed, tier=tier)
+    if not chosen:
+        for lo_m, hi_m in RELAX_STEPS:
+            band = [r for r in rows if lo * lo_m <= r[0] <= hi * hi_m]
+            if band:
+                band.sort(key=lambda r: (r[1], r[2], r[0]))
+                chosen = band
+                break
     if not chosen:
         return None
     cands, seen = [], set()
@@ -755,7 +807,7 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
         "img": top_img if ps.coupang_img(top_img) else "",
         "unit_price": int(round(top_per100)),
         "leftover_uses": round(top_pg / max(1.0, use_g or 1), 1),
-        "pack_tier": "가정용" if tier else "소분",
+        "pack_tier": "가정용" if (hh or tier) else "소분",
         "checked": top_card.get("checked") or "", "src": "sikbisaver",
         "via": "식비세이버 " + (top_card.get("pid") or ""), "cands": cands,
     }
