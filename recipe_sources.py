@@ -355,6 +355,11 @@ COUNT_GRAMS = {"마리": 600, "대": 30, "쪽": 5, "개": 100, "모": 300, "장"
                "봉": 100, "팩": 100, "캔": 150, "근": 600, "줌": 20, "컵": 200,
                "공기": 210, "인분": 300, "조각": 30, "톨": 3, "방울": 5, "줄": 30,
                "미": 2, "단": 1000, "꼬집": 1, "스푼": 15, "수저": 15, "개입": 100}
+# 계량표 기본값으로는 실제와 너무 달라지는 재료 — (재료, 단위) → 그램.
+# 순두부 한 봉은 100g이 아니라 300~350g이다(2026-12-16 태진님 지적 — 1봉이 100g로 계산되어
+# 순두부찌개 순두부 값이 280원이 되었다).
+NAME_UNIT_GRAMS = {("순두부", "봉"): 350, ("순두부", "팩"): 350, ("순두부", "개"): 350,
+                   ("순두부", "모"): 350}
 
 
 def grams_of(name, value, unit, qty):
@@ -380,7 +385,7 @@ def grams_of(name, value, unit, qty):
             return value * gu / 3.0
         return value * 5
     if unit in COUNT_GRAMS:            # 개·마리·쪽·장 … 단위가 계량표와 다르면 기본값
-        return value * COUNT_GRAMS[unit]
+        return value * NAME_UNIT_GRAMS.get((name, unit), COUNT_GRAMS[unit])
     if gu:
         return value * gu
     return value * 20
