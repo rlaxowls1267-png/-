@@ -2335,9 +2335,20 @@ def web_apple_icon():
                                mimetype="image/png")
 
 
-@app.get("/icon.svg")
-def web_icon():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon.svg", mimetype="image/svg+xml")
+@app.get("/favicon.ico")
+def web_favicon():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "favicon.ico",
+                               mimetype="image/x-icon")
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return resp
+
+
+@app.get("/og-image.png")
+def web_og_image():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "og-image.png",
+                               mimetype="image/png")
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return resp
 
 
 @app.get("/")

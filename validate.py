@@ -32,7 +32,8 @@ SHOWS = os.path.join(HERE, "data", "shows_expanded.json")
 SHOWS_OLD = os.path.join(HERE, "data", "shows.json")
 INDEX = os.path.join(HERE, "index.html")
 MANIFEST = os.path.join(HERE, "manifest.webmanifest")
-PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
+PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
+              "favicon.ico", "og-image.png"]
 ING = os.path.join(HERE, "data", "ingredients.json")
 SUB_RULES = os.path.join(HERE, "data", "sub_rules.json")
 LPTAG = "AF0945470"
@@ -238,6 +239,58 @@ def main():
     except Exception as e:                             # noqa: BLE001
         errors["pwa"].append(f"manifest 읽기 실패 {e!r}")
 
+    # 12-1) 아이콘·링크 미리보기 — 새 밥값 로고가 실제 크기대로 들어갔는지
+    def _png_size(path):
+        with open(path, "rb") as f:
+            head = f.read(24)
+        if head[:8] != b"\x89PNG\r\n\x1a\n":
+            return None
+        return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+    def _ico_sizes(path):
+        with open(path, "rb") as f:
+            head = f.read(6)
+            if len(head) < 6 or head[0] != 0 or head[1] != 0 or head[2] != 1:
+                return []
+            n = int.from_bytes(head[4:6], "little")
+            entries = f.read(16 * n)
+        out = []
+        for i in range(n):
+            w = entries[i * 16] or 256
+            h = entries[i * 16 + 1] or 256
+            out.append((w, h))
+        return out
+
+    for f, want in (("icon-512.png", (512, 512)), ("icon-192.png", (192, 192)),
+                    ("apple-touch-icon.png", (180, 180)), ("og-image.png", (1200, 630))):
+        ptr = _p.join(HERE, f)
+        if not _p.exists(ptr):
+            continue
+        got = _png_size(ptr)
+        if got != want:
+            errors["pwa"].append(f"{f} 크기가 {got} (원하는 값 {want})")
+    ico_ptr = _p.join(HERE, "favicon.ico")
+    if _p.exists(ico_ptr):
+        got = _ico_sizes(ico_ptr)
+        for s in (16, 32, 48):
+            if (s, s) not in got:
+                errors["pwa"].append(f"favicon.ico 에 {s}x{s} 없음 (지금 {got})")
+    try:
+        html_head = open(INDEX, encoding="utf-8").read()
+        for need in ('href="/favicon.ico"', 'href="/icon-192.png"', 'href="/apple-touch-icon.png"',
+                     'property="og:image" content="https://babgap.onrender.com/og-image.png"'):
+            if need not in html_head:
+                errors["pwa"].append(f"index.html 에 {need} 없음")
+        if "/icon.svg" in html_head or "/icon.svg" in open(MANIFEST, encoding="utf-8").read():
+            errors["pwa"].append("예전 이모지 SVG 파비콘(/icon.svg) 참조가 남아 있음")
+        app_src3 = open(_p.join(HERE, "app.py"), encoding="utf-8").read()
+        for need in ('@app.get("/favicon.ico")', '@app.get("/og-image.png")',
+                     '@app.get("/apple-touch-icon.png")', '@app.get("/icon-192.png")'):
+            if need not in app_src3:
+                errors["pwa"].append(f"app.py 에 {need} 라우트 없음")
+    except Exception as e:                             # noqa: BLE001
+        errors["pwa"].append(f"아이콘 검사 실패 {e!r}")
+
     # 13) 유튜브 조회수 배지 데이터 — 화면이 실제로 읽는 확장본(shows_expanded.json)
     shows_path = SHOWS if os.path.exists(SHOWS) else SHOWS_OLD
     try:
@@ -384,8 +437,8 @@ def main():
         if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
             errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v9"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v9 이 아님")
+        if 'CACHE = "babgap-v10"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v10 이 아님")
         if "/babgap-sign.png" not in sw_src:
             errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
         for need in ('"/babgap-sign.png"',):
