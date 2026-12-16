@@ -234,7 +234,8 @@
   .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-family:var(--mono)}
   .total .lb{font-size:14.5px;font-weight:700;letter-spacing:-.2px;color:#2c2c32;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,-apple-system,sans-serif}
   .total .num{font-size:23px;font-weight:800;letter-spacing:-.03em}
-  .pricebasis{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub)}
+  .pricebasis{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub);letter-spacing:-.2px}
+  .priceextra{margin:3px 0 0;font-size:11px;line-height:1.55;color:var(--sub);letter-spacing:-.2px}
   .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .lk{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:-.2px;text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:#4a4a51;background:#fff;white-space:nowrap;line-height:1.2;transition:transform .12s ease}
   .lk:active{transform:scale(.97)}
@@ -456,34 +457,35 @@
 .fill{height:100%;border-radius:7px;width:0;transition:width .7s cubic-bezier(.2,.9,.2,1)}
 .fill.a{background:var(--accent2);opacity:.9}
 .fill.b{background:var(--accent);opacity:.85}
-.verdict{margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:16px;text-align:center}
-.verdict .v1{font-size:10.5px;letter-spacing:.16em;opacity:.65;font-family:var(--mono)}
-.verdict .v2{font-size:20px;font-weight:900;line-height:1.3;margin:5px 0 3px;letter-spacing:-.6px}
-.verdict .v3{font-size:12px;opacity:.78;line-height:1.5}
 .note{margin:14px 2px 0;font-size:11.5px;line-height:1.7;color:var(--sub)}
 .note b{color:var(--ink)}
 
-/* ── 배달 vs 집밥 충격 비교 (상세 위쪽) ──────────── */
-.shock{margin:14px 0 0;padding:15px 15px 13px;border-radius:18px;border:1px solid #ffd9ce;background:linear-gradient(180deg,#fff2ec 0%,#fffaf6 100%)}
-.shock .bar:first-of-type{margin-top:13px}
-.shock .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#c2342a}
-.shock .duel{display:flex;align-items:stretch;gap:7px;margin:10px 0 0}
-.shock .side{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px 10px}
+/* ── 배달 vs 집밥 충격 비교 (상세 위쪽) — v27: 핵심 카드 1개 + 막대 2줄 ── */
+.shock{margin:12px 0 0;padding:14px 13px 15px;border-radius:18px;border:1px solid #ffd9ce;background:linear-gradient(180deg,#fff2ec 0%,#fffaf6 100%)}
+.shock .kicker{font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.35;color:#c2342a;text-align:center}
+.shock .duel{display:flex;align-items:stretch;gap:6px;margin:11px 0 0}
+.shock .side{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 5px 11px;text-align:center}
 .shock .side small{display:block;font-size:11px;font-weight:700;color:var(--sub)}
-.shock .side b{display:block;margin-top:2px;font-family:var(--mono);font-size:18px;font-weight:800;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shock .side i{display:block;margin-top:1px;font-size:10px;font-style:normal;color:var(--sub)}
-.shock .side.del b{color:#8f8f97}
+.shock .side b{display:block;margin-top:3px;font-family:var(--mono);font-size:clamp(15px,4.3vw,18px);font-weight:800;letter-spacing:-.8px;white-space:nowrap}
+.shock .side i{display:block;margin-top:2px;font-size:10px;font-style:normal;color:var(--sub)}
+.shock .side.del b{color:#5a5a62}
 .shock .side.diy{border-color:#bde7d5;background:#f1fbf6}
 .shock .side.diy b{color:var(--accent2)}
-.shock .vs{align-self:center;flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;color:#c2342a;background:#fff;border:1px solid #ffd9ce;border-radius:999px;padding:4px 7px}
-.shock .gain{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:11px 0 0;padding:11px 13px;border-radius:14px;background:var(--ink);color:#fff}
-.shock .gain b{font-family:var(--mono);font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1.1;color:#fff}
-.shock .gain span{font-size:12px;font-weight:700;color:#fff;opacity:.88}
-.shock .gain em{margin-left:auto;font-style:normal;font-weight:900;font-size:12.5px;background:var(--accent);color:#fff;border-radius:999px;padding:5px 10px;white-space:nowrap}
-.shock .basis{margin:9px 1px 0;font-size:10.5px;line-height:1.6;color:var(--sub)}
+.shock .vs{align-self:center;flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:-.2px;color:#c2342a;background:#fff;border:1px solid #ffd9ce;border-radius:999px;padding:4px 6px}
+.shock .gain{display:block;margin:11px 0 0;padding:12px 13px;border-radius:14px;background:var(--ink);color:#fff}
+.shock .gain .gmain{display:flex;align-items:center;gap:6px}
+.shock .gain .gmain b{flex:0 0 auto}
+.shock .gain .gmain span{flex:1 1 auto;min-width:0}
+.shock .gain b{font-family:var(--mono);font-size:25px;font-weight:900;letter-spacing:-1px;line-height:1.15;color:#fff}
+.shock .gain span{font-size:12.5px;font-weight:700;color:#fff;opacity:.9}
+.shock .gain .gsub{margin-top:4px;font-size:clamp(10px,2.7vw,11.5px);font-weight:500;line-height:1.45;letter-spacing:-.3px;color:#fff;opacity:.72;word-break:keep-all}
+.shock .gain em{flex:0 0 auto;margin-left:auto;font-style:normal;font-weight:900;font-size:12.5px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.shock .bar{margin-bottom:11px}
+.shock .gain + .bar{margin-top:13px}
+.shock .bar:last-child{margin-bottom:0}
+.shock .bar.a .top span:last-child{color:var(--accent2)}
+.shock .bar.b .top span:last-child{color:var(--accent)}
 @media(max-width:520px){
-  .shock .verdict .v2{font-size:18px}
-  .shock .verdict .v3{font-size:11.5px}
   .shock .gain b{font-size:24px}
 }
 
@@ -799,32 +801,29 @@
       <hr class="dash">
       <div class="total"><span class="lb">재료비</span><span class="num" id="sum">-</span></div>
       <div class="total"><span class="lb">한 그릇</span><span class="num" id="per" style="font-size:16px">-</span></div>
-      <p class="pricebasis" id="priceBasis">소분 최저가 상품 가격에 이 요리에 실제로 쓰는 양의 비율을 곱해 계산했습니다. 값은 확인일 기준이고 실제 결제 금액과 다를 수 있어요.</p>
-      <p class="note" id="note"></p>
+      <p class="pricebasis" id="priceBasis">실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외</p>
+      <p class="priceextra" id="priceExtra" hidden></p>
       <div class="shock" id="shockBanner" hidden>
         <div class="kicker">배달 한 번 참으면 일주일 식비가 달라져요</div>
         <div class="duel">
           <div class="side del"><small>배달 한 그릇</small><b id="shDel">-</b><i>배달비 포함</i></div>
-          <div class="vs">VS</div>
+          <div class="vs">vs</div>
           <div class="side diy"><small>집밥 한 그릇</small><b id="shDiy">-</b><i>재료비만</i></div>
         </div>
-        <div class="gain"><b id="shSave">-</b><span id="shSaveWord">아껴요</span><em id="shRate" hidden>-</em></div>
-        <div class="bar">
-          <div class="top"><span>직접 해먹기 (한 그릇)</span><span id="diyWon">-</span></div>
+        <div class="gain">
+          <div class="gmain"><b id="shSave">-</b><span id="shSaveWord">아껴요</span><em id="shRate" hidden>-</em></div>
+          <div class="gsub" id="shSub"></div>
+        </div>
+        <div class="bar a">
+          <div class="top"><span>집밥 (한 그릇)</span><span id="diyWon">-</span></div>
           <div class="track"><div class="fill a" id="diyBar"></div></div>
         </div>
-        <div class="bar">
-          <div class="top"><span id="delLabel">배달 (한 그릇 + 배달비)</span><span id="delWon">-</span></div>
+        <div class="bar b">
+          <div class="top"><span>배달 (배달비 포함)</span><span id="delWon">-</span></div>
           <div class="track"><div class="fill b" id="delBar"></div></div>
         </div>
-        <div class="verdict">
-          <div class="v1">그래서</div>
-          <div class="v2" id="v2">-</div>
-          <div class="v3" id="v3"></div>
-        </div>
-        <p class="basis" id="shBasis"></p>
       </div>
-      <p class="pricenote" id="priceNote">재료·배달 가격은 시세에 따라 변동되므로 실제 구매·배달 시 약간의 차이가 있을 수 있습니다.</p>
+      <p class="pricenote" id="priceNote">재료·배달 가격은 시세에 따라 변동될 수 있습니다.</p>
       <div id="relatedBox"></div>
       <div class="coverbox" id="coverBox"></div>
       <div id="stepsBox"></div>
@@ -2664,12 +2663,6 @@ function renderData(d){
   const per = sum ? Math.round(sum / serv / 10) * 10 : 0;
   $("sum").textContent = sum ? won(sum) : "-";
   $("per").textContent = per ? won(per) : "-";
-  const pb = $("priceBasis");
-  if(pb){
-    pb.textContent = "소분 최저가 상품 가격에 이 요리에 실제로 쓰는 양의 비율을 곱해 계산했습니다."
-      + (d.price_asof ? " (" + d.price_asof + " 기준)" : "")
-      + " 실제 결제 금액과 다를 수 있어요.";
-  }
   const PANTRY = ["소금","설탕","간장","국간장","고추장","된장","참기름","들기름","식용유","올리브오일","후추","고춧가루","식초","물엿","맛술","미림","청주","마늘","다진마늘","대파","양파","쪽파","실파","파","고추","청양고추","홍고추","생강","다진생강","물","깨","통깨","참깨","깨소금"];
   const basket = _items.reduce((acc, it)=> acc + (it.price || 0), 0);
   const basketNoPantry = _items.reduce((acc, it)=> acc + (PANTRY.indexOf(it.n) >= 0 ? 0 : (it.price || 0)), 0);
@@ -2781,51 +2774,57 @@ function renderData(d){
   if(LAST_SHARE && LAST_SHARE.name === (d.name || "")){
     LAST_SHARE.del = delMid; LAST_SHARE.fee = fee; LAST_SHARE.deliv = deliv;
   }
-  /* 배달 vs 집밥 — 상세 화면 맨 위 충격 비교 */
+  /* 배달 vs 집밥 — 상세 화면 맨 위 충격 비교 (v27: 검은 카드 1개 + 막대 2줄) */
   const shock = $("shockBanner");
   if(shock){
     if(per && delMid){
       const gap = delMid - per;
       $("shDel").textContent = "약 " + won(delMid);
       $("shDiy").textContent = won(per);
+      const delBase = Math.round((deliv[0] + deliv[1]) / 2) || (delMid - fee);
       if(gap > 0){
         $("shSave").textContent = won(gap);
-        $("shSaveWord").textContent = "아껴요 · 한 그릇만 따져도";
+        $("shSaveWord").textContent = "아껴요";
         $("shRate").textContent = Math.round(gap / delMid * 100) + "% 절약";
         $("shRate").hidden = false;
-      } else {
+      } else if(gap < 0){
         $("shSave").textContent = won(-gap);
-        $("shSaveWord").textContent = "이 요리는 배달이 더 싸요";
+        $("shSaveWord").textContent = "배달이 더 싸요";
+        $("shRate").hidden = true;
+      } else {
+        $("shSave").textContent = won(0);
+        $("shSaveWord").textContent = "차이 없어요";
         $("shRate").hidden = true;
       }
-      $("shBasis").textContent = "배달가는 이 요리 배달값 " + won(deliv[0]) + "~" + won(deliv[1]) + "에 배달비 " + won(fee)
-        + "를 더해 가운데 값을 쓴 평균 배달가 기준 참고값이에요. 집밥은 " + serv + "인분 재료비 " + won(sum)
-        + "을 " + serv + "로 나눈 값이고, 가스·전기·시간과 양념을 사는 값은 뺀 값이에요. 사 둔 재료는 하나도 안 버리고 다음 요리에 이어 써요.";
+      $("shSub").textContent = "배달 평균(" + won(delBase) + "+배달비 " + won(fee) + ") 대비 한 그릇 기준";
       shock.hidden = false;
     } else {
       shock.hidden = true;
     }
   }
-  $("delLabel").textContent = deliv[0] ? ("배달 (" + won(deliv[0]) + "~" + won(deliv[1]) + " + 배달비)") : "배달";
   $("diyWon").textContent = per ? won(per) : "-";
   $("delWon").textContent = delMid ? "약 " + won(delMid) : "-";
   if(per && delMid){
     const mx = Math.max(per, delMid);
     $("diyBar").style.width = Math.round(per / mx * 100) + "%";
     $("delBar").style.width = Math.round(delMid / mx * 100) + "%";
-    const gap = delMid - per;
-    $("v2").textContent = gap > 0 ? won(gap) + " 절약" : "이 요리는 사먹는 편이 낫습니다";
-    $("v3").textContent = "한 그릇 기준 — 배달 " + won(delMid) + " · 직접 " + won(per) + " (2인분 재료비 " + won(sum) + ")";
   }
   const _asofParts = String(d.price_asof || "").split(".");
   const _asof = (_asofParts.length === 3 && _asofParts[0].length === 4)
-    ? _asofParts[0] + "년 " + Number(_asofParts[1]) + "월 " + Number(_asofParts[2]) + "일" : "";
+    ? _asofParts[0] + "." + _asofParts[1] + "." + _asofParts[2] : "";
+  const pb = $("priceBasis");
+  if(pb){
+    pb.textContent = "실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외" + (_asof ? " (" + _asof + " 기준)" : "");
+  }
   const _miss = _items.filter(it => !costOf(it) && !isFreeIng(it.n)).map(it => it.n).filter(Boolean);
-  const _missTxt = _miss.length
-    ? "<br><b>" + _miss.slice(0, 3).map(escHtml).join(" · ") + (_miss.length > 3 ? " 외 " + (_miss.length - 3) + "가지" : "")
-      + "</b>는 아직 상품 값을 못 구해 재료비 합계에서 빠졌어요."
-    : "";
-  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. " + (_asof ? "값은 " + _asof + "에 확인했어요. " : "") + "살 때는 달라질 수 있어요." + _missTxt + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
+  const pe = $("priceExtra");
+  if(pe){
+    const ex = [];
+    if(d.est) ex.push("배달값은 대략 이 정도예요.");
+    if(_miss.length) ex.push(_miss.slice(0, 3).join(" · ") + (_miss.length > 3 ? " 외 " + (_miss.length - 3) + "가지" : "") + "는 아직 상품 값을 못 구해 재료비 합계에서 빠졌어요.");
+    pe.textContent = ex.join(" · ");
+    pe.hidden = !ex.length;
+  }
 }
 
 function drawHomeLife(d){

@@ -362,9 +362,26 @@ def main():
         # 상세 화면 정체성 — 배달 vs 집밥 충격 비교, 남은 재료로 이어 먹기, 공유 카드 주소
         for need in ('id="shockBanner"', 'id="shDel"', 'id="shDiy"', 'id="shSave"',
                      "id=\"shRate\"", 'id="relatedBox"', "related_dishes",
-                     "배달보다 아껴요", "이 재료로 내일 또 해 먹을 수 있어요", "평균 배달가 기준 참고값"):
+                     "배달보다 아껴요", "이 재료로 내일 또 해 먹을 수 있어요"):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
+        # v27 — 배달 vs 집밥 비교 간략화(시안 1): 한 줄 안내 · 검은 카드 1개 · 막대 2줄 · 금액 말줄임 없음
+        for need in ('id="priceBasis"', 'id="priceExtra"', 'id="shSub"',
+                     '실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외',
+                     '배달 평균(', ') 대비 한 그릇 기준',
+                     '집밥 (한 그릇)', '배달 (배달비 포함)',
+                     '재료·배달 가격은 시세에 따라 변동될 수 있습니다.', 'class="gain"'):
+            if need not in html:
+                errors["copy"].append(f"index.html 에 {need} 없음")
+        for gone in ('id="shBasis"', 'id="v2"', 'id="v3"', 'class="verdict"', 'id="note"',
+                     'class="basis"', '재료·배달 가격은 시세에 따라 변동되므로', '소분 최저가 상품 가격에'):
+            if gone in html:
+                errors["copy"].append(f"v27에서 지운 것 {gone} 이 남아 있음")
+        m_sb = re.search(r"\.shock \.side b\{([^}]*)\}", html)
+        if not m_sb or "white-space:nowrap" not in m_sb.group(1) or "ellipsis" in m_sb.group(1):
+            errors["copy"].append("배달·집밥 금액(.shock .side b)이 말줄임 없이 한 줄로 고정되지 않음")
+        if not re.search(r"\.shock \.side b\{[^}]*font-size:clamp\(", html):
+            errors["copy"].append("배달·집밥 금액 글씨 크기가 clamp()로 390px에 맞춰지지 않음")
         if "babgap.onrender.com" not in html:
             errors["copy"].append("공유 카드에 주소(babgap.onrender.com) 없음")
         if not re.search(r"\.total \.lb\{font-size:1[45]", html):
@@ -659,8 +676,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v26' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v26 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v27' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v27 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
