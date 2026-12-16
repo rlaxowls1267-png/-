@@ -1,0 +1,1558 @@
+{
+ "at": "2026-12-16",
+ "note": "제철 월과 품목은 농촌진흥청 농사로 '이달의 식재료·이달의 수산물', 농림축산식품부·농정원 '제철농식품'과 '이달의 제철농산물', 해양수산부 '이달의 수산물'에서 그 달에 실제로 꼽힌 것만 모았습니다.",
+ "sources": {
+  "rda_food": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=%d&tabCode=1",
+  "rda_fish": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=%d&tabCode=3",
+  "foodnuri_list": "https://www.foodnuri.go.kr/portal/bbs/B0000283/list.do?menuNo=300063&selectMonth=%d",
+  "foodnuri_item": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=<id>&menuNo=300063",
+  "foodnuri_month_poster": {
+   "1": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234829&menuNo=300106&deleteCd=0&pageIndex=1",
+   "2": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234864&menuNo=300106&deleteCd=0&pageIndex=1",
+   "3": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234867&menuNo=300106&deleteCd=0&pageIndex=1",
+   "4": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234869&menuNo=300106&deleteCd=0&pageIndex=1",
+   "5": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234872&menuNo=300106&deleteCd=0&pageIndex=1",
+   "6": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234905&menuNo=300106&deleteCd=0&pageIndex=1",
+   "7": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234924&menuNo=300106&deleteCd=0&pageIndex=1",
+   "8": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234944&menuNo=300106&deleteCd=0&pageIndex=1",
+   "9": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234980&menuNo=300106&deleteCd=0&pageIndex=1",
+   "10": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=235030&menuNo=300106&deleteCd=0&pageIndex=1",
+   "11": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=235074&menuNo=300106&deleteCd=0&pageIndex=1",
+   "12": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=235180&menuNo=300106&deleteCd=0&pageIndex=1"
+  },
+  "mof_dec": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69589&menuSeq=971",
+  "incheon_fish": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+  "kamis_wiki_ginger": "https://www.kamis.or.kr/customer/archive/archive.do?action=detail&archiveNo=3",
+  "kamis_trend": "https://www.kamis.or.kr/customer/trend/product/product.do"
+ },
+ "items": {
+  "시금치": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 섬초",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227358&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 섬초",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227358&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 섬초",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227358&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+    "month": 12
+   }
+  ],
+  "미나리": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 미나리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219825&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 4월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=1",
+    "month": 4
+   }
+  ],
+  "냉이": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=1",
+    "month": 3
+   }
+  ],
+  "달래": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 달래",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219824&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 4월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=1",
+    "month": 4
+   }
+  ],
+  "쑥": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 쑥",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219842&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 4월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=1",
+    "month": 4
+   }
+  ],
+  "두릅": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   }
+  ],
+  "죽순": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   }
+  ],
+  "참외": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+    "month": 7
+   }
+  ],
+  "오이": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 오이",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219868&menuNo=300063",
+    "month": 6
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 오이",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219868&menuNo=300063",
+    "month": 7
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 오이",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219868&menuNo=300063",
+    "month": 8
+   }
+  ],
+  "토마토": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 토마토",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227340&menuNo=300063",
+    "month": 7
+   }
+  ],
+  "상추": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 상추",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219943&menuNo=300063",
+    "month": 6
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 상추",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219943&menuNo=300063",
+    "month": 7
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 상추",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219943&menuNo=300063",
+    "month": 8
+   }
+  ],
+  "마늘": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 마늘",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219934&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 마늘",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219934&menuNo=300063",
+    "month": 4
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+    "month": 5
+   }
+  ],
+  "양배추": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=1",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "6월의 제철농산물 포스터(양배추·애호박)",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234905&menuNo=300106&deleteCd=0&pageIndex=1",
+    "month": 6
+   }
+  ],
+  "방울토마토": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=1",
+    "month": 3
+   }
+  ],
+  "비트": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 비트",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 비트",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+    "month": 4
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 비트",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+    "month": 5
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 비트",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+    "month": 6
+   }
+  ],
+  "아스파라거스": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 아스파라거스",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219846&menuNo=300063",
+    "month": 4
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 아스파라거스",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219846&menuNo=300063",
+    "month": 5
+   }
+  ],
+  "씀바귀": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 씀바귀",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219844&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 씀바귀",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219844&menuNo=300063",
+    "month": 4
+   }
+  ],
+  "머위": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 머위대",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219951&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 머위대",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219951&menuNo=300063",
+    "month": 4
+   }
+  ],
+  "취나물": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 취나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219850&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 취나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219850&menuNo=300063",
+    "month": 4
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 취나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219850&menuNo=300063",
+    "month": 5
+   }
+  ],
+  "세발나물": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 세발나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 세발나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 세발나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 세발나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "감자": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+    "month": 6
+   }
+  ],
+  "양파": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+    "month": 6
+   }
+  ],
+  "가지": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+    "month": 6
+   }
+  ],
+  "옥수수": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+    "month": 7
+   }
+  ],
+  "애호박": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "6월의 제철농산물 포스터(양배추·애호박)",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234905&menuNo=300106&deleteCd=0&pageIndex=1",
+    "month": 6
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+    "month": 7
+   }
+  ],
+  "참나물": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 참나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219898&menuNo=300063",
+    "month": 5
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 참나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219898&menuNo=300063",
+    "month": 6
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 참나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219898&menuNo=300063",
+    "month": 7
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 8월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+    "month": 8
+   }
+  ],
+  "연근": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 연근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 연근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 연근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 연근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+    "month": 9
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 연근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 연근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "풋고추": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 8월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+    "month": 8
+   }
+  ],
+  "표고버섯": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+    "month": 9
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   }
+  ],
+  "대파": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 대파",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+    "month": 9
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 대파",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 대파",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 대파",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "늙은호박": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+    "month": 11
+   }
+  ],
+  "새송이버섯": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   }
+  ],
+  "청경채": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 청경채",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227350&menuNo=300063",
+    "month": 10
+   }
+  ],
+  "배추": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+    "month": 11
+   }
+  ],
+  "무": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 총각무",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 총각무",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 총각무",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "단호박": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "10월의 제철농산물 포스터(사과·단호박)",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=235030&menuNo=300106&deleteCd=0&pageIndex=1",
+    "month": 10
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+    "month": 11
+   }
+  ],
+  "총각무": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 총각무",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 총각무",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 총각무",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "콜라비": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 콜라비",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219812&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 콜라비",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219812&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "브로콜리": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 브로콜리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219813&menuNo=300063",
+    "month": 9
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 브로콜리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219813&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 브로콜리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219813&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+    "month": 12
+   }
+  ],
+  "생강": [
+   {
+    "org": "한국농수산식품유통공사(KAMIS) 카미위키",
+    "title": "식재료 백과 생강 - 제철 8월~11월",
+    "url": "https://www.kamis.or.kr/customer/archive/archive.do?action=detail&archiveNo=3",
+    "month": 10
+   },
+   {
+    "org": "한국농수산식품유통공사(KAMIS) 카미위키",
+    "title": "식재료 백과 생강 - 제철 8월~11월",
+    "url": "https://www.kamis.or.kr/customer/archive/archive.do?action=detail&archiveNo=3",
+    "month": 11
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+    "month": 12
+   }
+  ],
+  "콜리플라워": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 콜리플라워",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+    "month": 9
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 콜리플라워",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 콜리플라워",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 콜리플라워",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "당근": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 당근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219814&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 당근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219814&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 당근",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219814&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "고구마": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "9월의 제철농산물 포스터(고구마·배)",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234980&menuNo=300106&deleteCd=0&pageIndex=1",
+    "month": 9
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+    "month": 12
+   },
+   {
+    "org": "밥값 편집",
+    "title": "공식 자료의 제철 달 사이를 이어 표시(10·11월)",
+    "url": "",
+    "month": null
+   }
+  ],
+  "우엉": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 우엉",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219816&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 우엉",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219816&menuNo=300063",
+    "month": 3
+   }
+  ],
+  "더덕": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+    "month": 1
+   }
+  ],
+  "도라지": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+    "month": 1
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   }
+  ],
+  "레드향": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레드향",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227335&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레드향",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227335&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레드향",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227335&menuNo=300063",
+    "month": 3
+   }
+  ],
+  "한라봉": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 한라봉",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219820&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 한라봉",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219820&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 한라봉",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219820&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "귤": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 감귤",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 감귤",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 감귤",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 감귤",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 감귤",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 감귤",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "레몬": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레몬",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레몬",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레몬",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 레몬",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "딸기": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 딸기",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 딸기",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+    "month": 3
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 딸기",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+    "month": 4
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 딸기",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+    "month": 5
+   }
+  ],
+  "봄동": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 봄동",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227337&menuNo=300063",
+    "month": 1
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 봄동",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227337&menuNo=300063",
+    "month": 3
+   }
+  ],
+  "유채나물": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 유채나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219828&menuNo=300063",
+    "month": 2
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 유채나물",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219828&menuNo=300063",
+    "month": 3
+   }
+  ],
+  "고사리": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+    "month": 2
+   }
+  ],
+  "시래기": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+    "month": 2
+   }
+  ],
+  "곤드레": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+    "month": 6
+   }
+  ],
+  "오디": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+    "month": 6
+   }
+  ],
+  "체리": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 체리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227342&menuNo=300063",
+    "month": 6
+   }
+  ],
+  "살구": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 살구",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219956&menuNo=300063",
+    "month": 6
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 살구",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219956&menuNo=300063",
+    "month": 7
+   }
+  ],
+  "블루베리": [
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 블루베리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219953&menuNo=300063",
+    "month": 7
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 8월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+    "month": 8
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 블루베리",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219953&menuNo=300063",
+    "month": 9
+   }
+  ],
+  "복숭아": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+    "month": 7
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 8월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+    "month": 8
+   }
+  ],
+  "수박": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+    "month": 7
+   }
+  ],
+  "포도": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 8월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+    "month": 8
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+    "month": 9
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 포도",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219905&menuNo=300063",
+    "month": 10
+   }
+  ],
+  "멜론": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 8월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+    "month": 8
+   }
+  ],
+  "사과": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+    "month": 9
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   }
+  ],
+  "배": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+    "month": 9
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   }
+  ],
+  "무화과": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+    "month": 9
+   }
+  ],
+  "자두": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+    "month": 9
+   }
+  ],
+  "키위": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+    "month": 10
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 키위",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219810&menuNo=300063",
+    "month": 11
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+    "month": 12
+   }
+  ],
+  "단감": [
+   {
+    "org": "한국농수산식품유통공사(KAMIS)",
+    "title": "제철 농수산물 단감 동향(2026-10-22)",
+    "url": "https://www.kamis.or.kr/customer/trend/product/product.do",
+    "month": 10
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+    "month": 11
+   }
+  ],
+  "유자": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+    "month": 11
+   },
+   {
+    "org": "농림축산식품부·농림수산식품교육문화정보원",
+    "title": "제철농식품 유자",
+    "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219901&menuNo=300063",
+    "month": 12
+   }
+  ],
+  "대추": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+    "month": 11
+   }
+  ],
+  "석류": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 식재료 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+    "month": 12
+   }
+  ],
+  "굴": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=3",
+    "month": 1
+   },
+   {
+    "org": "해양수산부",
+    "title": "12월의 수산물 - 굴·숭어 선정(2026-11-27)",
+    "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69589&menuSeq=971",
+    "month": 12
+   }
+  ],
+  "홍어": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 4월 이달의 수산물 - 가자미·홍어",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 4
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=3",
+    "month": 12
+   }
+  ],
+  "서대": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 12월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=3",
+    "month": 12
+   }
+  ],
+  "숭어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+    "month": 6
+   },
+   {
+    "org": "해양수산부",
+    "title": "12월의 수산물 - 굴·숭어 선정(2026-11-27)",
+    "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69589&menuSeq=971",
+    "month": 12
+   }
+  ],
+  "명태": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=3",
+    "month": 1
+   }
+  ],
+  "도미": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 1월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=3",
+    "month": 1
+   }
+  ],
+  "가자미": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+    "month": 2
+   },
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 4월 이달의 수산물 - 가자미·홍어",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 4
+   }
+  ],
+  "대구": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+    "month": 2
+   }
+  ],
+  "대게": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+    "month": 2
+   }
+  ],
+  "백합": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+    "month": 2
+   }
+  ],
+  "김": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 2월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+    "month": 2
+   }
+  ],
+  "도다리": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+    "month": 3
+   }
+  ],
+  "조기": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+    "month": 3
+   }
+  ],
+  "바지락": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+    "month": 3
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+    "month": 5
+   }
+  ],
+  "미역": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 3월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+    "month": 3
+   }
+  ],
+  "주꾸미": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 4월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=3",
+    "month": 4
+   }
+  ],
+  "멸치": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 4월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=3",
+    "month": 4
+   },
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 10월 이달의 수산물 - 미꾸라지·멸치",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 10
+   }
+  ],
+  "준치": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+    "month": 5
+   }
+  ],
+  "농어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+    "month": 5
+   }
+  ],
+  "꽃게": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 5월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+    "month": 5
+   }
+  ],
+  "오징어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+    "month": 6
+   }
+  ],
+  "병어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+    "month": 6
+   }
+  ],
+  "성게": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 6월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+    "month": 6
+   }
+  ],
+  "민어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=3",
+    "month": 7
+   }
+  ],
+  "전복": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=3",
+    "month": 7
+   }
+  ],
+  "장어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 7월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=3",
+    "month": 7
+   },
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 8월 이달의 수산물 - 새우·장어류",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 8
+   }
+  ],
+  "새우": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 8월 이달의 수산물 - 새우·장어류",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 8
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=3",
+    "month": 9
+   }
+  ],
+  "낙지": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 9월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=3",
+    "month": 9
+   }
+  ],
+  "전어": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 9월 이달의 수산물 - 전어",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 9
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=3",
+    "month": 10
+   }
+  ],
+  "갈치": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=3",
+    "month": 10
+   }
+  ],
+  "고등어": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 10월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=3",
+    "month": 10
+   }
+  ],
+  "미꾸라지": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 10월 이달의 수산물 - 미꾸라지·멸치",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 10
+   },
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=3",
+    "month": 11
+   }
+  ],
+  "꼬막": [
+   {
+    "org": "농촌진흥청 농사로",
+    "title": "이달의 수산물 - 11월",
+    "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=3",
+    "month": 11
+   }
+  ],
+  "삼치": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 11월 이달의 수산물 - 삼치·가리비류",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 11
+   }
+  ],
+  "가리비": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 11월 이달의 수산물 - 삼치·가리비류",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 11
+   }
+  ],
+  "다시마": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 5월 이달의 수산물 - 다시마·조피볼락",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 5
+   }
+  ],
+  "키조개": [
+   {
+    "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+    "title": "2026년 6월 이달의 수산물 - 키조개·전갱이",
+    "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+    "month": 6
+   }
+  ]
+ }
+}

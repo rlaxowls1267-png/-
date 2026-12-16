@@ -284,6 +284,62 @@
 .chit s.it{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chit .go{position:absolute;right:9px;bottom:8px;color:#c9c9cf;font-size:13px}
 
+/* ── 제철 음식 ────────────────────────────────── */
+.pickbox{margin:16px 0 0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fffdf9,#fff)}
+.pickhead{display:flex;align-items:center;gap:8px}
+.pickhead b{font-size:15px;font-weight:900;letter-spacing:-.4px}
+.pickhead button{margin-left:auto;border:0;background:none;padding:0;font-family:inherit;font-size:11.5px;font-weight:800;color:#c2342a;cursor:pointer;white-space:nowrap}
+.pickrow{display:flex;gap:9px;overflow-x:auto;margin:11px 0 0;padding:0 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pickrow::-webkit-scrollbar{display:none}
+.pickrow .pk{flex:0 0 auto;width:88px;border:0;background:none;padding:0;font-family:inherit;color:inherit;text-align:center;cursor:pointer}
+.pickrow .pk .ph{display:block;width:88px;height:88px;border-radius:16px;overflow:hidden;background:var(--paper2);border:1px solid var(--line)}
+.pickrow .pk img{width:100%;height:100%;object-fit:cover;display:block}
+.pickrow .pk b{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickrow .pk s{display:block;font-size:10px;color:var(--sub);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picknote{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:#98989f}
+.seasonhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.seasonhead .mk{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#fff6ec,#ffe7d3);border:1px solid #ffd9bd;display:flex;align-items:center;justify-content:center;font-size:24px}
+.seasonhead h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
+.seasonhead p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+.seacats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:4px 0 0;padding:0 1px 3px;scrollbar-width:none}
+.seacats::-webkit-scrollbar{display:none}
+.seacats .sm{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#5a5a62;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.seacats .sm[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seacats .sm em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:1px 5px;margin-left:4px}
+.seamonth{margin:14px 0 0;font-size:12px;color:var(--sub);line-height:1.6}
+.seamonth b{color:var(--ink);font-weight:800}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 0}
+@media(min-width:640px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+.scard{position:relative;overflow:hidden;text-align:left;font-family:inherit;color:inherit;padding:0;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:16px}
+.scard .ph{position:relative;display:block;aspect-ratio:5/4;background:linear-gradient(135deg,#f1f1f3,#e6e6ea);overflow:hidden}
+.scard .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.scard:active .ph img{transform:scale(1.03)}
+.scard .ph .mm{position:absolute;left:7px;top:7px;background:rgba(15,15,18,.7);color:#fff;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;font-family:var(--mono);letter-spacing:-.03em}
+.scard .bar{display:flex;align-items:center;gap:5px;padding:8px 10px;background:linear-gradient(135deg,#fff8f4,#ffeee6)}
+.scard .bar .e{font-size:20px;line-height:1}
+.scard .bar .ct{font-size:10px;font-weight:800;color:#c2342a;background:#fff;border:1px solid #ffd9d1;border-radius:999px;padding:2px 6px}
+.scard .tx{padding:9px 11px 11px;display:block}
+.scard b{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.32}
+.scard s{display:block;margin-top:4px;font-size:11px;color:var(--sub);text-decoration:none;line-height:1.45}
+.scard s.it{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seahero{position:relative;margin:0 0 12px;border-radius:18px;overflow:hidden;background:var(--paper2);border:1px solid var(--line)}
+.seahero img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
+.seahero figcaption{display:block;padding:7px 10px;background:#fff;border-top:1px solid var(--line);color:#98989f;font-size:10px;line-height:1.5}
+.seahero figcaption a{color:#8a8a92;text-decoration:underline;text-underline-offset:2px}
+.seameta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.seameta span{font-size:11.5px;font-weight:800;color:#57575f;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.seameta span.hl{background:rgba(255,74,45,.08);border-color:#ffd9d1;color:var(--accent)}
+.seatip{margin:0 0 12px;font-size:13px;line-height:1.6;color:#3d3d44}
+.seadishes{display:flex;gap:9px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.seadishes::-webkit-scrollbar{display:none}
+.seadishes .sd{flex:0 0 auto;width:150px;display:flex;flex-direction:column;gap:4px;text-align:left;font-family:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 0 10px;overflow:hidden;cursor:pointer}
+.seadishes .sd:active{transform:scale(.985)}
+.seadishes .sd img{width:100%;height:84px;object-fit:cover;background:var(--paper2);display:block}
+.seadishes .sd b{padding:0 10px;font-size:12.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.seadishes .sd s{padding:0 10px;font-size:10.5px;color:var(--sub);text-decoration:none}
+.seasrc{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:#8f8f97}
+.seasrc a{color:#6a6a72;text-decoration:underline;text-underline-offset:2px}
+
 .crow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 .crow:last-of-type{border-bottom:0}
 .crow .nm2{flex:1 1 auto;min-width:0;font-weight:800;font-size:14.5px;letter-spacing:-.3px}
@@ -404,6 +460,7 @@
   <header class="topbar">
     <button class="brand" id="brandHome" type="button" aria-label="밥값 홈">밥값</button>
     <div class="utils">
+      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 음식">🍂 제철</button>
       <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 꿀조합">🏪 편의점</button>
       <button class="util" id="tabStory" type="button" aria-selected="false">요즘 요리 이야기</button>
     </div>
@@ -428,6 +485,14 @@
       <button class="qk" type="button" data-q="새우">새우</button>
       <button class="qk" type="button" data-q="감자">감자</button>
     </div>
+    <section class="pickbox" id="pickBox" hidden>
+      <div class="pickhead">
+        <b id="pickTitle">🍂 이달의 제철</b>
+        <button class="pickall" id="pickAll" type="button">1~12월 전체 보기 ›</button>
+      </div>
+      <div class="pickrow" id="pickRow"></div>
+      <p class="picknote" id="pickNote">농촌진흥청·농림축산식품부·해양수산부 자료로 그 달에 제철인 재료만 모았어요.</p>
+    </section>
     <section class="rankbox" id="rankBox" hidden>
       <div class="rankhead">
         <h2>실시간 음식 검색 순위</h2>
@@ -569,6 +634,49 @@
     </section>
   </section>
 
+  <!-- 제철 음식 (12개월) -->
+  <section class="view" id="viewSeason" hidden>
+    <div class="backrow">
+      <button class="backhome" id="seasonBack" type="button">← 홈으로</button>
+    </div>
+    <div class="seasonhead">
+      <span class="mk" aria-hidden="true">🍂</span>
+      <div>
+        <h1>제철 음식</h1>
+        <p id="seasonLead">그 달에 제철인 채소·과일·수산물과, 그 재료로 만드는 우리 요리</p>
+      </div>
+    </div>
+    <div class="seacats" id="seasonMonths"></div>
+    <p class="seamonth" id="seasonNote"></p>
+    <div class="sgrid" id="seasonHits"></div>
+    <p class="none" id="seasonNone" hidden></p>
+    <p class="seasrc" id="seasonSrc"></p>
+  </section>
+
+  <!-- 제철 재료 상세 -->
+  <section class="view" id="viewSeasonItem" hidden>
+    <div class="backrow">
+      <button class="backbtn" id="seaItemBack" type="button">← 제철 음식 목록</button>
+      <button class="backhome" id="seaItemHome" type="button">← 홈으로</button>
+    </div>
+    <section class="receipt" id="seaReceipt">
+      <div class="rhead">이달의 제철</div>
+      <h2 class="rdish" id="seaName">재료</h2>
+      <div class="rserv" id="seaCat">채소</div>
+      <figure class="seahero" id="seaHero" hidden>
+        <img id="seaHeroImg" alt="" loading="lazy">
+        <figcaption id="seaHeroCredit"></figcaption>
+      </figure>
+      <div class="seameta" id="seaMeta"></div>
+      <p class="seatip" id="seaTip"></p>
+      <hr class="dash">
+      <div class="rsec" id="seaDishTitle">이 재료로 만드는 요리</div>
+      <div class="seadishes" id="seaDishes"></div>
+      <p class="none" id="seaDishNone" hidden>아직 이 재료를 쓰는 요리가 없어요.</p>
+      <p class="seasrc" id="seaSrc"></p>
+    </section>
+  </section>
+
   <!-- 요즘 요리 이야기 -->
   <section class="view" id="viewStory" hidden>
     <div class="backrow"><button class="backhome" id="storyBack" type="button">← 홈으로</button></div>
@@ -687,7 +795,10 @@ function setView(v){
   $("viewStory").hidden = v !== "story";
   if($("viewConv")) $("viewConv").hidden = v !== "conv";
   if($("viewConvDetail")) $("viewConvDetail").hidden = v !== "convdetail";
+  if($("viewSeason")) $("viewSeason").hidden = v !== "season";
+  if($("viewSeasonItem")) $("viewSeasonItem").hidden = v !== "seasonitem";
   $("tabStory").setAttribute("aria-selected", String(v === "story"));
+  if($("tabSeason")) $("tabSeason").setAttribute("aria-selected", String(v === "season" || v === "seasonitem"));
   if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
   try { sessionStorage.setItem("view", v); } catch(e){}
   window.scrollTo(0, 0);
@@ -961,6 +1072,167 @@ function openConvDish(k){
     .catch(() => {});
 }
 
+/* ---------- 제철 음식 (농사로·농정원·해양수산부 자료) ---------- */
+const SEASON = {data: null, m: 0, now: 0};
+const SEA_EMOJI = {"채소": "🥬", "과일": "🍎", "수산물": "🐟"};
+
+function seasonEmoji(cat){ return SEA_EMOJI[cat] || "🥕"; }
+
+async function loadSeason(){
+  if(SEASON.data) return SEASON.data;
+  try{
+    const r = await fetch("api/seasonal");
+    SEASON.data = await r.json();
+    SEASON.now = SEASON.data.now || (new Date().getMonth() + 1);
+    if(!SEASON.m) SEASON.m = SEASON.now;
+  }catch(e){ SEASON.data = {months: [], now: new Date().getMonth() + 1}; }
+  return SEASON.data;
+}
+
+function seasonMonth(n){
+  return ((SEASON.data && SEASON.data.months) || []).find(x => x.m === n) || {m: n, items: []};
+}
+
+function drawHomePick(d){
+  const box = $("pickBox");
+  if(!box) return;
+  const now = d.now || (new Date().getMonth() + 1);
+  const mm = (d.months || []).find(x => x.m === now) || {items: []};
+  const list = mm.items || [];
+  box.hidden = !list.length;
+  if(!list.length) return;
+  $("pickTitle").textContent = "🍂 " + now + "월 제철 음식";
+  const row = $("pickRow");
+  row.innerHTML = "";
+  list.slice(0, 12).forEach(it => {
+    const b = document.createElement("button");
+    b.className = "pk";
+    b.type = "button";
+    b.innerHTML = '<span class="ph"><img loading="lazy" alt="" src="' + escAttr(it.img) + '"></span>' +
+      '<b>' + escHtml(it.n) + '</b><s>' + escHtml(it.cat) + ' · 요리 ' + (it.n_dish || 0) + '</s>';
+    b.onclick = () => openSeasonItem(it.n);
+    row.appendChild(b);
+  });
+  $("pickNote").textContent = now + "월 제철 " + list.length + "가지 · 재료를 누르면 그 재료로 만드는 요리가 나와요.";
+}
+
+async function loadHomePick(){
+  const d = await loadSeason();
+  drawHomePick(d);
+}
+
+function drawSeasonMonths(){
+  const box = $("seasonMonths");
+  if(!box) return;
+  const d = SEASON.data || {};
+  box.innerHTML = (d.months || []).map(x =>
+    '<button class="sm" type="button" data-m="' + x.m + '" aria-pressed="' + (SEASON.m === x.m ? "true" : "false") + '">' +
+    x.m + '월' + (x.m === d.now ? '<em>이번 달</em>' : '') + '</button>').join("");
+  box.querySelectorAll("[data-m]").forEach(b => {
+    b.onclick = () => { SEASON.m = Number(b.dataset.m); drawSeasonMonths(); drawSeasonMonth(); };
+  });
+  const on = box.querySelector('[aria-pressed="true"]');
+  if(on && on.scrollIntoView) on.scrollIntoView({block: "nearest", inline: "center"});
+}
+
+function seaCard(it){
+  const b = document.createElement("button");
+  b.className = "scard";
+  b.type = "button";
+  b.innerHTML =
+    '<span class="ph"><span class="mm">' + escHtml(it.label || "") + '</span>' +
+      '<img loading="lazy" alt="" src="' + escAttr(it.img) + '"></span>' +
+    '<span class="bar"><span class="e" aria-hidden="true">' + seasonEmoji(it.cat) + '</span>' +
+      '<span class="ct">' + escHtml(it.cat) + '</span></span>' +
+    '<span class="tx"><b>' + escHtml(it.n) + '</b>' +
+      '<s class="it">' + (it.n_dish ? '이 재료로 만드는 요리 ' + it.n_dish + '개' : '요리 준비 중') + '</s></span>';
+  b.onclick = () => openSeasonItem(it.n);
+  return b;
+}
+
+function drawSeasonMonth(){
+  const d = SEASON.data || {};
+  const mm = seasonMonth(SEASON.m);
+  const box = $("seasonHits");
+  box.innerHTML = "";
+  (mm.items || []).forEach(it => box.appendChild(seaCard(it)));
+  box.hidden = !(mm.items || []).length;
+  const none = $("seasonNone");
+  none.hidden = !!(mm.items || []).length;
+  if(!(mm.items || []).length) none.textContent = "이 달은 자료를 확인 중이에요.";
+  const cats = (mm.items || []).reduce((a, it) => { a[it.cat] = (a[it.cat] || 0) + 1; return a; }, {});
+  const parts = ["채소", "과일", "수산물"].filter(c => cats[c]).map(c => c + " " + cats[c]);
+  $("seasonNote").innerHTML = "<b>" + SEASON.m + "월</b> 제철 " + (mm.items || []).length + "가지" +
+    (parts.length ? " · " + parts.join(" · ") : "");
+  $("seasonLead").textContent = "그 달에 제철인 채소·과일·수산물 " + (mm.items || []).length +
+    "가지 · 재료를 누르면 그 재료로 만드는 요리가 나와요";
+  $("seasonSrc").innerHTML = "제철 월과 품목은 농촌진흥청 농사로(이달의 식재료·이달의 수산물), 농림축산식품부·농식품정보누리(제철농식품·이달의 제철농산물), 해양수산부(이달의 수산물) 자료에서 그 달에 꼽힌 것만 모았습니다. 확인일 " + escHtml((d.at || ""));
+}
+
+async function goSeason(){
+  TRACK.send("ev", {name: "season_open"});
+  setView("season");
+  await loadSeason();
+  drawSeasonMonths();
+  drawSeasonMonth();
+}
+
+async function openSeasonItem(name){
+  if(!name) return;
+  await loadSeason();
+  const it = ((SEASON.data || {}).items || {})[name] || null;
+  let d = {};
+  try{
+    const r = await fetch("api/seasonal/dishes?n=" + encodeURIComponent(name));
+    d = await r.json();
+  }catch(e){ d = {}; }
+  const row = (d && d.item) || it || {n: name};
+  $("seaName").textContent = row.n || name;
+  $("seaCat").textContent = (row.cat || "제철") + " · 제철 " + (row.label || "");
+  const h = $("seaHero"), hi = $("seaHeroImg"), hc = $("seaHeroCredit");
+  if(h && hi){
+    if(row.img){
+      h.hidden = false; hi.src = row.img; hi.alt = (row.n || name) + " 사진";
+      const cr = (SEASON.data && SEASON.data.items && SEASON.data.items[name] && SEASON.data.items[name].credit) || {};
+      hc.innerHTML = cr.page
+        ? '<a href="' + escAttr(cr.page) + '" target="_blank" rel="noopener">사진 ' + escHtml(cr.site || "위키미디어") + ' · ' + escHtml(cr.license || "") + '</a>'
+        : '';
+    } else { h.hidden = true; hi.removeAttribute("src"); hc.textContent = ""; }
+  }
+  const meta = $("seaMeta");
+  meta.innerHTML = '<span class="hl">제철 ' + escHtml(row.label || "") + '</span>' +
+    '<span>' + escHtml(row.cat || "") + '</span>' +
+    (row.n_dish ? '<span>우리 요리 ' + row.n_dish + '개</span>' : '');
+  $("seaTip").textContent = row.tip || "";
+  $("seaTip").hidden = !row.tip;
+  $("seaDishTitle").textContent = "이 재료로 만드는 요리 " + ((d && d.total) || row.n_dish || 0) + "개";
+  const box = $("seaDishes");
+  box.innerHTML = "";
+  ((d && d.dishes) || []).forEach(x => {
+    const b = document.createElement("button");
+    b.className = "sd";
+    b.type = "button";
+    b.innerHTML = (x.image_t ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
+      '<b>' + escHtml(x.name) + '</b>' +
+      '<s>' + (x.per ? "한 그릇 " + won(x.per) : escHtml(x.cat || "")) + (x.main ? " · 주재료" : "") + '</s>';
+    b.onclick = () => openDish({k: x.k, name: x.name});
+    box.appendChild(b);
+  });
+  box.hidden = !((d && d.dishes) || []).length;
+  $("seaDishNone").hidden = !box.hidden;
+  const seenOrg = new Set();
+  const srcs = ((d && d.sources) || []).filter(s => {
+    const key = s.org || s.url;
+    if(!s.url || seenOrg.has(key)) return false;
+    seenOrg.add(key);
+    return true;
+  }).slice(0, 3);
+  $("seaSrc").innerHTML = srcs.length
+    ? "근거: " + srcs.map(s => '<a href="' + escAttr(s.url) + '" target="_blank" rel="noopener">' + escHtml(s.org || "자료") + '</a>').join(" · ")
+    : "";
+  setView("seasonitem");
+}
+
 /* ---------- 검색 ---------- */
 let seq = 0, sTimer = null, genTimer = null;
 let SEARCH_TRACK_T = null, SEARCH_TRACK_LAST = {key: "", at: 0};
@@ -1144,6 +1416,11 @@ $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
 $("tabStory").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); pullHomeLife(); };
 $("tabConv").onclick = () => goConv();
+$("tabSeason").onclick = () => goSeason();
+$("seasonBack").onclick = () => goHome();
+$("seaItemBack").onclick = () => setView("season");
+$("seaItemHome").onclick = () => goHome();
+$("pickAll").onclick = () => goSeason();
 $("convBack").onclick = () => goHome();
 $("convBackHome").onclick = () => goHome();
 $("convBackList").onclick = () => setView("conv");
@@ -2041,6 +2318,7 @@ document.addEventListener("click", e=>{
 
 /* ---------- 시작 ---------- */
 loadTrending();
+loadHomePick();
 setView("home");
 TRACK.send("pv");
 fetch("api/convenience?limit=1").then(r => r.json()).then(d => {

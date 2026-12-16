@@ -2220,6 +2220,95 @@ def api_convenience_dish():
     return jsonify(dish=d, price_asof=price_asof())
 
 
+# ── 제철 음식 (data/seasonal.json) ─────────────────────────────────
+# 월별 품목은 농촌진흥청 농사로·농림축산식품부(농정원)·해양수산부 자료에서 그 달에 꼽힌 것만 담았다.
+# 요리 연결은 data/menu_index.json 의 재료명(ing/main)과 정확히 일치하는 요리만 센다.
+_SEASON = {"data": None, "at": 0.0, "by_ing": None}
+
+
+def seasonal_data():
+    now = datetime.now(KST).timestamp()
+    if _SEASON["data"] is None or now - _SEASON["at"] > 600:
+        _SEASON["data"] = _read_json("seasonal.json") or {"items": {}, "months": {}}
+        _SEASON["at"] = now
+    return _SEASON["data"]
+
+
+def seasonal_by_ing():
+    """재료명 → 요리 index 행 목록 (한 번만 만든다)."""
+    if _SEASON["by_ing"] is None:
+        idx = {}
+        for r in menu_rows():
+            for n in set((r.get("ing") or []) + (r.get("main") or [])):
+                idx.setdefault(n, []).append(r)
+        _SEASON["by_ing"] = idx
+    return _SEASON["by_ing"]
+
+
+def _season_item(name):
+    it = (seasonal_data().get("items") or {}).get(name)
+    if not it:
+        return None
+    return {
+        "n": it.get("n"),
+        "cat": it.get("cat"),
+        "months": it.get("months") or [],
+        "label": it.get("label") or "",
+        "img": it.get("img") or "",
+        "tip": it.get("tip") or "",
+        "n_dish": it.get("n_dish") or 0,
+    }
+
+
+@app.get("/api/seasonal")
+def api_seasonal():
+    """제철 음식 — 12개월 품목. 이번 달(now)도 함께 준다."""
+    data = seasonal_data()
+    months = data.get("months") or {}
+    items = data.get("items") or {}
+    out = []
+    for m in range(1, 13):
+        rows = [_season_item(n) for n in (months.get(str(m)) or [])]
+        out.append({"m": m, "items": [r for r in rows if r]})
+    now_m = datetime.now(KST).month
+    return jsonify(at=data.get("at"), note=data.get("note") or "", now=now_m,
+                   total=len(items), months=out)
+
+
+@app.get("/api/seasonal/dishes")
+def api_seasonal_dishes():
+    """이 제철 재료로 만들 수 있는 우리 요리 — 주재료인 요리 먼저, 그다음 1인분 값이 낮은 순."""
+    name = (request.args.get("n") or "").strip()
+    it = (seasonal_data().get("items") or {}).get(name)
+    if not it:
+        return jsonify(item=None, dishes=[]), 404
+    try:
+        limit = int(request.args.get("limit") or 60)
+    except Exception:
+        limit = 60
+    idx = seasonal_by_ing()
+    seen, rows = set(), []
+    for alias in (it.get("alias") or [name]):
+        for r in idx.get(alias, []):
+            k = str(r.get("k"))
+            if k in seen:
+                continue
+            seen.add(k)
+            rows.append(r)
+    main_names = set(it.get("alias") or [name])
+    rows.sort(key=lambda r: (0 if main_names & set(r.get("main") or []) else 1,
+                             int(r.get("per") or 0) or 10 ** 9))
+    out = [{
+        "k": r.get("k"), "name": r.get("name"), "cat": r.get("idtype") or "",
+        "image_t": r.get("image_t") or r.get("image") or "",
+        "per": r.get("per") or 0, "steps": r.get("steps") or 0,
+        "main": bool(main_names & set(r.get("main") or [])),
+    } for r in rows[:max(1, min(limit, 120))]]
+    srcs = [{"org": s.get("org"), "title": s.get("title"), "url": s.get("url")}
+            for s in (it.get("src") or []) if s.get("url")]
+    return jsonify(item=_season_item(name), total=len(rows), dishes=out, sources=srcs[:6])
+
+
 @app.get("/api/cuts")
 def api_cuts():
     """요리별 고기 부위 추천 (recipes/data/cuts.json)."""

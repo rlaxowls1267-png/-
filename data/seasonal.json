@@ -1,0 +1,4345 @@
+{
+ "at": "2026-12-16",
+ "note": "제철 월과 품목은 농촌진흥청 농사로 '이달의 식재료·이달의 수산물', 농림축산식품부·농정원 '제철농식품'과 '이달의 제철농산물', 해양수산부 '이달의 수산물'에서 그 달에 실제로 꼽힌 것만 모았습니다.",
+ "items": {
+  "시금치": {
+   "n": "시금치",
+   "cat": "채소",
+   "months": [
+    1,
+    2,
+    5,
+    11,
+    12
+   ],
+   "img": "/static/season/시금치.jpg",
+   "tip": "잎이 두껍고 진한 녹색에 윤기가 도는 것, 뿌리가 붉고 선명한 것.",
+   "n_dish": 127,
+   "alias": [
+    "시금치",
+    "냉동시금치",
+    "섬초"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 섬초",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227358&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 섬초",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227358&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 섬초",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227358&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Spinach leaves.jpg",
+    "author": "Nillerdk",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
+   },
+   "label": "11~2월 · 5월"
+  },
+  "미나리": {
+   "n": "미나리",
+   "cat": "채소",
+   "months": [
+    1,
+    3,
+    4
+   ],
+   "img": "/static/season/미나리.jpg",
+   "tip": "줄기에 탄력이 있고 잎이 시들지 않은 것.",
+   "n_dish": 123,
+   "alias": [
+    "미나리"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 미나리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219825&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 4월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=1",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Oenanthe_javanica1.jpg",
+    "author": "KENPEI",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Oenanthe_javanica1.jpg"
+   },
+   "label": "1월 · 3·4월"
+  },
+  "냉이": {
+   "n": "냉이",
+   "cat": "채소",
+   "months": [
+    3
+   ],
+   "img": "/static/season/냉이.jpg",
+   "tip": "잎이 짙고 뿌리가 통통하며 향이 강한 봄 냉이.",
+   "n_dish": 42,
+   "alias": [
+    "냉이"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=1",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Capsella bursa-pastoris.jpg",
+    "author": "Tocekas",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Capsella_bursa-pastoris.jpg"
+   },
+   "label": "3월"
+  },
+  "달래": {
+   "n": "달래",
+   "cat": "채소",
+   "months": [
+    3,
+    4
+   ],
+   "img": "/static/season/달래.jpg",
+   "tip": "알뿌리가 통통하고 잎이 연한 것.",
+   "n_dish": 38,
+   "alias": [
+    "달래"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 달래",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219824&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 4월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=1",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Allium_monanthum.jpg",
+    "author": "Moosimi",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Allium_monanthum.jpg"
+   },
+   "label": "3·4월"
+  },
+  "쑥": {
+   "n": "쑥",
+   "cat": "채소",
+   "months": [
+    3,
+    4
+   ],
+   "img": "/static/season/쑥.jpg",
+   "tip": "잎 뒷면이 흰빛이고 향이 진한 어린 쑥.",
+   "n_dish": 25,
+   "alias": [
+    "쑥"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 쑥",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219842&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 4월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=1",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Wormwood2.jpg",
+    "author": "Asfreeas",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wormwood2.jpg"
+   },
+   "label": "3·4월"
+  },
+  "두릅": {
+   "n": "두릅",
+   "cat": "채소",
+   "months": [
+    5
+   ],
+   "img": "/static/season/두릅.jpg",
+   "tip": "순이 통통하고 가시가 연한 것.",
+   "n_dish": 12,
+   "alias": [
+    "두릅",
+    "개두릅"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Aralia_elata_en_fleur4081.jpg",
+    "author": "‘Uncle Carl’ (カールおじさん).",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Aralia_elata_en_fleur4081.jpg"
+   },
+   "label": "5월"
+  },
+  "죽순": {
+   "n": "죽순",
+   "cat": "채소",
+   "months": [
+    5
+   ],
+   "img": "/static/season/죽순.jpg",
+   "tip": "껍질이 촉촉하고 속이 꽉 찬 것.",
+   "n_dish": 22,
+   "alias": [
+    "죽순"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Bamboo shoot.jpg",
+    "author": "Tangopaso",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Bamboo_shoot.jpg"
+   },
+   "label": "5월"
+  },
+  "참외": {
+   "n": "참외",
+   "cat": "과일",
+   "months": [
+    5,
+    7
+   ],
+   "img": "/static/season/참외.jpg",
+   "tip": "꼭지가 싱싱하고 껍질 줄무늬가 선명하며 묵직한 것.",
+   "n_dish": 11,
+   "alias": [
+    "참외"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Korean melon-Chamoe-01.jpg",
+    "author": "hutch",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Korean_melon-Chamoe-01.jpg"
+   },
+   "label": "5월 · 7월"
+  },
+  "오이": {
+   "n": "오이",
+   "cat": "채소",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "img": "/static/season/오이.jpg",
+   "tip": "꼭지가 싱싱하고 과육이 단단하며 모양이 반듯한 것.",
+   "n_dish": 655,
+   "alias": [
+    "오이",
+    "백다다기오이",
+    "가시오이",
+    "취청오이",
+    "노각오이"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 오이",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219868&menuNo=300063",
+     "month": 6
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 오이",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219868&menuNo=300063",
+     "month": 7
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 오이",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219868&menuNo=300063",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "half-sour pickles",
+    "author": "Muffet",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/53133240@N00/7308126710"
+   },
+   "label": "5~8월"
+  },
+  "토마토": {
+   "n": "토마토",
+   "cat": "채소",
+   "months": [
+    5,
+    7
+   ],
+   "img": "/static/season/토마토.jpg",
+   "tip": "꼭지가 마르지 않고 껍질에 윤기가 도는 것.",
+   "n_dish": 337,
+   "alias": [
+    "토마토"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 토마토",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227340&menuNo=300063",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Tomato.jpg",
+    "author": "Fir0002",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato.jpg"
+   },
+   "label": "5월 · 7월"
+  },
+  "상추": {
+   "n": "상추",
+   "cat": "채소",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "img": "/static/season/상추.jpg",
+   "tip": "잎이 두껍고 잎맥이 선명하며 물기를 머금은 것.",
+   "n_dish": 152,
+   "alias": [
+    "상추",
+    "청상추"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 상추",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219943&menuNo=300063",
+     "month": 6
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 상추",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219943&menuNo=300063",
+     "month": 7
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 상추",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219943&menuNo=300063",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Lactuca sativa.jpg",
+    "author": "Green Mostaza",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hot_pot_(8),_AA_Yau_Tsim_Mong_2013.jpg"
+   },
+   "label": "5~8월"
+  },
+  "마늘": {
+   "n": "마늘",
+   "cat": "채소",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "img": "/static/season/마늘.jpg",
+   "tip": "알이 단단하고 껍질이 얇게 붙은 것.",
+   "n_dish": 1537,
+   "alias": [
+    "마늘",
+    "통마늘",
+    "생마늘",
+    "햇마늘"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 마늘",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219934&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 마늘",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219934&menuNo=300063",
+     "month": 4
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=1",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Garlic bulbs and cloves.jpg",
+    "author": "Ivar Leidus",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"
+   },
+   "label": "3~5월"
+  },
+  "양배추": {
+   "n": "양배추",
+   "cat": "채소",
+   "months": [
+    3,
+    6
+   ],
+   "img": "/static/season/양배추.jpg",
+   "tip": "겉잎이 연한 녹색이고 들었을 때 단단하고 묵직한 것.",
+   "n_dish": 437,
+   "alias": [
+    "양배추"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=1",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "6월의 제철농산물 포스터(양배추·애호박)",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234905&menuNo=300106&deleteCd=0&pageIndex=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Green cabbage.jpg",
+    "author": "Camilopiz",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_cabbage.jpg"
+   },
+   "label": "3월 · 6월"
+  },
+  "방울토마토": {
+   "n": "방울토마토",
+   "cat": "채소",
+   "months": [
+    3
+   ],
+   "img": "/static/season/방울토마토.jpg",
+   "tip": "알이 고르고 꼭지가 붙어 있으며 단단한 것.",
+   "n_dish": 226,
+   "alias": [
+    "방울토마토"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=1",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Tomates_cerises_Luc_Viatour.jpg",
+    "author": "Luc Viatour",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomates_cerises_Luc_Viatour.jpg"
+   },
+   "label": "3월"
+  },
+  "비트": {
+   "n": "비트",
+   "cat": "채소",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "img": "/static/season/비트.jpg",
+   "tip": "표면이 매끄럽고 단단하며 잎이 싱싱한 것.",
+   "n_dish": 25,
+   "alias": [
+    "비트"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 비트",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 비트",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+     "month": 4
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 비트",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+     "month": 5
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 비트",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219830&menuNo=300063",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Beta vulgaris.jpg",
+    "author": "Kagor",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Beta_vulgaris.jpg"
+   },
+   "label": "3~6월"
+  },
+  "아스파라거스": {
+   "n": "아스파라거스",
+   "cat": "채소",
+   "months": [
+    4,
+    5
+   ],
+   "img": "/static/season/아스파라거스.jpg",
+   "tip": "줄기가 곧고 마디가 촘촘하며 색이 선명한 것.",
+   "n_dish": 36,
+   "alias": [
+    "아스파라거스"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 아스파라거스",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219846&menuNo=300063",
+     "month": 4
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 아스파라거스",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219846&menuNo=300063",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "asparagus",
+    "author": "Muffet",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/53133240@N00/6251277"
+   },
+   "label": "4·5월"
+  },
+  "씀바귀": {
+   "n": "씀바귀",
+   "cat": "채소",
+   "months": [
+    3,
+    4
+   ],
+   "img": "/static/season/씀바귀.jpg",
+   "tip": "잎이 연하고 줄기가 통통한 것.",
+   "n_dish": 7,
+   "alias": [
+    "씀바귀"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 씀바귀",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219844&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 씀바귀",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219844&menuNo=300063",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Ixeris_dentata1.jpg",
+    "author": "Sphl",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ixeris_dentata1.jpg"
+   },
+   "label": "3·4월"
+  },
+  "머위": {
+   "n": "머위",
+   "cat": "채소",
+   "months": [
+    3,
+    4
+   ],
+   "img": "/static/season/머위.jpg",
+   "tip": "잎자루가 굵고 껍질이 연한 것.",
+   "n_dish": 15,
+   "alias": [
+    "머위",
+    "머위대"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 머위대",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219951&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 머위대",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219951&menuNo=300063",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Petasites_japonicus_001.jpg",
+    "author": "Kropsoq",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Petasites_japonicus_001.jpg"
+   },
+   "label": "3·4월"
+  },
+  "취나물": {
+   "n": "취나물",
+   "cat": "채소",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "img": "/static/season/취나물.jpg",
+   "tip": "잎이 연하고 향이 은은한 것.",
+   "n_dish": 14,
+   "alias": [
+    "취나물"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 취나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219850&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 취나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219850&menuNo=300063",
+     "month": 4
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 취나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219850&menuNo=300063",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Korean_cuisine-Namul-06.jpg",
+    "author": "hellaOAKLAND at Flickr",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Namul-06.jpg"
+   },
+   "label": "3~5월"
+  },
+  "세발나물": {
+   "n": "세발나물",
+   "cat": "채소",
+   "months": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "img": "/static/season/세발나물.jpg",
+   "tip": "가느다란 줄기가 물기를 머금고 짙은 녹색인 것.",
+   "n_dish": 15,
+   "alias": [
+    "세발나물"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 세발나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 세발나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 세발나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 세발나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219831&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Salicornia europaea.jpg",
+    "author": "M.Buschmann",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Salicornia_europaea.jpg"
+   },
+   "label": "12~3월"
+  },
+  "감자": {
+   "n": "감자",
+   "cat": "채소",
+   "months": [
+    6
+   ],
+   "img": "/static/season/감자.jpg",
+   "tip": "표면이 매끄럽고 싹이 나지 않은 것.",
+   "n_dish": 602,
+   "alias": [
+    "감자",
+    "수미감자",
+    "햇감자"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Potatoes.jpg",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Potatoes.jpg"
+   },
+   "label": "6월"
+  },
+  "양파": {
+   "n": "양파",
+   "cat": "채소",
+   "months": [
+    6
+   ],
+   "img": "/static/season/양파.jpg",
+   "tip": "껍질이 얇고 단단하며 목이 잘록한 것.",
+   "n_dish": 3198,
+   "alias": [
+    "양파"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Onion.jpg",
+    "author": "Donovan Govan.",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Onion.jpg"
+   },
+   "label": "6월"
+  },
+  "가지": {
+   "n": "가지",
+   "cat": "채소",
+   "months": [
+    6
+   ],
+   "img": "/static/season/가지.jpg",
+   "tip": "껍질에 윤기가 나고 꼭지가 가시와 함께 싱싱한 것.",
+   "n_dish": 152,
+   "alias": [
+    "가지"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Eggplant.jpg",
+    "author": "rdesai",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Eggplant.jpg"
+   },
+   "label": "6월"
+  },
+  "옥수수": {
+   "n": "옥수수",
+   "cat": "채소",
+   "months": [
+    7
+   ],
+   "img": "/static/season/옥수수.jpg",
+   "tip": "껍질이 녹색이고 수염이 갈색으로 마른 것.",
+   "n_dish": 134,
+   "alias": [
+    "옥수수",
+    "찰옥수수",
+    "초당옥수수"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Sweet corn.jpg",
+    "author": "Challiyil Eswaramangalath Vipin from Chalakudy, India",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sweet_corn.jpg"
+   },
+   "label": "7월"
+  },
+  "애호박": {
+   "n": "애호박",
+   "cat": "채소",
+   "months": [
+    6,
+    7
+   ],
+   "img": "/static/season/애호박.jpg",
+   "tip": "껍질이 연하고 윤기가 돌며 들었을 때 묵직한 것.",
+   "n_dish": 286,
+   "alias": [
+    "애호박"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "6월의 제철농산물 포스터(양배추·애호박)",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234905&menuNo=300106&deleteCd=0&pageIndex=1",
+     "month": 6
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Zucchini in basket 2021 G1.jpg",
+    "author": "George Chernilevsky",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zucchini_in_basket_2021_G1.jpg"
+   },
+   "label": "6·7월"
+  },
+  "참나물": {
+   "n": "참나물",
+   "cat": "채소",
+   "months": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "img": "/static/season/참나물.jpg",
+   "tip": "잎과 줄기가 연하고 향이 상큼한 것.",
+   "n_dish": 25,
+   "alias": [
+    "참나물"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 참나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219898&menuNo=300063",
+     "month": 5
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 참나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219898&menuNo=300063",
+     "month": 6
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 참나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219898&menuNo=300063",
+     "month": 7
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 8월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Chamnamul_flower_(Pimpinella_brachycarpa).jpg",
+    "author": "솔트",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chamnamul_flower_(Pimpinella_brachycarpa).jpg"
+   },
+   "label": "5~8월"
+  },
+  "연근": {
+   "n": "연근",
+   "cat": "채소",
+   "months": [
+    1,
+    2,
+    3,
+    9,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/연근.jpg",
+   "tip": "표면이 매끄럽고 구멍이 고르며 흙이 묻은 것.",
+   "n_dish": 30,
+   "alias": [
+    "연근"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 연근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 연근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 연근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 연근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+     "month": 9
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 연근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 연근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219819&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Lotus root.jpg",
+    "author": "FotoosRobin",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lotus_root.jpg"
+   },
+   "label": "9~3월"
+  },
+  "풋고추": {
+   "n": "풋고추",
+   "cat": "채소",
+   "months": [
+    8
+   ],
+   "img": "/static/season/풋고추.jpg",
+   "tip": "껍질에 윤기가 돌고 단단한 것.",
+   "n_dish": 1906,
+   "alias": [
+    "풋고추",
+    "꽈리고추",
+    "청양고추",
+    "오이고추",
+    "고추"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 8월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Green chili peppers.jpg",
+    "author": "Shalu Sharma",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_chili_peppers.jpg"
+   },
+   "label": "8월"
+  },
+  "표고버섯": {
+   "n": "표고버섯",
+   "cat": "채소",
+   "months": [
+    9,
+    10
+   ],
+   "img": "/static/season/표고버섯.jpg",
+   "tip": "갓이 두툼하고 밑면 살이 희며 향이 좋은 것.",
+   "n_dish": 355,
+   "alias": [
+    "표고버섯",
+    "건표고"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+     "month": 9
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Shiitake.jpg",
+    "author": "Original uploader was Lbgcogumelos at pt.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Shiitake.jpg"
+   },
+   "label": "9·10월"
+  },
+  "대파": {
+   "n": "대파",
+   "cat": "채소",
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/대파.jpg",
+   "tip": "잎이 고르게 녹색이고 줄기가 곧게 뻗은 것.",
+   "n_dish": 2223,
+   "alias": [
+    "대파"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 대파",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+     "month": 9
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 대파",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 대파",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 대파",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219944&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Welsh onion.jpg",
+    "author": "Farm",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Welsh_onion.jpg"
+   },
+   "label": "9~12월"
+  },
+  "늙은호박": {
+   "n": "늙은호박",
+   "cat": "채소",
+   "months": [
+    10,
+    11
+   ],
+   "img": "/static/season/늙은호박.jpg",
+   "tip": "껍질이 단단하고 들었을 때 묵직하며 꼭지가 마른 것.",
+   "n_dish": 146,
+   "alias": [
+    "늙은호박",
+    "호박"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Pumpkin.jpg",
+    "author": "Fredde 99",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin.jpg"
+   },
+   "label": "10·11월"
+  },
+  "새송이버섯": {
+   "n": "새송이버섯",
+   "cat": "채소",
+   "months": [
+    10
+   ],
+   "img": "/static/season/새송이버섯.jpg",
+   "tip": "갓이 두툼하고 대가 굵으며 색이 흰 것.",
+   "n_dish": 208,
+   "alias": [
+    "새송이버섯",
+    "새송이"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "King Oyster Mushrooms and Fiddlehead Ferns",
+    "author": "Kevin Prichard Photography",
+    "license": "BY-SA",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://www.flickr.com/photos/18081829@N00/7277468868"
+   },
+   "label": "10월"
+  },
+  "청경채": {
+   "n": "청경채",
+   "cat": "채소",
+   "months": [
+    10
+   ],
+   "img": "/static/season/청경채.jpg",
+   "tip": "잎이 연한 녹색이고 줄기가 통통한 것.",
+   "n_dish": 93,
+   "alias": [
+    "청경채"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 청경채",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227350&menuNo=300063",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Bok choy.jpg",
+    "author": "MikeCamps",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bok_choy.jpg"
+   },
+   "label": "10월"
+  },
+  "배추": {
+   "n": "배추",
+   "cat": "채소",
+   "months": [
+    11
+   ],
+   "img": "/static/season/배추.jpg",
+   "tip": "잎이 노랗고 속이 꽉 차며 묵직한 것.",
+   "n_dish": 109,
+   "alias": [
+    "배추",
+    "알배추",
+    "쌈배추"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Napa cabbage.jpg",
+    "author": "Sous Chef",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Napa_cabbage.jpg"
+   },
+   "label": "11월"
+  },
+  "무": {
+   "n": "무",
+   "cat": "채소",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/무.jpg",
+   "tip": "표면이 매끄럽고 단단하며 잔뿌리가 적은 것.",
+   "n_dish": 514,
+   "alias": [
+    "무",
+    "김장무",
+    "총각무",
+    "다발무"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 총각무",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 총각무",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 총각무",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Daikon.jpg",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Daikon.jpg"
+   },
+   "label": "10~12월"
+  },
+  "단호박": {
+   "n": "단호박",
+   "cat": "채소",
+   "months": [
+    10,
+    11
+   ],
+   "img": "/static/season/단호박.jpg",
+   "tip": "껍질이 짙은 녹색이고 눌렀을 때 단단한 것.",
+   "n_dish": 80,
+   "alias": [
+    "단호박"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "10월의 제철농산물 포스터(사과·단호박)",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=235030&menuNo=300106&deleteCd=0&pageIndex=1",
+     "month": 10
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Kabocha.jpg",
+    "author": "Cota",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Kabocha.jpg"
+   },
+   "label": "10·11월"
+  },
+  "총각무": {
+   "n": "총각무",
+   "cat": "채소",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/총각무.jpg",
+   "tip": "잎이 싱싱하고 무가 작고 단단한 것.",
+   "n_dish": 8,
+   "alias": [
+    "총각무",
+    "알타리무"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 총각무",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 총각무",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 총각무",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219939&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:서산_9품_알타리무.jpg",
+    "author": "Seosan City Government",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%82%B0_9%ED%92%88_%EC%95%8C%ED%83%80%EB%A6%AC%EB%AC%B4.jpg"
+   },
+   "label": "10~12월"
+  },
+  "콜라비": {
+   "n": "콜라비",
+   "cat": "채소",
+   "months": [
+    11,
+    12
+   ],
+   "img": "/static/season/콜라비.jpg",
+   "tip": "표면이 매끄럽고 단단하며 잎이 붙어 있는 것.",
+   "n_dish": 10,
+   "alias": [
+    "콜라비"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 콜라비",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219812&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 콜라비",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219812&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Kohlrabi.jpg",
+    "author": "Ross Burgess",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kohlrabi.jpg"
+   },
+   "label": "11·12월"
+  },
+  "브로콜리": {
+   "n": "브로콜리",
+   "cat": "채소",
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/브로콜리.jpg",
+   "tip": "꽃봉오리가 촘촘하고 짙은 녹색인 것.",
+   "n_dish": 146,
+   "alias": [
+    "브로콜리",
+    "브로콜리니"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 브로콜리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219813&menuNo=300063",
+     "month": 9
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 브로콜리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219813&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 브로콜리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219813&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Broccoli.jpg",
+    "author": "USDA  Lance Cheung",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Broccoli.jpg"
+   },
+   "label": "9~12월"
+  },
+  "생강": {
+   "n": "생강",
+   "cat": "채소",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/생강.jpg",
+   "tip": "조직이 단단하고 껍질이 얇은 황토색인 것.",
+   "n_dish": 588,
+   "alias": [
+    "생강"
+   ],
+   "src": [
+    {
+     "org": "한국농수산식품유통공사(KAMIS) 카미위키",
+     "title": "식재료 백과 생강 - 제철 8월~11월",
+     "url": "https://www.kamis.or.kr/customer/archive/archive.do?action=detail&archiveNo=3",
+     "month": 10
+    },
+    {
+     "org": "한국농수산식품유통공사(KAMIS) 카미위키",
+     "title": "식재료 백과 생강 - 제철 8월~11월",
+     "url": "https://www.kamis.or.kr/customer/archive/archive.do?action=detail&archiveNo=3",
+     "month": 11
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Ginger root.jpg",
+    "author": "BogTar201213",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ginger_root.jpg"
+   },
+   "label": "10~12월"
+  },
+  "콜리플라워": {
+   "n": "콜리플라워",
+   "cat": "채소",
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/콜리플라워.jpg",
+   "tip": "꽃송이가 단단하고 흰색이 선명한 것.",
+   "n_dish": 7,
+   "alias": [
+    "콜리플라워"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 콜리플라워",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+     "month": 9
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 콜리플라워",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 콜리플라워",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 콜리플라워",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219811&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Cauliflower.jpg",
+    "author": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cauliflower.jpg"
+   },
+   "label": "9~12월"
+  },
+  "당근": {
+   "n": "당근",
+   "cat": "채소",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/당근.jpg",
+   "tip": "색이 진하고 표면이 매끄러우며 검은 빛이 없는 것.",
+   "n_dish": 1251,
+   "alias": [
+    "당근"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 당근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219814&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 당근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219814&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 당근",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219814&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Carrots.jpg",
+    "author": "Medved'",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Carrots.jpg"
+   },
+   "label": "10~12월"
+  },
+  "고구마": {
+   "n": "고구마",
+   "cat": "채소",
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/고구마.jpg",
+   "tip": "표면이 매끄럽고 조직이 단단한 것.",
+   "n_dish": 172,
+   "alias": [
+    "고구마",
+    "밤고구마",
+    "호박고구마"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "9월의 제철농산물 포스터(고구마·배)",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000299/view.do?nttId=234980&menuNo=300106&deleteCd=0&pageIndex=1",
+     "month": 9
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+     "month": 12
+    },
+    {
+     "org": "밥값 편집",
+     "title": "공식 자료의 제철 달 사이를 이어 표시(10·11월)",
+     "url": "",
+     "month": null
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "Baked sweet potato",
+    "author": "matsuyuki",
+    "license": "BY-SA",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://www.flickr.com/photos/12173213@N00/3289583349"
+   },
+   "label": "9~12월"
+  },
+  "우엉": {
+   "n": "우엉",
+   "cat": "채소",
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "img": "/static/season/우엉.jpg",
+   "tip": "표면이 매끄럽고 단단하며 흙 냄새가 나는 것.",
+   "n_dish": 52,
+   "alias": [
+    "우엉",
+    "우엉채"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 우엉",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219816&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 우엉",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219816&menuNo=300063",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Burdock root 2.jpg",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Burdock_root_2.jpg"
+   },
+   "label": "1~3월"
+  },
+  "더덕": {
+   "n": "더덕",
+   "cat": "채소",
+   "months": [
+    1
+   ],
+   "img": "/static/season/더덕.jpg",
+   "tip": "껍질이 연하고 뿌리가 굵으며 향이 강한 것.",
+   "n_dish": 12,
+   "alias": [
+    "더덕"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+     "month": 1
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Korean cuisine-Deodeok gui-01.jpg",
+    "author": "Alan Chan",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Deodeok_gui-01.jpg"
+   },
+   "label": "1월"
+  },
+  "도라지": {
+   "n": "도라지",
+   "cat": "채소",
+   "months": [
+    1,
+    10
+   ],
+   "img": "/static/season/도라지.jpg",
+   "tip": "뿌리가 굵고 껍질이 희며 단단한 것.",
+   "n_dish": 21,
+   "alias": [
+    "도라지"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+     "month": 1
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Doraji.jpg",
+    "author": "ally j",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Doraji.jpg"
+   },
+   "label": "1월 · 10월"
+  },
+  "레드향": {
+   "n": "레드향",
+   "cat": "과일",
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "img": "/static/season/레드향.jpg",
+   "tip": "껍질이 얇고 붉은 빛이 선명하며 묵직한 것.",
+   "n_dish": 3,
+   "alias": [
+    "레드향"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레드향",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227335&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레드향",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227335&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레드향",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227335&menuNo=300063",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:귤과_레드향.jpg",
+    "author": "Scudsvlad",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%EA%B7%A4%EA%B3%BC_%EB%A0%88%EB%93%9C%ED%96%A5.jpg"
+   },
+   "label": "1~3월"
+  },
+  "한라봉": {
+   "n": "한라봉",
+   "cat": "과일",
+   "months": [
+    1,
+    2,
+    3,
+    12
+   ],
+   "img": "/static/season/한라봉.jpg",
+   "tip": "껍질이 얇고 들뜸이 적으며 꼭지가 싱싱한 것.",
+   "n_dish": 8,
+   "alias": [
+    "한라봉"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=1",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 한라봉",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219820&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 한라봉",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219820&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 한라봉",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219820&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Dekopon.jpg",
+    "author": "Laitr Keiows",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dekopon.jpg"
+   },
+   "label": "12~3월"
+  },
+  "귤": {
+   "n": "귤",
+   "cat": "과일",
+   "months": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/귤.jpg",
+   "tip": "껍질이 얇고 탄력이 있으며 색이 선명한 주황색인 것.",
+   "n_dish": 15,
+   "alias": [
+    "귤",
+    "감귤"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 감귤",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 감귤",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 감귤",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 감귤",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 감귤",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 감귤",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219815&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Citrus unshiu.jpg",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu.jpg"
+   },
+   "label": "10~3월"
+  },
+  "레몬": {
+   "n": "레몬",
+   "cat": "과일",
+   "months": [
+    1,
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/레몬.jpg",
+   "tip": "껍질에 윤기가 돌고 들었을 때 묵직한 것.",
+   "n_dish": 141,
+   "alias": [
+    "레몬"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레몬",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레몬",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레몬",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 레몬",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219818&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Lemons.jpg",
+    "author": "Andrew Comings",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lemons.jpg"
+   },
+   "label": "10~1월"
+  },
+  "딸기": {
+   "n": "딸기",
+   "cat": "과일",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "img": "/static/season/딸기.jpg",
+   "tip": "꼭지가 파랗고 알이 고르며 윤기가 도는 것.",
+   "n_dish": 119,
+   "alias": [
+    "딸기"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 딸기",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 딸기",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+     "month": 3
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 딸기",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+     "month": 4
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 딸기",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219823&menuNo=300063",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Strawberries.jpg",
+    "author": "Brian Prechtel",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Strawberries.jpg"
+   },
+   "label": "1~5월"
+  },
+  "봄동": {
+   "n": "봄동",
+   "cat": "채소",
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "img": "/static/season/봄동.jpg",
+   "tip": "잎이 연한 노란빛을 띠고 속이 꽉 찬 것.",
+   "n_dish": 18,
+   "alias": [
+    "봄동"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 봄동",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227337&menuNo=300063",
+     "month": 1
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 봄동",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227337&menuNo=300063",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Bomdong_cabbage.jpg",
+    "author": "semizzang",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bomdong_cabbage.jpg"
+   },
+   "label": "1~3월"
+  },
+  "유채나물": {
+   "n": "유채나물",
+   "cat": "채소",
+   "months": [
+    2,
+    3
+   ],
+   "img": "/static/season/유채나물.jpg",
+   "tip": "줄기가 연하고 잎이 싱싱한 것.",
+   "n_dish": 13,
+   "alias": [
+    "유채",
+    "유채나물"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 유채나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219828&menuNo=300063",
+     "month": 2
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 유채나물",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219828&menuNo=300063",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "KAI-LAN",
+    "author": "whologwhy",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/60417477@N00/8540984928"
+   },
+   "label": "2·3월"
+  },
+  "고사리": {
+   "n": "고사리",
+   "cat": "채소",
+   "months": [
+    2
+   ],
+   "img": "/static/season/고사리.jpg",
+   "tip": "줄기가 굵고 곱게 말린 것.",
+   "n_dish": 37,
+   "alias": [
+    "고사리",
+    "건고사리"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+     "month": 2
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "Pteridium aquilinum subsp. decompositum",
+    "author": "D.Eickhoff",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/50823119@N08/4943209526"
+   },
+   "label": "2월"
+  },
+  "시래기": {
+   "n": "시래기",
+   "cat": "채소",
+   "months": [
+    2
+   ],
+   "img": "/static/season/시래기.jpg",
+   "tip": "잎이 검푸르고 줄기가 부드러운 것.",
+   "n_dish": 32,
+   "alias": [
+    "시래기",
+    "무청시래기"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=1",
+     "month": 2
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Siraegi.jpg",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Siraegi.jpg"
+   },
+   "label": "2월"
+  },
+  "곤드레": {
+   "n": "곤드레",
+   "cat": "채소",
+   "months": [
+    6
+   ],
+   "img": "/static/season/곤드레.jpg",
+   "tip": "잎이 연하고 향이 은은한 것.",
+   "n_dish": 10,
+   "alias": [
+    "곤드레"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Dried gondre.jpg",
+    "author": "산삼이",
+    "license": "CC BY 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Dried_gondre.jpg"
+   },
+   "label": "6월"
+  },
+  "오디": {
+   "n": "오디",
+   "cat": "과일",
+   "months": [
+    6
+   ],
+   "img": "/static/season/오디.jpg",
+   "tip": "알이 탱탱하고 윤기가 검붉은 것.",
+   "n_dish": 2,
+   "alias": [
+    "오디"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Mulberries.jpg",
+    "author": "Saankav",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mulberries.jpg"
+   },
+   "label": "6월"
+  },
+  "체리": {
+   "n": "체리",
+   "cat": "과일",
+   "months": [
+    6
+   ],
+   "img": "/static/season/체리.jpg",
+   "tip": "꼭지가 마르지 않고 알이 단단한 것.",
+   "n_dish": 16,
+   "alias": [
+    "체리"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 체리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=227342&menuNo=300063",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Cherries.jpg",
+    "author": "Sujit kumar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cherries.jpg"
+   },
+   "label": "6월"
+  },
+  "살구": {
+   "n": "살구",
+   "cat": "과일",
+   "months": [
+    6,
+    7
+   ],
+   "img": "/static/season/살구.jpg",
+   "tip": "색이 주황으로 고르고 단단하며 향이 좋은 것.",
+   "n_dish": 9,
+   "alias": [
+    "살구"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 살구",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219956&menuNo=300063",
+     "month": 6
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 살구",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219956&menuNo=300063",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Apricot.jpg",
+    "author": "Scott Bauer, USDA",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Apricot.jpg"
+   },
+   "label": "6·7월"
+  },
+  "블루베리": {
+   "n": "블루베리",
+   "cat": "과일",
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "img": "/static/season/블루베리.jpg",
+   "tip": "알이 탱탱하고 흰 분이 고루 묻은 것.",
+   "n_dish": 52,
+   "alias": [
+    "블루베리"
+   ],
+   "src": [
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 블루베리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219953&menuNo=300063",
+     "month": 7
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 8월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+     "month": 8
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 블루베리",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219953&menuNo=300063",
+     "month": 9
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Blueberries.jpg",
+    "author": "The original Uploader was Oven Fresh at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Blueberries.jpg"
+   },
+   "label": "7~9월"
+  },
+  "복숭아": {
+   "n": "복숭아",
+   "cat": "과일",
+   "months": [
+    7,
+    8
+   ],
+   "img": "/static/season/복숭아.jpg",
+   "tip": "향이 좋고 껍질에 솜털이 고른 것.",
+   "n_dish": 45,
+   "alias": [
+    "복숭아",
+    "천도복숭아"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+     "month": 7
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 8월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Peach fruit.jpg",
+    "author": "Prianxi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Peach_fruit.jpg"
+   },
+   "label": "7·8월"
+  },
+  "수박": {
+   "n": "수박",
+   "cat": "과일",
+   "months": [
+    7
+   ],
+   "img": "/static/season/수박.jpg",
+   "tip": "표시된 당도와 함께 들었을 때 묵직하고 배꼽이 작은 것.",
+   "n_dish": 15,
+   "alias": [
+    "수박"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=1",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "Mystery Melon",
+    "author": "John Loo",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/8510225@N07/3756887708"
+   },
+   "label": "7월"
+  },
+  "포도": {
+   "n": "포도",
+   "cat": "과일",
+   "months": [
+    8,
+    9,
+    10
+   ],
+   "img": "/static/season/포도.jpg",
+   "tip": "알이 고르고 탱탱하며 흰 과분이 고루 묻은 것.",
+   "n_dish": 21,
+   "alias": [
+    "포도",
+    "청포도",
+    "적포도"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 8월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+     "month": 8
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+     "month": 9
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 포도",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219905&menuNo=300063",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Abhar-iran.JPG",
+    "author": "Dragonflyir hassanahmadi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Abhar-iran.JPG"
+   },
+   "label": "8~10월"
+  },
+  "멜론": {
+   "n": "멜론",
+   "cat": "과일",
+   "months": [
+    8
+   ],
+   "img": "/static/season/멜론.jpg",
+   "tip": "꼭지 부분이 살짝 무르고 향이 퍼지는 것.",
+   "n_dish": 6,
+   "alias": [
+    "멜론"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 8월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=8&tabCode=1",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Cantaloupe.jpg",
+    "author": "Renee Comet (Photographer)",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Cantaloupe.jpg"
+   },
+   "label": "8월"
+  },
+  "사과": {
+   "n": "사과",
+   "cat": "과일",
+   "months": [
+    9,
+    10
+   ],
+   "img": "/static/season/사과.jpg",
+   "tip": "꼭지가 마르지 않고 단단히 붙은 것.",
+   "n_dish": 190,
+   "alias": [
+    "사과",
+    "시나노골드사과",
+    "아오리사과"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+     "month": 9
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Apples fruit.jpg",
+    "author": "safaritravelplus",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Apples_fruit.jpg"
+   },
+   "label": "9·10월"
+  },
+  "배": {
+   "n": "배",
+   "cat": "과일",
+   "months": [
+    9,
+    10
+   ],
+   "img": "/static/season/배.jpg",
+   "tip": "표면이 매끄럽고 들었을 때 묵직한 것.",
+   "n_dish": 88,
+   "alias": [
+    "배"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+     "month": 9
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Korean pear.jpg",
+    "author": "Phasmatisnox",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Korean_pear.jpg"
+   },
+   "label": "9·10월"
+  },
+  "무화과": {
+   "n": "무화과",
+   "cat": "과일",
+   "months": [
+    9
+   ],
+   "img": "/static/season/무화과.jpg",
+   "tip": "꼭지가 마르지 않고 들어 올렸을 때 묵직한 것.",
+   "n_dish": 20,
+   "alias": [
+    "무화과"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+     "month": 9
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "Fresh Figs from my volunteer tree",
+    "author": "Living in Monrovia",
+    "license": "BY-SA",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://www.flickr.com/photos/69166981@N00/3812455440"
+   },
+   "label": "9월"
+  },
+  "자두": {
+   "n": "자두",
+   "cat": "과일",
+   "months": [
+    9
+   ],
+   "img": "/static/season/자두.jpg",
+   "tip": "표면의 하얀 분이 고르고 단단한 것.",
+   "n_dish": 11,
+   "alias": [
+    "자두"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=1",
+     "month": 9
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Plums.jpg",
+    "author": "Fir0002",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Plums.jpg"
+   },
+   "label": "9월"
+  },
+  "키위": {
+   "n": "키위",
+   "cat": "과일",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "img": "/static/season/키위.jpg",
+   "tip": "껍질에 솜털이 고르고 들어 올렸을 때 묵직한 것.",
+   "n_dish": 25,
+   "alias": [
+    "키위",
+    "골드키위",
+    "그린키위",
+    "참다래"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=1",
+     "month": 10
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 키위",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219810&menuNo=300063",
+     "month": 11
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "Kiwi",
+    "author": "justusbluemer",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/39828563@N02/6042943659"
+   },
+   "label": "10~12월"
+  },
+  "단감": {
+   "n": "단감",
+   "cat": "과일",
+   "months": [
+    10,
+    11
+   ],
+   "img": "/static/season/단감.jpg",
+   "tip": "꼭지가 마르지 않고 껍질이 매끄러우며 들었을 때 묵직한 것.",
+   "n_dish": 12,
+   "alias": [
+    "단감",
+    "감"
+   ],
+   "src": [
+    {
+     "org": "한국농수산식품유통공사(KAMIS)",
+     "title": "제철 농수산물 단감 동향(2026-10-22)",
+     "url": "https://www.kamis.or.kr/customer/trend/product/product.do",
+     "month": 10
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Diospyros kaki fruit.jpg",
+    "author": "Stan Shebs",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diospyros_kaki_fruit.jpg"
+   },
+   "label": "10·11월"
+  },
+  "유자": {
+   "n": "유자",
+   "cat": "과일",
+   "months": [
+    11,
+    12
+   ],
+   "img": "/static/season/유자.jpg",
+   "tip": "껍질이 단단하고 향이 강하며 무거운 것.",
+   "n_dish": 7,
+   "alias": [
+    "유자"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+     "month": 11
+    },
+    {
+     "org": "농림축산식품부·농림수산식품교육문화정보원",
+     "title": "제철농식품 유자",
+     "url": "https://www.foodnuri.go.kr/portal/bbs/B0000283/view.do?nttId=219901&menuNo=300063",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Yuzu.jpg",
+    "author": "Davidals",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yuzu.jpg"
+   },
+   "label": "11·12월"
+  },
+  "대추": {
+   "n": "대추",
+   "cat": "과일",
+   "months": [
+    11
+   ],
+   "img": "/static/season/대추.jpg",
+   "tip": "알이 고르고 주름이 잔 편이며 윤기가 흐르는 것.",
+   "n_dish": 108,
+   "alias": [
+    "대추",
+    "건대추"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Jujube fruit.jpg",
+    "author": "Jacqueline Gabardy",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jujube_fruit.jpg"
+   },
+   "label": "11월"
+  },
+  "석류": {
+   "n": "석류",
+   "cat": "과일",
+   "months": [
+    12
+   ],
+   "img": "/static/season/석류.jpg",
+   "tip": "껍질이 팽팽하고 들었을 때 묵직한 것.",
+   "n_dish": 8,
+   "alias": [
+    "석류"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 식재료 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=1",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Pomegranate_Juice_(2019).jpg",
+    "author": "Augustus Binu : flickr",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
+   },
+   "label": "12월"
+  },
+  "굴": {
+   "n": "굴",
+   "cat": "수산물",
+   "months": [
+    1,
+    12
+   ],
+   "img": "/static/season/굴.jpg",
+   "tip": "겨울 굴은 글리코겐이 늘어 맛이 진하다(해양수산부).",
+   "n_dish": 111,
+   "alias": [
+    "굴",
+    "생굴"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=3",
+     "month": 1
+    },
+    {
+     "org": "해양수산부",
+     "title": "12월의 수산물 - 굴·숭어 선정(2026-11-27)",
+     "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69589&menuSeq=971",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:DFC 0810 Crispy pan-fried oyster omelette topped with fresh bean sprouts and chopped scallions served sizzling on a hot cast-iron plate.jpg",
+    "author": "PattayaPatrol",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DFC_0810_Crispy_pan-fried_oyster_omelette_topped_with_fresh_bean_sprouts_and_chopped_scallions_served_sizzling_on_a_hot_cast-iron_plate.jpg"
+   },
+   "label": "12·1월"
+  },
+  "홍어": {
+   "n": "홍어",
+   "cat": "수산물",
+   "months": [
+    4,
+    12
+   ],
+   "img": "/static/season/홍어.jpg",
+   "tip": "냄새가 적고 살이 단단한 것.",
+   "n_dish": 4,
+   "alias": [
+    "홍어"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 4월 이달의 수산물 - 가자미·홍어",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 4
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=3",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Skate wing.jpg",
+    "author": "\"Made by Alexander Nevzorov in 2006.\"",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Skate_wing.jpg"
+   },
+   "label": "4월 · 12월"
+  },
+  "서대": {
+   "n": "서대",
+   "cat": "수산물",
+   "months": [
+    12
+   ],
+   "img": "/static/season/서대.jpg",
+   "tip": "살이 두툼하고 비늘이 고른 것.",
+   "n_dish": 2,
+   "alias": [
+    "서대",
+    "참서대"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 12월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=12&tabCode=3",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Eopsetta jordani.jpg",
+    "author": "Ben P",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Eopsetta_jordani.jpg"
+   },
+   "label": "12월"
+  },
+  "숭어": {
+   "n": "숭어",
+   "cat": "수산물",
+   "months": [
+    6,
+    12
+   ],
+   "img": "/static/season/숭어.jpg",
+   "tip": "겨울 숭어는 기름이 올라 맛이 좋다(해양수산부).",
+   "n_dish": 1,
+   "alias": [
+    "숭어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+     "month": 6
+    },
+    {
+     "org": "해양수산부",
+     "title": "12월의 수산물 - 굴·숭어 선정(2026-11-27)",
+     "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69589&menuSeq=971",
+     "month": 12
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Mugil cephalus Mexico.jpg",
+    "author": "alboertoalcala",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mugil_cephalus_Mexico.jpg"
+   },
+   "label": "6월 · 12월"
+  },
+  "명태": {
+   "n": "명태",
+   "cat": "수산물",
+   "months": [
+    1
+   ],
+   "img": "/static/season/명태.jpg",
+   "tip": "아가미가 붉고 살이 탄력 있는 것.",
+   "n_dish": 30,
+   "alias": [
+    "명태",
+    "명태살",
+    "동태",
+    "동태살",
+    "동태포"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=3",
+     "month": 1
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Gadus_chalcogrammus_01.jpg",
+    "author": "Σ64",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gadus_chalcogrammus_01.jpg"
+   },
+   "label": "1월"
+  },
+  "도미": {
+   "n": "도미",
+   "cat": "수산물",
+   "months": [
+    1
+   ],
+   "img": "/static/season/도미.jpg",
+   "tip": "눈이 맑고 비늘에 윤기가 도는 것.",
+   "n_dish": 6,
+   "alias": [
+    "도미",
+    "참돔"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 1월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=1&tabCode=3",
+     "month": 1
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:South Coast Sea Bream - Fish Market - New Street - London 2025-02-14.jpg",
+    "author": "Haydn Blackey",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:South_Coast_Sea_Bream_-_Fish_Market_-_New_Street_-_London_2025-02-14.jpg"
+   },
+   "label": "1월"
+  },
+  "가자미": {
+   "n": "가자미",
+   "cat": "수산물",
+   "months": [
+    2,
+    4
+   ],
+   "img": "/static/season/가자미.jpg",
+   "tip": "눈이 맑고 살이 두툼한 것.",
+   "n_dish": 20,
+   "alias": [
+    "가자미",
+    "참가자미",
+    "기름가자미"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+     "month": 2
+    },
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 4월 이달의 수산물 - 가자미·홍어",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Pleuronectes_platessa.jpg",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pleuronectes_platessa.jpg"
+   },
+   "label": "2월 · 4월"
+  },
+  "대구": {
+   "n": "대구",
+   "cat": "수산물",
+   "months": [
+    2
+   ],
+   "img": "/static/season/대구.jpg",
+   "tip": "아가미가 붉고 살이 희며 탄력 있는 것.",
+   "n_dish": 19,
+   "alias": [
+    "대구",
+    "대구살",
+    "대구포"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+     "month": 2
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Gadus morhua.jpg",
+    "author": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gadus_morhua.jpg"
+   },
+   "label": "2월"
+  },
+  "대게": {
+   "n": "대게",
+   "cat": "수산물",
+   "months": [
+    2
+   ],
+   "img": "/static/season/대게.jpg",
+   "tip": "다리가 단단하고 들었을 때 묵직한 것.",
+   "n_dish": 3,
+   "alias": [
+    "대게"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+     "month": 2
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Chionoecetes opilio.jpg",
+    "author": "Takaaki Nishioka",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chionoecetes_opilio.jpg"
+   },
+   "label": "2월"
+  },
+  "백합": {
+   "n": "백합",
+   "cat": "수산물",
+   "months": [
+    2
+   ],
+   "img": "/static/season/백합.jpg",
+   "tip": "껍질이 닫혀 있고 들었을 때 무거운 것.",
+   "n_dish": 8,
+   "alias": [
+    "백합"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+     "month": 2
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Meretrix lusoria.jpg",
+    "author": "self",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Meretrix_lusoria.jpg"
+   },
+   "label": "2월"
+  },
+  "김": {
+   "n": "김",
+   "cat": "수산물",
+   "months": [
+    2
+   ],
+   "img": "/static/season/김.jpg",
+   "tip": "겨울 김은 두껍고 기름기가 적다.",
+   "n_dish": 355,
+   "alias": [
+    "김",
+    "조미김",
+    "김밥용김"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 2월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=2&tabCode=3",
+     "month": 2
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Korean_laver-Gim-01.jpg",
+    "author": "by david&amp;alina at Flickr",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Korean_laver-Gim-01.jpg"
+   },
+   "label": "2월"
+  },
+  "도다리": {
+   "n": "도다리",
+   "cat": "수산물",
+   "months": [
+    3
+   ],
+   "img": "/static/season/도다리.jpg",
+   "tip": "3월 도다리는 알이 차고 살이 부드럽다.",
+   "n_dish": 8,
+   "alias": [
+    "도다리"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Pleuronichthys_cornutus_at_Osaka_aquarium.jpg",
+    "author": "Syrio",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pleuronichthys_cornutus_at_Osaka_aquarium.jpg"
+   },
+   "label": "3월"
+  },
+  "조기": {
+   "n": "조기",
+   "cat": "수산물",
+   "months": [
+    3
+   ],
+   "img": "/static/season/조기.jpg",
+   "tip": "비늘에 금빛이 돌고 눈이 맑은 것.",
+   "n_dish": 9,
+   "alias": [
+    "조기",
+    "참조기"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Frozen fresh organic deep water old yellow croaker.jpg",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Frozen_fresh_organic_deep_water_old_yellow_croaker.jpg"
+   },
+   "label": "3월"
+  },
+  "바지락": {
+   "n": "바지락",
+   "cat": "수산물",
+   "months": [
+    3,
+    5
+   ],
+   "img": "/static/season/바지락.jpg",
+   "tip": "껍질이 닫혀 있고 깨진 데가 없는 것.",
+   "n_dish": 81,
+   "alias": [
+    "바지락",
+    "바지락살"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+     "month": 3
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Ruditapes_philippinarum.jpg",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg"
+   },
+   "label": "3월 · 5월"
+  },
+  "미역": {
+   "n": "미역",
+   "cat": "수산물",
+   "months": [
+    3
+   ],
+   "img": "/static/season/미역.jpg",
+   "tip": "줄기가 두툼하고 색이 짙은 봄 미역.",
+   "n_dish": 115,
+   "alias": [
+    "미역",
+    "미역줄기"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 3월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=3&tabCode=3",
+     "month": 3
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg",
+    "author": "division, CSIRO",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg"
+   },
+   "label": "3월"
+  },
+  "주꾸미": {
+   "n": "주꾸미",
+   "cat": "수산물",
+   "months": [
+    4
+   ],
+   "img": "/static/season/주꾸미.jpg",
+   "tip": "머리가 작고 다리에 힘이 있는 것.",
+   "n_dish": 30,
+   "alias": [
+    "주꾸미"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 4월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=3",
+     "month": 4
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Octopus_ocellatus_Miyajima2.jpg",
+    "author": "Totti",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_ocellatus_Miyajima2.jpg"
+   },
+   "label": "4월"
+  },
+  "멸치": {
+   "n": "멸치",
+   "cat": "수산물",
+   "months": [
+    4,
+    10
+   ],
+   "img": "/static/season/멸치.jpg",
+   "tip": "봄·가을 멸치는 살이 올라 기름이 좋다.",
+   "n_dish": 291,
+   "alias": [
+    "멸치",
+    "국물멸치",
+    "잔멸치"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 4월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=4&tabCode=3",
+     "month": 4
+    },
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 10월 이달의 수산물 - 미꾸라지·멸치",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Anchovy_closeup.jpg",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Anchovy_closeup.jpg"
+   },
+   "label": "4월 · 10월"
+  },
+  "준치": {
+   "n": "준치",
+   "cat": "수산물",
+   "months": [
+    5
+   ],
+   "img": "/static/season/준치.jpg",
+   "tip": "살이 희고 비늘이 반짝이며 뼈가 많아 회로 즐긴다.",
+   "n_dish": 1,
+   "alias": [
+    "준치"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Ilisha elongata.jpg",
+    "author": "BEDO (Thailand)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ilisha_elongata.jpg"
+   },
+   "label": "5월"
+  },
+  "농어": {
+   "n": "농어",
+   "cat": "수산물",
+   "months": [
+    5
+   ],
+   "img": "/static/season/농어.jpg",
+   "tip": "눈이 맑고 아가미가 붉은 것.",
+   "n_dish": 8,
+   "alias": [
+    "농어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Suzuki201302.jpg",
+    "author": "Izuzuki",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki201302.jpg"
+   },
+   "label": "5월"
+  },
+  "꽃게": {
+   "n": "꽃게",
+   "cat": "수산물",
+   "months": [
+    5
+   ],
+   "img": "/static/season/꽃게.jpg",
+   "tip": "등딱지가 단단하고 들었을 때 묵직한 봄 꽃게.",
+   "n_dish": 33,
+   "alias": [
+    "꽃게"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 5월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=5&tabCode=3",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Portunus_trituberculatus.jpg",
+    "author": "self",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Portunus_trituberculatus.jpg"
+   },
+   "label": "5월"
+  },
+  "오징어": {
+   "n": "오징어",
+   "cat": "수산물",
+   "months": [
+    6
+   ],
+   "img": "/static/season/오징어.jpg",
+   "tip": "몸통에 반점이 또렷하고 표피가 매끈한 것.",
+   "n_dish": 132,
+   "alias": [
+    "오징어",
+    "물오징어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:DFC 3953 Skewered pieces of fresh squid ready for grilling at a busy seafood market.jpg",
+    "author": "PattayaPatrol",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DFC_3953_Skewered_pieces_of_fresh_squid_ready_for_grilling_at_a_busy_seafood_market.jpg"
+   },
+   "label": "6월"
+  },
+  "병어": {
+   "n": "병어",
+   "cat": "수산물",
+   "months": [
+    6
+   ],
+   "img": "/static/season/병어.jpg",
+   "tip": "몸이 은빛으로 맑고 살이 단단한 것.",
+   "n_dish": 3,
+   "alias": [
+    "병어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Pampus_argenteus_Saigon_market.JPG",
+    "author": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pampus_argenteus_Saigon_market.JPG"
+   },
+   "label": "6월"
+  },
+  "성게": {
+   "n": "성게",
+   "cat": "수산물",
+   "months": [
+    6
+   ],
+   "img": "/static/season/성게.jpg",
+   "tip": "알이 노랗고 알이 고른 것.",
+   "n_dish": 4,
+   "alias": [
+    "성게"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 6월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=6&tabCode=3",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Fresh Sea Urchin (2678940158).jpg",
+    "author": "Naotake Murayama from San Francisco, CA, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fresh_Sea_Urchin_(2678940158).jpg"
+   },
+   "label": "6월"
+  },
+  "민어": {
+   "n": "민어",
+   "cat": "수산물",
+   "months": [
+    7
+   ],
+   "img": "/static/season/민어.jpg",
+   "tip": "살이 희고 탄력 있으며 여름 민어는 기름이 좋다.",
+   "n_dish": 6,
+   "alias": [
+    "민어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=3",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:민어 부레 회.jpg",
+    "author": "Sadopaul",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%EB%AF%BC%EC%96%B4_%EB%B6%80%EB%A0%88_%ED%9A%8C.jpg"
+   },
+   "label": "7월"
+  },
+  "전복": {
+   "n": "전복",
+   "cat": "수산물",
+   "months": [
+    7
+   ],
+   "img": "/static/season/전복.jpg",
+   "tip": "껍질에 윤기가 돌고 살이 오물거리면 신선한 것.",
+   "n_dish": 41,
+   "alias": [
+    "전복"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=3",
+     "month": 7
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:AbaloneOutside.jpg",
+    "author": "Kowloonese",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:AbaloneOutside.jpg"
+   },
+   "label": "7월"
+  },
+  "장어": {
+   "n": "장어",
+   "cat": "수산물",
+   "months": [
+    7,
+    8
+   ],
+   "img": "/static/season/장어.jpg",
+   "tip": "살이 탄력 있고 몸이 미끈한 것.",
+   "n_dish": 19,
+   "alias": [
+    "장어",
+    "붕장어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 7월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=7&tabCode=3",
+     "month": 7
+    },
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 8월 이달의 수산물 - 새우·장어류",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 8
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Anguilla_japonica.jpg",
+    "author": "opencage",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Anguilla_japonica.jpg"
+   },
+   "label": "7·8월"
+  },
+  "새우": {
+   "n": "새우",
+   "cat": "수산물",
+   "months": [
+    8,
+    9
+   ],
+   "img": "/static/season/새우.jpg",
+   "tip": "꼭지가 붙어 있고 몸이 탄력 있는 것.",
+   "n_dish": 377,
+   "alias": [
+    "새우",
+    "흰다리새우",
+    "대하",
+    "대하(새우)"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 8월 이달의 수산물 - 새우·장어류",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 8
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=3",
+     "month": 9
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Palaemon serratus.jpg",
+    "author": "Enrique Dans (edans) from Madrid, Spain",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palaemon_elegans1.jpg"
+   },
+   "label": "8·9월"
+  },
+  "낙지": {
+   "n": "낙지",
+   "cat": "수산물",
+   "months": [
+    9
+   ],
+   "img": "/static/season/낙지.jpg",
+   "tip": "다리에 힘이 있고 몸이 미끈한 것.",
+   "n_dish": 30,
+   "alias": [
+    "낙지"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 9월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=9&tabCode=3",
+     "month": 9
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Octopus_minor_by_OpenCage.jpg",
+    "author": "",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_minor_by_OpenCage.jpg"
+   },
+   "label": "9월"
+  },
+  "전어": {
+   "n": "전어",
+   "cat": "수산물",
+   "months": [
+    9,
+    10
+   ],
+   "img": "/static/season/전어.jpg",
+   "tip": "가을 전어는 기름이 올라 맛이 좋다.",
+   "n_dish": 3,
+   "alias": [
+    "전어"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 9월 이달의 수산물 - 전어",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 9
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=3",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Konosirus_punctatus_in_store.jpg",
+    "author": "Jjw",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Konosirus_punctatus_in_store.jpg"
+   },
+   "label": "9·10월"
+  },
+  "갈치": {
+   "n": "갈치",
+   "cat": "수산물",
+   "months": [
+    10
+   ],
+   "img": "/static/season/갈치.jpg",
+   "tip": "은빛이 선명하고 살이 단단한 것.",
+   "n_dish": 21,
+   "alias": [
+    "갈치"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=3",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Trichiurus lepturus.jpg",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus.jpg"
+   },
+   "label": "10월"
+  },
+  "고등어": {
+   "n": "고등어",
+   "cat": "수산물",
+   "months": [
+    10
+   ],
+   "img": "/static/season/고등어.jpg",
+   "tip": "등무늬가 선명하고 눈이 맑은 것.",
+   "n_dish": 55,
+   "alias": [
+    "고등어",
+    "자반고등어"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 10월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=10&tabCode=3",
+     "month": 10
+    }
+   ],
+   "credit": {
+    "site": "Openverse",
+    "title": "to catch a mackerel",
+    "author": "jenny downing",
+    "license": "BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://www.flickr.com/photos/7941044@N06/10883280024"
+   },
+   "label": "10월"
+  },
+  "미꾸라지": {
+   "n": "미꾸라지",
+   "cat": "수산물",
+   "months": [
+    10,
+    11
+   ],
+   "img": "/static/season/미꾸라지.jpg",
+   "tip": "가을 미꾸라지는 기름이 올라 살이 통통하다.",
+   "n_dish": 1,
+   "alias": [
+    "미꾸라지"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 10월 이달의 수산물 - 미꾸라지·멸치",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 10
+    },
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=3",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Misgurnus_fossilis_2009_G1.jpg",
+    "author": "George Chernilevsky",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Misgurnus_fossilis_2009_G1.jpg"
+   },
+   "label": "10·11월"
+  },
+  "꼬막": {
+   "n": "꼬막",
+   "cat": "수산물",
+   "months": [
+    11
+   ],
+   "img": "/static/season/꼬막.jpg",
+   "tip": "껍질이 두툼하고 닫혀 있으며 무거운 것.",
+   "n_dish": 11,
+   "alias": [
+    "꼬막"
+   ],
+   "src": [
+    {
+     "org": "농촌진흥청 농사로",
+     "title": "이달의 수산물 - 11월",
+     "url": "https://www.nongsaro.go.kr/mfood/kfi/foodMonth/list?menuId=PS03924&month=11&tabCode=3",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Coque_blanche_(Cerastoderma_edule).jpg",
+    "author": "Féron Benjamin",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Coque_blanche_(Cerastoderma_edule).jpg"
+   },
+   "label": "11월"
+  },
+  "삼치": {
+   "n": "삼치",
+   "cat": "수산물",
+   "months": [
+    11
+   ],
+   "img": "/static/season/삼치.jpg",
+   "tip": "겨울 삼치는 살이 흴 뿐 아니라 고소하다.",
+   "n_dish": 11,
+   "alias": [
+    "삼치"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 11월 이달의 수산물 - 삼치·가리비류",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Scomberomorus niphonius.jpg",
+    "author": "re_nebel",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Scomberomorus_niphonius.jpg"
+   },
+   "label": "11월"
+  },
+  "가리비": {
+   "n": "가리비",
+   "cat": "수산물",
+   "months": [
+    11
+   ],
+   "img": "/static/season/가리비.jpg",
+   "tip": "껍질이 닫혀 있고 껍데깃빛이 선명한 것.",
+   "n_dish": 15,
+   "alias": [
+    "가리비"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 11월 이달의 수산물 - 삼치·가리비류",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 11
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Scallop_weathervane.jpg",
+    "author": "",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Scallop_weathervane.jpg"
+   },
+   "label": "11월"
+  },
+  "다시마": {
+   "n": "다시마",
+   "cat": "수산물",
+   "months": [
+    5
+   ],
+   "img": "/static/season/다시마.jpg",
+   "tip": "두툼하고 짙은 갈색이며 잘 마른 것.",
+   "n_dish": 335,
+   "alias": [
+    "다시마"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 5월 이달의 수산물 - 다시마·조피볼락",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 5
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Dasima_2.jpg",
+    "author": "freddy an",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Dasima_2.jpg"
+   },
+   "label": "5월"
+  },
+  "키조개": {
+   "n": "키조개",
+   "cat": "수산물",
+   "months": [
+    6
+   ],
+   "img": "/static/season/키조개.jpg",
+   "tip": "관자살이 통통하고 껍질이 단단한 것.",
+   "n_dish": 3,
+   "alias": [
+    "키조개"
+   ],
+   "src": [
+    {
+     "org": "해양수산부 어식백세 이달의 수산물(인천광역시 수산자원연구소 게시)",
+     "title": "2026년 6월 이달의 수산물 - 키조개·전갱이",
+     "url": "https://www.incheon.go.kr/fish/FI020401?curPage=1",
+     "month": 6
+    }
+   ],
+   "credit": {
+    "site": "Wikimedia Commons",
+    "title": "File:Pen_shells.jpg",
+    "author": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Pen_shells.jpg"
+   },
+   "label": "6월"
+  }
+ },
+ "months": {
+  "1": [
+   "시금치",
+   "미나리",
+   "우엉",
+   "더덕",
+   "도라지",
+   "세발나물",
+   "연근",
+   "귤",
+   "한라봉",
+   "레드향",
+   "레몬",
+   "딸기",
+   "굴",
+   "명태",
+   "도미"
+  ],
+  "2": [
+   "시금치",
+   "봄동",
+   "유채나물",
+   "고사리",
+   "시래기",
+   "우엉",
+   "연근",
+   "세발나물",
+   "딸기",
+   "한라봉",
+   "레드향",
+   "귤",
+   "김",
+   "대구",
+   "가자미",
+   "대게",
+   "백합"
+  ],
+  "3": [
+   "냉이",
+   "달래",
+   "쑥",
+   "미나리",
+   "씀바귀",
+   "머위",
+   "취나물",
+   "세발나물",
+   "양배추",
+   "방울토마토",
+   "비트",
+   "마늘",
+   "딸기",
+   "도다리",
+   "조기",
+   "바지락",
+   "미역"
+  ],
+  "4": [
+   "달래",
+   "쑥",
+   "씀바귀",
+   "머위",
+   "아스파라거스",
+   "비트",
+   "취나물",
+   "미나리",
+   "마늘",
+   "딸기",
+   "주꾸미",
+   "멸치",
+   "홍어",
+   "가자미"
+  ],
+  "5": [
+   "두릅",
+   "죽순",
+   "참외",
+   "오이",
+   "토마토",
+   "상추",
+   "마늘",
+   "취나물",
+   "참나물",
+   "아스파라거스",
+   "비트",
+   "딸기",
+   "꽃게",
+   "농어",
+   "바지락",
+   "준치",
+   "다시마"
+  ],
+  "6": [
+   "감자",
+   "양파",
+   "가지",
+   "애호박",
+   "참나물",
+   "비트",
+   "곤드레",
+   "체리",
+   "살구",
+   "오디",
+   "오징어",
+   "병어",
+   "성게",
+   "숭어",
+   "키조개"
+  ],
+  "7": [
+   "애호박",
+   "옥수수",
+   "수박",
+   "참외",
+   "토마토",
+   "오이",
+   "상추",
+   "참나물",
+   "복숭아",
+   "블루베리",
+   "살구",
+   "민어",
+   "전복",
+   "장어"
+  ],
+  "8": [
+   "오이",
+   "상추",
+   "참나물",
+   "포도",
+   "블루베리",
+   "복숭아",
+   "멜론",
+   "새우",
+   "장어"
+  ],
+  "9": [
+   "대파",
+   "표고버섯",
+   "연근",
+   "고구마",
+   "사과",
+   "배",
+   "포도",
+   "블루베리",
+   "무화과",
+   "자두",
+   "새우",
+   "낙지",
+   "전어"
+  ],
+  "10": [
+   "무",
+   "늙은호박",
+   "단호박",
+   "연근",
+   "생강",
+   "당근",
+   "브로콜리",
+   "콜리플라워",
+   "새송이버섯",
+   "대파",
+   "고구마",
+   "사과",
+   "배",
+   "키위",
+   "단감",
+   "갈치",
+   "고등어",
+   "미꾸라지"
+  ],
+  "11": [
+   "배추",
+   "무",
+   "단호박",
+   "연근",
+   "생강",
+   "당근",
+   "브로콜리",
+   "콜리플라워",
+   "총각무",
+   "콜라비",
+   "단감",
+   "유자",
+   "대추",
+   "귤",
+   "키위",
+   "꼬막",
+   "삼치",
+   "가리비"
+  ],
+  "12": [
+   "시금치",
+   "연근",
+   "당근",
+   "브로콜리",
+   "콜리플라워",
+   "콜라비",
+   "총각무",
+   "생강",
+   "고구마",
+   "귤",
+   "유자",
+   "키위",
+   "석류",
+   "레몬",
+   "굴",
+   "홍어",
+   "서대",
+   "숭어"
+  ]
+ }
+}

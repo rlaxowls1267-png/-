@@ -38,6 +38,7 @@ ING = os.path.join(HERE, "data", "ingredients.json")
 SUB_RULES = os.path.join(HERE, "data", "sub_rules.json")
 LPTAG = "AF0945470"
 CONV = os.path.join(HERE, "data", "convenience.json")
+SEASON = os.path.join(HERE, "data", "seasonal.json")
 
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
@@ -83,7 +84,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane",
-                              "pwa", "shows", "copy", "conv"]}
+                              "pwa", "shows", "copy", "conv", "season"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -446,8 +447,9 @@ def main():
         if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
             errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v12"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v12 가 아님")
+        m_ver = re.search(r'babgap-v(\d+)', sw_src)
+        if not m_ver or int(m_ver.group(1)) < 12:
+            errors["conv"].append("sw.js 캐시 버전이 babgap-v12 이상이 아님")
         if "/babgap-sign.png" not in sw_src:
             errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
         for need in ('"/babgap-sign.png"',):
@@ -463,6 +465,49 @@ def main():
         errors["conv"].append("data/convenience.json 없음")
     except Exception as e:                             # noqa: BLE001
         errors["conv"].append(f"convenience.json 검사 실패 {e!r}")
+
+    # 16) 제철 음식 — 12개월 모두 품목이 있고, 사진·근거·요리 연결이 비지 않는지
+    try:
+        sea = json.load(open(SEASON, encoding="utf-8"))
+        sitems = sea.get("items") or {}
+        smonths = sea.get("months") or {}
+        if len(sitems) < 60:
+            errors["season"].append(f"제철 품목 {len(sitems)}개(60개 이상이어야 함)")
+        for m in range(1, 13):
+            rows = smonths.get(str(m)) or []
+            if len(rows) < 8:
+                errors["season"].append(f"{m}월 품목 {len(rows)}개(8개 이상이어야 함)")
+            for nm in rows:
+                it = sitems.get(nm)
+                if not it:
+                    errors["season"].append(f"{m}월 {nm}: 품목 정보 없음")
+                    continue
+                if m not in (it.get("months") or []):
+                    errors["season"].append(f"{m}월 {nm}: 제철 월 {it.get('months')} 에 {m}월 없음")
+        for nm, it in sitems.items():
+            if not it.get("img"):
+                errors["season"].append(f"{nm}: 사진 없음")
+            elif not os.path.exists(os.path.join(HERE, it["img"].lstrip("/"))):
+                errors["season"].append(f"{nm}: 사진 파일 없음 {it['img']}")
+            if not it.get("n_dish"):
+                errors["season"].append(f"{nm}: 연결된 요리 0개")
+            if not it.get("src"):
+                errors["season"].append(f"{nm}: 근거 출처 없음")
+            if it.get("cat") not in ("채소", "과일", "수산물"):
+                errors["season"].append(f"{nm}: 분류 {it.get('cat')!r}")
+        html_s = open(INDEX, encoding="utf-8").read()
+        app_s = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for need in ('id="viewSeason"', 'id="tabSeason"', 'id="pickBox"', 'api/seasonal'):
+            if need not in html_s:
+                errors["season"].append(f"index.html 에 {need} 없음")
+        if '/api/seasonal' not in app_s or 'seasonal_data' not in app_s:
+            errors["season"].append("app.py 에 제철 API 없음")
+        print(f"\n[제철] 품목 {len(sitems)}개 · " +
+              " ".join(f"{m}월 {len(smonths.get(str(m)) or [])}" for m in range(1, 13)))
+    except FileNotFoundError:
+        errors["season"].append("data/seasonal.json 없음")
+    except Exception as e:                             # noqa: BLE001
+        errors["season"].append(f"seasonal.json 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
