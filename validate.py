@@ -437,8 +437,8 @@ def main():
         if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
             errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v10"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v10 이 아님")
+        if 'CACHE = "babgap-v11"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v11 이 아님")
         if "/babgap-sign.png" not in sw_src:
             errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
         for need in ('"/babgap-sign.png"',):

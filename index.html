@@ -620,6 +620,23 @@ const TRACK = (() => {
   let sid = "";
   try { sid = sessionStorage.getItem(SKEY) || ""; } catch(e){}
   if(!sid){ sid = rnd(); try { sessionStorage.setItem(SKEY, sid); } catch(e){} }
+  /* 유입 경로: 세션 첫 진입 때의 Referer·utm_source·ref 를 한 번만 읽어 세션 내내 유지 */
+  const SRKEY = "bg_src";
+  function firstSource(){
+    try {
+      const saved = sessionStorage.getItem(SRKEY);
+      if(saved){ const o = JSON.parse(saved); if(o && typeof o === "object") return o; }
+    } catch(e){}
+    const qs = new URLSearchParams(location.search);
+    const raw = {
+      r: String(document.referrer || "").slice(0, 300),
+      u: String(qs.get("utm_source") || "").slice(0, 80),
+      p: String(qs.get("ref") || "").slice(0, 120)
+    };
+    try { sessionStorage.setItem(SRKEY, JSON.stringify(raw)); } catch(e){}
+    return raw;
+  }
+  const SRC = firstSource();
   const q = [];
   let timer = null;
   function flush(beacon){
@@ -627,7 +644,7 @@ const TRACK = (() => {
     clearTimeout(timer); timer = null;
     while(q.length){
       const items = q.splice(0, 30);
-      const body = JSON.stringify({ v: 1, vid: vid, sid: sid, events: items });
+      const body = JSON.stringify({ v: 1, vid: vid, sid: sid, src: SRC, events: items });
       try {
         if(beacon && navigator.sendBeacon){
           navigator.sendBeacon("/api/track", new Blob([body], {type: "application/json"}));

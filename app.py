@@ -448,7 +448,7 @@ _AN = {
     "started": False, "lock": threading.Lock(), "flush_lock": threading.Lock(),
     "buf": {}, "events": 0, "last_flush": 0.0, "last_flush_at": "",
     "last_ok": None, "last_error": "", "remote": {}, "insights_cache": {},
-    "flushes": 0,
+    "flushes": 0, "sess_src": {},
 }
 
 
@@ -464,6 +464,7 @@ def _an_blank(date):
         "click_dish": {},
         "click_dish_type": {k: {} for k in _AN_CLICK_TYPES},
         "events": {}, "share_dish": {},
+        "sources": {},
     }
 
 
@@ -503,6 +504,20 @@ def _an_merge(dst, src):
         if v.get("name"):
             cur["name"] = v["name"]
     dst["dishes"] = dd
+    srcs = {k: dict(v) for k, v in (dst.get("sources") or {}).items() if isinstance(v, dict)}
+    for nm, rw in (src.get("sources") or {}).items():
+        if not isinstance(rw, dict) or not nm:
+            continue
+        cur = srcs.setdefault(nm, {"pv": 0, "visitors": [], "session_ids": [], "clicks": 0})
+        cur["pv"] = int(cur.get("pv") or 0) + int(rw.get("pv") or 0)
+        cur["clicks"] = int(cur.get("clicks") or 0) + int(rw.get("clicks") or 0)
+        for lk, ok in (("visitors", "uv"), ("session_ids", "sessions")):
+            a = set(cur.get(lk) or [])
+            a.update(rw.get(lk) or [])
+            lst = sorted(a)[:ANALYTICS_MAX_IDS]
+            cur[lk] = lst
+            cur[ok] = len(lst)
+    dst["sources"] = srcs
     if src.get("updated"):
         dst["updated"] = src.get("updated")
     return dst
@@ -540,16 +555,203 @@ def _an_clean(s, n=60):
     return s[:n]
 
 
-def _an_apply(day, ev, vid, sid, date):
+_AN_SRC_DIRECT = "직접 접속"
+
+
+def _an_src_token(s, n=48):
+    t = re.sub(r"[^0-9a-z._-]+", "", str(s or "").strip().lower())
+    return t.strip("._-")[:n]
+
+
+def _an_src_host(raw):
+    raw = str(raw or "").strip()
+    if not raw:
+        return ""
+    try:
+        from urllib.parse import urlsplit
+        pr = urlsplit(raw if "://" in raw else ("//" + raw))
+        h = (pr.hostname or "").lower().strip(".")
+        if h:
+            return h
+    except Exception:
+        pass
+    return ""
+
+
+def _an_src_internal(host, req_host=""):
+    h = str(host or "").lower().strip(".")
+    if not h:
+        return False
+    if h in ("localhost", "127.0.0.1", "0.0.0.0"):
+        return True
+    if h == "babgap.onrender.com" or h.endswith(".onrender.com"):
+        return True
+    rh = str(req_host or "").split(":")[0].lower()
+    if rh and h == rh:
+        return True
+    if rh.startswith("www.") and h == rh[4:]:
+        return True
+    return False
+
+
+def _an_src_from_host(host):
+    h = str(host or "").lower().strip(".")
+    if not h:
+        return ""
+
+    def _dom(d):
+        return h == d or h.endswith("." + d)
+
+    if _dom("instagram.com"):
+        return "인스타그램"
+    if _dom("threads.com") or _dom("threads.net"):
+        return "스레드"
+    if _dom("youtube.com") or _dom("youtu.be"):
+        return "유튜브"
+    if _dom("naver.com"):
+        return "네이버"
+    if "kakao" in h:
+        return "카카오톡"
+    if h == "google" or h.startswith("google.") or ".google." in h:
+        return "구글"
+    # 앱 스킴 주소(android-app://com.instagram.android 등)
+    if "instagram" in h:
+        return "인스타그램"
+    if "threads" in h:
+        return "스레드"
+    if "youtu" in h:
+        return "유튜브"
+    if "naver" in h:
+        return "네이버"
+    return ""
+
+
+def _an_src_from_token(tok):
+    t = _an_src_token(tok)
+    if not t:
+        return ""
+    t2 = t[4:] if t.startswith("www.") else t
+    if t2 in ("ig", "insta", "instagram") or "instagram" in t2:
+        return "인스타그램"
+    if "threads" in t2:
+        return "스레드"
+    if t2 in ("yt", "youtube") or "youtube" in t2 or "youtu.be" in t2:
+        return "유튜브"
+    if "naver" in t2:
+        return "네이버"
+    if "kakao" in t2:
+        return "카카오톡"
+    if t2 == "google" or t2.startswith("google.") or ".google." in t2:
+        return "구글"
+    return ""
+
+
+def _an_classify_source(ref="", utm="", refp="", req_host=""):
+    """유입 경로를 채널 이름으로 분류한다.
+    utm_source → ref 파라미터 → Referer 순서로 보고, 알려진 채널이 없으면
+    첫 번째 외부 값(utm/ref 문자열 또는 호스트명)을 채널로, 아무것도 없으면 '직접 접속'.
+    """
+    fallback = ""
+    for kind, raw in (("utm", utm), ("refp", refp), ("ref", ref)):
+        raw = str(raw or "").strip()
+        if not raw:
+            continue
+        if kind == "ref" or "://" in raw or "/" in raw:
+            h = _an_src_host(raw)
+            if not h or _an_src_internal(h, req_host):
+                continue
+            hit = _an_src_from_host(h)
+            if hit:
+                return hit
+            if not fallback:
+                fallback = h[4:] if h.startswith("www.") else h
+            continue
+        hit = _an_src_from_token(raw)
+        if hit:
+            return hit
+        if not fallback:
+            tok = _an_src_token(raw)
+            if tok:
+                fallback = tok
+    return fallback[:48] or _AN_SRC_DIRECT
+
+
+def _an_src_ctx(src):
+    src = src if isinstance(src, dict) else {}
+    return (_an_clean(src.get("r"), 300), _an_clean(src.get("u"), 80), _an_clean(src.get("p"), 120))
+
+
+def _an_src_row(srcs, name):
+    row = srcs.get(name)
+    if not isinstance(row, dict):
+        row = {"pv": 0, "visitors": [], "session_ids": [], "clicks": 0}
+        srcs[name] = row
+    row.setdefault("visitors", [])
+    row.setdefault("session_ids", [])
+    return row
+
+
+def _an_source_pv(day, vh, sh, src_ctx, req_host=""):
+    """pv 를 유입 채널별로 집계한다. 같은 세션이 이미 다른 채널로 잡혔으면 첫 채널을 유지한다."""
+    srcs = day.setdefault("sources", {})
+    name = _AN["sess_src"].get(sh, "") if sh else ""
+    if not name and sh:
+        for nm, rw in srcs.items():
+            if isinstance(rw, dict) and sh in (rw.get("session_ids") or []):
+                name = nm
+                break
+    if not name:
+        name = _an_classify_source(*(src_ctx or ("", "", "")), req_host=req_host)
+    if sh:
+        if len(_AN["sess_src"]) > 200000:
+            _AN["sess_src"].clear()
+        _AN["sess_src"][sh] = name
+    row = _an_src_row(srcs, name)
+    row["pv"] = int(row.get("pv") or 0) + 1
+    if vh:
+        row["visitors"].append(vh)
+    if sh:
+        row["session_ids"].append(sh)
+    for lk, ok in (("visitors", "uv"), ("session_ids", "sessions")):
+        lst = sorted(set(row.get(lk) or []))[:ANALYTICS_MAX_IDS]
+        row[lk] = lst
+        row[ok] = len(lst)
+    return name
+
+
+def _an_source_click(day, sh, src_ctx, req_host=""):
+    """쿠팡 클릭을 세션이 잡힌 유입 채널에 더한다."""
+    srcs = day.setdefault("sources", {})
+    name = _AN["sess_src"].get(sh, "") if sh else ""
+    if not name and sh:
+        for nm, rw in srcs.items():
+            if isinstance(rw, dict) and sh in (rw.get("session_ids") or []):
+                name = nm
+                break
+    if not name:
+        name = _an_classify_source(*(src_ctx or ("", "", "")), req_host=req_host)
+    row = _an_src_row(srcs, name)
+    row["clicks"] = int(row.get("clicks") or 0) + 1
+    return name
+
+
+def _an_apply(day, ev, vid, sid, date, src=None, req_host=""):
     name = str(ev.get("ev") or "").strip()
+    src_ctx = _an_src_ctx(src)
+    vh = _an_hash(date, "v|" + vid) if vid else ""
+    sh = _an_hash(date, "s|" + sid) if sid else ""
     if name == "pv":
         day["pv"] = int(day.get("pv") or 0) + 1
-        if vid:
-            day["visitors"].append(_an_hash(date, "v|" + vid))
+        if vh:
+            day["visitors"].append(vh)
             day["uv"] = len(set(day["visitors"]))
-        if sid:
-            day["session_ids"].append(_an_hash(date, "s|" + sid))
+        if sh:
+            day["session_ids"].append(sh)
             day["sessions"] = len(set(day["session_ids"]))
+        r = ev.get("r") if ev.get("r") is not None else src_ctx[0]
+        u = ev.get("u") if ev.get("u") is not None else src_ctx[1]
+        p = ev.get("p") if ev.get("p") is not None else src_ctx[2]
+        _an_source_pv(day, vh, sh, (_an_clean(r, 300), _an_clean(u, 80), _an_clean(p, 120)), req_host)
         return True
     if name == "search":
         q = _an_clean(ev.get("q"), 60)
@@ -588,6 +790,7 @@ def _an_apply(day, ev, vid, sid, date):
             mp[dish] = int(mp.get(dish) or 0) + 1
             mp = day.setdefault("click_dish_type", {}).setdefault(ck, {})
             mp[dish] = int(mp.get(dish) or 0) + 1
+        _an_source_click(day, sh, src_ctx, req_host)
         return True
     if name == "ev":
         en = _an_clean(ev.get("name"), 32).lower()
@@ -2072,6 +2275,13 @@ def api_track():
     events = events[:40]
     vid = _an_clean(data.get("vid"), 64)
     sid = _an_clean(data.get("sid"), 64)
+    raw_src = data.get("src") if isinstance(data.get("src"), dict) else {}
+    src = {
+        "r": raw_src.get("r") if raw_src.get("r") is not None else (data.get("referrer") or data.get("r") or ""),
+        "u": raw_src.get("u") if raw_src.get("u") is not None else (data.get("utm_source") or data.get("u") or ""),
+        "p": raw_src.get("p") if raw_src.get("p") is not None else (data.get("ref") or data.get("p") or ""),
+    }
+    req_host = (request.host or "")
     now = datetime.now(KST)
     date = now.strftime("%Y-%m-%d")
     applied = 0
@@ -2082,7 +2292,7 @@ def api_track():
             if not isinstance(ev, dict):
                 continue
             try:
-                if _an_apply(day, ev, vid, sid, date):
+                if _an_apply(day, ev, vid, sid, date, src, req_host):
                     applied += 1
             except Exception:
                 continue
@@ -2121,6 +2331,7 @@ def api_insights():
         "clicks": {k: 0 for k in _AN_CLICK_TYPES}, "click_ing": {},
         "click_dish": {}, "click_dish_type": {}, "events": {}, "share_dish": {},
     }
+    agg_sources = {}
     tot_pv = tot_sessions = uv_sum = 0
     for date in dates:
         day = _an_get_day(date)
@@ -2129,6 +2340,21 @@ def api_insights():
         searches = sum(int(v or 0) for v in (day.get("search_dish") or {}).values())
         searches += sum(int(v or 0) for v in (day.get("search_ing") or {}).values())
         searches += sum(int(v or 0) for v in (day.get("search_none") or {}).values())
+        day_srcs = []
+        for nm, rw in (day.get("sources") or {}).items():
+            if not isinstance(rw, dict) or not nm:
+                continue
+            spv = int(rw.get("pv") or 0)
+            suv = int(rw.get("uv") if rw.get("uv") is not None else len(set(rw.get("visitors") or [])))
+            sses = int(rw.get("sessions") if rw.get("sessions") is not None else len(set(rw.get("session_ids") or [])))
+            sclk = int(rw.get("clicks") or 0)
+            day_srcs.append({"source": nm, "pv": spv, "uv": suv, "sessions": sses, "clicks": sclk})
+            cs = agg_sources.setdefault(nm, {"source": nm, "pv": 0, "uv": 0, "sessions": 0, "clicks": 0})
+            cs["pv"] += spv
+            cs["uv"] += suv
+            cs["sessions"] += sses
+            cs["clicks"] += sclk
+        day_srcs.sort(key=lambda x: (-x["pv"], -x["sessions"], -x["clicks"], x["source"]))
         row = {
             "date": date,
             "pv": int(day.get("pv") or 0),
@@ -2138,6 +2364,7 @@ def api_insights():
             "clicks_total": sum(clicks.values()),
             "events": evs,
             "searches": searches,
+            "sources": day_srcs,
         }
         daily.append(row)
         tot_pv += row["pv"]
@@ -2184,6 +2411,14 @@ def api_insights():
     events = dict(agg["events"])
     for k in ("share_card", "install_click", "install_accept"):
         events.setdefault(k, 0)
+    src_pv_total = sum(v["pv"] for v in agg_sources.values())
+    sources_total = []
+    for v in sorted(agg_sources.values(),
+                    key=lambda x: (-x["pv"], -x["sessions"], -x["clicks"], x["source"])):
+        it = dict(v)
+        it["share"] = round(it["pv"] * 100.0 / src_pv_total, 1) if src_pv_total else 0.0
+        sources_total.append(it)
+    sources_daily = [{"date": r["date"], "sources": r["sources"]} for r in daily]
     payload = {
         "ok": True,
         "generated": now.isoformat(),
@@ -2214,6 +2449,11 @@ def api_insights():
             "by_dish_type": by_dish_type,
         },
         "share_dish": _top_name(agg["share_dish"], 10),
+        "sources": {
+            "total": sources_total,
+            "daily": sources_daily,
+            "uv_note": "uv·sessions 합계는 일별 중복 제거 값을 더한 수(기간 내 재방문은 채널 간 중복될 수 있음)",
+        },
         "storage": {
             "enabled": _gh_on(),
             "branch": (GH_BRANCH if _gh_on() else ""),
