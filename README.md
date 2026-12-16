@@ -71,6 +71,7 @@ python3 test_search.py     # 대표 검색어·이상한 검색어에서 빈 화
   - `GH_REPO` 기본 `rlaxowls1267-png/babgap-data-store`(비공개), `GH_BRANCH` 기본 `data-store`.
     커뮤니티 글(`data/community.json`)과 이용 통계(`analytics/`)도 같은 저장소·브랜치에 쌓이므로,
     이 저장소는 **PRIVATE** 이어야 합니다. 공개 저장소 `rlaxowls1267-png/-` 에는 두지 않습니다.
+    (2026-12-17: 공개 저장소의 `data-store` 브랜치는 삭제했습니다. 백업 원본은 비공개 저장소 하나뿐입니다.)
     저장 브랜치를 `main` 과 따로 두는 이유: `main` 에 커밋하면 Render가 재배포되어 요청이 끊깁니다.
   - 토큰이 없으면 조용히 로컬 파일만 씁니다(예전과 동일). 상태는 `GET /api/_store` 에서 보입니다(토큰 값은 안 나감).
   - 저장 실패분은 `data/generated.pending.json` 에 쌓아 두고 다음 요청 때 다시 시도합니다.
