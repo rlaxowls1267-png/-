@@ -298,7 +298,7 @@
 .pickrow .pk s{display:block;font-size:10px;color:var(--sub);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .picknote{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:#98989f}
 .seasonhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-.seasonhead .mk{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#fff6ec,#ffe7d3);border:1px solid #ffd9bd;display:flex;align-items:center;justify-content:center;font-size:24px}
+.seasonhead .mk{flex:0 0 auto;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#f3fbf4,#ddf3e2);border:1px solid #bfe6c9;display:flex;align-items:center;justify-content:center;font-size:24px}
 .seasonhead h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
 .seasonhead p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
 .seacats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 0}
@@ -345,10 +345,10 @@
 .seablocks{display:flex;flex-direction:column;gap:8px;margin:2px 0 14px}
 .seablock{position:relative;padding:11px 13px 12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .seablock::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#ffd9d1}
-.seablock.s1::before{background:#ffb59f}
+.seablock.s1::before{background:#8fd3a3}
 .seablock.s2::before{background:#ffd7a8}
 .seablock.s3::before{background:#c8e6c9}
-.seablock b{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:#c2342a;letter-spacing:-.3px;margin:0 0 5px}
+.seablock b{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:#2f7d4f;letter-spacing:-.3px;margin:0 0 5px}
 .seablock.s2 b{color:#b26a13}.seablock.s3 b{color:#2f7d4f}
 .seablock p{margin:0;font-size:12.5px;line-height:1.68;color:#3d3d44;letter-spacing:-.2px}
 .seablock p:empty{display:none}
@@ -475,7 +475,7 @@
   <header class="topbar">
     <button class="brand" id="brandHome" type="button" aria-label="밥값 홈">밥값</button>
     <div class="utils">
-      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 음식">🍂 제철</button>
+      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 음식">🌿 제철</button>
       <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 꿀조합">🏪 편의점</button>
       <button class="util" id="tabStory" type="button" aria-selected="false">요즘 요리 이야기</button>
     </div>
@@ -502,7 +502,7 @@
     </div>
     <section class="pickbox" id="pickBox" hidden>
       <div class="pickhead">
-        <b id="pickTitle">🍂 이달의 제철</b>
+        <b id="pickTitle">🌿 이달의 제철</b>
         <button class="pickall" id="pickAll" type="button">1~12월 전체 보기 ›</button>
       </div>
       <div class="pickrow" id="pickRow"></div>
@@ -655,7 +655,7 @@
       <button class="backhome" id="seasonBack" type="button">← 홈으로</button>
     </div>
     <div class="seasonhead">
-      <span class="mk" aria-hidden="true">🍂</span>
+      <span class="mk" aria-hidden="true">🌿</span>
       <div>
         <h1>제철 음식</h1>
         <p id="seasonLead">그 달에 제철인 채소·과일·수산물과, 그 재료로 만드는 우리 요리</p>
@@ -684,7 +684,7 @@
       </figure>
       <div class="seameta" id="seaMeta"></div>
       <div class="seablocks">
-        <div class="seablock s1" id="seaWhyBox" hidden><b>🍂 지금이 제철인 이유</b><p id="seaWhy"></p></div>
+        <div class="seablock s1" id="seaWhyBox" hidden><b>🌿 지금이 제철인 이유</b><p id="seaWhy"></p></div>
         <div class="seablock s2" id="seaNutriBox" hidden><b>💪 대표 영양분과 효능</b><p id="seaNutri"></p></div>
         <div class="seablock s3" id="seaTipBox" hidden><b>🛒 싱싱한 것 고르는 법</b><p id="seaTip"></p></div>
       </div>
@@ -1139,7 +1139,7 @@ function drawHomePick(d){
   const list = mm.items || [];
   box.hidden = !list.length;
   if(!list.length) return;
-  $("pickTitle").textContent = "🍂 " + now + "월 제철 음식";
+  $("pickTitle").textContent = "🌿 " + now + "월 제철 음식";
   const row = $("pickRow");
   row.innerHTML = "";
   list.slice(0, 12).forEach(it => {
