@@ -11266,14 +11266,14 @@
 "n": "돼지갈비",
 "pack": "600g",
 "pack_g": 600,
-"price": 12900,
+"price": 14000,
 "prod": "",
 "url": "https://www.coupang.com/np/search?q=%EB%8F%BC%EC%A7%80%EA%B0%88%EB%B9%84&lptag=AF0945470",
-"src": "시세 어림값",
+"src": "같은 재료 단가",
 "checked": "2026-12-16 기준 시세",
-"unit_price": 2150,
+"unit_price": 2333,
 "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/b64b/a3ddcc79dd522c073f2f39f64e202db362614ed6bb21bbaaf15c06eb136e.jpg",
-"est": 1
+"from": "등갈비"
 },
 "아몬드밀": {
 "n": "아몬드밀",

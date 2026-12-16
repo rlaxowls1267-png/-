@@ -129,6 +129,8 @@ def main():
             rec["from"] = f["from"]
         if n in book:
             book[n].update(rec)
+            if not rec.get("est"):
+                book[n].pop("est", None)
         else:
             book[n] = rec
         added += 1
