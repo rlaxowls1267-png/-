@@ -2175,6 +2175,8 @@ def _conv_row(d):
         "tip": d.get("tip") or "",
         "video": top,
         "ref": (d.get("ref") or [{}])[0].get("s") if d.get("ref") else "",
+        "image": d.get("image") or "",
+        "image_t": d.get("image_t") or d.get("image") or "",
     }
 
 

@@ -269,6 +269,11 @@
 @media(min-width:640px){.chits{grid-template-columns:repeat(3,1fr)}}
 .chit{position:relative;overflow:hidden;text-align:left;font-family:inherit;color:inherit;padding:0;cursor:pointer;
   border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 10px var(--shadow);display:flex;flex-direction:column;min-width:0}
+.chit .ph{position:relative;display:block;aspect-ratio:5/4;background:linear-gradient(135deg,#f1f1f3,#e6e6ea);overflow:hidden}
+.chit .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.chit:active .ph img{transform:scale(1.03)}
+.chit .ph .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#a0a0a8}
+.chit .ph .vchip{position:absolute;left:8px;top:8px;background:rgba(15,15,18,.72);color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;font-family:var(--mono);letter-spacing:-.02em}
 .chit .bar{display:flex;align-items:center;gap:5px;padding:9px 10px;background:linear-gradient(135deg,#fff8f4,#ffeee6)}
 .chit .bar .e{font-size:23px;line-height:1}
 .chit .bar .ct{font-size:10px;font-weight:800;color:#c2342a;background:#fff;border:1px solid #ffd9d1;border-radius:999px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
@@ -547,6 +552,10 @@
       <h2 class="rdish" id="cdName">편의점 꿀조합</h2>
       <div class="rserv" id="cdCat">편의점</div>
       <div class="refs" id="cdRef"></div>
+      <figure class="hero" id="convHero" hidden>
+        <img id="convHeroImg" alt="" loading="lazy">
+        <a class="herosrc" id="convHeroSrc" target="_blank" rel="noopener"></a>
+      </figure>
       <p class="convshop" id="cdShopNote" hidden></p>
       <hr class="dash">
       <div class="rsec">편의점에서 사는 것</div>
@@ -798,11 +807,18 @@ function convCard(x){
   const b = document.createElement("button");
   b.className = "chit";
   b.type = "button";
-  const v = x.video && x.video.views ? '<span class="vv">▶ ' + fmtViews(x.video.views) + '</span>' : "";
+  const v = x.video && x.video.views ? '<span class="vchip">▶ ' + fmtViews(x.video.views) + '</span>' : "";
+  const img = x.image_t || x.image || "";
   const items = (x.items || []).slice(0, 2).map(i => i.n).join(" · ");
   b.innerHTML =
+    '<span class="ph">' + v +
+      (img
+        ? '<img loading="lazy" alt="" src="' + escAttr(img) + '" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">' +
+          '<span class="empty" hidden>사진 준비 중</span>'
+        : '<span class="empty">사진 준비 중</span>') +
+    '</span>' +
     '<span class="bar"><span class="e" aria-hidden="true">' + (CONV_EMOJI[x.cat] || "🏪") + '</span>' +
-      '<span class="ct">' + escHtml(x.cat) + '</span>' + v + '</span>' +
+      '<span class="ct">' + escHtml(x.cat) + '</span></span>' +
     '<span class="tx"><b>' + escHtml(x.name) + '</b>' +
       '<s>재료 ' + (x.n_items || 0) + '가지 · ' + (x.n_steps || 0) + '단계</s>' +
       '<s class="it">' + escHtml(items) + (x.n_items > 2 ? " 외" : "") + '</s></span>';
@@ -892,6 +908,24 @@ function renderConv(d){
   $("cdRef").innerHTML = ref.u
     ? "근거: <a href=" + escAttr(ref.u) + " target=\"_blank\" rel=\"noopener\">" + escHtml(ref.s || "만개의레시피") + "</a>" + (ref.r ? " · 리뷰 " + Number(ref.r).toLocaleString("ko-KR") : "")
     : "근거: 만개의레시피";
+  const ch = $("convHero"), chi = $("convHeroImg"), chs = $("convHeroSrc");
+  if(ch && chi){
+    const heroSrc = d.image || "";
+    if(heroSrc){
+      ch.hidden = false;
+      chi.onerror = () => { ch.hidden = true; };
+      chi.src = heroSrc;
+      chi.alt = (d.name || "") + " 완성 사진";
+      const from = d.image_from || {};
+      if(chs){
+        chs.textContent = from.site ? "사진 · " + from.site : "";
+        if(from.url){ chs.href = from.url; chs.title = [from.title].filter(Boolean).join(" · "); }
+        else { chs.removeAttribute("href"); chs.removeAttribute("title"); }
+      }
+    } else {
+      ch.hidden = true; chi.removeAttribute("src");
+    }
+  }
   const sn = $("cdShopNote");
   if(d.shop_note){ sn.hidden = false; sn.textContent = d.shop_note; } else { sn.hidden = true; sn.textContent = ""; }
   const box = $("cdItems");

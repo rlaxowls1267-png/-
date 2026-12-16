@@ -10,7 +10,8 @@
 // v9: 음식 사진 누락·깨짐 전수 복구(작은 사진 로컬 서빙 포함) · 재료 사진 보완 · 홈 요리 수 문구 10,560개 · 확인 날짜 기준일 표시 (2026-12-16)
 // v10: 파비콘·홈 화면 아이콘·링크 미리보기(og:image)를 새 밥값 로고로 교체 — 이모지 SVG 파비콘 폐기 (2026-12-16)
 // v11: 유입 경로(채널별) 추적 추가 — Referer·utm_source·ref 를 세션 첫 진입 기준으로 /api/track 에 전달 (2026-12-16)
-const CACHE = "babgap-v11";
+// v12: 🏪 편의점 꿀조합 79개 전부에 실제 완성 사진 추가 — 저장소에 포함한 로컬 사진(static/dish_imgs)으로 서빙, 목록 카드·상세 대표 사진 (2026-12-16)
+const CACHE = "babgap-v12";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

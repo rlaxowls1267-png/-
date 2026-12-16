@@ -263,7 +263,14 @@
      "url": "https://www.youtube.com/watch?v=7H2VAIPXdmg"
     }
    ],
-   "shop_note": "편의점 4가지 조합. 2016년 경향신문 기준 6,000원어치 → 2026년 CU 표시가 10,900원(3자 정리)."
+   "shop_note": "편의점 4가지 조합. 2016년 경향신문 기준 6,000원어치 → 2026년 CU 표시가 10,900원(3자 정리).",
+   "image": "/static/dish_imgs/markjeongsik.jpg",
+   "image_t": "/static/dish_imgs/thumbs/markjeongsik.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "SNS 핫한 레시피♥ 마크정식",
+    "url": "https://www.10000recipe.com/recipe/6884553"
+   }
   },
   {
    "k": "markjeongsik_wonjo",
@@ -321,7 +328,14 @@
      "url": "https://www.youtube.com/watch?v=0yRoq8gRK6k"
     }
    ],
-   "shop_note": "레시피 글이 밝힌 편의점 구입비용 합계 5,700원."
+   "shop_note": "레시피 글이 밝힌 편의점 구입비용 합계 5,700원.",
+   "image": "/static/dish_imgs/markjeongsik_wonjo.jpg",
+   "image_t": "/static/dish_imgs/thumbs/markjeongsik_wonjo.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "마크정식 100% 원조 레시피 :: 편의점 꿀조합 레시피 best of best",
+    "url": "https://www.10000recipe.com/recipe/6921121"
+   }
   },
   {
    "k": "buldakgeti",
@@ -387,7 +401,14 @@
      "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=u0HNb94Jn9Y"
     }
-   ]
+   ],
+   "image": "/static/dish_imgs/buldakgeti.jpg",
+   "image_t": "/static/dish_imgs/thumbs/buldakgeti.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "불닭게티",
+    "url": "https://www.10000recipe.com/recipe/6873809"
+   }
   },
   {
    "k": "kaguri",
@@ -444,7 +465,14 @@
      "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=nZHRa85nadk"
     }
-   ]
+   ],
+   "image": "/static/dish_imgs/kaguri.jpg",
+   "image_t": "/static/dish_imgs/thumbs/kaguri.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "카구리 세상에 넘나 맛있구리",
+    "url": "https://www.10000recipe.com/recipe/6907111"
+   }
   },
   {
    "k": "jjapaguri",
@@ -506,7 +534,14 @@
      "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=nZHRa85nadk"
     }
-   ]
+   ],
+   "image": "/static/dish_imgs/jjapaguri.jpg",
+   "image_t": "/static/dish_imgs/thumbs/jjapaguri.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "짜파구리 만들기",
+    "url": "https://www.10000recipe.com/recipe/6881074"
+   }
   },
   {
    "k": "corncheese_buldak",
@@ -578,7 +613,14 @@
      "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=u0HNb94Jn9Y"
     }
-   ]
+   ],
+   "image": "/static/dish_imgs/corncheese_buldak.jpg",
+   "image_t": "/static/dish_imgs/thumbs/corncheese_buldak.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "유퀴즈 화제 레시피 콘치즈 불닭볶음면 만드는법",
+    "url": "https://www.10000recipe.com/recipe/7077551"
+   }
   },
   {
    "k": "buldak_cream_pasta",
@@ -638,7 +680,14 @@
     "삶은 면과 불닭, 베이컨을 소스에 넣고 섞어 완성한다"
    ],
    "tip": "닭은 국물이 졸 때까지 저어가며 익혀야 잡내가 빠져요. 매운맛은 청양고추 수로 조절.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/buldak_cream_pasta.jpg",
+   "image_t": "/static/dish_imgs/thumbs/buldak_cream_pasta.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "불닭크림파스타 - 맛있는 궁합",
+    "url": "https://www.10000recipe.com/recipe/6844845"
+   }
   },
   {
    "k": "buldak_egg_bap",
@@ -685,7 +734,14 @@
     "뚜껑을 덮고 전자레인지에 2분 더 돌린다"
    ],
    "tip": "달걀은 마지막에 부어야 노른자가 반숙으로 남아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/buldak_egg_bap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/buldak_egg_bap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "불닭달걀밥 l 편의점 꿀조합에는 불닭이 빠질수 없어~!",
+    "url": "https://www.10000recipe.com/recipe/6921106"
+   }
   },
   {
    "k": "buldak_chimyeon",
@@ -738,7 +794,14 @@
     "그릇에 담고 모짜렐라치즈와 슬라이스치즈를 올려 전자레인지에 3분 돌린다"
    ],
    "tip": "불닭 위에 불닭발까지라 아주 매워요. 우유를 곁들이세요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/buldak_chimyeon.jpg",
+   "image_t": "/static/dish_imgs/thumbs/buldak_chimyeon.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "캬아악~! 맵다매워~! 편의점 꿀조합 매운편~! 불닭치면 ★",
+    "url": "https://www.10000recipe.com/recipe/6918118"
+   }
   },
   {
    "k": "buldak_curry_tteok",
@@ -791,7 +854,14 @@
     "슬라이스치즈를 올려 1분 돌린 뒤 삶은달걀을 올린다"
    ],
    "tip": "두 컵을 따로 돌린 뒤 합치는 게 포인트. 한꺼번에 넣으면 넘칩니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/buldak_curry_tteok.jpg",
+   "image_t": "/static/dish_imgs/thumbs/buldak_curry_tteok.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "불닭카레떡볶이 편의점재료로 꿀메뉴 만들기!",
+    "url": "https://www.10000recipe.com/recipe/6903217"
+   }
   },
   {
    "k": "jjajang_rabokki",
@@ -850,7 +920,14 @@
     "물이 끓으면 양배추·양파·대파·고추를 넣어 한소끔 더 끓인다"
    ],
    "tip": "떡은 150g이면 1인분 든든합니다. 물 2+1/2종이컵에서 시작하세요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/jjajang_rabokki.jpg",
+   "image_t": "/static/dish_imgs/thumbs/jjajang_rabokki.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "짜장라볶이 ☆ 편의점 신상따라잡기",
+    "url": "https://www.10000recipe.com/recipe/6902367"
+   }
   },
   {
    "k": "budae_ramen",
@@ -904,7 +981,14 @@
     "햄·두부·김치를 넣고 한소끔 더 끓인다"
    ],
    "tip": "김치는 잘 익은 것으로. 국물이 싱거우면 김치 국물을 한 숟가락.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/budae_ramen.jpg",
+   "image_t": "/static/dish_imgs/thumbs/budae_ramen.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 꿀조합은 바로 여기~! 부대찌개라면 ★",
+    "url": "https://www.10000recipe.com/recipe/6917473"
+   }
   },
   {
    "k": "carbonara_jjambbong",
@@ -958,7 +1042,14 @@
     "우유·짬뽕 스프·치즈를 넣어 끓이다가 면과 노른자를 넣고 섞는다"
    ],
    "tip": "노른자는 불을 끄고 넣어야 부드러워요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/carbonara_jjambbong.jpg",
+   "image_t": "/static/dish_imgs/thumbs/carbonara_jjambbong.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "까르보짬뽕 얼큰하게먹는 고소한 편의점요리☆",
+    "url": "https://www.10000recipe.com/recipe/6904816"
+   }
   },
   {
    "k": "sarigomtang_mandu",
@@ -993,7 +1084,14 @@
     "데운 만두를 넣고 뚜껑을 덮어 2~3분 기다린 뒤 면을 풀어 준다"
    ],
    "tip": "만두를 먼저 데우면 국물이 식지 않고 속까지 뜨거워요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/sarigomtang_mandu.jpg",
+   "image_t": "/static/dish_imgs/thumbs/sarigomtang_mandu.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "♥[편의점조합] 만두사리곰탕면",
+    "url": "https://www.10000recipe.com/recipe/6992933"
+   }
   },
   {
    "k": "sarigomtang_sundae",
@@ -1047,7 +1145,14 @@
     "대파·청양고추·부추를 얹고 밥을 말아 마무리한다"
    ],
    "tip": "다대기(고춧가루·국간장·액젓·다진마늘)를 따로 만들어 두면 국물 맛이 살아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/sarigomtang_sundae.jpg",
+   "image_t": "/static/dish_imgs/thumbs/sarigomtang_sundae.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "라면의 반란! 뜨끈한 사리곰탕 순대국밥",
+    "url": "https://www.10000recipe.com/recipe/6851895"
+   }
   },
   {
    "k": "sarigomtang_tonkotsu",
@@ -1101,7 +1206,14 @@
     "그릇에 담고 졸인 삼겹살을 차슈처럼 올린다"
    ],
    "tip": "물을 라면 표시보다 조금 더 넣으면 돈코츠처럼 진해요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/sarigomtang_tonkotsu.jpg",
+   "image_t": "/static/dish_imgs/thumbs/sarigomtang_tonkotsu.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "사리곰탕으로 만드는 진~하고 뽀얀 라멘!사리곰탕 돈코츠라멘",
+    "url": "https://www.10000recipe.com/recipe/6883707"
+   }
   },
   {
    "k": "kangdaniel",
@@ -1153,7 +1265,14 @@
      "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=u0HNb94Jn9Y"
     }
-   ]
+   ],
+   "image": "/static/dish_imgs/kangdaniel.jpg",
+   "image_t": "/static/dish_imgs/thumbs/kangdaniel.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 조합 강다니엘 정식 (불닭볶음면+짜장라면)",
+    "url": "https://www.10000recipe.com/recipe/6995068"
+   }
   },
   {
    "k": "omori_budae",
@@ -1207,7 +1326,14 @@
     "스팸·소시지·두부·버섯·면을 넣고 끓인다"
    ],
    "tip": "한 봉지로 두 명이 먹는 부대찌개. 물을 조금 더 잡는 게 핵심.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/omori_budae.jpg",
+   "image_t": "/static/dish_imgs/thumbs/omori_budae.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "오모리 김치찌개라면을 활용한 부대찌개",
+    "url": "https://www.10000recipe.com/recipe/6920770"
+   }
   },
   {
    "k": "kimchi_udon",
@@ -1241,7 +1367,14 @@
     "5분 익힌 뒤 잘 저어 준다"
    ],
    "tip": "컵이 작으면 물이 넘쳐요. 생생우동 컵이 큰 이유입니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/kimchi_udon.jpg",
+   "image_t": "/static/dish_imgs/thumbs/kimchi_udon.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "[ 투다리김치우동 ] 만들기. 생생우동과 김치사발면으로 만드는 간단한 편의점 라면 조합",
+    "url": "https://www.10000recipe.com/recipe/7047086"
+   }
   },
   {
    "k": "chashu_dinamen",
@@ -1295,7 +1428,14 @@
     "익은 통삼겹은 건져 구운 뒤 올리고 쪽파를 뿌린다"
    ],
    "tip": "삼겹살은 건져서 한 번 구워야 차슈처럼 향이 나요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/chashu_dinamen.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chashu_dinamen.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "[편의점을털어라]차슈딘나멘 # 사리곰탕으로 끓여본 이색 라면",
+    "url": "https://www.10000recipe.com/recipe/6865866"
+   }
   },
   {
    "k": "samgak_risotto",
@@ -1346,7 +1486,14 @@
    ],
    "tip": "우유가 들어가 싱거워지니 소금 한 꼬집은 꼭. 피자치즈를 더해도 좋아요.",
    "videos": [],
-   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음)."
+   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음).",
+   "image": "/static/dish_imgs/samgak_risotto.jpg",
+   "image_t": "/static/dish_imgs/thumbs/samgak_risotto.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점음식으로 만든 삼각김밥크림리조또",
+    "url": "https://www.10000recipe.com/recipe/6992240"
+   }
   },
   {
    "k": "samgak_hwasan",
@@ -1389,7 +1536,14 @@
    ],
    "tip": "밥을 부순 뒤 김을 섞으면 고소함이 살아요.",
    "videos": [],
-   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음)."
+   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음).",
+   "image": "/static/dish_imgs/samgak_hwasan.jpg",
+   "image_t": "/static/dish_imgs/thumbs/samgak_hwasan.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 삼각김밥 요리 : 화산 볶음밥 / Triangular Kimbap fried rice",
+    "url": "https://www.10000recipe.com/recipe/6904581"
+   }
   },
   {
    "k": "gimbap_meatball",
@@ -1431,7 +1585,14 @@
    ],
    "tip": "김밥은 반드시 눕혀야 미트볼이 흐르지 않아요. 고기 들어간 김밥이 잘 맞습니다.",
    "videos": [],
-   "shop_note": "편의점 김밥은 쿠팡에 거의 없어요. 편의점에서 사는 게 확실합니다."
+   "shop_note": "편의점 김밥은 쿠팡에 거의 없어요. 편의점에서 사는 게 확실합니다.",
+   "image": "/static/dish_imgs/gimbap_meatball.jpg",
+   "image_t": "/static/dish_imgs/thumbs/gimbap_meatball.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 조합 김밥을 풍성하게 김밥미트볼피자 만들기",
+    "url": "https://www.10000recipe.com/recipe/6992121"
+   }
   },
   {
    "k": "gimbap_jeon",
@@ -1471,7 +1632,14 @@
     "약불에서 앞뒤로 데우듯 익힌다"
    ],
    "tip": "김밥에 간이 있어 달걀에 소금은 필요 없어요. 센불이면 금방 탑니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/gimbap_jeon.jpg",
+   "image_t": "/static/dish_imgs/thumbs/gimbap_jeon.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "김밥전",
+    "url": "https://www.10000recipe.com/recipe/6834846"
+   }
   },
   {
    "k": "chamchimayo_samgak",
@@ -1525,7 +1693,14 @@
     "김가루를 묻혀 굴리고 꾹 눌러 완성한다"
    ],
    "tip": "야채는 볶음밥용보다 작게 썰어야 뭉칠 때 튀어나오지 않아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/chamchimayo_samgak.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chamchimayo_samgak.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "참치마요주먹밥",
+    "url": "https://www.10000recipe.com/recipe/6727692"
+   }
   },
   {
    "k": "better_samgak",
@@ -1580,7 +1755,14 @@
     "삼각김밥김으로 싼다"
    ],
    "tip": "속을 넣은 뒤 틀뚜껑으로 한 번 더 꾹 눌러야 속이 꽉 찹니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/better_samgak.jpg",
+   "image_t": "/static/dish_imgs/thumbs/better_samgak.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점보다 맛있는 삼각김밥레시피",
+    "url": "https://www.10000recipe.com/recipe/7079548"
+   }
   },
   {
    "k": "gochu_chamchi_bap",
@@ -1629,7 +1811,14 @@
    ],
    "tip": "고추참치 기름을 그대로 쓰면 따로 식용유를 안 넣어도 됩니다.",
    "videos": [],
-   "shop_note": "고추참치는 쿠팡에서 3캔부터 팔아요."
+   "shop_note": "고추참치는 쿠팡에서 3캔부터 팔아요.",
+   "image": "/static/dish_imgs/gochu_chamchi_bap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/gochu_chamchi_bap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 요리는 사랑이쥽? 고추참치볶음밥 ★",
+    "url": "https://www.10000recipe.com/recipe/6918480"
+   }
   },
   {
    "k": "chicken_kimchi_bap",
@@ -1683,7 +1872,14 @@
    ],
    "tip": "김치를 먼저 충분히 볶아야 신맛이 날아가요.",
    "videos": [],
-   "shop_note": "편의점 치킨은 쿠팡에 없어요. 편의점에서 사세요."
+   "shop_note": "편의점 치킨은 쿠팡에 없어요. 편의점에서 사세요.",
+   "image": "/static/dish_imgs/chicken_kimchi_bap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chicken_kimchi_bap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점재료로 만드는 치킨김치볶음밥 ;)",
+    "url": "https://www.10000recipe.com/recipe/6908019"
+   }
   },
   {
    "k": "chamchi_kimchi_bokkeum",
@@ -1737,7 +1933,14 @@
     "불을 끄기 직전 참치를 기름째 넣고 10초만 볶는다"
    ],
    "tip": "참치는 마지막 10초. 오래 볶으면 비린내가 납니다. 만개의레시피 리뷰 474개 레시피.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/chamchi_kimchi_bokkeum.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chamchi_kimchi_bokkeum.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "【편의점표】참치김치볶음 만들기~",
+    "url": "https://www.10000recipe.com/recipe/6871728"
+   }
   },
   {
    "k": "chamchimayo_buldak",
@@ -1780,7 +1983,14 @@
     "피자치즈를 올려 전자레인지에 2분 돌리고 후레이크를 올린다"
    ],
    "tip": "매운 불닭을 참치마요가 눌러 줘요. 치즈까지 올리면 야식 완성.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/chamchimayo_buldak.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chamchimayo_buldak.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점요리, 참치마요와 불닭볶음면의 만남",
+    "url": "https://www.10000recipe.com/recipe/6881225"
+   }
   },
   {
    "k": "jeyuk_bapburger",
@@ -1826,7 +2036,14 @@
     "모양틀에 밥→제육볶음→치즈→밥 순으로 쌓고 꾹 눌러 모양을 잡는다"
    ],
    "tip": "틀에 랩을 깔면 꺼낼 때 모양이 무너지지 않아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/jeyuk_bapburger.jpg",
+   "image_t": "/static/dish_imgs/thumbs/jeyuk_bapburger.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "봉XX 밥버거를 편의점 재료로??? 제육밥버거 ★",
+    "url": "https://www.10000recipe.com/recipe/6920140"
+   }
   },
   {
    "k": "chamchimayo_chicken",
@@ -1869,7 +2086,14 @@
    ],
    "tip": "간장소스가 든 참치마요 삼각김밥을 쓰면 더 가까운 맛이 나요.",
    "videos": [],
-   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음)."
+   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음).",
+   "image": "/static/dish_imgs/chamchimayo_chicken.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chamchimayo_chicken.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 음식 간단하지만 맛있는 참치마요치킨덮밥 만들기",
+    "url": "https://www.10000recipe.com/recipe/6992352"
+   }
   },
   {
    "k": "udon_idak",
@@ -1916,7 +2140,14 @@
     "치즈를 뿌려 3분 더 돌린 뒤 마요네즈와 가쓰오부시를 뿌린다"
    ],
    "tip": "치킨마요덮밥의 우동 버전. 단짠이라 양이 더 들어갑니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/udon_idak.jpg",
+   "image_t": "/static/dish_imgs/thumbs/udon_idak.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점꿀조합 레시피 ★ 치킨마요덮밥의 우동편! 단짠의 끝 ! 우동이닭 ★",
+    "url": "https://www.10000recipe.com/recipe/6922880"
+   }
   },
   {
    "k": "oyakodon",
@@ -1969,7 +2200,14 @@
     "달걀을 풀어 붓고 뚜껑을 덮어 30초 익힌 뒤 밥 위에 올린다"
    ],
    "tip": "달걀은 흰자·노른자를 완전히 섞지 말고, 뚜껑 덮어 반숙으로.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/oyakodon.jpg",
+   "image_t": "/static/dish_imgs/thumbs/oyakodon.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 닭꼬치로 닭고기 덮밥을??!!초간단 오야꼬동 만들기_Oyakkodong",
+    "url": "https://www.10000recipe.com/recipe/6922540"
+   }
   },
   {
    "k": "dosirak_bokkeumbap",
@@ -2004,7 +2242,14 @@
    ],
    "tip": "도시락 소스는 따로 담아 마지막에. 계란은 데코로 빼 두면 좋아요.",
    "videos": [],
-   "shop_note": "레시피 글 기준 이 도시락은 4,000원. 쿠팡에는 '편의점 도시락'이 없어요."
+   "shop_note": "레시피 글 기준 이 도시락은 4,000원. 쿠팡에는 '편의점 도시락'이 없어요.",
+   "image": "/static/dish_imgs/dosirak_bokkeumbap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/dosirak_bokkeumbap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "백종원 요리비책 CU 돼지고기덮밥 도시락 볶음밥 만들기, CU도시락 더 맛있게 먹는법 :)",
+    "url": "https://www.10000recipe.com/recipe/6937875"
+   }
   },
   {
    "k": "ganjang_egg_bap",
@@ -2057,7 +2302,14 @@
     "밥을 넣고 함께 볶은 뒤 참기름 한 방울과 깨를 뿌린다"
    ],
    "tip": "간장을 5초 끓이는 게 핵심. 불맛이 확 올라갑니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/ganjang_egg_bap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/ganjang_egg_bap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "간장계란밥 레시피 10분이면 완성~",
+    "url": "https://www.10000recipe.com/recipe/6893429"
+   }
   },
   {
    "k": "spam_mayo",
@@ -2112,7 +2364,14 @@
    ],
    "tip": "양파소스가 걸쭉해야 밥에 잘 붙어요. 만개의레시피 리뷰 474개.",
    "videos": [],
-   "shop_note": "스팸은 쿠팡에서 10개입부터 팔아요."
+   "shop_note": "스팸은 쿠팡에서 10개입부터 팔아요.",
+   "image": "/static/dish_imgs/spam_mayo.jpg",
+   "image_t": "/static/dish_imgs/thumbs/spam_mayo.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "스팸마요덮밥 만드는 법 간단한 한그릇요리로 딱!",
+    "url": "https://www.10000recipe.com/recipe/6878335"
+   }
   },
   {
    "k": "chamchimayo_deopbap",
@@ -2167,7 +2426,14 @@
    ],
    "tip": "참치 기름을 빼야 느끼하지 않아요. 만개의레시피 리뷰 551개 레시피.",
    "videos": [],
-   "shop_note": "참치는 쿠팡에서 3캔부터 팔아요."
+   "shop_note": "참치는 쿠팡에서 3캔부터 팔아요.",
+   "image": "/static/dish_imgs/chamchimayo_deopbap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chamchimayo_deopbap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "참치마요덮밥 만들기, 혼밥요리로 딱!",
+    "url": "https://www.10000recipe.com/recipe/6879335"
+   }
   },
   {
    "k": "oji_cheese_fry",
@@ -2214,7 +2480,14 @@
    ],
    "tip": "한 번에 2분 돌리면 과자가 눅눅해져요. 1분씩 나눠 돌리세요.",
    "videos": [],
-   "shop_note": "감자과자는 쿠팡에서 12개입 묶음이 기본이에요."
+   "shop_note": "감자과자는 쿠팡에서 12개입 묶음이 기본이에요.",
+   "image": "/static/dish_imgs/oji_cheese_fry.jpg",
+   "image_t": "/static/dish_imgs/thumbs/oji_cheese_fry.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "오지는 편의점 꿀조합~! 오지치즈후라이 ★",
+    "url": "https://www.10000recipe.com/recipe/6920452"
+   }
   },
   {
    "k": "ogamja_cheese_fry",
@@ -2261,7 +2534,14 @@
     "전자레인지에 1분 돌려 치즈가 완전히 녹을 때까지 더 돌린다"
    ],
    "tip": "치즈가 다 녹았는지 보고 10초씩 더. 과자가 타지 않게.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/ogamja_cheese_fry.jpg",
+   "image_t": "/static/dish_imgs/thumbs/ogamja_cheese_fry.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "꼭 먹어볼만한 편의점 조합! 오감자 오지치즈후라이 만들기",
+    "url": "https://www.10000recipe.com/recipe/6977775"
+   }
   },
   {
    "k": "nacho_cheese",
@@ -2316,7 +2596,14 @@
    ],
    "tip": "콘 물기를 꼭 빼야 나쵸가 눅눅해지지 않아요.",
    "videos": [],
-   "shop_note": "나쵸는 쿠팡에서 12개입부터 팔아요."
+   "shop_note": "나쵸는 쿠팡에서 12개입부터 팔아요.",
+   "image": "/static/dish_imgs/nacho_cheese.jpg",
+   "image_t": "/static/dish_imgs/thumbs/nacho_cheese.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 꿀조합으로 만든 나초콘치즈 ★",
+    "url": "https://www.10000recipe.com/recipe/6919988"
+   }
   },
   {
    "k": "corn_cheese",
@@ -2365,7 +2652,14 @@
    ],
    "tip": "버터는 약불에서. 마요네즈 양으로 고소함을 조절하세요. 리뷰 117개.",
    "videos": [],
-   "shop_note": "옥수수 통조림은 쿠팡에서 6개입부터 팔아요."
+   "shop_note": "옥수수 통조림은 쿠팡에서 6개입부터 팔아요.",
+   "image": "/static/dish_imgs/corn_cheese.jpg",
+   "image_t": "/static/dish_imgs/thumbs/corn_cheese.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "간단한 콘치즈 황금레시피로 만들기::",
+    "url": "https://www.10000recipe.com/recipe/6845227"
+   }
   },
   {
    "k": "potato_ramen_pizza",
@@ -2412,7 +2706,14 @@
     "뚜껑을 닫아 치즈를 녹이고 파슬리를 뿌린다"
    ],
    "tip": "면을 최대한 얇게 펴야 피자 도우처럼 됩니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/potato_ramen_pizza.jpg",
+   "image_t": "/static/dish_imgs/thumbs/potato_ramen_pizza.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "감자라면피자 편의점을 털어서 기발하게 ㄱㄱ",
+    "url": "https://www.10000recipe.com/recipe/6905242"
+   }
   },
   {
    "k": "ramen_gangjeong",
@@ -2459,7 +2760,14 @@
     "용기에 눌러 담아 식힌다"
    ],
    "tip": "식기 전에 눌러 담아야 한 덩어리로 굳어요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/ramen_gangjeong.jpg",
+   "image_t": "/static/dish_imgs/thumbs/ramen_gangjeong.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점에서 샀다구??? 편의점 꿀레시피 라면강정 ★",
+    "url": "https://www.10000recipe.com/recipe/6915862"
+   }
   },
   {
    "k": "chip_canape",
@@ -2499,7 +2807,14 @@
     "감자칩 위에 샐러드와 닭가슴살을 올린다"
    ],
    "tip": "감자칩은 먹기 직전에 올려야 바삭해요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/chip_canape.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chip_canape.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "바사사삭 ★ 샐러드와 감자칩 ★ 편의점 꿀꿀꿀 조합 ★ 감자칩카나페 ★",
+    "url": "https://www.10000recipe.com/recipe/6912090"
+   }
   },
   {
    "k": "tuna_cheese_cracker",
@@ -2547,7 +2862,14 @@
     "참치를 올리고 다진쪽파를 뿌린다"
    ],
    "tip": "30초만 돌려야 크래커가 눅눅해지지 않아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/tuna_cheese_cracker.jpg",
+   "image_t": "/static/dish_imgs/thumbs/tuna_cheese_cracker.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "참치치즈크래커 간단하게 만드는 편의점 핑거푸드!",
+    "url": "https://www.10000recipe.com/recipe/6903348"
+   }
   },
   {
    "k": "hotbar_egg_pizza",
@@ -2596,7 +2918,14 @@
    ],
    "tip": "도우가 달걀이라 불을 끄고 토핑해야 타지 않아요.",
    "videos": [],
-   "shop_note": "핫바는 쿠팡에서 10개입 묶음이 기본이에요."
+   "shop_note": "핫바는 쿠팡에서 10개입 묶음이 기본이에요.",
+   "image": "/static/dish_imgs/hotbar_egg_pizza.jpg",
+   "image_t": "/static/dish_imgs/thumbs/hotbar_egg_pizza.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 핫바가 들어간 계란피자 만들기 원팬요리",
+    "url": "https://www.10000recipe.com/recipe/7031465"
+   }
   },
   {
    "k": "cheese_sundae",
@@ -2650,7 +2979,14 @@
     "모짜렐라치즈를 듬뿍 뿌려 전자레인지에 4분 돌린다"
    ],
    "tip": "소스는 반의 반만 잠길 정도로. 자작하면 순대가 퍼져요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/cheese_sundae.jpg",
+   "image_t": "/static/dish_imgs/thumbs/cheese_sundae.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 통순대핫바로 만드는 근사한 술안주, 치즈 순대",
+    "url": "https://www.10000recipe.com/recipe/6885167"
+   }
   },
   {
    "k": "jjambbong_eomuk",
@@ -2691,7 +3027,14 @@
     "전자레인지에 2분 돌린 뒤 유성스프를 넣는다"
    ],
    "tip": "해장용으로 딱. 물 180ml를 넘기면 싱거워져요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/jjambbong_eomuk.jpg",
+   "image_t": "/static/dish_imgs/thumbs/jjambbong_eomuk.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "[만개편한끼] 해장각 편의점 초간단 레시피, 짬뽕어묵탕",
+    "url": "https://www.10000recipe.com/recipe/7026658"
+   }
   },
   {
    "k": "kimchi_eomuk_gukbap",
@@ -2743,7 +3086,14 @@
     "그릇에 밥과 김치어묵탕을 담고 김가루를 뿌린다"
    ],
    "tip": "김치는 잘 익은 것으로. 콩나물은 넣고 한 번 더 돌려야 익어요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/kimchi_eomuk_gukbap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/kimchi_eomuk_gukbap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점레시피로 하는 얼큰한 김치어묵국밥 ★",
+    "url": "https://www.10000recipe.com/recipe/6921355"
+   }
   },
   {
    "k": "honey_burger",
@@ -2790,7 +3140,14 @@
     "빵에 샐러드·소시지를 넣고 머스터드를 뿌린다"
    ],
    "tip": "소시지바 4개로 2개를 만들 수 있어요. 샐러드는 아껴 넣어야 넘치지 않아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/honey_burger.jpg",
+   "image_t": "/static/dish_imgs/thumbs/honey_burger.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "꿀떡꿀떡 넘어가는 편의점레시피는???? 꿀떡버거 ★",
+    "url": "https://www.10000recipe.com/recipe/6920231"
+   }
   },
   {
    "k": "gamdongran",
@@ -2853,7 +3210,14 @@
      "url": "https://www.youtube.com/watch?v=5Hxxy31CkYg"
     }
    ],
-   "shop_note": "편의점에서는 2개 1,600원쯤. 집에서 5개를 훨씬 싸게 만들 수 있어요."
+   "shop_note": "편의점에서는 2개 1,600원쯤. 집에서 5개를 훨씬 싸게 만들 수 있어요.",
+   "image": "/static/dish_imgs/gamdongran.jpg",
+   "image_t": "/static/dish_imgs/thumbs/gamdongran.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 감동란 만들기",
+    "url": "https://www.10000recipe.com/recipe/6843017"
+   }
   },
   {
    "k": "egg_meatball",
@@ -2907,7 +3271,14 @@
     "밀가루→달걀물→부순 나쵸 순으로 묻혀 에어프라이어 170도에서 5분 돌린다"
    ],
    "tip": "미트볼로 감쌀 때 얇게 감싸야 반숙란이 터지지 않아요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/egg_meatball.jpg",
+   "image_t": "/static/dish_imgs/thumbs/egg_meatball.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "달걀미트볼 l 편의점 재료로 만드는 반숙란 미트볼 ★",
+    "url": "https://www.10000recipe.com/recipe/6924850"
+   }
   },
   {
    "k": "egg_tuna_corn_jeon",
@@ -2962,7 +3333,14 @@
    ],
    "tip": "반죽이 묽으면 부침가루를 한 숟가락. 야식으로 5분이면 됩니다.",
    "videos": [],
-   "shop_note": "참치는 쿠팡에서 3캔부터 팔아요."
+   "shop_note": "참치는 쿠팡에서 3캔부터 팔아요.",
+   "image": "/static/dish_imgs/egg_tuna_corn_jeon.jpg",
+   "image_t": "/static/dish_imgs/thumbs/egg_tuna_corn_jeon.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "야식이 필요할땐????!!!!! 편의점표 달걀참치콘전 ★",
+    "url": "https://www.10000recipe.com/recipe/6917514"
+   }
   },
   {
    "k": "drink_mix",
@@ -3018,7 +3396,14 @@
    ],
    "tip": "한 번에 하나씩, 얼음컵에 순서대로 부으면 됩니다. 만개의레시피 리뷰 18개.",
    "videos": [],
-   "shop_note": "초코우유는 쿠팡에서 16개입 세트만, 우유는 4개입 묶음만 팔아요."
+   "shop_note": "초코우유는 쿠팡에서 16개입 세트만, 우유는 4개입 묶음만 팔아요.",
+   "image": "/static/dish_imgs/drink_mix.jpg",
+   "image_t": "/static/dish_imgs/thumbs/drink_mix.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점꿀조합으로 더 맛있는 음료 만들기! 편의점음료꿀조합모음 ♥",
+    "url": "https://www.10000recipe.com/recipe/6939671"
+   }
   },
   {
    "k": "strawberry_soda",
@@ -3059,7 +3444,14 @@
     "밀키스를 부어 잘 섞는다"
    ],
    "tip": "딸기맛을 진하게 하려면 딸기우유 비율을 늘리세요. 얼음컵에 하면 더 시원해요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/strawberry_soda.jpg",
+   "image_t": "/static/dish_imgs/thumbs/strawberry_soda.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 조합 부드럽게 톡쏘는 맛 딸기우유소다 만들기",
+    "url": "https://www.10000recipe.com/recipe/6992067"
+   }
   },
   {
    "k": "melon_latte",
@@ -3100,7 +3492,14 @@
     "메론맛 우유를 넣고 빨대로 저어 완성한다"
    ],
    "tip": "얼음을 충분히 넣고 녹여야 제맛이 나요. 반쯤 녹았을 때가 가장 맛있습니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/melon_latte.jpg",
+   "image_t": "/static/dish_imgs/thumbs/melon_latte.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "요새 한국여행 온 외국분들이 즐기는 맛! 편의점 꿀조합 메론뚱바라떼 만들기",
+    "url": "https://www.10000recipe.com/recipe/7041063"
+   }
   },
   {
    "k": "milkys_power",
@@ -3140,7 +3539,14 @@
     "남은 공간을 밀키스로 채운다"
    ],
    "tip": "밀키스 : 파워에이드 = 1 : 1 정도. 따로 마시는 것보다 부드러워요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/milkys_power.jpg",
+   "image_t": "/static/dish_imgs/thumbs/milkys_power.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "밀키파워 만드는법 밀키스 제로 밀키스활용 파워에이드 활용 음료수 편의점음료 밀키스파워에이드 밀키파워 레시피",
+    "url": "https://www.10000recipe.com/recipe/7043262"
+   }
   },
   {
    "k": "eolpabak",
@@ -3180,7 +3586,14 @@
     "파워에이드를 채워 섞는다"
    ],
    "tip": "박카스 1 : 파워에이드 1.25 비율이 레시피 글 기준.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/eolpabak.jpg",
+   "image_t": "/static/dish_imgs/thumbs/eolpabak.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "얼파박 만드는법 얼음 파워에이드 박카스 음료 시원한음료 피로회복 편의점 음료 조합 얼파박 레시피",
+    "url": "https://www.10000recipe.com/recipe/7043260"
+   }
   },
   {
    "k": "cola_sawa",
@@ -3236,7 +3649,14 @@
    ],
    "tip": "아이스크림은 절대 섞지 마세요. 한 입 아이스크림, 한 입 콜라사와로.",
    "videos": [],
-   "shop_note": "콜라는 쿠팡에서 24캔 묶음만 팔아요."
+   "shop_note": "콜라는 쿠팡에서 24캔 묶음만 팔아요.",
+   "image": "/static/dish_imgs/cola_sawa.jpg",
+   "image_t": "/static/dish_imgs/thumbs/cola_sawa.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "요즘 편의점에 판다는 이것! 콜라사와 만들기",
+    "url": "https://www.10000recipe.com/recipe/7040843"
+   }
   },
   {
    "k": "lychee_cider_jelly",
@@ -3271,7 +3691,14 @@
     "젤리를 사이다에 넣는다"
    ],
    "tip": "칼질할 때 손 조심. 얼린 사이다에 넣으면 더 쫀득해요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/lychee_cider_jelly.jpg",
+   "image_t": "/static/dish_imgs/thumbs/lychee_cider_jelly.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 조합 리치맛 사이다 젤리 만들기",
+    "url": "https://www.10000recipe.com/recipe/6991790"
+   }
   },
   {
    "k": "tofu_tiramisu",
@@ -3324,7 +3751,14 @@
     "용기에 카스텔라→커피→연두부 크림 순으로 반복해 쌓고 초콜릿을 뿌린다"
    ],
    "tip": "연두부는 물기를 빼야 크림이 묽지 않아요. 아이와 함께 만들기 좋습니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/tofu_tiramisu.jpg",
+   "image_t": "/static/dish_imgs/thumbs/tofu_tiramisu.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "이젠 디저트도 편의점재료로 만든다! 부드러운 연두부티라미수 ★",
+    "url": "https://www.10000recipe.com/recipe/6929502"
+   }
   },
   {
    "k": "cream_pie_tiramisu",
@@ -3377,7 +3811,14 @@
     "컵에 파이→커피물→크림 순으로 두 번 쌓고 코코아파우더를 뿌린다"
    ],
    "tip": "파이를 너무 적시면 흐물흐물해져요. 커피물은 살짝만.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/cream_pie_tiramisu.jpg",
+   "image_t": "/static/dish_imgs/thumbs/cream_pie_tiramisu.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점신상템의 변신! ♥ 생크림파이티라미수",
+    "url": "https://www.10000recipe.com/recipe/6892014"
+   }
   },
   {
    "k": "digestive_choco",
@@ -3418,7 +3859,14 @@
     "랩을 깐 용기에 눌러 담아 냉장고에서 1~2시간 굳힌 뒤 썬다"
    ],
    "tip": "전자레인지는 반드시 보면서 30초씩. 냉장고에 두면 뗀석기처럼 단단해져요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/digestive_choco.jpg",
+   "image_t": "/static/dish_imgs/thumbs/digestive_choco.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "[발렌타인데이]편의점에서 재료 준비 끝! 무한흡입 다이제 초콜릿",
+    "url": "https://www.10000recipe.com/recipe/6564673"
+   }
   },
   {
    "k": "honey_hotteok_sandwich",
@@ -3464,7 +3912,14 @@
     "꿀호떡 위에 달걀→햄→치즈→꿀호떡 순으로 올린다"
    ],
    "tip": "반숙 달걀이 흘러내릴 때가 제일 맛있어요. 겨울 편의점 간식.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/honey_hotteok_sandwich.jpg",
+   "image_t": "/static/dish_imgs/thumbs/honey_hotteok_sandwich.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점으로 꿀맛 겨울간식을 털엇! 꿀호떡샌드위치",
+    "url": "https://www.10000recipe.com/recipe/6881424"
+   }
   },
   {
    "k": "hongruijen",
@@ -3524,7 +3979,14 @@
     "한쪽엔 치즈, 다른 쪽엔 햄을 올려 겹치고 테두리를 잘라낸다"
    ],
    "tip": "지단은 체에 걸러야 결이 고와요. 테두리를 자르면 대만식 그 맛이 납니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/hongruijen.jpg",
+   "image_t": "/static/dish_imgs/thumbs/hongruijen.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "대만 유명샌드위치 홍루이젠 편의점 재료로 만들어보기!",
+    "url": "https://www.10000recipe.com/recipe/6901295"
+   }
   },
   {
    "k": "egg_sandwich",
@@ -3584,7 +4046,14 @@
     "빵에 머스터드를 바르고 달걀속을 넣어 랩으로 꾹 싼 뒤 반으로 자른다"
    ],
    "tip": "흰자를 따로 다져 넣는 게 일본 편의점 스타일의 핵심. 랩으로 싸야 단면이 예뻐요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/egg_sandwich.jpg",
+   "image_t": "/static/dish_imgs/thumbs/egg_sandwich.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "[성시경 레시피] 일본 편의점 에그샌드위치",
+    "url": "https://www.10000recipe.com/recipe/7078526"
+   }
   },
   {
    "k": "ingagayo_sandwich",
@@ -3637,7 +4106,14 @@
     "빵에 달걀샐러드→딸기잼→양배추 샐러드 순으로 얹는다"
    ],
    "tip": "딸기잼은 필수. 단맛이 전체를 잡아 줍니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/ingagayo_sandwich.jpg",
+   "image_t": "/static/dish_imgs/thumbs/ingagayo_sandwich.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 원픽 샌드위치/ 인기가요샌드위치",
+    "url": "https://www.10000recipe.com/recipe/7048119"
+   }
   },
   {
    "k": "montecristo",
@@ -3686,7 +4162,14 @@
    ],
    "tip": "과일잼·햄·치즈가 든 샌드위치만. 야채 샌드위치는 안 어울려요.",
    "videos": [],
-   "shop_note": "편의점 샌드위치는 쿠팡에 없어요. 편의점에서 사세요."
+   "shop_note": "편의점 샌드위치는 쿠팡에 없어요. 편의점에서 사세요.",
+   "image": "/static/dish_imgs/montecristo.jpg",
+   "image_t": "/static/dish_imgs/thumbs/montecristo.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "간편하게 편의점 음식을 이용해 만든 몬테크리스토 샌드위치",
+    "url": "https://www.10000recipe.com/recipe/6992637"
+   }
   },
   {
    "k": "hoppang_gratin",
@@ -3733,7 +4216,14 @@
     "전자레인지 용기에 담고 치즈를 뿌려 2분 돌린다"
    ],
    "tip": "달걀물에 담갔다 돌리면 푸딩처럼 부드러워요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/hoppang_gratin.jpg",
+   "image_t": "/static/dish_imgs/thumbs/hoppang_gratin.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "호빵그라탕 ☆ 편의점에서 쉽게 구할수있는!",
+    "url": "https://www.10000recipe.com/recipe/6899811"
+   }
   },
   {
    "k": "anbutter_hoppang",
@@ -3773,7 +4263,14 @@
     "호빵을 반으로 갈라 버터를 끼운다"
    ],
    "tip": "식용유를 발라야 겉이 바삭해요. 버터는 호빵 크기에 맞게 얇게.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/anbutter_hoppang.jpg",
+   "image_t": "/static/dish_imgs/thumbs/anbutter_hoppang.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "GS 편의점 호빵으로 호빵 에어프라이어 구이 만들기 & 앙버터호빵 레시피",
+    "url": "https://www.10000recipe.com/recipe/7020223"
+   }
   },
   {
    "k": "chinese_hoppang",
@@ -3807,7 +4304,14 @@
     "고추잡채도 2분 돌린 뒤 호빵 사이에 넣는다"
    ],
    "tip": "칼집을 깊게 내야 채워 넣기 좋아요. 고추잡채 대신 제육도 됩니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/chinese_hoppang.jpg",
+   "image_t": "/static/dish_imgs/thumbs/chinese_hoppang.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "중화풍호빵 편의점음식만으로 이런맛이!?",
+    "url": "https://www.10000recipe.com/recipe/6906847"
+   }
   },
   {
    "k": "majangmyeon",
@@ -3860,7 +4364,14 @@
     "불린 쌀국수를 끓는 물에 익혀 참기름을 바르고 소스와 오이를 올린다"
    ],
    "tip": "이경규가 CU에 낸 그 맛. 오이물을 내는 1시간이 핵심입니다.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/majangmyeon.jpg",
+   "image_t": "/static/dish_imgs/thumbs/majangmyeon.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점 1대 출시품 대만스타일 이경규의 마장면~!",
+    "url": "https://www.10000recipe.com/recipe/6923173"
+   }
   },
   {
    "k": "kkokkobap",
@@ -3913,7 +4424,14 @@
     "밥 위에 닭고기를 올리고 소스·마라마요·양파플레이크를 뿌린다"
    ],
    "tip": "소스 두 가지를 따로 만들면 한 번에 두 맛. 마라마요는 마요네즈 7 : 마라소스 3.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/kkokkobap.jpg",
+   "image_t": "/static/dish_imgs/thumbs/kkokkobap.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점출시! 이경규의 간장꼬꼬밥 & 마라꼬꼬밥 편스토랑꼬꼬밥 나도 도전!",
+    "url": "https://www.10000recipe.com/recipe/6929758"
+   }
   },
   {
    "k": "towel_cake",
@@ -3967,7 +4485,14 @@
     "생크림을 겉에 바르고 코코아·딸기가루를 뿌린다"
    ],
    "tip": "반죽은 국자 1~2개씩 얇게. 과일은 적게 넣어야 말 때 안 밀려요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/towel_cake.jpg",
+   "image_t": "/static/dish_imgs/thumbs/towel_cake.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "수건 케이크 만들기 CU 편의점 요즘인기 품절대란 레시피 핫케이크믹스없이 노오븐 케익 케잌 디저트 인기상품",
+    "url": "https://www.10000recipe.com/recipe/7045644"
+   }
   },
   {
    "k": "dojima_roll",
@@ -4015,7 +4540,14 @@
     "유산지 위에 빵과 생크림을 올려 양 끝이 만나게 말아 냉장고에서 30분 굳힌다"
    ],
    "tip": "일본 편의점 인기 간식. 굳히는 30분을 기다려야 단면이 예뻐요.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/dojima_roll.jpg",
+   "image_t": "/static/dish_imgs/thumbs/dojima_roll.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "일본편의점인기간식♥도지마롤",
+    "url": "https://www.10000recipe.com/recipe/6888619"
+   }
   },
   {
    "k": "buche_de_noel",
@@ -4062,7 +4594,14 @@
     "초콜릿·초코송이로 장식한다"
    ],
    "tip": "포크로 긁는 결이 통나무 느낌을 만듭니다. 초코송이는 뿌리처럼.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/buche_de_noel.jpg",
+   "image_t": "/static/dish_imgs/thumbs/buche_de_noel.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "편의점의 재료로 만들어보는 크리스마스 통나무케이크 ★ 부쉬드노엘 !",
+    "url": "https://www.10000recipe.com/recipe/6923598"
+   }
   },
   {
    "k": "ssanghwa_chicken_juk",
@@ -4108,7 +4647,14 @@
     "죽 농도가 날 때까지 끓인 뒤 김을 부셔 올린다"
    ],
    "tip": "쌍화탕이 간을 다 해 줘서 소금이 필요 없어요. 감기 기운 있을 때.",
-   "videos": []
+   "videos": [],
+   "image": "/static/dish_imgs/ssanghwa_chicken_juk.jpg",
+   "image_t": "/static/dish_imgs/thumbs/ssanghwa_chicken_juk.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "한방닭죽 l 편의점 재료로 만드는 건강냄새 물씬 풍기는 쌍화탕닭죽! ★",
+    "url": "https://www.10000recipe.com/recipe/6925067"
+   }
   },
   {
    "k": "rose_cream_chicken",
@@ -4163,7 +4709,14 @@
    ],
    "tip": "치킨 뼈를 미리 발라야 먹을 때 편해요. 남은 치킨 활용에도 딱.",
    "videos": [],
-   "shop_note": "편의점 치킨은 쿠팡에 없어요. 편의점에서 사세요."
+   "shop_note": "편의점 치킨은 쿠팡에 없어요. 편의점에서 사세요.",
+   "image": "/static/dish_imgs/rose_cream_chicken.jpg",
+   "image_t": "/static/dish_imgs/thumbs/rose_cream_chicken.jpg",
+   "image_from": {
+    "site": "만개의레시피",
+    "title": "로제크림치킨 l 귀차니즘이 폭팔하는 오늘같은 날! 편의점 재료로 떼우쟈!",
+    "url": "https://www.10000recipe.com/recipe/6925534"
+   }
   }
  ]
 }

@@ -422,6 +422,15 @@ def main():
                     errors["conv"].append(f"{nm}: 유튜브 주소 아님 {str(v.get('url'))[:40]}")
                 if int(v.get("views") or 0) < 1000000:
                     errors["conv"].append(f"{nm}: 조회수 100만 미만 {v.get('channel')}")
+            # 완성 사진 — 79개 전부 저장소 안 로컬 사진이어야 한다(외부 주소·빈칸 금지)
+            for fld in ("image", "image_t"):
+                p = str(d.get(fld) or "")
+                if not p.startswith("/static/dish_imgs/"):
+                    errors["conv"].append(f"{nm}: {fld} 가 로컬 사진이 아님 ({p[:40]!r})")
+                elif not os.path.isfile(os.path.join(HERE, p.lstrip("/"))):
+                    errors["conv"].append(f"{nm}: {fld} 파일 없음 {p}")
+                elif os.path.getsize(os.path.join(HERE, p.lstrip("/"))) < 2000:
+                    errors["conv"].append(f"{nm}: {fld} 파일이 너무 작음 {p}")
         # 화면·서버 연결
         app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
         for need in ('"/api/convenience"', '"/api/convenience/dish"', "def convenience_data", "convenience.json", "def conv_names"):
@@ -437,8 +446,8 @@ def main():
         if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
             errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'CACHE = "babgap-v11"' not in sw_src:
-            errors["conv"].append("sw.js 캐시가 babgap-v11 이 아님")
+        if 'CACHE = "babgap-v12"' not in sw_src:
+            errors["conv"].append("sw.js 캐시가 babgap-v12 가 아님")
         if "/babgap-sign.png" not in sw_src:
             errors["conv"].append("sw.js 캐시 목록에 babgap-sign.png 없음")
         for need in ('"/babgap-sign.png"',):
