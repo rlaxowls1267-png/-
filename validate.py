@@ -84,7 +84,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
-                              "pwa", "shows", "copy", "conv", "season"]}
+                              "pwa", "shows", "copy", "conv", "season", "kit"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -382,12 +382,13 @@ def main():
         for bad in (">온디맨드", "렌더링", "동기화", "API 오류"):
             if bad in html:
                 errors["copy"].append(f"개발 용어 노출: {bad.strip('>')}")
-        # 상세 화면 문구 — 바뀐 버튼 이름·합친 도구 섹션을 지키고, 지운 문구가 돌아오지 않게
-        for need in ("최저가상품", "판매많은상품", "조리시 필요한 조리도구"):
+        # 상세 화면 문구 — 바뀐 버튼 이름을 지키고, 지운 문구가 돌아오지 않게
+        for need in ("최저가상품", "판매많은상품"):
             if need not in html:
                 errors["copy"].append(f"index.html 에 '{need}' 없음")
         for gone in ("최저가 보기", "잘 팔리는 것", "처음 장보면", "많이 쓰는 도구",
-                     "왜 이렇게 하나요", "어디서 온 요리"):
+                     "왜 이렇게 하나요", "어디서 온 요리",
+                     "조리시 필요한 조리도구", 'id="toolsBox"', 'id="toolHero"'):
             if gone in html:
                 errors["copy"].append(f"지운 문구가 남아 있음: {gone}")
         import re as _re
@@ -533,6 +534,38 @@ def main():
         errors["season"].append("data/seasonal.json 없음")
     except Exception as e:                             # noqa: BLE001
         errors["season"].append(f"seasonal.json 검사 실패 {e!r}")
+
+    # 17) 주방꿀템 탭 · 크리스마스 테마 — 사진·링크·자동 복귀 조건이 살아 있는지
+    try:
+        html_k = open(INDEX, encoding="utf-8").read()
+        for need in ('id="viewKit"', 'id="tabKit"', 'id="kitList"', "주방꿀템",
+                     "/static/badges/kit.png", "xmasOn", 'id="xmasHat"', 'id="xmasGift"',
+                     ".snow", "pointer-events:none"):
+            if need not in html_k:
+                errors["kit"].append(f"index.html 에 {need} 없음")
+        if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
+            errors["kit"].append("static/badges/kit.png 없음")
+        kit_dir = os.path.join(HERE, "static", "kit")
+        photos = sorted(f for f in os.listdir(kit_dir) if f.endswith(".jpg")) if os.path.isdir(kit_dir) else []
+        if len(photos) < 7:
+            errors["kit"].append(f"static/kit 사진 {len(photos)}장(7장 이상이어야 함)")
+        for f in photos:
+            if os.path.getsize(os.path.join(kit_dir, f)) < 8000:
+                errors["kit"].append(f"static/kit/{f} 파일이 너무 작음")
+            if "/static/kit/" + f not in html_k:
+                errors["kit"].append(f"index.html 에서 쓰지 않는 사진 static/kit/{f}")
+        # 카드마다 최저가·판매많은 쿠팡 링크(파트너스 ID 포함)가 붙어 있는지
+        cards = re.findall(r"\{k:\"([a-z-]+)\", img:\"/static/kit/([^\"]+)\"", html_k)
+        if len(cards) < 7:
+            errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(7개 이상이어야 함)")
+        if "sorter=salePriceAsc&lptag=AF0945470" not in html_k or "sorter=saleCountDesc&lptag=AF0945470" not in html_k:
+            errors["kit"].append("주방꿀템 카드에 쿠팡 최저가·판매많은 링크(파트너스 ID) 틀이 없음")
+        # 크리스마스 자동 복귀: 12월 25일 이하만 켜지는 조건
+        if "k.m === 12 && k.d <= 25" not in html_k:
+            errors["kit"].append("크리스마스 테마 자동 복귀 조건(12/25 이하) 없음")
+        print(f"\n[주방꿀템] 카드 {len(cards)}개 · 사진 {len(photos)}장 · 크리스마스 테마 조건 확인")
+    except Exception as e:                             # noqa: BLE001
+        errors["kit"].append(f"index.html 주방꿀템 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
