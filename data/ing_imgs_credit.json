@@ -1,0 +1,16 @@
+{
+ "water": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Glass_of_water_ouside.jpg/500px-Glass_of_water_ouside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_of_water_ouside.jpg",
+  "license": "CC0",
+  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Kurt_Kaiser&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Kurt Kaiser (page does not exist)\">Kurt Kaiser</a>",
+  "title": "File:Glass of water ouside.jpg"
+ },
+ "ice": {
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ice_cubes_on_water.jpg/500px-Ice_cubes_on_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Ice_cubes_on_water.jpg",
+  "license": "CC0",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://pixabay.com/en/users/AndradeCleiton-319218/\">Cleiton Andrade Andrade</a> from Alfenas, Brasil",
+  "title": "File:Ice cubes on water.jpg"
+ }
+}

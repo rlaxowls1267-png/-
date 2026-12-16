@@ -57,7 +57,7 @@ def cost_of(name, use, price, pg):
     if not g:
         return None
     want = int(round(price * g / pg / 10.0) * 10)
-    return max(10, min(want, price))
+    return max(10, want)
 
 
 def per_serving(d):
@@ -74,6 +74,12 @@ def main():
     a = ap.parse_args()
 
     book = json.load(open(BOOK, encoding="utf-8"))
+    # 앱은 상세 화면에서 '오늘 가격'(live_prices)을 단가표보다 먼저 쓴다 — 목록 금액이
+    # 상세와 어긋나지 않도록 여기서도 같은 순서로 고른다(2026-12-16).
+    try:
+        live = json.load(open(os.path.join(DATA, "live_prices.json"), encoding="utf-8")).get("items") or {}
+    except Exception:                                # noqa: BLE001
+        live = {}
     index = json.load(open(INDEX, encoding="utf-8"))
     chunks = [json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
               for c in range(PARTS)]
@@ -84,7 +90,9 @@ def main():
             for it in d.get("items") or []:
                 stat["items"] += 1
                 n = it.get("n")
-                v = book.get(n) or {}
+                v = live.get(n) or {}
+                if not (v.get("price") and v.get("pack_g")):
+                    v = book.get(n) or {}
                 price, pg = v.get("price"), v.get("pack_g")
                 if not price or not pg:
                     continue                     # 단가표에 없으면 지금 값 유지
@@ -98,7 +106,11 @@ def main():
                     stat["priced"] += 1
                 it["price"], it["pack"], it["pack_g"] = price, v.get("pack"), pg
                 it["prod"], it["url"] = prod, url
-                it["src"] = "참고"
+                it["src"] = "live" if n in live else "참고"
+                if v.get("est"):
+                    it["est"] = 1
+                else:
+                    it.pop("est", None)
                 img = v.get("img") or ""
                 if ok_ing_img(img):
                     if it.get("img") != img:
@@ -107,17 +119,18 @@ def main():
                 elif it.get("img") and not ok_ing_img(it["img"]):
                     it.pop("img", None)
                     stat["photo_clear"] += 1
-                cost = cost_of(n, it.get("use"), price, pg)
-                if cost is not None and it.get("cost") != cost:
-                    it["cost"] = cost
-                    stat["cost"] += 1
-                # gu(쓰는 양의 그램)도 계량표에서 다시 센다 — 화면이 이 값으로 금액을 다시 계산한다
+                # gu(쓰는 양의 그램)를 계량표에서 다시 세고, 화면과 같은 식(gu 기준)으로 금액을 낸다
                 pu = vsplit.parse_use(it.get("use"))
                 if pu:
                     g = rs.grams_of(n, pu[0], pu[1], Q)
                     if g and it.get("gu") != round(g, 1):
                         it["gu"] = round(g, 1)
                         stat["gu"] += 1
+                gu = it.get("gu") or 0
+                cost = max(10, int(round(price * float(gu) / pg / 10.0) * 10)) if (pu and gu) else cost_of(n, it.get("use"), price, pg)
+                if cost is not None and it.get("cost") != cost:
+                    it["cost"] = cost
+                    stat["cost"] += 1
 
     per = {}
     for rows in chunks:
