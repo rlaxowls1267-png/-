@@ -38,7 +38,7 @@
 // v24: 첫 화면(홈) 정리 — 추천 검색어 칩(김치찌개·제육볶음 등), 「12월 제철 음식」·「요즘 요리 이야기」
 //   미리보기 카드 섹션을 홈에서 뻤다. 홈은 상단 4탭 → 로고·부제 → 검색창 → 실시간 음식 검색 순위만.
 //   제철·요리이야기는 상단 탭 화면에서 그대로 열리고, 검색 실패 시 '혹시 이걸 찾으셨나요?' 칩은 유지 (2026-12-17)
-const CACHE = "babgap-v24";
+const CACHE = "babgap-v25";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([

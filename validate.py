@@ -84,7 +84,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
-                              "pwa", "shows", "copy", "conv", "season", "kit"]}
+                              "pwa", "shows", "copy", "conv", "season", "kit", "community"]}
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -379,6 +379,17 @@ def main():
             errors["copy"].append("공정위 문구가 푸터·구매 안내 두 곳에 있지 않음")
         if ">undefined<" in html or "q=undefined" in html:
             errors["copy"].append("index.html 에 undefined 노출")
+        # v25 — 매거진 슬라이드·신뢰 푸터·시세 안내문, 그리고 감출 출처 표기가 화면에 없을 것
+        for need in ('id="magRail"', 'id="magBox"', "오늘의 인기 요리", 'id="footTrust"',
+                     "집밥 원가", "All Rights Reserved", "1~2인분 기준 참고가", 'id="priceNote"',
+                     'data-doc="basis"', 'data-doc="privacy"', 'id="docSheet"'):
+            if need not in html:
+                errors["copy"].append(f"index.html 에 {need} 없음")
+        for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
+            if bad_src in html:
+                errors["copy"].append(f"index.html 에 감출 출처 표기 남음: {bad_src}")
+        if "\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c" in app_src2:
+            errors["copy"].append("app.py 에 감출 출처 이름이 글자로 남아 있음")
         for bad in (">온디맨드", "렌더링", "동기화", "API 오류"):
             if bad in html:
                 errors["copy"].append(f"개발 용어 노출: {bad.strip('>')}")
@@ -401,6 +412,61 @@ def main():
     print(f"\n[사진] 요리 완성 사진 {sum(1 for d in menu if d.get('image'))}/{len(menu)} · "
           f"재료 사진 {photo_rows}/{all_rows}줄 ({photo_rows/max(1,all_rows)*100:.0f}%) · "
           f"사진 있는 재료 {sum(1 for v in live.values() if v.get('img'))}/{len(live)}개")
+
+    # 15-1) v25 보완 — 5탭·스플래시·제휴 메일·커뮤니티(닉네임·글·공감)
+    try:
+        html_cm = open(INDEX, encoding="utf-8").read()
+        app_cm = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for need in ('id="tabCommunity"', "커뮤니티", "/static/badges/community.png",
+                     'id="viewCommunity"', 'id="cmNickInput"', 'id="cmNickBar"',
+                     'id="cmText"', 'id="cmFilter"', 'id="cmPosts"',
+                     "bg_nick", "api/community"):
+            if need not in html_cm:
+                errors["community"].append(f"index.html 에 {need} 없음")
+        for need in ('id="splash"', 'id="splashLogo"', "bg_splash",
+                     "배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?", "유튜브 100만+ 레시피와 장보기를 한 번에"):
+            if need not in html_cm:
+                errors["community"].append(f"index.html 에 {need} 없음")
+        if "jinmillion@naver.com" not in html_cm or "mailto:jinmillion@naver.com" not in html_cm:
+            errors["community"].append("제휴·문의 모달에 jinmillion@naver.com(mailto) 없음")
+        if "babgap-sign-xmas.png" not in html_cm:
+            errors["community"].append("스플래시가 크리스마스 로고를 함께 쓰지 않음")
+        for need in ('@app.get("/api/community")', '@app.post("/api/community")',
+                     'def api_community_like', "data/community.json", "CM_CATS"):
+            if need not in app_cm:
+                errors["community"].append(f"app.py 에 {need} 없음")
+        if 'repeat(5,1fr)' not in html_cm:
+            errors["community"].append("상단 탭 바가 5칸(균등)으로 잠히지 않음")
+        if not os.path.exists(os.path.join(HERE, "static", "badges", "community.png")):
+            errors["community"].append("커뮤니티 탭 배지 그림이 없음")
+        for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
+            if bad_src in html_cm:
+                errors["community"].append(f"index.html 에 감출 출처 표기 남음: {bad_src}")
+        if "\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c" in app_cm:
+            errors["community"].append("app.py 에 감출 출처 이름이 글자로 남아 있음")
+        cm_file = os.path.join(HERE, "data", "community.json")
+        if os.path.exists(cm_file):
+            seeds = json.load(open(cm_file, encoding="utf-8")).get("posts") or []
+            if not (4 <= len(seeds) <= 40):
+                errors["community"].append(f"커뮤니티 글 {len(seeds)}개(시드 5~6개에서 시작해야 함)")
+            for p in seeds:
+                nick = str(p.get("nick") or "")
+                text = str(p.get("text") or "")
+                if not (2 <= len(nick) <= 12):
+                    errors["community"].append(f"커뮤니티 닉네임 길이 이상: {nick!r}")
+                if not (1 <= len(text) <= 300):
+                    errors["community"].append(f"커뮤니티 글 길이 이상: {text[:20]!r}")
+                if p.get("cat") not in ("집밥인증", "절약꿀팁", "레시피추천", "자유수다"):
+                    errors["community"].append(f"커뮤니티 분류 이상: {p.get('cat')!r}")
+                if not isinstance(p.get("likes"), int) or p.get("likes") < 0:
+                    errors["community"].append("커뮤니티 공감 수 이상")
+                for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
+                    if bad_src in text:
+                        errors["community"].append(f"커뮤니티 글에 감출 출처 표기: {bad_src}")
+        else:
+            errors["community"].append("data/community.json 이 없음(시드 글 없음)")
+    except Exception as e:                             # noqa: BLE001
+        errors["community"].append(f"커뮤니티 검사 실패 {e!r}")
 
     # 15) 편의점 꿀조합 — 별도 파일·별도 화면, 일반 요리와 섞이지 않는지
     try:
@@ -443,7 +509,7 @@ def main():
                 errors["conv"].append(f"{nm}: 조리 순서 {len(steps)}단계")
             ref = (d.get("ref") or [{}])[0]
             if "10000recipe.com/recipe/" not in str(ref.get("u") or ""):
-                errors["conv"].append(f"{nm}: 만개의레시피 근거 없음")
+                errors["conv"].append(f"{nm}: 레시피 근거 없음")
             for v in (d.get("videos") or []):
                 if not str(v.get("url") or "").startswith("https://www.youtube.com/watch?v="):
                     errors["conv"].append(f"{nm}: 유튜브 주소 아님 {str(v.get('url'))[:40]}")
@@ -567,8 +633,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v24' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v24 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v25' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v25 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
@@ -584,7 +650,7 @@ def main():
             errors["kit"].append("index.html 서비스 워커 등록에 updateViaCache: none 없음")
         if 'let refreshing = false' not in html_k or 'controllerchange' not in html_k:
             errors["kit"].append("index.html 에 새 워커 반영 시 1회 새로고침(refreshing 가드) 없음")
-        if 'babgap-sign.png?v=24' not in html_k or 'babgap-sign-xmas.png?v=24' not in html_k:
+        if 'babgap-sign.png?v=25' not in html_k or 'babgap-sign-xmas.png?v=25' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 ?v=24 캐시 버스터 없음")
         if 'no-cache, no-store, must-revalidate' not in app_src:
             errors["kit"].append("app.py 화면·sw.js 응답에 no-cache, no-store, must-revalidate 없음")

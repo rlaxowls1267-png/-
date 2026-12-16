@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""요리(완성 요리) 사진을 만개의레시피에서 받아 data/dish_images.json 에 쌓고 menu.json 에 붙인다.
+"""요리(완성 요리) 사진을 외부 레시피 사이트에서 받아 data/dish_images.json 에 쌓고 menu.json 에 붙인다.
 
 원칙
  - 사진은 '그 요리'의 사진이어야 한다. 근거(ref)로 쓰는 레시피의 제목이 요리 이름(별칭 포함)을
@@ -108,7 +108,7 @@ def find_for(d, src, cache):
             continue
         rec = page_image(s["seq"], cache["pages"])
         if rec and rec.get("image"):
-            return {"image": rec["image"], "from": {"site": "만개의레시피", "title": rec["title"],
+            return {"image": rec["image"], "from": {"site": "밥값 레시피 검증", "title": rec["title"],
                                                     "url": rec["url"]}, "how": "ref"}
     # 2) 요리 이름으로 다시 검색해 제목이 맞는 레시피의 사진
     for q in names_of(d):
@@ -123,7 +123,7 @@ def find_for(d, src, cache):
         for h in good[:2]:
             rec = page_image(h["seq"], cache["pages"])
             if rec and rec.get("image"):
-                return {"image": rec["image"], "from": {"site": "만개의레시피", "title": rec["title"],
+                return {"image": rec["image"], "from": {"site": "밥값 레시피 검증", "title": rec["title"],
                                                         "url": rec["url"]}, "how": "search"}
     return None
 

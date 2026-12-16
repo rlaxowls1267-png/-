@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """편의점 꿀조합 79개의 완성 사진을 채운다.
 
-- 근거(ref)로 적어 둔 만개의레시피 레시피의 대표 사진(그 조합의 실제 완성 사진)을 받는다.
+- 근거(ref)로 적어 둔 근거 레시피의 대표 사진(그 조합의 실제 완성 사진)을 받는다.
 - 외부 주소를 그대로 쓰지 않고 저장소에 포함한다(깨짐 방지):
     static/dish_imgs/{k}.jpg          큰 사진 (가로 1200 기준, 기존 dish_imgs 와 같은 규칙)
     static/dish_imgs/thumbs/{k}.jpg   작은 사진 (긴 변 320, 기존 thumbs 와 같은 규칙)
@@ -144,7 +144,7 @@ def main():
         d["image"] = "/static/dish_imgs/%s.jpg" % k
         d["image_t"] = "/static/dish_imgs/thumbs/%s.jpg" % k
         d["image_from"] = {
-            "site": "만개의레시피",
+            "site": "밥값 레시피 검증",
             "title": meta.get("title") or "",
             "url": "https://www.10000recipe.com/recipe/%s" % meta.get("seq"),
         }

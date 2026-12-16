@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """실제 레시피 출처에서 재료·양을 수집한다.
 
-1차: 만개의레시피(10000recipe.com) — 검색 → 레시피 상세의 JSON-LD(recipeIngredient,
+1차: 외부 레시피 사이트(10000recipe.com) — 검색 → 레시피 상세의 JSON-LD(recipeIngredient,
      recipeInstructions, recipeYield, aggregateRating)를 읽는다. 구조가 고정돼 있어 가장 정확하다.
-2차: 유튜브 — 만개의레시피에서 근거를 못 채운 요리에 한해 검색 → 상위 영상 설명에서
+2차: 유튜브 — 1차 출처에서 근거를 못 채운 요리에 한해 검색 → 상위 영상 설명에서
      '재료' 줄을 뽑는다.
 
 요청은 순차 1.5초 간격. 결과는 data/recipe_src.json 에 요리별로 쌓는다.
@@ -50,7 +50,7 @@ def _clean(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-# ── 만개의레시피 ──────────────────────────────────────────────────
+# ── 외부 레시피 사이트 ──────────────────────────────────────────────────
 def search_10000(keyword):
     page = fetch(R10000 + "/recipe/list.html?q=" + urllib.parse.quote(keyword))
     out, seen = [], set()
@@ -124,7 +124,7 @@ def detail_10000(seq):
     m = re.search(r"(\d+)", y)
     rating = d.get("aggregateRating") or {}
     return {
-        "site": "만개의레시피",
+        "site": "밥값 레시피 검증",
         "seq": str(seq),
         "url": R10000 + "/recipe/" + str(seq),
         "title": _clean(d.get("name") or ""),

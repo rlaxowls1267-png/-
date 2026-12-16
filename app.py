@@ -17,11 +17,65 @@ try:
 except Exception:
     data_mod = None
 
+try:
+    from deliv_rules import deliv_of
+except Exception:                      # 배포본에 규칙 파일이 없어도 앱은 뜨게
+    def deliv_of(name, idtype="", cuisine=""):
+        return [8000, 12000]
+
+
+# ── 레시피 출처 표기 ────────────────────────────────────────────
+# 화면·API 어디에도 외부 레시피 사이트 이름과 원문 링크를 내보내지 않는다(태진님 지시).
+# 유튜브 100만+ 근거는 영상 배지(video)로 따로 보여 주므로 여기서는 자체 검증 표기만 남긴다.
+# 감출 이름은 글자로 적지 않고 유니코드로 둔다(코드·화면 어디에도 그 글자가 남지 않게).
+HIDE_SRC = "\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c"
+HIDE_HOST = "10000recipe.com"
+VERIFY_LABEL = "밥값 레시피 검증"
+
+
+def _hidden_ref(r):
+    return HIDE_SRC in str(r.get("s") or "") or HIDE_SRC in str(r.get("site") or "") \
+        or HIDE_HOST in str(r.get("u") or "") or HIDE_HOST in str(r.get("url") or "")
+
+
+def refs_out(refs):
+    """ref 목록에서 감출 출처는 이름만 남기고 원문 링크·리뷰수를 지운다."""
+    out = []
+    for r in (refs or []):
+        if not isinstance(r, dict):
+            continue
+        out.append({"s": VERIFY_LABEL} if _hidden_ref(r) else r)
+    return out
+
+
+def image_from_out(d):
+    """사진 출처 — 감출 출처면 비워서 화면에 표기·링크가 남지 않게 한다."""
+    src = d.get("image_from") or {}
+    if HIDE_SRC in str(src.get("site") or "") or HIDE_HOST in str(src.get("url") or ""):
+        return {}
+    return src
+
 
 
 
 
 app = Flask(__name__)
+
+@app.after_request
+def _scrub_sources(resp):
+    """JSON 응답 어디에도 감출 출처 이름·원문 링크가 남지 않게 마지막으로 걸러 낸다."""
+    try:
+        if resp.mimetype == "application/json" and resp.status_code < 400:
+            body = resp.get_data(as_text=True)
+            if HIDE_SRC in body or HIDE_HOST in body:
+                body = body.replace(HIDE_SRC, VERIFY_LABEL)
+                body = re.sub(r"https?://(?:www\.)?10000recipe\.com[^\"\\s]*", "", body)
+                resp.set_data(body)
+    except Exception:
+        pass
+    return resp
+
+
 
 DATA_DIR = os.environ.get("DATA_DIR", ".")
 HOMELIFE_CACHE = os.path.join(DATA_DIR, "homelife.json")
@@ -1095,7 +1149,7 @@ def _scale_numbers(text, scale):
 
 
 def build_from_recipe(name, q=None):
-    """만개의레시피에서 그 요리를 찾아 items/steps 를 만든다. 못 찾으면 None."""
+    """레시피 출처에서 그 요리를 찾아 items/steps 를 만든다. 못 찾으면 None."""
     try:
         import build_items as bi
         import recipe_sources as rs
@@ -1168,7 +1222,7 @@ def build_from_recipe(name, q=None):
         if _img:
             dish["image"] = _img
             dish["image_t"] = _thumb(_img)
-            dish["image_from"] = {"site": srcs[0].get("site") or "만개의레시피",
+            dish["image_from"] = {"site": srcs[0].get("site") or VERIFY_LABEL,
                                   "title": srcs[0].get("title") or "",
                                   "url": srcs[0].get("url") or ""}
         if scale != 1.0:
@@ -1312,7 +1366,7 @@ def item_cost(it):
 
 
 def _thumb(url, size="m"):
-    """만개의레시피 사진 주소의 작은 판(_m 300x300). 없으면 원본."""
+    """레시피 사진 주소의 작은 판(_m 300x300). 없으면 원본."""
     u = str(url or "")
     if not re.search(r"/cache/recipe/", u):
         return u
@@ -1436,9 +1490,15 @@ def trending(limit=10):
             continue
         seen.add(d.get("k"))
         n = hits.get(key, 0)
+        dv = d.get("deliv") or deliv_of(d.get("name"), d.get("idtype"), d.get("cuisine"))
+        v = show_of(d) or {}
+        per = d.get("per") or 0
         rows.append({
             "k": d.get("k"), "name": d.get("name"),
-            "per": d.get("per") or 0,
+            "per": per,
+            "deliv": dv,
+            "views": v.get("views") or 0,
+            "line": ("한 그릇 %s원 · 배달 %s원" % (format(per, ","), format(int((dv[0] + dv[1]) / 2), ","))) if per else "",
             "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
             "hits": n, "score": n * 100 + base.get(key, 0),
             "live": n > 0,
@@ -1465,7 +1525,7 @@ def dish_summary(d):
         "per": int(round(total / serv / 10.0) * 10) if total else 0,
         "steps": len(d.get("steps") or []),
         "tools": len(d.get("tools") or []),
-        "ref": (d.get("ref") or [{}])[0].get("s") if d.get("ref") else "",
+        "ref": ("" if HIDE_SRC in str((d.get("ref") or [{}])[0].get("s") or "") else ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "")),
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
         "video": show_of(d),
@@ -1491,7 +1551,7 @@ def row_summary(r):
         "per": per,
         "steps": r.get("steps") or 0,
         "tools": r.get("tools") or 0,
-        "ref": r.get("ref") or "",
+        "ref": ("" if HIDE_SRC in str(r.get("ref") or "") else (r.get("ref") or "")),
         "image": r.get("image") or "",
         "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
         "video": show_of(r),
@@ -1848,11 +1908,11 @@ def api_dish():
     trend_hit(d.get("name"), 2)
     s = dish_summary(d)
     s.update({
-        "ref": d.get("ref") or [],
+        "ref": refs_out(d.get("ref")),
         "tools": _tools_out(d.get("tools") or []),
         "generated": bool(d.get("generated")),
         "servings": d.get("servings") or 2,
-        "deliv": d.get("deliv") or [8000, 12000],
+        "deliv": d.get("deliv") or deliv_of(d.get("name"), d.get("idtype"), d.get("cuisine")),
         "fee": d.get("fee", 3000),
         "items": apply_live(d.get("items") or _ing_items(d)),
         "ing": d.get("ing") or infer_ing(d),
@@ -1860,7 +1920,7 @@ def api_dish():
         "tip": d.get("tip", ""),
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
-        "image_from": d.get("image_from") or {},
+        "image_from": image_from_out(d),
         "video": show_of(d),
         "est": d.get("est", 0),
         "related_dishes": related_dishes(d),
@@ -2212,7 +2272,7 @@ def _conv_row(d):
         "n_steps": len(d.get("steps") or []),
         "tip": d.get("tip") or "",
         "video": top,
-        "ref": (d.get("ref") or [{}])[0].get("s") if d.get("ref") else "",
+        "ref": ("" if HIDE_SRC in str((d.get("ref") or [{}])[0].get("s") or "") else ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "")),
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or d.get("image") or "",
     }
@@ -2255,7 +2315,10 @@ def api_convenience_dish():
     d = convenience_by_k(request.args.get("k"))
     if not d:
         return jsonify(dish=None), 404
-    return jsonify(dish=d, price_asof=price_asof())
+    out = dict(d)
+    out["ref"] = refs_out(d.get("ref"))
+    out["image_from"] = image_from_out(d)
+    return jsonify(dish=out, price_asof=price_asof())
 
 
 # ── 제철 음식 (data/seasonal.json) ─────────────────────────────────
@@ -2406,6 +2469,494 @@ def api_stories():
         })
     return jsonify(at=data.get("at"), note=data.get("note") or "",
                    total=len(out), items=out)
+
+
+# ── 커뮤니티 (회원가입 없이 활동 닉네임만) ──────────────────────────
+# 글·공감은 data/community.json 에 남기고, 재배포·재기동에 날아가지 않게
+# 온디맨드 요리(generated.json)와 같은 data-store 브랜치에도 함께 올린다.
+CM_PATH = os.path.join(DATA_DIR, "data", "community.json")
+CM_REMOTE_PATH = "data/community.json"
+CM_CATS = ("집밥인증", "절약꿀팁", "레시피추천", "자유수다")
+CM_MAX = 3000                      # 보관하는 글 상한(오래된 글부터 정리)
+CM_IMG_MAX = 350 * 1024            # 게시글 사진: 디코딩(원본 바이트) 기준 350KB 이하
+CM_IMG_FIELD_MAX = 480 * 1024      # data URL 글자수 상한(잘못된 요청·메모리 방어)
+CM_IMG_RE = re.compile(r"^data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$")
+CM_LOCK = threading.Lock()
+CM_CACHE = {"at": 0.0, "mtime": 0.0, "data": None}
+CM_RATE = {"post": {}, "like": {}, "comment": {}}
+CM_CMT_MAX = 200                   # 댓글 내용 길이 상한(글자)
+CM_REMOTE = {"tried": False, "ok": None, "error": "", "at": ""}
+
+
+def _cm_seed():
+    """처음 열었을 때 보이는 시드 글 — 실제 요리 이름과 한 그릇 값에 맞춘 일상 글."""
+    now = datetime.now(KST)
+
+    def at(minutes):
+        return (now - timedelta(minutes=minutes)).isoformat()
+
+    rows = [
+        ("집밥하는남자", "집밥인증",
+         "오늘 저녁은 김치찌개. 한 그릇 1,780원으로 나오는데 배달로 시키면 9,000원은 넘더라고요. "
+         "돼지고기 넣고 묵은지로 끓이니 국물이 더 깊어요.", "김치찌개", 9, 12),
+        ("장보기달인", "절약꿀팁",
+         "대파 한 단 사면 다 못 쓰고 버리는 게 늘 아까웠는데, 썰어서 냉동해 두면 찌개·볶음에 그대로 써요. "
+         "이번 달 장보기 4만원대로 내려갔습니다.", "", 63, 8),
+        ("자취5년차", "레시피추천",
+         "계란말이 한 그릇 1,080원. 계란 세 개에 대파만 있으면 되니까 냉장고 비었을 때 제일 먼저 만드는 메뉴예요. "
+         "약불에서 천천히 말아야 안찢어집니다.", "계란말이", 185, 15),
+        ("퇴근후요리", "집밥인증",
+         "제육볶음 2,660원. 앞다리살로 했더니 배달 12,000원짜리보다 양이 많아요. "
+         "양념은 고추장·간장·설탕을 비슷하게 넣고 마지막에 참기름.", "제육볶음", 430, 6),
+        ("월급루팡", "절약꿀팁",
+         "배달 앱 결제 내역 보다가 놀랐어요. 한 달에 배달 11번이면 13만원이더라고요. "
+         "이번 주는 알리오올리오(1,310원)랑 김치볶음밥(2,960원)만 해 먹었더니 3만원도 안 썼습니다.", "알리오올리오", 1180, 21),
+        ("된장러버", "자유수다",
+         "된장찌개 3,740원이면 재료값이 좀 있는 편인데, 두부랑 애호박을 한 번에 사면 다음 끼니까지 커버돼서 결국 이득이더라고요. "
+         "다들 찌개 재료 남는 건 어떻게 처리하세요?", "된장찌개", 1720, 4),
+    ]
+    out = []
+    seeds = {
+        1: "/static/community/seed_kimchi_jjigae.jpg",
+        3: "/static/community/seed_gyeranmari.jpg",
+    }
+    # 시드 글에 붙는 예시 댓글 — 시안에서 댓글 목록이 바로 보이게.
+    cmts = {
+        1: [("된장러버", "묵은지 넣으면 국물이 확실히 다르죠. 김치 국물도 한 국자 같이 넣으면 더 시원해요.", 7),
+            ("자취5년차", "1,780원이면 배달 안 시키게 되네요. 내일 저녁 메뉴로 저장했습니다.", 3)],
+        3: [("퇴근후요리", "약불이 핵심이네요. 계란물에 물 한 큰술 넣으면 더 부드러워지더라고요.", 40)],
+    }
+    for i, (nick, cat, text, dish, mins, likes) in enumerate(rows):
+        out.append({"id": "seed%d" % (i + 1), "nick": nick, "cat": cat, "text": text,
+                    "dish": dish, "likes": likes, "at": at(mins),
+                    "image": seeds.get(i + 1, ""),
+                    "comments": [{"id": "seedc%d%s" % (i + 1, chr(97 + j)),
+                                  "nick": cn, "text": ct, "created_at": at(m)}
+                                 for j, (cn, ct, m) in enumerate(cmts.get(i + 1, []))]})
+    return out
+
+
+def _cm_blank(posts=None):
+    return {"at": datetime.now(KST).isoformat(), "posts": list(posts or [])}
+
+
+def _cm_seed_comments(posts):
+    """저장소에 이미 있던 시드 글에도 예시 댓글이 보이게 — 시드 댓글 id로 한 번만 붙인다.
+
+    저장 브랜치에 글이 있는 채로 배포되면 시드가 새로 깔리지 않아 댓글이 비어 보이므로,
+    seed1·seed3 처럼 시드 댓글이 있는 글에만(댓글이 비었을 때만) 붙인다.
+    """
+    want = {}
+    for p in _cm_seed():
+        if p.get("comments"):
+            want[p["id"]] = p["comments"]
+    changed = False
+    for p in posts:
+        rows = want.get(p.get("id"))
+        if not rows or p.get("comments"):
+            continue
+        try:
+            t0 = datetime.fromisoformat(str(p.get("at") or ""))
+        except Exception:
+            t0 = datetime.now(KST)
+        p["comments"] = [dict(c, created_at=(t0 + timedelta(minutes=3 * (i + 1))).isoformat())
+                         for i, c in enumerate(rows)]
+        changed = True
+    return changed
+
+
+def _cm_clean_nick(v):
+    s = re.sub(r"\s+", " ", str(v or "")).strip()
+    s = "".join(ch for ch in s if ch >= " ")
+    return s[:12]
+
+
+def _cm_clean_image(v):
+    """게시글 사진 — 우리 앱 사진(/static/…)이나 올린 사진(data:image/…)만 쓴다."""
+    s = str(v or "").strip()
+    if not s:
+        return ""
+    if s.startswith("/static/"):
+        return s[:200]
+    if s.startswith("data:image/"):
+        return s[:CM_IMG_FIELD_MAX]
+    return ""
+
+
+def _cm_image_check(v):
+    """올린 사진 검사 — JPEG·PNG·WebP data URL 만, 디코딩 350KB 이하."""
+    s = str(v or "").strip()
+    if not s:
+        return "", ""
+    if len(s) > CM_IMG_FIELD_MAX:
+        return None, "사진이 너무 커요. 다시 줄여서 올려 주세요."
+    m = CM_IMG_RE.match(s)
+    if not m:
+        return None, "사진은 JPEG·PNG·WebP 형식만 올릴 수 있어요."
+    try:
+        raw = base64.b64decode(m.group(2), validate=True)
+    except Exception:
+        return None, "사진을 읽지 못했어요. 다시 올려 주세요."
+    if len(raw) > CM_IMG_MAX:
+        return None, "사진은 350KB까지 올릴 수 있어요. 다시 줄여서 올려 주세요."
+    head = raw[:12]
+    kind = m.group(1)
+    ok = ((kind == "jpeg" and head[:3] == b"\xff\xd8\xff")
+          or (kind == "png" and head[:8] == b"\x89PNG\r\n\x1a\n")
+          or (kind == "webp" and head[:4] == b"RIFF" and head[8:12] == b"WEBP"))
+    if not ok:
+        return None, "사진 내용이 형식과 맞지 않아요. 다시 올려 주세요."
+    return s, ""
+
+
+def _cm_clean_cmt(c):
+    """댓글 한 개 — id·닉네임·내용(1~200자)·작성 시각만 남긴다."""
+    if not isinstance(c, dict) or not c.get("id"):
+        return None
+    text = str(c.get("text") or "").replace("\r", "").strip()
+    if not text:
+        return None
+    return {"id": str(c.get("id"))[:40],
+            "nick": _cm_clean_nick(c.get("nick")) or "집밥러",
+            "text": text[:CM_CMT_MAX],
+            "created_at": str(c.get("created_at") or c.get("at") or "")}
+
+
+def _cm_norm(data):
+    """파일을 읽어 쓸 수 있는 모양으로 맞춘다(깨진 항목은 버린다)."""
+    posts = []
+    for p in ((data or {}).get("posts") or []):
+        if not isinstance(p, dict) or not p.get("id"):
+            continue
+        cat = p.get("cat") if p.get("cat") in CM_CATS else CM_CATS[0]
+        comments = [c for c in (_cm_clean_cmt(x) for x in (p.get("comments") or [])) if c]
+        comments.sort(key=lambda x: x.get("created_at") or "")
+        posts.append({
+            "id": str(p.get("id"))[:40],
+            "nick": _cm_clean_nick(p.get("nick")) or "집밥러",
+            "cat": cat,
+            "text": str(p.get("text") or "")[:300],
+            "dish": str(p.get("dish") or "")[:20],
+            "likes": max(0, int(p.get("likes") or 0)),
+            "at": str(p.get("at") or ""),
+            "image": _cm_clean_image(p.get("image")),
+            "comments": comments,
+        })
+    posts.sort(key=lambda x: x.get("at") or "", reverse=True)
+    return {"at": (data or {}).get("at") or datetime.now(KST).isoformat(), "posts": posts}
+
+
+def _cm_merge_posts(*groups):
+    """글 목록 합치기 — 같은 글은 하나로, 공감은 큰 쪽, 댓글은 댓글 id 기준으로 유실 없이 합친다."""
+    merged = {}
+    for posts in groups:
+        for p in (posts or []):
+            if not isinstance(p, dict) or not p.get("id"):
+                continue
+            prev = merged.get(p["id"])
+            row = dict(p)
+            if prev:
+                row["likes"] = max(int(prev.get("likes") or 0), int(p.get("likes") or 0))
+                seen, cmts = set(), []
+                for c in list(prev.get("comments") or []) + list(p.get("comments") or []):
+                    c = _cm_clean_cmt(c)
+                    if not c or c["id"] in seen:
+                        continue
+                    seen.add(c["id"])
+                    cmts.append(c)
+                cmts.sort(key=lambda x: x.get("created_at") or "")
+                row["comments"] = cmts
+            merged[p["id"]] = row
+    return sorted(merged.values(), key=lambda x: str(x.get("at") or ""), reverse=True)[:CM_MAX]
+
+
+def _cm_local_get():
+    try:
+        with open(CM_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _cm_local_put(data):
+    try:
+        os.makedirs(os.path.dirname(CM_PATH), exist_ok=True)
+        tmp = CM_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, CM_PATH)
+        return True
+    except Exception as e:
+        CM_REMOTE["error"] = "local %r" % (e,)
+        return False
+
+
+def _cm_remote_get():
+    if not _gh_on():
+        return None
+    from urllib.parse import quote
+    try:
+        j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, CM_REMOTE_PATH, quote(GH_BRANCH, safe="")), timeout=10)
+        content = (j or {}).get("content") or ""
+        if not content:
+            return None
+        data = json.loads(base64.b64decode(content).decode("utf-8", "ignore"))
+        return data if isinstance(data, dict) else None
+    except Exception as e:
+        if "404" not in str(e):
+            CM_REMOTE["error"] = "get %r" % (e,)
+        return None
+
+
+def _cm_remote_put(data):
+    """저장 브랜치에 글 목록을 올린다. 원격에 이미 있는 글과 합치고 공감 수는 큰 쪽을 남긴다."""
+    if not _gh_on():
+        return False
+    from urllib.parse import quote
+    for attempt in range(3):
+        sha, cur = None, []
+        try:
+            j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, CM_REMOTE_PATH, quote(GH_BRANCH, safe="")), timeout=10)
+            sha = (j or {}).get("sha")
+            content = (j or {}).get("content") or ""
+            if content:
+                old = json.loads(base64.b64decode(content).decode("utf-8", "ignore")) or {}
+                cur = _cm_norm(old).get("posts") or []
+        except Exception as e:
+            if "404" not in str(e):
+                CM_REMOTE["error"] = "put-get %r" % (e,)
+        rows = _cm_merge_posts(cur, (data or {}).get("posts"))
+        body = {
+            "message": "밥값: 커뮤니티 글 %d개 저장" % len(rows),
+            "content": base64.b64encode(json.dumps({"at": datetime.now(KST).isoformat(), "posts": rows},
+                                                    ensure_ascii=False).encode("utf-8")).decode("ascii"),
+            "branch": GH_BRANCH,
+        }
+        if sha:
+            body["sha"] = sha
+        else:
+            try:
+                _gh_ensure_branch()
+            except Exception:
+                pass
+        try:
+            _gh("PUT", "/repos/%s/contents/%s" % (GH_REPO, CM_REMOTE_PATH), body, timeout=12)
+            CM_REMOTE.update({"ok": True, "error": "", "at": datetime.now(KST).isoformat()})
+            return True
+        except Exception as e:
+            CM_REMOTE["error"] = "put %r" % (e,)
+            time.sleep(0.8 + attempt)
+    return False
+
+
+def _cm_queue_remote(data):
+    """저장은 화면 응답을 붙잡지 않게 뒤에서 한다."""
+    if not _gh_on():
+        return
+
+    def run():
+        try:
+            _cm_remote_put(data)
+        except Exception:
+            pass
+
+    try:
+        threading.Thread(target=run, daemon=True).start()
+    except Exception:
+        pass
+
+
+def cm_data():
+    """커뮤니티 글 목록 — 로컬 파일 우선, 비었으면 저장소 원본, 그것도 비었으면 시드."""
+    try:
+        mt = os.path.getmtime(CM_PATH)
+    except Exception:
+        mt = 0.0
+    now = time.time()
+    if CM_CACHE["data"] is not None and CM_CACHE["mtime"] == mt and now - CM_CACHE["at"] < 5:
+        return CM_CACHE["data"]
+    raw = _cm_local_get()
+    data = _cm_norm(raw) if raw is not None else None
+    # 서버를 새로 켤 때(재배포 포함) 저장 브랜치의 글을 한 번 합쳐 온다 —
+    # 저장소에 들어 있던 시드만 남고 이용자가 쓴 글이 사라져 보이지 않게.
+    if _gh_on() and not CM_REMOTE["tried"]:
+        CM_REMOTE["tried"] = True
+        remote = _cm_remote_get()
+        if remote and remote.get("posts"):
+            data = _cm_blank(_cm_merge_posts(remote.get("posts"), (data or {}).get("posts")))
+            _cm_local_put(data)
+            try:
+                mt = os.path.getmtime(CM_PATH)
+            except Exception:
+                mt = 0.0
+    if data is None or not data.get("posts"):
+        data = _cm_blank(_cm_seed())
+        _cm_local_put(data)
+    elif _cm_seed_comments(data.get("posts") or []):
+        _cm_local_put(data)
+    CM_CACHE.update({"at": now, "mtime": mt, "data": data})
+    return data
+
+
+def _cm_counts(posts):
+    c = {k: 0 for k in CM_CATS}
+    for p in posts:
+        if p.get("cat") in c:
+            c[p["cat"]] += 1
+    return c
+
+
+def _cm_client_ip():
+    fwd = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    return fwd or (request.remote_addr or "")
+
+
+def _cm_rate(kind, limit, window):
+    """같은 사람이 짧은 시간에 너무 많이 쓰지 않게(글 10분 6건, 공감 1분 30번)."""
+    ip = _cm_client_ip()
+    now = time.time()
+    book = CM_RATE.setdefault(kind, {})
+    arr = [t for t in (book.get(ip) or []) if now - t < window]
+    if len(arr) >= limit:
+        book[ip] = arr
+        return False
+    arr.append(now)
+    book[ip] = arr
+    if len(book) > 5000:
+        book.clear()
+        book[ip] = arr
+    return True
+
+
+@app.get("/api/community")
+def api_community():
+    """커뮤니티 글 목록(공감 수 포함). ?cat=분류 로 걸러 볼 수 있다."""
+    try:
+        limit = int(request.args.get("limit") or 60)
+    except Exception:
+        limit = 60
+    limit = max(1, min(200, limit))
+    data = cm_data()
+    posts = data.get("posts") or []
+    cat = (request.args.get("cat") or "").strip()
+    counts = _cm_counts(posts)
+    rows = [p for p in posts if not cat or cat == "전체" or p.get("cat") == cat][:limit]
+    resp = jsonify(ok=True, at=data.get("at"), cats=list(CM_CATS), total=len(posts),
+                   counts=counts, posts=rows,
+                   storage={"enabled": _gh_on(), "ok": CM_REMOTE.get("ok"),
+                            "error": (CM_REMOTE.get("error") or "")[:160]})
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.post("/api/community")
+def api_community_post():
+    """글 쓰기 — 닉네임(2~12자)·분류·내용(1~300자), 관련 요리명과 음식 사진은 선택."""
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify(ok=False, error="글 내용을 읽지 못했어요."), 400
+    nick = _cm_clean_nick(body.get("nick"))
+    if len(nick) < 2:
+        return jsonify(ok=False, error="활동 닉네임을 2~12자로 먼저 정해 주세요."), 400
+    cat = str(body.get("cat") or "").strip()
+    if cat not in CM_CATS:
+        cat = CM_CATS[0]
+    text = str(body.get("text") or "").replace("\r", "").strip()
+    if not text:
+        return jsonify(ok=False, error="내용을 적어 주세요."), 400
+    if len(text) > 300:
+        return jsonify(ok=False, error="글은 300자까지 쓸 수 있어요."), 400
+    dish = str(body.get("dish") or "").strip()[:20]
+    image, why = _cm_image_check(body.get("image"))
+    if why:
+        return jsonify(ok=False, error=why), 400
+    if not _cm_rate("post", 6, 600):
+        return jsonify(ok=False, error="조금 전에 여러 번 남겼어요. 잠시 뒤 다시 써 주세요."), 429
+    post = {
+        "id": "c%s%s" % (int(time.time() * 1000), os.urandom(2).hex()),
+        "nick": nick, "cat": cat, "text": text[:300], "dish": dish,
+        "likes": 0, "at": datetime.now(KST).isoformat(),
+        "image": image or "",
+    }
+    with CM_LOCK:
+        data = _cm_norm(cm_data())
+        posts = [post] + [p for p in (data.get("posts") or []) if p.get("id") != post["id"]]
+        data = {"at": datetime.now(KST).isoformat(), "posts": posts[:CM_MAX]}
+        _cm_local_put(data)
+        CM_CACHE.update({"at": time.time(), "mtime": 0.0, "data": data})
+        CM_CACHE["mtime"] = os.path.getmtime(CM_PATH) if os.path.exists(CM_PATH) else 0.0
+    _cm_queue_remote(data)
+    return jsonify(ok=True, post=post, total=len(data.get("posts") or []))
+
+
+@app.post("/api/community/like")
+@app.post("/api/community/<pid>/like")
+def api_community_like(pid=None):
+    """공감(❤️ 좋아요) — 글 하나의 공감 수를 1 올린다."""
+    body = request.get_json(silent=True)
+    body = body if isinstance(body, dict) else {}
+    pk = str(body.get("id") or pid or "").strip()
+    if not pk:
+        return jsonify(ok=False, error="어떤 글에 공감하는지 알 수 없어요."), 400
+    if not _cm_rate("like", 30, 60):
+        return jsonify(ok=False, error="잠시 뒤 다시 눌러 주세요."), 429
+    with CM_LOCK:
+        data = _cm_norm(cm_data())
+        row = None
+        for p in data.get("posts") or []:
+            if p.get("id") == pk:
+                p["likes"] = int(p.get("likes") or 0) + 1
+                row = dict(p)
+                break
+        if row is None:
+            return jsonify(ok=False, error="글을 찾지 못했어요."), 404
+        data["at"] = datetime.now(KST).isoformat()
+        _cm_local_put(data)
+        CM_CACHE.update({"at": time.time(), "data": data})
+        CM_CACHE["mtime"] = os.path.getmtime(CM_PATH) if os.path.exists(CM_PATH) else 0.0
+    _cm_queue_remote(data)
+    return jsonify(ok=True, id=pk, likes=row["likes"])
+
+
+@app.post("/api/community/comment")
+@app.post("/api/community/<pid>/comment")
+def api_community_comment(pid=None):
+    """댓글 달기 — 글 하나에 닉네임(2~12자)·내용(1~200자)을 남긴다."""
+    body = request.get_json(silent=True)
+    body = body if isinstance(body, dict) else {}
+    pk = str(body.get("post_id") or body.get("id") or pid or "").strip()
+    if not pk:
+        return jsonify(ok=False, error="어떤 글에 댓글을 남기는지 알 수 없어요."), 400
+    nick = _cm_clean_nick(body.get("nick"))
+    if len(nick) < 2:
+        return jsonify(ok=False, error="댓글을 남기려면 활동 닉네임을 2~12자로 정해 주세요."), 400
+    text = str(body.get("text") or "").replace("\r", "").strip()
+    if not text:
+        return jsonify(ok=False, error="댓글 내용을 적어 주세요."), 400
+    if len(text) > CM_CMT_MAX:
+        return jsonify(ok=False, error="댓글은 200자까지 쓸 수 있어요."), 400
+    if not _cm_rate("comment", 15, 60):
+        return jsonify(ok=False, error="댓글을 너무 많이 남겼어요. 잠시 뒤 다시 써 주세요."), 429
+    with CM_LOCK:
+        data = _cm_norm(cm_data())
+        row, cmt = None, None
+        for p in data.get("posts") or []:
+            if p.get("id") != pk:
+                continue
+            cmt = {"id": "r%s%s" % (int(time.time() * 1000), os.urandom(2).hex()),
+                   "nick": nick, "text": text[:CM_CMT_MAX],
+                   "created_at": datetime.now(KST).isoformat()}
+            p.setdefault("comments", []).append(cmt)
+            row = dict(p)
+            break
+        if row is None:
+            return jsonify(ok=False, error="글을 찾지 못했어요."), 404
+        data["at"] = datetime.now(KST).isoformat()
+        _cm_local_put(data)
+        CM_CACHE.update({"at": time.time(), "data": data})
+        CM_CACHE["mtime"] = os.path.getmtime(CM_PATH) if os.path.exists(CM_PATH) else 0.0
+    _cm_queue_remote(data)
+    return jsonify(ok=True, post_id=pk, comment=cmt, count=len(row.get("comments") or []))
 
 
 @app.get("/api/cuts")
