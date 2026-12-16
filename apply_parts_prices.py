@@ -72,7 +72,7 @@ def main():
     chunks = [json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
               for c in range(PARTS)]
 
-    stat = {"items": 0, "priced": 0, "cost": 0, "photo": 0, "photo_clear": 0, "url": 0}
+    stat = {"items": 0, "priced": 0, "cost": 0, "photo": 0, "photo_clear": 0, "url": 0, "gu": 0}
     for rows in chunks:
         for d in rows:
             for it in d.get("items") or []:
@@ -105,6 +105,13 @@ def main():
                 if cost is not None and it.get("cost") != cost:
                     it["cost"] = cost
                     stat["cost"] += 1
+                # gu(쓰는 양의 그램)도 계량표에서 다시 센다 — 화면이 이 값으로 금액을 다시 계산한다
+                pu = vsplit.parse_use(it.get("use"))
+                if pu:
+                    g = rs.grams_of(n, pu[0], pu[1], Q)
+                    if g and it.get("gu") != round(g, 1):
+                        it["gu"] = round(g, 1)
+                        stat["gu"] += 1
 
     per = {}
     for rows in chunks:
@@ -117,8 +124,8 @@ def main():
             r["per"] = p
             changed_per += 1
 
-    print("항목 %d · 단가 바뀜 %d · 금액 바뀜 %d · 사진 붙임 %d · 사진 지움 %d · 링크 보정 %d · 1인분 값 바뀜 %d"
-          % (stat["items"], stat["priced"], stat["cost"], stat["photo"], stat["photo_clear"],
+    print("항목 %d · 단가 바뀜 %d · 금액 바뀜 %d · 쓰는 양(gu) 바뀜 %d · 사진 붙임 %d · 사진 지움 %d · 링크 보정 %d · 1인분 값 바뀜 %d"
+          % (stat["items"], stat["priced"], stat["cost"], stat["gu"], stat["photo"], stat["photo_clear"],
              stat["url"], changed_per))
     if a.dry:
         print("(미리보기 — 저장하지 않음)")
