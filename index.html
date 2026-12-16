@@ -185,10 +185,11 @@
   .total .lb{font-size:14.5px;font-weight:700;letter-spacing:-.2px;color:#2c2c32;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,-apple-system,sans-serif}
   .total .num{font-size:23px;font-weight:800;letter-spacing:-.03em}
   .pricebasis{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub)}
-  .links{display:flex;gap:6px;flex-wrap:wrap}
-  .lk{font-size:11.5px;font-weight:800;text-decoration:none;padding:6px 10px;border-radius:9px;border:1px solid var(--line);color:#4a4a51;background:#fff;white-space:nowrap}
-  .lk.low{border-color:#ffd9d1;color:var(--accent);background:#fff8f6}
-  .lk.pop{background:var(--ink);border-color:var(--ink);color:#fff}
+  .links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .lk{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:-.2px;text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:#4a4a51;background:#fff;white-space:nowrap;line-height:1.2;transition:transform .12s ease}
+  .lk:active{transform:scale(.97)}
+  .lk.low{border-color:#ffcdc2;color:var(--accent);background:#fff}
+  .lk.pop{background:linear-gradient(135deg,#ff6a3d,#e8441e);border-color:#e8441e;color:#fff;box-shadow:0 2px 6px rgba(232,68,30,.22)}
   .shops{display:flex;gap:6px;margin-top:4px}
   .shops a{font-size:11px;font-weight:700;color:#5b5b63;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:3px 8px;background:#fff}
   .cutwrap{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;flex:1 1 100%}
@@ -1766,6 +1767,12 @@ function costOf(it){
   if(u && p && u[1] === p[1] && p[0] > 0 && price) return Math.round(price * u[0] / p[0] / 10) * 10;
   return price;
 }
+// 물·얼음처럼 돈이 들지 않는 기본 재료 — 구매 버튼은 띄우되 금액은 표시하지 않는다
+const FREE_INGS = ["물", "얼음", "찬물", "뜨거운물", "끓는물", "따뜻한물", "미지근한물", "정수물", "생수", "정수한물"];
+function isFreeIng(n){
+  const s = String(n || "").replace(/\s+/g, "");
+  return FREE_INGS.indexOf(s) !== -1;
+}
 const cSearch = n => "https://www.coupang.com/np/search?q=" + encodeURIComponent(n);
 
 // 양념류 그램 옆에 숟가락 계량 병기 (주부들은 큰술·작은술로 계량)
@@ -1941,7 +1948,7 @@ function renderData(d){
     r.innerHTML =
       thumb +
       '<div class="nm">' + it.n + '<small>' + useTxt(it) + '</small>' + (it.est ? '<em>어림값</em>' : '') + '</div>' +
-      '<div class="won">' + (it.price ? won(c) : "-") + '</div>' +
+      '<div class="won">' + (isFreeIng(it.n) ? "" : (it.price ? won(c) : "-")) + '</div>' +
       '<div class="meta"><span class="prod">' + prodHtml + '</span>' +
         '<div class="links" data-slot="1"></div>' + cutBox(it.prod || it.n) + '</div>';
     const _slot = r.querySelector('.links[data-slot]');
@@ -2177,7 +2184,7 @@ function renderData(d){
   const _asofParts = String(d.price_asof || "").split(".");
   const _asof = (_asofParts.length === 3 && _asofParts[0].length === 4)
     ? _asofParts[0] + "년 " + Number(_asofParts[1]) + "월 " + Number(_asofParts[2]) + "일" : "";
-  const _miss = _items.filter(it => !costOf(it)).map(it => it.n).filter(Boolean);
+  const _miss = _items.filter(it => !costOf(it) && !isFreeIng(it.n)).map(it => it.n).filter(Boolean);
   const _missTxt = _miss.length
     ? "<br><b>" + _miss.slice(0, 3).map(escHtml).join(" · ") + (_miss.length > 3 ? " 외 " + (_miss.length - 3) + "가지" : "")
       + "</b>는 아직 상품 값을 못 구해 재료비 합계에서 빠졌어요."
