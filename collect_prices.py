@@ -468,13 +468,7 @@ def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
             last = None                              # (검색에 쓴 이름, 카드) — 2차 탐색에 다시 쓴다
             tgt = target_grams(n)
             if not second_only:
-                import small_pack as _spk
-                try:
-                    variants = _spk.queries(n, CAT.get(n))[:3]
-                except Exception:                       # noqa: BLE001
-                    variants = [n]
-                first_q = [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else [])
-                for q in first_q + [v for v in variants if v not in first_q]:
+                for q in [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else []):
                     page = ps.fetch(q)
                     cards = [dict(c, title=c["title"]) for c in ps.parse_cards(page)]
                     last = (q, cards)
