@@ -161,9 +161,10 @@ def price_of(name, grams, book):
     if not price or not pg or not grams:
         return {"pack": p.get("pack"), "pack_g": pg, "price": None, "cost": None,
                 "prod": p.get("prod"), "url": with_tag(p.get("url")) or csearch(name)}
+    # 1팩 가격으로 자르지 않는다 — 1팩보다 많이 쓰는 요리(감자 1kg 등)의 값을 제대로 매긴다.
     cost = int(round(price * grams / pg / 10.0) * 10)
     return {"pack": p.get("pack"), "pack_g": pg, "price": price,
-            "cost": max(10, min(cost, price)), "prod": p.get("prod") or name,
+            "cost": max(10, cost), "prod": p.get("prod") or name,
             "url": with_tag(p.get("url")) or csearch(name)}
 
 
@@ -172,7 +173,7 @@ QTY_STEP = (r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
             r"\s*(\([^)]*\))?")
 
 
-def clean_steps(steps, limit=8):
+def clean_steps(steps, limit=40):
     out, seen = [], set()
     for s in steps or []:
         t = re.sub(r"\s+", " ", str(s)).strip()

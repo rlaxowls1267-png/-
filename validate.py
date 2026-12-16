@@ -106,7 +106,7 @@ def main():
             if price and pg and it.get("cost") is not None:
                 g = rs.grams_of(it["n"], pu[0], pu[1], Q)
                 want = int(round(price * g / pg / 10.0) * 10)
-                want = max(10, min(want, price))
+                want = max(10, want)   # 1팩 초과 사용도 쓴 만큼 값을 매긴다(상한 없음)
                 if abs(want - it["cost"]) > 20:
                     errors["cost"].append(f"{name}/{it['n']}: cost {it['cost']} vs {want}")
             # 6) 링크

@@ -234,8 +234,10 @@ def apply_live(items):
                         "cands": v.get("cands") or row.get("cands") or [],
                         "src": "live", "live": True})
             if g:
+                # 2026-12-16: 1팩 가격으로 자르던 상한을 풀었다(감자 1kg을 500g 값으로
+                # 계산해 5,290원으로 보이던 오류). 쓴 만큼 값을 매긴다.
                 cost = int(round(price * g / pg / 10.0) * 10)
-                row["cost"] = max(10, min(cost, price))
+                row["cost"] = max(10, cost)
         elif row.get("price"):
             row.setdefault("src", "ref")
         out.append(row)
@@ -1075,6 +1077,23 @@ def _an_get_day(date):
     return day
 
 
+_STEP_UNIT = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|L|개|대|쪽|장|모|마리|큰술|작은술|컵|봉|팩|근|줌)")
+
+
+def _scale_numbers(text, scale):
+    """조리 순서 글 안의 수량을 인분 환산 비율로 고친다(2인분 기준으로 적을 때)."""
+    if abs(scale - 1.0) < 1e-6:
+        return text
+
+    def rep(m):
+        v = float(m.group(1)) * scale
+        u = m.group(2)
+        nv = round(v) if u in ("g", "ml") and v >= 10 else round(v * 10) / 10.0
+        s = ("%.1f" % nv).rstrip("0").rstrip(".")
+        return s + u
+    return _STEP_UNIT.sub(rep, str(text))
+
+
 def build_from_recipe(name, q=None):
     """만개의레시피에서 그 요리를 찾아 items/steps 를 만든다. 못 찾으면 None."""
     try:
@@ -1095,6 +1114,17 @@ def build_from_recipe(name, q=None):
             srcs = strong
         else:
             return None
+        # 인분: 1·2인분은 원본 그대로, 3인분 이상은 2인분으로 비례 환산해 적는다(2026-12-16 확정).
+        try:
+            orig = int(srcs[0].get("servings") or 0)
+        except Exception:
+            orig = 0
+        if orig >= 3:
+            serv, scale = 2, 2.0 / orig
+        elif orig in (1, 2):
+            serv, scale = orig, 1.0
+        else:
+            serv, scale = 2, 1.0
         ing_rows = _read_json("ingredients.json") or []
         cat = {g["n"]: g.get("cat") for g in ing_rows}
         names = rs.Names(ing_rows)
@@ -1112,7 +1142,7 @@ def build_from_recipe(name, q=None):
                         continue
                     amt = (q0[2] or q0[1], q0[0])
                 seen.add(cn)
-                v, u = bi.nice(amt[0], amt[1]), amt[1]
+                v, u = bi.nice(amt[0] * scale, amt[1]), amt[1]
                 g = rs.grams_of(cn, v, u, bi.Q)
                 pr = bi.price_of(cn, g, book)
                 row = {"n": cn, "use": bi.fmt_use(v, u), "gu": round(g, 1),
@@ -1125,9 +1155,10 @@ def build_from_recipe(name, q=None):
         if not items:
             return None
         dish = {
-            "k": _slug(name), "name": name, "cuisine": "", "servings": 2,
+            "k": _slug(name), "name": name, "cuisine": "", "servings": serv,
             "main": [i["n"] for i in items[:2]], "ing": [i["n"] for i in items],
-            "items": items, "steps": bi.clean_steps(srcs[0].get("steps") or [], 8) or [name + " 조리법을 정리 중입니다."],
+            # 조리 단계는 자르지 않는다(예전 8·10단계 상한 때문에 설렁탕 21단계가 잘렸다)
+            "items": items, "steps": bi.clean_steps(srcs[0].get("steps") or [], 40) or [name + " 조리법을 정리 중입니다."],
             "tip": "", "deliv": [8000, 12000], "fee": 3000, "est": 1,
             "ref": [{"s": x.get("site"), "t": (x.get("title") or "")[:60], "u": x.get("url"),
                      "r": x.get("reviews") or 0} for x in srcs[:2]],
@@ -1140,6 +1171,8 @@ def build_from_recipe(name, q=None):
             dish["image_from"] = {"site": srcs[0].get("site") or "만개의레시피",
                                   "title": srcs[0].get("title") or "",
                                   "url": srcs[0].get("url") or ""}
+        if scale != 1.0:
+            dish["steps"] = [_scale_numbers(s, scale) for s in dish["steps"]]
         dish["items"] = apply_live(dish["items"])
         return dish
     except Exception:
@@ -1651,19 +1684,24 @@ def api_search():
     is_ing = q in ing_names
 
     # 1) 이름·별칭 매칭 (재료 질의일 때는 주재료 매칭을 먼저 본다)
+    #    이름과 별칭을 모두 보고 가장 좋은 점수를 쓴다 — '버터떡'을 찾을 때 이름 부분일치
+    #    ('떡')보다 별칭 완전일치('상하이버터떡'의 별칭 '버터떡')가 먼저 오게 하려면
+    #    첫 일치에서 멈추지 않고 완전일치(0)를 끝까지 찾아야 한다.
     hits = []
     for d in menu:
         names = [d.get("name")] + list(d.get("alias") or [])
+        best = None
         for nm in names:
             sn = _squash(nm)
             if not sn:
                 continue
             if sn == q:
-                hits.append((0, d))
+                best = 0
                 break
-            if q in sn or sn in q:
-                hits.append((1, d))
-                break
+            if best is None and (q in sn or sn in q):
+                best = 1
+        if best is not None:
+            hits.append((best, d))
     if hits and not is_ing:
         hits.sort(key=lambda x: (x[0], not x[1].get("has_items", True), len(x[1].get("name") or "")))
         out = []

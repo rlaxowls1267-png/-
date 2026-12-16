@@ -1867,7 +1867,12 @@ function renderData(d){
   const _asofParts = String(d.price_asof || "").split(".");
   const _asof = (_asofParts.length === 3 && _asofParts[0].length === 4)
     ? _asofParts[0] + "년 " + Number(_asofParts[1]) + "월 " + Number(_asofParts[2]) + "일" : "";
-  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. " + (_asof ? "값은 " + _asof + "에 확인했어요. " : "") + "살 때는 달라질 수 있어요." + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
+  const _miss = _items.filter(it => !costOf(it)).map(it => it.n).filter(Boolean);
+  const _missTxt = _miss.length
+    ? "<br><b>" + _miss.slice(0, 3).map(escHtml).join(" · ") + (_miss.length > 3 ? " 외 " + (_miss.length - 3) + "가지" : "")
+      + "</b>는 아직 상품 값을 못 구해 재료비 합계에서 빠졌어요."
+    : "";
+  $("note").innerHTML = "<b>재료비만 계산한 값이에요.</b> 가스·전기·시간은 뺐고, 양념은 한 번 쓴 만큼만 넣었어요. " + (_asof ? "값은 " + _asof + "에 확인했어요. " : "") + "살 때는 달라질 수 있어요." + _missTxt + (d.est ? "<br>배달값은 대략 이 정도예요." : "");
 }
 
 function drawHomeLife(d){

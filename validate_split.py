@@ -79,7 +79,6 @@ def main():
         if nm in names:
             errs["dup_name"].append("%s (k %s/%s)" % (nm, names[nm], k))
         names[nm] = k
-        want = sum(int(i.get("cost") or 0) for i in ())
     for c in range(PARTS):
         rows = json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
         for d in rows:
@@ -98,8 +97,8 @@ def main():
                 pu = parse_use(it.get("use"))
                 if pu and it.get("price") and it.get("pack_g") and it.get("cost") is not None:
                     g = rs.grams_of(it.get("n"), pu[0], pu[1], Q)
-                    want = max(10, min(int(round(it["price"] * g / it["pack_g"] / 10.0) * 10),
-                                       it["price"]))
+                    # 1팩보다 많이 쓰면 쓴 만큼 값을 매긴다(예전에는 1팩 가격으로 잘랐다)
+                    want = max(10, int(round(it["price"] * g / it["pack_g"] / 10.0) * 10))
                     if abs(want - it["cost"]) > 20:
                         errs["cost"].append("%s/%s: %s vs %s" % (name, it.get("n"),
                                                                   it.get("cost"), want))
