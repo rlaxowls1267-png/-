@@ -89,18 +89,22 @@ self.addEventListener("fetch", (e) => {
   // 화면(HTML)·간판·아이콘은 무조건 네트워크 우선 — 실패했을 때만 캐시본
   const isDoc = req.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html";
   if (isDoc || FRESH_PATHS.has(url.pathname)) {
-    e.respondWith(
-      fetch(req, { cache: "no-cache" })
-        .then((res) => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const copy = res.clone();
-            const key = isDoc ? "/" : req;
-            caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(isDoc ? "/" : req).then((hit) => hit || caches.match(req)).then((hit) => hit || Response.error()))
-    );
+    e.respondWith((async () => {
+      const key = isDoc ? "/" : req;
+      try {
+        const res = await fetch(req, { cache: "no-cache" });
+        if (res && res.status === 200 && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
+        }
+        return res;
+      } catch (_) {
+        // 오프라인·서버 실패 — 캐시본(주소에 ?v=23 같은 꼬리표가 붙어 있어도 경로로 찾는다)
+        const hit = (await caches.match(key)) || (await caches.match(req)) ||
+                    (await caches.match(url.pathname)) || (await caches.match("/"));
+        return hit || Response.error();
+      }
+    })());
     return;
   }
 
