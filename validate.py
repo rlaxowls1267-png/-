@@ -538,6 +538,8 @@ def main():
     # 17) 주방꿀템 탭 · 크리스마스 테마 — 사진·링크·자동 복귀 조건이 살아 있는지
     try:
         html_k = open(INDEX, encoding="utf-8").read()
+        app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        sw_src_k = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         for need in ('id="viewKit"', 'id="tabKit"', 'id="kitList"', "주방꿀템",
                      "/static/badges/kit.png", "xmasOn",
                      ".snow", "pointer-events:none"):
@@ -548,8 +550,19 @@ def main():
             if gone in html_k:
                 errors["kit"].append(f"index.html 에 제거한 장식 {gone} 이 남아 있음")
         # 새 로고 아래 메인 부제
-        if 'class="sign-lead"' not in html_k or not re.search(r'이제는\s*(<[^>]+>)?집밥(<[^>]+>)?이 대세!', html_k):
-            errors["kit"].append("index.html 에 메인 부제 '이제는 집밥이 대세!' 없음")
+        if 'class="sign-lead"' not in html_k or not re.search(r'배달보다\s*(<[^>]+>)?집밥(<[^>]+>)?,\s*한 끼 얼마 아낄까\?', html_k):
+            errors["kit"].append("index.html 에 메인 부제 '배달보다 집밥, 한 끼 얼마 아낄까?' 없음")
+        # 크리스마스 시즌 간판(전구 로고) 교체 · 12/26 0시 자동 복귀 · 가랜드 제거
+        if 'id="signImg"' not in html_k or '/babgap-sign-xmas.png' not in html_k:
+            errors["kit"].append("index.html 에 크리스마스 시즌 간판(babgap-sign-xmas.png) 교체 없음")
+        if 'babgap-sign-xmas.png' not in app_src:
+            errors["kit"].append("app.py 에 /babgap-sign-xmas.png 라우트 없음")
+        if not os.path.isfile(os.path.join(HERE, "babgap-sign-xmas.png")):
+            errors["kit"].append("babgap-sign-xmas.png 파일 없음")
+        if 'class="garland"' in html_k or ".garland{" in html_k:
+            errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
+        if 'babgap-v21' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v21 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
             errors["kit"].append("static/badges/kit.png 없음")
         kit_dir = os.path.join(HERE, "static", "kit")

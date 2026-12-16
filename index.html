@@ -369,18 +369,9 @@
   background:radial-gradient(circle at 32% 30%,#fff,#eaf3ff 55%,#cfe0f4);
   box-shadow:0 0 6px 1px rgba(170,200,232,.5);opacity:.9;
   animation:snowfall linear infinite;will-change:transform}
-.garland{position:absolute;left:0;right:0;bottom:-10px;height:20px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 1px}
-.garland svg{position:absolute;left:0;top:0;width:100%;height:13px;opacity:.42}
-.garland i{position:relative;display:block;width:6px;height:6px;border-radius:50%;margin-top:7px;
-  background:radial-gradient(circle at 34% 30%,#fffdf0,#ffd15c 55%,#f0a52a);
-  box-shadow:0 0 6px 2px rgba(255,196,66,.5);animation:twinkle 2.8s ease-in-out infinite}
-.garland i:nth-child(2n){animation-delay:.7s}
-.garland i:nth-child(3n){animation-delay:1.3s}
-.garland i:nth-child(5n){animation-delay:1.9s}
-@keyframes twinkle{0%,100%{opacity:.5;box-shadow:0 0 4px 1px rgba(255,196,66,.3)}50%{opacity:1;box-shadow:0 0 9px 3px rgba(255,201,72,.7)}}
 .signbox{position:relative;display:block;width:72%;max-width:320px;margin:0 auto}
 .signbox .signimg{width:100%;max-width:none;display:block}
-@media(prefers-reduced-motion:reduce){.snow i{animation-duration:0s !important;opacity:0}.garland i{animation:none}}
+@media(prefers-reduced-motion:reduce){.snow i{animation-duration:0s !important;opacity:0}}
 .seadishes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 0 0}
 @media(min-width:520px){.seadishes{grid-template-columns:repeat(4,1fr)}}
 .seadishes .sd{display:flex;flex-direction:column;gap:3px;text-align:left;font-family:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:13px;padding:0 0 9px;overflow:hidden;cursor:pointer}
@@ -582,9 +573,9 @@
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" src="/babgap-sign.png" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.png" alt="밥값" width="880" height="366">
       </span>
-      <p class="sign-lead">이제는 <em>집밥</em>이 대세!</p>
+      <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 쿠팡 장보기를 한 번에</p>
       <p class="sign-stat" id="homeStat">요리 10,560개 · 100만+ 영상 705개</p>
     </div>
@@ -2751,8 +2742,9 @@ function xmasOn(d){ const k = kstYMD(d); return k.m === 12 && k.d <= 25; }
 
 function xmasClear(){
   document.documentElement.classList.remove("xmas");
-  document.querySelectorAll(".snow, .garland").forEach(n => n.remove());
+  document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
+  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign.png");   // 12/26 0시부터 기본 로고로 자동 복귀
 }
 
 function xmasShow(id){
@@ -2764,6 +2756,9 @@ function xmasApply(){
   if(!xmasOn()){ xmasClear(); return; }
   document.documentElement.classList.add("xmas");
   xmasShow("brandTag");
+
+  // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
+  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign-xmas.png");
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -2787,17 +2782,6 @@ function xmasApply(){
     document.body.appendChild(box);
   }
 
-  // ② 헤더 등불 가랜드
-  const bar = $("topbar");
-  if(bar && !bar.querySelector(".garland")){
-    const g = document.createElement("div");
-    g.className = "garland";
-    g.setAttribute("aria-hidden", "true");
-    let html = '<svg viewBox="0 0 360 14" preserveAspectRatio="none"><path d="M0 2 Q30 12 60 4 Q90 12 120 4 Q150 12 180 4 Q210 12 240 4 Q270 12 300 4 Q330 12 360 2" fill="none" stroke="#e3c9a8" stroke-width="1.1" stroke-linecap="round"/></svg>';
-    for(let i = 0; i < 9; i++) html += "<i></i>";
-    g.innerHTML = html;
-    bar.appendChild(g);
-  }
 }
 
 /* ---------- 시작 ---------- */

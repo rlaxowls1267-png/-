@@ -24,8 +24,11 @@
 // v20: 홈 간판을 확정된 3D 밥값 로고(도자기 밥그릇·가격표 + 코랄 오렌지/딥 차콜 매트 서체)로 교체,
 //     간판 아래 메인 부제 '이제는 집밥이 대세!' 추가, 어색한 SVG 산타모자·선물 제거,
 //     내장 CATMAP 오분류(나물·해산물 등)를 ing_cat.json 과 일치시킴, 아이콘·OG 이미지도 새 로고로 (2026-12-17)
-const CACHE = "babgap-v20";
-const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
+// v21: 🎄 홈 간판에 크리스마스 전구 로고(babgap-sign-xmas.png, 12/1~12/25 한국시간) 적용 — 12/26 0시에 기본 로고로 자동 복귀.
+//     상단 등불 가랜드 제거(간판 로고에 전구가 들어감), 눈송이·'메리 크리스마스' 배지는 12/25까지 유지.
+//     메인 부제를 '배달보다 집밥, 한 끼 얼마 아낄까?' 로 교체 (2026-12-17)
+const CACHE = "babgap-v21";
+const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

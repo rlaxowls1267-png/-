@@ -2716,6 +2716,15 @@ def web_sign():
     return resp
 
 
+@app.get("/babgap-sign-xmas.png")
+def web_sign_xmas():
+    """크리스마스 시즌(12/1~12/25 한국시간) 홈 간판 — 12/26 0시부터 위 기본 간판으로 돌아간다."""
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign-xmas.png",
+                               mimetype="image/png")
+    resp.headers["Cache-Control"] = "public, max-age=604800"
+    return resp
+
+
 # 공유 카드에 사진을 그리려면 같은 주소(동일 출처)에서 받아야 캔버스가 오염되지 않는다
 CARD_IMG_HOSTS = ("recipe1.ezmember.co.kr", "upload.wikimedia.org", "www.themealdb.com")
 
