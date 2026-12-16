@@ -580,7 +580,58 @@
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 
-
+/* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
+const TRACK = (() => {
+  const VKEY = "bg_vid", SKEY = "bg_sid";
+  const rnd = () => {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, "").slice(0, 20); } catch(e){}
+    return Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  };
+  const ckGet = n => {
+    try {
+      const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : "";
+    } catch(e){ return ""; }
+  };
+  const ckSet = (n, v) => {
+    try { document.cookie = n + "=" + encodeURIComponent(v) + "; path=/; max-age=31536000; SameSite=Lax"; } catch(e){}
+  };
+  let vid = "";
+  try { vid = localStorage.getItem(VKEY) || ""; } catch(e){}
+  if(!vid) vid = ckGet(VKEY);
+  if(!vid){ vid = rnd(); try { localStorage.setItem(VKEY, vid); } catch(e){} ckSet(VKEY, vid); }
+  let sid = "";
+  try { sid = sessionStorage.getItem(SKEY) || ""; } catch(e){}
+  if(!sid){ sid = rnd(); try { sessionStorage.setItem(SKEY, sid); } catch(e){} }
+  const q = [];
+  let timer = null;
+  function flush(beacon){
+    if(!q.length) return;
+    clearTimeout(timer); timer = null;
+    while(q.length){
+      const items = q.splice(0, 30);
+      const body = JSON.stringify({ v: 1, vid: vid, sid: sid, events: items });
+      try {
+        if(beacon && navigator.sendBeacon){
+          navigator.sendBeacon("/api/track", new Blob([body], {type: "application/json"}));
+        } else {
+          fetch("/api/track", { method: "POST", headers: {"Content-Type": "application/json"},
+            body: body, keepalive: true }).catch(() => {});
+        }
+      } catch(e){}
+    }
+  }
+  function send(ev, data){
+    q.push(Object.assign({ ev: ev }, data || {}));
+    if(q.length >= 8){ flush(false); return; }
+    if(!timer) timer = setTimeout(() => { timer = null; flush(false); }, 600);
+  }
+  window.addEventListener("pagehide", () => flush(true));
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState === "hidden") flush(true);
+  });
+  return { send: send, flush: flush };
+})();
 
 /* ---------- 화면 전환 (홈 · 결과 · 상세 · 이야기) ---------- */
 let VIEW = "home", LAST_HITS = [], LAST_Q = "";
@@ -670,6 +721,7 @@ async function loadTrending(){
 /* ---------- 편의점 꿀조합 (일반 요리 검색과 완전히 별도) ---------- */
 const CONV_EMOJI = {"라면·컵라면":"🍜","삼각김밥·김밥":"🍙","밥·덮밥·도시락":"🍚","안주·스낵":"🍟","디저트·음료":"🧋","샌드위치·빵":"🥪","신상 재현":"✨"};
 let CONV = {cats: [], videos: [], cat: "전체", q: "", total: 0};
+let CONV_LAST = "";
 
 function convYtId(url){
   const u = String(url || "");
@@ -786,6 +838,7 @@ async function loadConv(){
 }
 
 function goConv(){
+  TRACK.send("ev", {name: "conv_open"});
   setView("conv");
   loadConv();
   setTimeout(() => { if($("cq")) $("cq").focus({preventScroll: true}); }, 60);
@@ -793,11 +846,12 @@ function goConv(){
 
 function linkBtns(it){
   return '<div class="links">' +
-    '<a class="lk low" href="' + escAttr(it.l || "#") + '" target="_blank" rel="noopener">최저가상품</a>' +
-    '<a class="lk pop" href="' + escAttr(it.p || "#") + '" target="_blank" rel="noopener">판매많은상품</a></div>';
+    '<a class="lk low" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.l || "#") + '" target="_blank" rel="noopener">최저가상품</a>' +
+    '<a class="lk pop" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.p || "#") + '" target="_blank" rel="noopener">판매많은상품</a></div>';
 }
 
 function renderConv(d){
+  CONV_LAST = d.name || "";
   $("cdName").textContent = d.name || "편의점 꿀조합";
   $("cdCat").textContent = "편의점 · " + (d.cat || "조합");
   const ref = (d.ref || [])[0] || {};
@@ -841,6 +895,15 @@ function openConvDish(k){
 
 /* ---------- 검색 ---------- */
 let seq = 0, sTimer = null, genTimer = null;
+let SEARCH_TRACK_T = null, SEARCH_TRACK_LAST = {key: "", at: 0};
+function logSearch(q, kind, n){
+  q = String(q || "").trim().slice(0, 60);
+  if(!q) return;
+  const key = kind + "|" + q, t = Date.now();
+  if(SEARCH_TRACK_LAST.key === key && t - SEARCH_TRACK_LAST.at < 4000) return;
+  SEARCH_TRACK_LAST = {key: key, at: t};
+  TRACK.send("search", {q: q, kind: kind, n: n || 0});
+}
 
 function setQueryValue(v){
   if($("q").value !== v) $("q").value = v;
@@ -880,6 +943,7 @@ async function runSearch(raw, allowGen){
   const q = String(raw || "").trim();
   setQueryValue(q);
   LAST_Q = q;
+  clearTimeout(SEARCH_TRACK_T);
   if(!q){ goHome(); return; }
   const my = ++seq;
   let d = {};
@@ -980,6 +1044,10 @@ async function runSearch(raw, allowGen){
       note.textContent = "'" + q + "' 찾은 요리 " + list.length + "개";
     }
   }
+  const tkind = ing.length ? "ing" : (mode === "sub" ? "ing" : (list.length ? "dish" : "none"));
+  const tn = list.length || 0;
+  if(allowGen) logSearch(q, tkind, tn);
+  else SEARCH_TRACK_T = setTimeout(() => { if(LAST_Q === q) logSearch(q, tkind, tn); }, 900);
 }
 
 /* ---------- 요리 상세 ---------- */
@@ -992,6 +1060,7 @@ function openDish(x){
       const cur = LAST_HITS.some(h => h.k === x.k);
       LAST_HITS = cur ? LAST_HITS : [];
       renderData(d.dish);
+      TRACK.send("dish", {k: String(d.dish.k || x.k || ""), name: String(d.dish.name || x.name || "").slice(0, 60)});
       setView("detail");
       $("backBtn").hidden = !LAST_HITS.length;
       $("backBtn").textContent = "← 검색 결과 " + LAST_HITS.length + "개 다시 보기";
@@ -1005,7 +1074,7 @@ $("footHome").onclick = (e) => { e.preventDefault(); goHome(); };
 $("backHome").onclick = () => goHome();
 $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
-$("tabStory").onclick = () => { setView("story"); pullHomeLife(); };
+$("tabStory").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); pullHomeLife(); };
 $("tabConv").onclick = () => goConv();
 $("convBack").onclick = () => goHome();
 $("convBackHome").onclick = () => goHome();
@@ -1094,6 +1163,8 @@ function makeLinks(it){
   var q = encodeURIComponent(nm);
   var a1 = document.createElement("a");
   a1.className = "lk low";
+  a1.dataset.ck = "low";
+  a1.dataset.ing = nm;
   // 최저가 = 위에 적힌 '1~2인분 소분 상품' 그 상품 (값·사진과 같은 상품으로 보낸다)
   a1.href = (it.url && /coupang\.com\/np\/search/.test(it.url)) ? it.url
           : ("https://www.coupang.com/np/search?q=" + q + "&sorter=salePriceAsc&lptag=AF0945470");
@@ -1101,6 +1172,8 @@ function makeLinks(it){
   a1.textContent = "최저가상품";
   var a2 = document.createElement("a");
   a2.className = "lk pop";
+  a2.dataset.ck = "pop";
+  a2.dataset.ing = nm;
   a2.href = "https://www.coupang.com/np/search?q=" + q + "&sorter=saleCountDesc&lptag=AF0945470";
   a2.target = "_blank"; a2.rel = "noopener";
   a2.textContent = "판매많은상품";
@@ -1116,7 +1189,7 @@ const markTools = steps => (steps || []).map(t => {
     const i = out.indexOf(w);
     if (i === -1) return;
     done[w] = 1;
-    const _tl = '<a class="toolmark" href="https://www.coupang.com/np/search?q=' + encodeURIComponent(w) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">' + w + '</a>';
+    const _tl = '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '" href="https://www.coupang.com/np/search?q=' + encodeURIComponent(w) + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">' + w + '</a>';
     if (_tl) out = out.slice(0, i) + _tl + out.slice(i + w.length);
   });
   return out;
@@ -1296,8 +1369,8 @@ function renderData(d){
       return '<div class="tool"><b>' + nm + '</b>' + (t.essential ? '<i>꼭 필요</i>' : '') +
         (t.why ? '<s>' + t.why + '</s>' : '') +
         '<div class="shops">' +
-        '<a href="https://www.coupang.com/np/search?q=' + q + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가상품</a>' +
-        '<a href="https://www.coupang.com/np/search?q=' + q + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">판매많은상품</a></div></div>';
+        '<a data-ck="tool" data-tool="' + escAttr(nm) + '" data-ing="' + escAttr(nm) + '" href="https://www.coupang.com/np/search?q=' + q + '&sorter=salePriceAsc&lptag=AF0945470" target="_blank" rel="noopener">최저가상품</a>' +
+        '<a data-ck="tool" data-tool="' + escAttr(nm) + '" data-ing="' + escAttr(nm) + '" href="https://www.coupang.com/np/search?q=' + q + '&sorter=saleCountDesc&lptag=AF0945470" target="_blank" rel="noopener">판매많은상품</a></div></div>';
     };
     const rows = list.filter(t => t.essential).map(row).join("") + list.filter(t => !t.essential).map(row).join("");
     if(!rows) return;
@@ -1642,6 +1715,8 @@ async function shareCard(){
 
     const blob = await new Promise(r => cv.toBlob(r, "image/png"));
     if(!blob) throw new Error("no blob");
+    TRACK.send("ev", {name: "share_card", dish: (LAST_DISH && LAST_DISH.name) || ""});
+    TRACK.flush();
     const file = new File([blob], "밥값_" + (LAST_DISH.name || "recipe") + ".png", {type: "image/png"});
     let shared = false;
     if(navigator.canShare && navigator.canShare({files: [file]})){
@@ -1768,13 +1843,15 @@ async function shareCard(){
   });
 
   card.onclick = async () => {
+    TRACK.send("ev", {name: "install_click"});
+    TRACK.flush();
     if(deferred){
       const d = deferred;
       try {
         d.prompt();
         const res = await d.userChoice;
         deferred = null;
-        if(res && res.outcome === "accepted"){ hideBar(); return; }
+        if(res && res.outcome === "accepted"){ TRACK.send("ev", {name: "install_accept"}); TRACK.flush(); hideBar(); return; }
       } catch(e){ deferred = null; }
       mode = isAndroid ? "android" : "other";
     }
@@ -1784,10 +1861,12 @@ async function shareCard(){
   actBtn.onclick = async () => {
     const act = actBtn.getAttribute("data-act");
     if(act === "share"){
+      TRACK.send("ev", {name: "install_share"}); TRACK.flush();
       try { await navigator.share({ title: "밥값", text: "유튜브 100만+ 레시피와 쿠팡 장보기", url: SITE }); } catch(e){}
       return;
     }
     if(act === "copy"){
+      TRACK.send("ev", {name: "install_copy"}); TRACK.flush();
       try {
         if(!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
         await navigator.clipboard.writeText(SITE);
@@ -1804,7 +1883,7 @@ async function shareCard(){
     hideBar();
     try { localStorage.setItem("installOff", "1"); } catch(err){}
   };
-  window.addEventListener("appinstalled", hideBar);
+  window.addEventListener("appinstalled", () => { TRACK.send("ev", {name: "install_accept"}); TRACK.flush(); hideBar(); });
 })();
 
 $("shareCard").addEventListener("click", shareCard);
@@ -1828,6 +1907,57 @@ document.addEventListener("click", e=>{
 }, true);
 new MutationObserver(extLinks).observe(document.documentElement, {childList:true, subtree:true});
 
+/* ---------- 쿠팡 제휴 링크 클릭 집계 (어떤 재료·요리·도구·편의점에서 눌렀는지) ---------- */
+function trackCoupangClick(a){
+  try{
+    const href = a.getAttribute("href") || "";
+    if(href.indexOf("coupang.com") === -1) return;
+    let u = null;
+    try{ u = new URL(a.href, location.href); }catch(e){}
+    const q = (u && u.searchParams.get("q")) || "";
+    let ck = a.dataset.ck || "";
+    let ing = a.dataset.ing || "";
+    let tool = a.dataset.tool || "";
+    let dish = (VIEW === "detail" && LAST_DISH && LAST_DISH.name) ? LAST_DISH.name : "";
+    const crow = a.closest(".crow");
+    const trow = a.closest(".tool");
+    if(crow){
+      ck = "conv";
+      dish = CONV_LAST || "";
+      const nm = crow.querySelector(".nm2");
+      if(!ing && nm) ing = nm.textContent || "";
+    } else if(trow){
+      ck = "tool";
+      const b = trow.querySelector("b");
+      if(!tool && b) tool = b.textContent || "";
+      if(!ing) ing = tool;
+    } else if(a.classList.contains("toolmark")){
+      ck = "tool";
+      if(!tool) tool = (a.textContent || "").trim();
+      if(!ing) ing = tool;
+    } else if(!ck){
+      if(a.classList.contains("cut")) ck = "cut";
+      else if(a.classList.contains("buy")) ck = "reuse";
+      else if(a.closest(".prod")) ck = "prod";
+      else ck = "other";
+    }
+    if(!ing && ck !== "conv" && ck !== "tool") ing = q || "";
+    if(ck === "tool" && !tool) tool = q || ing;
+    TRACK.send("cp", {
+      ck: ck,
+      ing: String(ing || "").slice(0, 60),
+      dish: String(dish || "").slice(0, 60),
+      tool: String(tool || "").slice(0, 60),
+      q: String(q || "").slice(0, 60)
+    });
+    TRACK.flush();
+  }catch(e){}
+}
+document.addEventListener("click", e => {
+  const a = e.target && e.target.closest ? e.target.closest('a[href*="coupang.com"]') : null;
+  if(a) trackCoupangClick(a);
+}, true);
+
 
 document.addEventListener("click", e=>{
   const a = e.target.closest && e.target.closest("a.yt-req");
@@ -1844,6 +1974,7 @@ document.addEventListener("click", e=>{
 /* ---------- 시작 ---------- */
 loadTrending();
 setView("home");
+TRACK.send("pv");
 fetch("api/convenience?limit=1").then(r => r.json()).then(d => {
   CONV.cats = d.cats || [];
   CONV.videos = d.videos || [];

@@ -1,5 +1,7 @@
 import base64
 import collections
+import copy
+import hashlib
 import json
 import os
 import re
@@ -422,6 +424,452 @@ def save_generated(k, dish):
         except Exception:
             pass
     _queue_remote({k: dish})
+
+
+# ── 이용 인사이트 (익명 집계 · 초기화 방지 저장) ──────────────────
+# 브라우저가 보내는 익명 이벤트(페이지 진입·검색·요리 조회·쿠팡 제휴 클릭·공유/설치)를
+# 날짜별로 모아 data-store 브랜치의 analytics/YYYY-MM-DD.json 에 병합 저장한다.
+# IP·원문 UA·개인 식별 정보는 저장하지 않는다(익명 방문 ID는 날짜별 솔트 해시로만 보관).
+ANALYTICS_REMOTE_DIR = "analytics"
+ANALYTICS_LOCAL_DIR = os.path.join(DATA_DIR, "data", "analytics")
+ANALYTICS_PENDING = os.path.join(DATA_DIR, "data", "analytics_pending.json")
+ANALYTICS_FLUSH_EVENTS = int(os.environ.get("ANALYTICS_FLUSH_EVENTS", "8"))
+ANALYTICS_FLUSH_SECONDS = int(os.environ.get("ANALYTICS_FLUSH_SECONDS", "20"))
+ANALYTICS_MAX_IDS = int(os.environ.get("ANALYTICS_MAX_IDS", "50000"))
+_AN_CLICK_TYPES = ("low", "pop", "tool", "conv", "other")
+_AN_EVENT_NAMES = {"share_card", "install_click", "install_accept", "install_share",
+                   "install_copy", "conv_open", "story_open"}
+_AN_BOT_RE = re.compile(
+    r"(?:googlebot|bingbot|yandexbot|baiduspider|duckduckbot|applebot|slurp|crawler|spider|"
+    r"facebookexternalhit|facebot|twitterbot|linkedinbot|telegrambot|discordbot|whatsapp|"
+    r"headlesschrome|phantomjs|curl/|wget/|python-requests|python-urllib|go-http-client|"
+    r"httpclient|okhttp/|kube-probe|healthcheck|uptime|pingdom|datadog|lighthouse|pagespeed)", re.I)
+_AN = {
+    "started": False, "lock": threading.Lock(), "flush_lock": threading.Lock(),
+    "buf": {}, "events": 0, "last_flush": 0.0, "last_flush_at": "",
+    "last_ok": None, "last_error": "", "remote": {}, "insights_cache": {},
+    "flushes": 0,
+}
+
+
+def _an_blank(date):
+    return {
+        "date": date, "updated": "",
+        "pv": 0, "uv": 0, "sessions": 0,
+        "visitors": [], "session_ids": [],
+        "search_dish": {}, "search_ing": {}, "search_none": {},
+        "dishes": {},
+        "clicks": {k: 0 for k in _AN_CLICK_TYPES},
+        "click_ing": {k: {} for k in _AN_CLICK_TYPES},
+        "click_dish": {},
+        "click_dish_type": {k: {} for k in _AN_CLICK_TYPES},
+        "events": {}, "share_dish": {},
+    }
+
+
+def _an_merge(dst, src):
+    """일별 집계(증분)를 누적본에 합친다. dst 를 돌려준다."""
+    if not isinstance(src, dict):
+        return dst
+    dst["pv"] = int(dst.get("pv") or 0) + int(src.get("pv") or 0)
+    for lk, ok in (("visitors", "uv"), ("session_ids", "sessions")):
+        a = set(dst.get(lk) or [])
+        a.update(src.get(lk) or [])
+        lst = sorted(a)[:ANALYTICS_MAX_IDS]
+        dst[lk] = lst
+        dst[ok] = len(lst)
+    for key in ("search_dish", "search_ing", "search_none", "click_dish", "events", "share_dish"):
+        d = dict(dst.get(key) or {})
+        for k, v in (src.get(key) or {}).items():
+            d[k] = int(d.get(k) or 0) + int(v or 0)
+        dst[key] = d
+    clk = dict(dst.get("clicks") or {})
+    for k, v in (src.get("clicks") or {}).items():
+        clk[k] = int(clk.get(k) or 0) + int(v or 0)
+    dst["clicks"] = clk
+    for key in ("click_ing", "click_dish_type"):
+        cur = {k: dict(v or {}) for k, v in (dst.get(key) or {}).items()}
+        for ck, mp in (src.get(key) or {}).items():
+            t = cur.setdefault(ck, {})
+            for k, v in (mp or {}).items():
+                t[k] = int(t.get(k) or 0) + int(v or 0)
+        dst[key] = cur
+    dd = {k: dict(v) for k, v in (dst.get("dishes") or {}).items()}
+    for k, v in (src.get("dishes") or {}).items():
+        if not isinstance(v, dict):
+            continue
+        cur = dd.setdefault(k, {"name": v.get("name") or "", "n": 0})
+        cur["n"] = int(cur.get("n") or 0) + int(v.get("n") or 0)
+        if v.get("name"):
+            cur["name"] = v["name"]
+    dst["dishes"] = dd
+    if src.get("updated"):
+        dst["updated"] = src.get("updated")
+    return dst
+
+
+def _an_norm(data, date):
+    """원격·로컬 파일의 일별 JSON을 현재 스키마로 정규화한다(빈 키·형식 보정)."""
+    out = _an_blank(date)
+    if isinstance(data, dict):
+        _an_merge(out, data)
+        out["date"] = date
+        out["batches"] = list(data.get("batches") or [])
+        if data.get("updated"):
+            out["updated"] = data.get("updated")
+    return out
+
+
+def _an_buf_day(date):
+    d = _AN["buf"].get(date)
+    if d is None:
+        d = _an_blank(date)
+        d["batches"] = []
+        _AN["buf"][date] = d
+    return d
+
+
+def _an_hash(date, raw):
+    if not raw:
+        return ""
+    return hashlib.sha256((date + "|" + str(raw)).encode("utf-8")).hexdigest()[:16]
+
+
+def _an_clean(s, n=60):
+    s = re.sub(r"[\x00-\x1f\x7f]+", " ", str(s if s is not None else "")).strip()
+    return s[:n]
+
+
+def _an_apply(day, ev, vid, sid, date):
+    name = str(ev.get("ev") or "").strip()
+    if name == "pv":
+        day["pv"] = int(day.get("pv") or 0) + 1
+        if vid:
+            day["visitors"].append(_an_hash(date, "v|" + vid))
+            day["uv"] = len(set(day["visitors"]))
+        if sid:
+            day["session_ids"].append(_an_hash(date, "s|" + sid))
+            day["sessions"] = len(set(day["session_ids"]))
+        return True
+    if name == "search":
+        q = _an_clean(ev.get("q"), 60)
+        if not q:
+            return False
+        kind = str(ev.get("kind") or "").strip().lower()
+        if kind not in ("dish", "ing", "none"):
+            kind = "none"
+        mp = day.setdefault("search_" + kind, {})
+        mp[q] = int(mp.get(q) or 0) + 1
+        return True
+    if name == "dish":
+        k = _an_clean(ev.get("k"), 80)
+        nm = _an_clean(ev.get("name"), 60)
+        if not k and not nm:
+            return False
+        k = k or nm
+        cur = day.setdefault("dishes", {}).setdefault(k, {"name": nm, "n": 0})
+        cur["n"] = int(cur.get("n") or 0) + 1
+        if nm:
+            cur["name"] = nm
+        return True
+    if name == "cp":
+        ck = _an_clean(ev.get("ck"), 16).lower() or "other"
+        if ck not in ("low", "pop", "tool", "conv", "cut", "prod", "reuse", "other"):
+            ck = "other"
+        clk = day.setdefault("clicks", {})
+        clk[ck] = int(clk.get(ck) or 0) + 1
+        ing = _an_clean(ev.get("ing") or ev.get("tool") or ev.get("q"), 60)
+        if ing:
+            mp = day.setdefault("click_ing", {}).setdefault(ck, {})
+            mp[ing] = int(mp.get(ing) or 0) + 1
+        dish = _an_clean(ev.get("dish"), 60)
+        if dish:
+            mp = day.setdefault("click_dish", {})
+            mp[dish] = int(mp.get(dish) or 0) + 1
+            mp = day.setdefault("click_dish_type", {}).setdefault(ck, {})
+            mp[dish] = int(mp.get(dish) or 0) + 1
+        return True
+    if name == "ev":
+        en = _an_clean(ev.get("name"), 32).lower()
+        if en not in _AN_EVENT_NAMES:
+            return False
+        mp = day.setdefault("events", {})
+        mp[en] = int(mp.get(en) or 0) + 1
+        if en == "share_card":
+            dish = _an_clean(ev.get("dish"), 60)
+            if dish:
+                sd = day.setdefault("share_dish", {})
+                sd[dish] = int(sd.get(dish) or 0) + 1
+        return True
+    return False
+
+
+def _an_bot(ua):
+    u = str(ua or "")
+    if len(u) < 15:
+        return True
+    return bool(_AN_BOT_RE.search(u))
+
+
+def _an_local_path(date):
+    return os.path.join(ANALYTICS_LOCAL_DIR, "%s.json" % date)
+
+
+def _an_local_get(date):
+    try:
+        with open(_an_local_path(date), encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else None
+    except Exception:
+        return None
+
+
+def _an_local_put(date, day):
+    try:
+        os.makedirs(ANALYTICS_LOCAL_DIR, exist_ok=True)
+        p = _an_local_path(date)
+        tmp = p + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(day, f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, p)
+    except Exception:
+        pass
+
+
+def _an_save_pending_locked():
+    try:
+        os.makedirs(os.path.dirname(ANALYTICS_PENDING), exist_ok=True)
+        tmp = ANALYTICS_PENDING + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"at": datetime.now(KST).isoformat(), "buf": _AN["buf"]},
+                      f, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, ANALYTICS_PENDING)
+    except Exception:
+        pass
+
+
+def _an_clear_pending_locked():
+    try:
+        if os.path.exists(ANALYTICS_PENDING):
+            os.remove(ANALYTICS_PENDING)
+    except Exception:
+        pass
+
+
+def _an_boot():
+    """서버 시작 후 첫 요청 때 저장 실패분(pending)을 메모리에 되살리고 타이머를 띄운다."""
+    if _AN["started"]:
+        return
+    _AN["started"] = True
+    try:
+        with open(ANALYTICS_PENDING, encoding="utf-8") as f:
+            pend = json.load(f)
+        if isinstance(pend, dict) and isinstance(pend.get("buf"), dict):
+            with _AN["lock"]:
+                for date, day in pend["buf"].items():
+                    if isinstance(day, dict):
+                        d = _an_buf_day(date)
+                        dd = dict(day)
+                        dd.pop("batches", None)
+                        _an_merge(d, dd)
+                        _AN["events"] += max(1, int(day.get("pv") or 0) + sum((day.get("clicks") or {}).values()))
+    except Exception:
+        pass
+    try:
+        threading.Thread(target=_an_timer, daemon=True).start()
+    except Exception:
+        pass
+
+
+def _an_timer():
+    while True:
+        time.sleep(max(3, ANALYTICS_FLUSH_SECONDS))
+        try:
+            with _AN["lock"]:
+                do = bool(_AN["buf"]) and (time.time() - _AN["last_flush"] >= ANALYTICS_FLUSH_SECONDS)
+            if do:
+                _an_flush()
+        except Exception:
+            pass
+
+
+def _an_remote_get(date):
+    """data-store 브랜치의 analytics/YYYY-MM-DD.json 을 읽는다(없으면 None)."""
+    if not _gh_on():
+        return None
+    from urllib.parse import quote
+    rpath = "%s/%s.json" % (ANALYTICS_REMOTE_DIR, date)
+    try:
+        j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, rpath, quote(GH_BRANCH, safe="")), timeout=8)
+    except Exception as e:
+        if getattr(e, "code", None) == 404 or "404" in str(e):
+            return None
+        raise
+    content = (j or {}).get("content") or ""
+    if not content:
+        return None
+    try:
+        data = json.loads(base64.b64decode(content).decode("utf-8", "ignore"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _an_save_day(date, delta):
+    """delta 를 날짜별 파일에 병합 저장한다. GH_TOKEN 있으면 data-store 브랜치, 없으면 로컬 파일."""
+    batch = str(delta.get("_batch") or "")
+    body_delta = {k: v for k, v in delta.items() if k != "_batch"}
+    if not _gh_on():
+        cur = _an_norm(_an_local_get(date), date)
+        if batch and batch in (cur.get("batches") or []):
+            return True
+        _an_merge(cur, body_delta)
+        cur["date"] = date
+        cur["updated"] = datetime.now(KST).isoformat()
+        b = list(cur.get("batches") or [])
+        if batch:
+            b.append(batch)
+        cur["batches"] = b[-40:]
+        _an_local_put(date, cur)
+        return True
+    from urllib.parse import quote
+    rpath = "%s/%s.json" % (ANALYTICS_REMOTE_DIR, date)
+    for attempt in range(3):
+        sha = None
+        cur = _an_blank(date)
+        try:
+            j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, rpath, quote(GH_BRANCH, safe="")), timeout=8)
+            sha = (j or {}).get("sha")
+            content = (j or {}).get("content") or ""
+            if content:
+                old = json.loads(base64.b64decode(content).decode("utf-8", "ignore"))
+                cur = _an_norm(old, date)
+        except Exception as e:
+            if getattr(e, "code", None) != 404 and "404" not in str(e):
+                _AN["last_error"] = "get %r" % (e,)
+                time.sleep(0.8 + attempt)
+                continue
+            # 파일이 아직 없다 — 저장 브랜치가 없으면 만든다
+            try:
+                _gh_ensure_branch()
+            except Exception:
+                pass
+        if batch and batch in (cur.get("batches") or []):
+            return True
+        _an_merge(cur, body_delta)
+        cur["date"] = date
+        cur["updated"] = datetime.now(KST).isoformat()
+        b = list(cur.get("batches") or [])
+        if batch:
+            b.append(batch)
+        cur["batches"] = b[-40:]
+        body = {
+            "message": "밥값: %s 이용 인사이트 저장" % date,
+            "content": base64.b64encode(json.dumps(cur, ensure_ascii=False,
+                                                    separators=(",", ":")).encode("utf-8")).decode("ascii"),
+            "branch": GH_BRANCH,
+        }
+        if sha:
+            body["sha"] = sha
+        try:
+            _gh("PUT", "/repos/%s/contents/%s" % (GH_REPO, rpath), body, timeout=12)
+            _an_local_put(date, cur)
+            _AN["remote"][date] = (time.time(), cur)
+            return True
+        except Exception as e:
+            _AN["last_error"] = "put %r" % (e,)
+            time.sleep(0.8 + attempt)
+    return False
+
+
+def _an_flush(wait=False):
+    """버퍼를 날짜별로 저장한다. 실패분은 버퍼로 되돌려 다음 flush 때 다시 시도한다."""
+    if wait:
+        _AN["flush_lock"].acquire()
+    elif not _AN["flush_lock"].acquire(blocking=False):
+        return False
+    try:
+        with _AN["lock"]:
+            if not _AN["buf"]:
+                return True
+            snapshot = {d: copy.deepcopy(v) for d, v in _AN["buf"].items()}
+            _AN["buf"] = {}
+            _AN["events"] = 0
+        ok_all = True
+        for date, delta in snapshot.items():
+            delta["_batch"] = os.urandom(6).hex()
+            ok = False
+            try:
+                ok = _an_save_day(date, delta)
+            except Exception as e:
+                _AN["last_error"] = "save %r" % (e,)
+                ok = False
+            if not ok:
+                ok_all = False
+                with _AN["lock"]:
+                    cur = _an_buf_day(date)
+                    d2 = {k: v for k, v in delta.items() if k != "_batch"}
+                    _an_merge(cur, d2)
+                    _AN["events"] += 1
+            else:
+                _AN["remote"].pop(date, None)
+                _AN["insights_cache"].clear()
+        with _AN["lock"]:
+            _AN["last_flush"] = time.time()
+            _AN["last_flush_at"] = datetime.now(KST).isoformat()
+            _AN["last_ok"] = ok_all
+            _AN["flushes"] += 1
+            if ok_all:
+                _AN["last_error"] = ""
+            if _AN["buf"]:
+                _an_save_pending_locked()
+            else:
+                _an_clear_pending_locked()
+        return ok_all
+    finally:
+        _AN["flush_lock"].release()
+
+
+def _an_flush_async():
+    try:
+        threading.Thread(target=_an_flush, daemon=True).start()
+    except Exception:
+        pass
+
+
+def _an_get_day(date):
+    """일별 집계: 원격(또는 로컬) 파일 + 아직 저장 안 된 메모리 버퍼를 합쳐 돌려준다."""
+    day = _an_blank(date)
+    remote = None
+    if _gh_on():
+        now = time.time()
+        today = datetime.now(KST).strftime("%Y-%m-%d")
+        ttl = 3 if date == today else 300
+        got = _AN["remote"].get(date)
+        if got is not None and now - got[0] < ttl:
+            remote = got[1]
+        else:
+            try:
+                remote = _an_remote_get(date)
+                _AN["remote"][date] = (now, remote)
+            except Exception as e:
+                _AN["last_error"] = "insights get %r" % (e,)
+                remote = got[1] if got is not None else None
+    else:
+        remote = _an_local_get(date)
+    if remote:
+        day = _an_norm(remote, date)
+    else:
+        loc = _an_local_get(date)
+        if loc:
+            day = _an_norm(loc, date)
+    with _AN["lock"]:
+        delta = _AN["buf"].get(date)
+        if delta:
+            d2 = copy.deepcopy(delta)
+            d2.pop("batches", None)
+            _an_merge(day, d2)
+    return day
 
 
 def build_from_recipe(name, q=None):
@@ -1596,6 +2044,190 @@ def api_store():
                    local=bool(_read_json("generated.json")), generated=len(generated()),
                    ok=_STORE.get("ok"), at=_STORE.get("at"), saved=_STORE.get("saved"),
                    pending=_STORE.get("pending"), error=(_STORE.get("error") or "")[:200])
+
+
+@app.post("/api/track")
+def api_track():
+    """익명 이용 인사이트 수집(페이지 진입·검색·요리 조회·쿠팡 클릭·전환).
+
+    IP·UA 원문·개인정보는 저장하지 않는다. 봇/헬스체크는 UA 로 걸러 무시한다.
+    본문: {"vid": ..., "sid": ..., "events": [{"ev": ...}, ...]} 또는 단일 이벤트 JSON.
+    """
+    _an_boot()
+    if _an_bot(request.headers.get("User-Agent", "")):
+        return jsonify(ok=True, ignored="bot", n=0)
+    if (request.content_length or 0) > 24000:
+        return jsonify(ok=False, error="too_large", n=0), 413
+    data = request.get_json(silent=True)
+    if data is None:
+        try:
+            data = json.loads(request.get_data(as_text=True) or "{}")
+        except Exception:
+            data = None
+    if not isinstance(data, dict):
+        return jsonify(ok=False, error="bad_json", n=0), 400
+    events = data.get("events")
+    if not isinstance(events, list):
+        events = [data]
+    events = events[:40]
+    vid = _an_clean(data.get("vid"), 64)
+    sid = _an_clean(data.get("sid"), 64)
+    now = datetime.now(KST)
+    date = now.strftime("%Y-%m-%d")
+    applied = 0
+    do_flush = False
+    with _AN["lock"]:
+        day = _an_buf_day(date)
+        for ev in events:
+            if not isinstance(ev, dict):
+                continue
+            try:
+                if _an_apply(day, ev, vid, sid, date):
+                    applied += 1
+            except Exception:
+                continue
+        if applied:
+            day["updated"] = now.isoformat()
+            _AN["events"] += applied
+            do_flush = (_AN["events"] >= ANALYTICS_FLUSH_EVENTS or
+                        (time.time() - _AN["last_flush"] >= ANALYTICS_FLUSH_SECONDS))
+    if do_flush:
+        _an_flush_async()
+    return jsonify(ok=True, n=applied)
+
+
+@app.get("/api/_insights")
+def api_insights():
+    """관리자 확인용 이용 인사이트 집계(익명 집계 수치만). 홈 화면에는 노출하지 않는다."""
+    _an_boot()
+    try:
+        days = int(request.args.get("days") or 7)
+    except Exception:
+        days = 7
+    days = max(1, min(60, days))
+    now = datetime.now(KST)
+    dates = [(now - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days - 1, -1, -1)]
+    ck = "d%d" % days
+    with _AN["lock"]:
+        has_buf = bool(_AN["buf"])
+    cached = _AN["insights_cache"].get(ck)
+    if cached and not has_buf and time.time() - cached[0] < 2.0:
+        resp = jsonify(cached[1])
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+    daily = []
+    agg = {
+        "search_dish": {}, "search_ing": {}, "search_none": {}, "dishes": {},
+        "clicks": {k: 0 for k in _AN_CLICK_TYPES}, "click_ing": {},
+        "click_dish": {}, "click_dish_type": {}, "events": {}, "share_dish": {},
+    }
+    tot_pv = tot_sessions = uv_sum = 0
+    for date in dates:
+        day = _an_get_day(date)
+        clicks = {k: int(v or 0) for k, v in (day.get("clicks") or {}).items()}
+        evs = {k: int(v or 0) for k, v in (day.get("events") or {}).items()}
+        searches = sum(int(v or 0) for v in (day.get("search_dish") or {}).values())
+        searches += sum(int(v or 0) for v in (day.get("search_ing") or {}).values())
+        searches += sum(int(v or 0) for v in (day.get("search_none") or {}).values())
+        row = {
+            "date": date,
+            "pv": int(day.get("pv") or 0),
+            "uv": int(day.get("uv") or 0),
+            "sessions": int(day.get("sessions") or 0),
+            "clicks": clicks,
+            "clicks_total": sum(clicks.values()),
+            "events": evs,
+            "searches": searches,
+        }
+        daily.append(row)
+        tot_pv += row["pv"]
+        uv_sum += row["uv"]
+        tot_sessions += row["sessions"]
+        for key in ("search_dish", "search_ing", "search_none", "click_dish", "events", "share_dish"):
+            for k2, v2 in (day.get(key) or {}).items():
+                agg[key][k2] = agg[key].get(k2, 0) + int(v2 or 0)
+        for k2, v2 in clicks.items():
+            agg["clicks"][k2] = agg["clicks"].get(k2, 0) + v2
+        for key in ("click_ing", "click_dish_type"):
+            for k2, mp in (day.get(key) or {}).items():
+                t2 = agg[key].setdefault(k2, {})
+                for k3, v3 in (mp or {}).items():
+                    t2[k3] = t2.get(k3, 0) + int(v3 or 0)
+        for k2, v2 in (day.get("dishes") or {}).items():
+            if not isinstance(v2, dict):
+                continue
+            cur = agg["dishes"].setdefault(k2, {"name": v2.get("name") or "", "n": 0})
+            cur["n"] += int(v2.get("n") or 0)
+            if v2.get("name"):
+                cur["name"] = v2["name"]
+
+    def _tops(mp, limit=10):
+        return sorted(mp.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+
+    def _top_q(mp, limit=10):
+        return [{"q": k, "n": v} for k, v in _tops(mp, limit)]
+
+    def _top_name(mp, limit=10):
+        return [{"name": k, "n": v} for k, v in _tops(mp, limit)]
+
+    def _top_dish(mp, limit=10):
+        return [{"dish": k, "n": v} for k, v in _tops(mp, limit)]
+
+    by_type = dict(agg["clicks"])
+    by_ing = {k: _top_name(mp, 10) for k, mp in agg["click_ing"].items() if mp}
+    for k in ("low", "pop", "tool", "conv"):
+        by_ing.setdefault(k, [])
+    by_dish_type = {k: _top_dish(mp, 8) for k, mp in agg["click_dish_type"].items() if mp}
+    top_dishes = [{"k": k, "name": v.get("name") or "", "n": v.get("n") or 0}
+                  for k, v in sorted(agg["dishes"].items(),
+                                     key=lambda kv: (-(kv[1].get("n") or 0), kv[0]))[:10]]
+    events = dict(agg["events"])
+    for k in ("share_card", "install_click", "install_accept"):
+        events.setdefault(k, 0)
+    payload = {
+        "ok": True,
+        "generated": now.isoformat(),
+        "days": days,
+        "from": dates[0],
+        "to": dates[-1],
+        "today": daily[-1],
+        "daily": daily,
+        "totals": {
+            "pv": tot_pv,
+            "uv_today": daily[-1]["uv"],
+            "uv_sum": uv_sum,
+            "sessions": tot_sessions,
+            "clicks": by_type,
+            "clicks_total": sum(by_type.values()),
+            "events": events,
+        },
+        "top_searches": {
+            "dish": _top_q(agg["search_dish"], 10),
+            "ing": _top_q(agg["search_ing"], 10),
+            "none": _top_q(agg["search_none"], 10),
+        },
+        "top_dishes": top_dishes,
+        "clicks": {
+            "by_type": by_type,
+            "by_ing": by_ing,
+            "by_dish": _top_dish(agg["click_dish"], 10),
+            "by_dish_type": by_dish_type,
+        },
+        "share_dish": _top_name(agg["share_dish"], 10),
+        "storage": {
+            "enabled": _gh_on(),
+            "branch": (GH_BRANCH if _gh_on() else ""),
+            "path": "%s/YYYY-MM-DD.json" % ANALYTICS_REMOTE_DIR,
+            "pending": _AN["events"],
+            "last_flush": _AN["last_flush_at"],
+            "last_ok": _AN["last_ok"],
+            "last_error": (_AN["last_error"] or "")[:200],
+        },
+    }
+    _AN["insights_cache"][ck] = (time.time(), payload)
+    resp = jsonify(payload)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 
 @app.get("/api/tools_top")

@@ -46,6 +46,12 @@ python3 refresh_prices.py --commit   # 검사 통과 시 커밋·푸시까지
 schedule 등록은 운영 쪽에서 `refresh_prices.py --commit` 을 하루 한 번 실행하면 됩니다.
 수집은 재료 전체를 매번 다시 받습니다(부분 캐시 없음). 실패 목록은 `data/price_fail.json`.
 
+## 이용 인사이트 (방문자·검색·쿠팡 클릭)
+- 브라우저가 익명 방문 ID(로컬스토리지, 안 되면 익명 쿠키)와 세션 ID로 `POST /api/track` 에 이벤트를 보냅니다(개인정보·IP·UA 원문 저장 없음, 봇 UA는 무시).
+- 수집: `pv`(페이지 진입 → PV·UV·세션), `search`(요리/재료 검색어), `dish`(요리 조회), `cp`(쿠팡 클릭: `low` 최저가상품 · `pop` 판매많은상품 · `tool` 조리도구 · `conv` 편의점 · `cut` 부위 · `prod` 상품 · `reuse` 재료, 재료·요리·도구명 포함), `ev`(share_card·install_click·install_accept 등 전환).
+- 서버는 날짜별(KST) 메모리 버퍼에 모았다가 `ANALYTICS_FLUSH_EVENTS`(기본 8건) 또는 `ANALYTICS_FLUSH_SECONDS`(기본 20초)마다 `GH_TOKEN` 으로 `data-store` 브랜치의 `analytics/YYYY-MM-DD.json` 에 병합 저장합니다(실패분은 `data/analytics_pending.json` → 다음 flush 때 재시도, 토큰 없으면 `data/analytics/YYYY-MM-DD.json` 로컬 저장).
+- 조회: `GET /api/_insights?days=7` — 일별 PV·UV·세션, 쿠팡 클릭 유형·재료·요리 TOP, 검색어 TOP(요리/재료/없는 검색), 요리 조회 TOP, 공유·설치 전환 수, 저장 상태를 JSON으로 돌려줍니다. 관리자 확인용이며 홈 화면에는 표시하지 않습니다.
+
 ## 검사
 ```bash
 python3 validate.py        # items 빈 요리 0, steps↔items 수치 일치, 금액 재계산, 상품 링크, 도구, 표기

@@ -7,5 +7,8 @@ data/shows_expanded.json
 data/menu_10k_staging.json
 data/dish_images_10k_staging.json
 data/generated.pending.json
+data/analytics/
+data/analytics_pending.json
+data/analytics_pending.json.tmp
 data/validate_split_report.json
 data/price_fail.json
