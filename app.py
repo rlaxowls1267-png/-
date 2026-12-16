@@ -2712,7 +2712,7 @@ def api_tools():
 def web_sign():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign.png",
                                mimetype="image/png")
-    resp.headers["Cache-Control"] = "public, max-age=604800"
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"   # 옛 로고를 물고 있지 않게
     return resp
 
 
@@ -2721,7 +2721,7 @@ def web_sign_xmas():
     """크리스마스 시즌(12/1~12/25 한국시간) 홈 간판 — 12/26 0시부터 위 기본 간판으로 돌아간다."""
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign-xmas.png",
                                mimetype="image/png")
-    resp.headers["Cache-Control"] = "public, max-age=604800"
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp
 
 
@@ -2753,39 +2753,47 @@ def card_img():
 
 @app.get("/manifest.webmanifest")
 def web_manifest():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "manifest.webmanifest", mimetype="application/manifest+json")
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "manifest.webmanifest", mimetype="application/manifest+json")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
 
 @app.get("/sw.js")
 def web_sw():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "sw.js",
                                mimetype="application/javascript")
-    resp.headers["Cache-Control"] = "no-cache"
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     return resp
 
 
 @app.get("/icon-192.png")
 def web_icon192():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon-192.png",
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon-192.png",
                                mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
 
 
 @app.get("/icon-512.png")
 def web_icon512():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon-512.png",
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "icon-512.png",
                                mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
 
 
 @app.get("/apple-touch-icon.png")
 def web_apple_icon():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "apple-touch-icon.png",
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "apple-touch-icon.png",
                                mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
 
 
 @app.get("/favicon.ico")
 def web_favicon():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "favicon.ico",
                                mimetype="image/x-icon")
-    resp.headers["Cache-Control"] = "public, max-age=86400"
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp
 
 
@@ -2793,10 +2801,14 @@ def web_favicon():
 def web_og_image():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "og-image.png",
                                mimetype="image/png")
-    resp.headers["Cache-Control"] = "public, max-age=86400"
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp
 
 
 @app.get("/")
 def web_index():
-    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    resp.headers["Pragma"] = "no-cache"
+    resp.headers["Expires"] = "0"
+    return resp

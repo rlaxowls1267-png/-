@@ -31,8 +31,18 @@
 //     카페24 써라운드(Cafe24Ssurround) 15px/700(데스크톱 16.5px), 서브 문구 '유튜브 100만+ 레시피와 장보기를 한 번에'
 //     나눔스퀘어라운드(NanumSquareRound) 12px/500 회색(#777), 쿠팡 단어 제거. 간판 아래
 //     '유튜브 100만+ 영상 705개 · 요리 10,561개...' 통계 줄과 관련 JS·CSS 삭제 (2026-12-17)
-const CACHE = "babgap-v22";
+// v23: 캐시 때문에 구버전(v18 산타모자) 화면이 계속 뜨던 문제 수정 (2026-12-17)
+//   · 홈 화면(HTML)과 간판·아이콘은 '무조건 네트워크 우선' — 성공하면 캐시를 갱신하고,
+//     오프라인이거나 실패했을 때만 캐시본을 쓴다. (예전에는 캐시 우선이라 첫 접속에 옛 화면이 떴다)
+//   · 새 워커가 켜질 때 열려 있던 화면을 한 번 새로 고쳐, 이미 방문한 브라우저도 바로 새 버전을 보게 한다
+const CACHE = "babgap-v23";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
+// 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
+const FRESH_PATHS = new Set([
+  "/", "/index.html", "/manifest.webmanifest",
+  "/babgap-sign.png", "/babgap-sign-xmas.png", "/og-image.png",
+  "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/favicon.ico"
+]);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -40,11 +50,25 @@ self.addEventListener("install", (e) => {
   );
 });
 
+// 옛 버전 캐시를 지웠는지 — 지웠다면 이미 이 앱을 쓰던 브라우저이므로 화면을 한 번 새로 고친다
+let replacedOld = false;
+
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => {
+        const old = keys.filter((k) => k !== CACHE);
+        replacedOld = old.length > 0;
+        return Promise.all(old.map((k) => caches.delete(k)));
+      })
+      .then(() => self.clients.claim())
+      // 새 버전이 처음 켜질 때 한 번만 — 열려 있던 화면을 새 HTML로 다시 받게 한다.
+      // (예전 워커가 캐시 우선으로 옛 HTML을 물고 있던 브라우저도 바로 새 버전을 본다)
+      .then(() => (replacedOld ? self.clients.matchAll({ type: "window", includeUncontrolled: true }) : []))
+      .then((wins) => Promise.all((wins || []).map((w) => {
+        try { return w.navigate(w.url).catch(() => {}); } catch (_) { return null; }
+      })))
+      .catch(() => {})
   );
 });
 
@@ -62,14 +86,32 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // 화면·아이콘은 캐시 먼저, 뒤에서 갱신
+  // 화면(HTML)·간판·아이콘은 무조건 네트워크 우선 — 실패했을 때만 캐시본
+  const isDoc = req.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html";
+  if (isDoc || FRESH_PATHS.has(url.pathname)) {
+    e.respondWith(
+      fetch(req, { cache: "no-cache" })
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
+            const key = isDoc ? "/" : req;
+            caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(isDoc ? "/" : req).then((hit) => hit || caches.match(req)).then((hit) => hit || Response.error()))
+    );
+    return;
+  }
+
+  // 그 밖의 사진·정적 파일은 캐시 먼저, 뒤에서 갱신
   e.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req)
         .then((res) => {
           if (res && res.status === 200 && res.type === "basic") {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
           }
           return res;
         })

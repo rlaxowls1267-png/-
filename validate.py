@@ -481,7 +481,7 @@ def main():
         for need in ('"/babgap-sign.png"',):
             if need not in app_src:
                 errors["conv"].append(f"app.py 에 간판 라우트 {need} 없음")
-        if 'class="signimg"' not in html2 or 'src="/babgap-sign.png"' not in html2:
+        if 'class="signimg"' not in html2 or 'src="/babgap-sign.png' not in html2:
             errors["conv"].append("index.html 홈 간판 이미지 없음")
         # 일반 요리와 섞이지 않는지: k 가 겹치면 안 된다
         overlap = seen_k & {str(d.get("k")) for d in menu}
@@ -567,8 +567,31 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v22' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v22 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v23' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v23 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
+        if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
+            errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
+        if 'req.mode === "navigate"' not in sw_src_k:
+            errors["kit"].append("sw.js 가 화면 이동(navigate) 요청을 따로 다루지 않음")
+        for need_h in ('"/babgap-sign.png",', '"/babgap-sign-xmas.png",', '"/og-image.png"', '"/icon-192.png"', '"/apple-touch-icon.png"', '"/favicon.ico"'):
+            if need_h not in sw_src_k:
+                errors["kit"].append(f"sw.js 네트워크 우선 목록에 {need_h} 없음")
+        for need_p in ('"/index.html"', '"/",'):
+            if need_p not in sw_src_k:
+                errors["kit"].append(f"sw.js 네트워크 우선 목록에 {need_p} 없음")
+        if 'updateViaCache: "none"' not in html_k:
+            errors["kit"].append("index.html 서비스 워커 등록에 updateViaCache: none 없음")
+        if 'let refreshing = false' not in html_k or 'controllerchange' not in html_k:
+            errors["kit"].append("index.html 에 새 워커 반영 시 1회 새로고침(refreshing 가드) 없음")
+        if 'babgap-sign.png?v=23' not in html_k or 'babgap-sign-xmas.png?v=23' not in html_k:
+            errors["kit"].append("index.html 간판 이미지에 ?v=23 캐시 버스터 없음")
+        if 'no-cache, no-store, must-revalidate' not in app_src:
+            errors["kit"].append("app.py 화면·sw.js 응답에 no-cache, no-store, must-revalidate 없음")
+        if 'public, max-age=604800' in app_src:
+            errors["kit"].append("app.py 간판 응답에 장기 캐시(max-age 604800)가 남아 있음")
+        if 'no-cache, must-revalidate' not in app_src:
+            errors["kit"].append("app.py 간판·아이콘 응답에 no-cache, must-revalidate 없음")
         if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
             errors["kit"].append("static/badges/kit.png 없음")
         kit_dir = os.path.join(HERE, "static", "kit")

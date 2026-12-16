@@ -577,7 +577,7 @@
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.png" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.png?v=23" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -2575,8 +2575,18 @@ $("shareCard").addEventListener("click", shareCard);
 
 /* 서비스 워커 — 홈 화면 앱처럼 열리게 */
 if("serviceWorker" in navigator){
+  // 새 워커가 대기 없이 켜지면 화면을 한 번만 새로 고친다(구버전 캐시 화면이 남아 있지 않게)
+  let refreshing = false;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if(!hadController || refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then(reg => { try { reg.update(); } catch(_){} })
+      .catch(() => {});
   });
 }
 
@@ -2741,7 +2751,7 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign.png");   // 12/26 0시부터 기본 로고로 자동 복귀
+  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign.png?v=23");   // 12/26 0시부터 기본 로고로 자동 복귀
 }
 
 function xmasShow(id){
@@ -2755,7 +2765,7 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign-xmas.png");
+  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign-xmas.png?v=23");
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
