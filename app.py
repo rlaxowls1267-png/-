@@ -2257,6 +2257,7 @@ def _season_item(name):
         "img": it.get("img") or "",
         "tip": it.get("tip") or "",
         "n_dish": it.get("n_dish") or 0,
+        "credit": it.get("credit") or {},
     }
 
 

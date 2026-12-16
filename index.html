@@ -1193,9 +1193,10 @@ async function openSeasonItem(name){
   if(h && hi){
     if(row.img){
       h.hidden = false; hi.src = row.img; hi.alt = (row.n || name) + " 사진";
-      const cr = (SEASON.data && SEASON.data.items && SEASON.data.items[name] && SEASON.data.items[name].credit) || {};
+      const cr = row.credit || {};
       hc.innerHTML = cr.page
-        ? '<a href="' + escAttr(cr.page) + '" target="_blank" rel="noopener">사진 ' + escHtml(cr.site || "위키미디어") + ' · ' + escHtml(cr.license || "") + '</a>'
+        ? '<a href="' + escAttr(cr.page) + '" target="_blank" rel="noopener">사진 ' + escHtml(cr.site || "위키미디어") +
+          ' · ' + escHtml(cr.license || "") + (cr.author ? ' · ' + escHtml(cr.author) : '') + '</a>'
         : '';
     } else { h.hidden = true; hi.removeAttribute("src"); hc.textContent = ""; }
   }
