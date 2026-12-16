@@ -556,8 +556,8 @@ def main():
             errors["kit"].append("index.html 에 서브 문구 '유튜브 100만+ 레시피와 장보기를 한 번에' 없음")
         if '레시피와 쿠팡 장보기를 한 번에' in html_k or 'sign-stat' in html_k or 'homeStat' in html_k:
             errors["kit"].append("index.html 에 삭제한 통계 줄/쿠팡 서브 문구가 남아 있음")
-        if '@font-face' not in html_k or 'NanumSquareRound' not in html_k:
-            errors["kit"].append("index.html 에 부제 둥근 서체(NanumSquareRound) @font-face 없음")
+        if '@font-face' not in html_k or 'Cafe24Ssurround' not in html_k or 'NanumSquareRound' not in html_k:
+            errors["kit"].append("index.html 에 부제 둥근 서체(Cafe24Ssurround·NanumSquareRound) @font-face 없음")
         # 크리스마스 시즌 간판(전구 로고) 교체 · 12/26 0시 자동 복귀 · 가랜드 제거
         if 'id="signImg"' not in html_k or '/babgap-sign-xmas.png' not in html_k:
             errors["kit"].append("index.html 에 크리스마스 시즌 간판(babgap-sign-xmas.png) 교체 없음")
