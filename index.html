@@ -577,7 +577,7 @@
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.png?v=23" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.png?v=24" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -586,29 +586,6 @@
       <input id="q" type="search" inputmode="search" placeholder="음식·재료 검색" aria-label="음식 또는 재료 검색">
       <button type="submit">검색</button>
     </form>
-    <div class="quick" id="quickChips">
-      <button class="qk" type="button" data-q="김치찌개">김치찌개</button>
-      <button class="qk" type="button" data-q="제육볶음">제육볶음</button>
-      <button class="qk" type="button" data-q="돼지고기">돼지고기</button>
-      <button class="qk" type="button" data-q="두부">두부</button>
-      <button class="qk" type="button" data-q="새우">새우</button>
-      <button class="qk" type="button" data-q="감자">감자</button>
-    </div>
-    <section class="pickbox" id="pickBox" hidden>
-      <div class="pickhead">
-        <b id="pickTitle"><img class="bdg" src="/static/badges/seasonal.png" alt=""><span id="pickTitleTx">이달의 제철</span></b>
-        <button class="pickall" id="pickAll" type="button">1~12월 전체 보기 ›</button>
-      </div>
-      <div class="pickrow" id="pickRow"></div>
-      <p class="picknote" id="pickNote">농촌진흥청·농림축산식품부·해양수산부 자료로 그 달에 제철인 재료만 모았어요.</p>
-    </section>
-    <section class="storybox" id="storyBox" hidden>
-      <div class="storyhead2">
-        <b><img class="bdg" src="/static/badges/story.png" alt=""><span>요즘 요리 이야기</span></b>
-        <button id="storyAll" type="button">10편 모두 보기 ›</button>
-      </div>
-      <div class="rows" id="storyRows"></div>
-    </section>
     <section class="rankbox" id="rankBox" hidden>
       <div class="rankhead">
         <h2>실시간 음식 검색 순위</h2>
@@ -1271,34 +1248,6 @@ function seasonMonth(n){
   return ((SEASON.data && SEASON.data.months) || []).find(x => x.m === n) || {m: n, items: []};
 }
 
-function drawHomePick(d){
-  const box = $("pickBox");
-  if(!box) return;
-  const now = d.now || (new Date().getMonth() + 1);
-  const mm = (d.months || []).find(x => x.m === now) || {items: []};
-  const list = mm.items || [];
-  box.hidden = !list.length;
-  if(!list.length) return;
-  if($("pickTitleTx")) $("pickTitleTx").textContent = now + "월 제철 음식";
-  const row = $("pickRow");
-  row.innerHTML = "";
-  list.slice(0, 12).forEach(it => {
-    const b = document.createElement("button");
-    b.className = "pk";
-    b.type = "button";
-    b.innerHTML = '<span class="ph"><img loading="lazy" alt="" src="' + escAttr(it.img) + '"></span>' +
-      '<b>' + escHtml(it.n) + '</b><s>' + (it.n_dish ? '요리 ' + it.n_dish + '개' : '요리 준비 중') + '</s>';
-    b.onclick = () => openSeasonItem(it.n);
-    row.appendChild(b);
-  });
-  $("pickNote").textContent = now + "월 제철 " + list.length + "가지 · 재료를 누르면 그 재료로 만드는 요리가 나와요.";
-}
-
-async function loadHomePick(){
-  const d = await loadSeason();
-  drawHomePick(d);
-}
-
 function drawSeasonMonths(){
   const box = $("seasonMonths");
   if(!box) return;
@@ -1391,28 +1340,6 @@ async function loadStories(){
     STORY.data = await r.json();
   }catch(e){ STORY.data = {items: []}; }
   return STORY.data;
-}
-
-function drawStoryHome(d){
-  const box = $("storyBox"), rows = $("storyRows");
-  if(!box || !rows) return;
-  const items = (d && d.items) || [];
-  box.hidden = !items.length;
-  if(!items.length) return;
-  rows.innerHTML = "";
-  items.slice(0, 3).forEach((s, i) => {
-    const b = document.createElement("button");
-    b.className = "sr"; b.type = "button";
-    b.innerHTML = "<em>" + escHtml(s.tag) + "</em><b>" + escHtml(s.title) + "</b><s>" + escHtml(s.sum) + "</s>";
-    b.onclick = () => openStory(i);
-    rows.appendChild(b);
-  });
-  if($("storyAll")) $("storyAll").textContent = items.length + "편 모두 보기 ›";
-}
-
-async function loadStoryHome(){
-  const d = await loadStories();
-  drawStoryHome(d);
 }
 
 function storyCard(s, i){
@@ -1782,7 +1709,7 @@ $("seaItemBack").onclick = () => setView("season");
 if($("seaMore")) $("seaMore").onclick = loadMoreSeasonDishes;
 if($("seaItemHome")) $("seaItemHome").onclick = () => goHome();
 $("seaItemHome").onclick = () => goHome();
-$("pickAll").onclick = () => goSeason();
+$("pickAll") && ($("pickAll").onclick = () => goSeason());
 $("convBack").onclick = () => goHome();
 $("convBackHome").onclick = () => goHome();
 $("convBackList").onclick = () => setView("conv");
@@ -1798,7 +1725,7 @@ $("qTop").addEventListener("input", () => {
   clearTimeout(sTimer);
   sTimer = setTimeout(() => runSearch($("qTop").value, false), 240);
 });
-$("quickChips").querySelectorAll("[data-q]").forEach(btn => {
+$("quickChips") && $("quickChips").querySelectorAll("[data-q]").forEach(btn => {
   btn.onclick = () => runSearch(btn.dataset.q, true);
 });
 
@@ -2751,7 +2678,7 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign.png?v=23");   // 12/26 0시부터 기본 로고로 자동 복귀
+  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign.png?v=24");   // 12/26 0시부터 기본 로고로 자동 복귀
 }
 
 function xmasShow(id){
@@ -2765,7 +2692,7 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign-xmas.png?v=23");
+  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign-xmas.png?v=24");
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -2793,8 +2720,6 @@ function xmasApply(){
 
 /* ---------- 시작 ---------- */
 loadTrending();
-loadHomePick();
-loadStoryHome();
 xmasApply();
 setInterval(() => {                 // 날짜가 바뀌어 12/26 0시를 넘기면 스스로 일반 테마로
   const on = document.documentElement.classList.contains("xmas");

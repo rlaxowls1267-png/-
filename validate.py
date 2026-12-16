@@ -523,7 +523,7 @@ def main():
                 errors["season"].append(f"{nm}: 분류 {it.get('cat')!r}")
         html_s = open(INDEX, encoding="utf-8").read()
         app_s = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
-        for need in ('id="viewSeason"', 'id="tabSeason"', 'id="pickBox"', 'api/seasonal'):
+        for need in ('id="viewSeason"', 'id="tabSeason"', 'id="seasonHits"', 'api/seasonal'):
             if need not in html_s:
                 errors["season"].append(f"index.html 에 {need} 없음")
         if '/api/seasonal' not in app_s or 'seasonal_data' not in app_s:
@@ -567,8 +567,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v23' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v23 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v24' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v24 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
@@ -584,8 +584,8 @@ def main():
             errors["kit"].append("index.html 서비스 워커 등록에 updateViaCache: none 없음")
         if 'let refreshing = false' not in html_k or 'controllerchange' not in html_k:
             errors["kit"].append("index.html 에 새 워커 반영 시 1회 새로고침(refreshing 가드) 없음")
-        if 'babgap-sign.png?v=23' not in html_k or 'babgap-sign-xmas.png?v=23' not in html_k:
-            errors["kit"].append("index.html 간판 이미지에 ?v=23 캐시 버스터 없음")
+        if 'babgap-sign.png?v=24' not in html_k or 'babgap-sign-xmas.png?v=24' not in html_k:
+            errors["kit"].append("index.html 간판 이미지에 ?v=24 캐시 버스터 없음")
         if 'no-cache, no-store, must-revalidate' not in app_src:
             errors["kit"].append("app.py 화면·sw.js 응답에 no-cache, no-store, must-revalidate 없음")
         if 'public, max-age=604800' in app_src:
