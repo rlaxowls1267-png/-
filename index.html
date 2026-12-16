@@ -476,6 +476,7 @@
 .storybox{margin:16px 0 0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fffdf9,#fff)}
 .storybox .storyhead2{display:flex;align-items:center;gap:8px}
 .storybox .storyhead2 b{font-size:15px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:6px}
+.storybox .bdg{width:18px;height:18px;border-radius:5px}
 .storybox .storyhead2 button{margin-left:auto;border:0;background:none;padding:0;font-family:inherit;font-size:11.5px;font-weight:800;color:#c2342a;cursor:pointer;white-space:nowrap}
 .storybox .rows{display:grid;gap:0;margin:8px 0 0}
 .storybox .sr{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;font-family:inherit;color:inherit;cursor:pointer}
@@ -1239,7 +1240,7 @@ function drawHomePick(d){
     b.className = "pk";
     b.type = "button";
     b.innerHTML = '<span class="ph"><img loading="lazy" alt="" src="' + escAttr(it.img) + '"></span>' +
-      '<b>' + escHtml(it.n) + '</b><s>' + (it.n_dish ? '이 재료로 만드는 요리 ' + it.n_dish + '개' : '요리 준비 중') + '</s>';
+      '<b>' + escHtml(it.n) + '</b><s>' + (it.n_dish ? '요리 ' + it.n_dish + '개' : '요리 준비 중') + '</s>';
     b.onclick = () => openSeasonItem(it.n);
     row.appendChild(b);
   });
@@ -1768,7 +1769,7 @@ function costOf(it){
   return price;
 }
 // 물·얼음처럼 돈이 들지 않는 기본 재료 — 구매 버튼은 띄우되 금액은 표시하지 않는다
-const FREE_INGS = ["물", "얼음", "찬물", "뜨거운물", "끓는물", "따뜻한물", "미지근한물", "정수물", "생수", "정수한물"];
+const FREE_INGS = ["물", "얼음", "찬물", "뜨거운물", "끓는물", "따뜻한물", "미지근한물", "정수물", "생수", "정수한물", "김치국물", "김칫국물"];
 function isFreeIng(n){
   const s = String(n || "").replace(/\s+/g, "");
   return FREE_INGS.indexOf(s) !== -1;
