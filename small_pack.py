@@ -419,6 +419,11 @@ QUERY_ALIAS = {
 
 SIZE_PREF = [300, 500, 1000, 200, 400, 600, 800, 150, 100, 700, 250, 1500, 2000]
 
+# ml 단위로 파는 재료 — 검색어 규격을 '500g'이 아니라 '500ml'로 넣는다
+LIQUID = ("기름", "간장", "유", "식초", "액젓", "참치액", "청", "미림", "맛술", "술",
+          "쯔유", "폰즈", "우유", "크림", "육수", "주스", "즙", "소스", "원액", "글레이즈",
+          "럼", "맥주", "사이다", "두유", "꿀")
+
 
 def window(name, cat, tier=0):
     """그 재료의 창 (g/ml).
@@ -435,25 +440,35 @@ def window(name, cat, tier=0):
     return CAT_WINDOW.get(cat or "", (100, 500))
 
 
-def _sizes_for(lo, hi):
+def _sizes_for(lo, hi, name="", top=False):
+    """창 안에서 검색어에 넣을 규격 2개 — 기본은 작은 쪽, top=True 면 큰 쪽(2차 넓힌 창).
+
+    액체(간장·기름·우유)는 g 이 아니라 ml·L 로 넣는다.
+    """
+    vals = [v for v in SIZE_PREF if lo * 0.8 <= v <= hi]
+    if top:
+        vals = sorted(vals)[-2:]
+    liquid = any(k in str(name or "") for k in LIQUID)
     out = []
-    for v in SIZE_PREF:
-        if lo * 0.8 <= v <= hi:
-            out.append("%dg" % v if v < 1000 else "%dkg" % (v // 1000))
+    for v in vals:
+        if liquid:
+            out.append("%dml" % v if v < 1000 else "%gL" % (v / 1000.0))
+        else:
+            out.append("%dg" % v if v < 1000 else "%gkg" % (v / 1000.0))
     return out[:2]
 
 
 def queries(name, cat, tier=0):
     """검색어 사다리 — 앞에서부터 시도한다.
 
-    tier 1 이면 가정용 규격(900ml·1.8L·1kg)까지 검색어에 넣는다.
+    tier 1 이면 가정용 규격(900ml·1.8L·1kg)까지 검색어에 넣는다(2차 탐색 — 큰 규격부터).
     """
     lo, hi = window(name, cat, tier)
     out = [name]
-    for s in _sizes_for(lo, hi):
+    for s in _sizes_for(lo, hi, name, top=tier > 0):
         out.append("%s %s" % (name, s))
     if tier:
-        for s in _sizes_for(*window(name, cat, 0)):
+        for s in _sizes_for(*window(name, cat, 0), name=name):
             out.append("%s %s" % (name, s))
     for q in QUERY_ALIAS.get(name, []):
         out.append(q)
@@ -562,7 +577,9 @@ HARD_BAD = DISH_BAD + ("채소팩", "모둠", "믹스", "쌈채소", "어린잎"
             "큐브", "이유식", "스테비아", "2단계", "3단계", "유아", "아기", "업소용", "급식", "벌크",
             "대용량", "기획", "세트", "선물", "증정", "무료배송", "특가",
             "식당용", "업소", "단체급식", "핫바", "스틱", "너겟", "찹찹", "빅파이", "크림빵",
-            "다시다", "미원", "맛선생")
+            "다시다", "미원", "맛선생",
+            # 재료가 아닌 조미·가공 보조제 (2026-12-16 — 2차 넓힌 창에서 '돼지고기 연육제 1kg'이 돼지고기로 잡혔다)
+            "연육", "연화제", "육질개선", "보조제", "첨가제", "향료", "조미료", "베이스", "농축액")
 
 
 PASTA_NAMES = {"마카로니", "스파게티면", "파스타면", "펜네", "라자냐면", "메밀면", "쫄면",

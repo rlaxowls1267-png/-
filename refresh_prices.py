@@ -53,6 +53,9 @@ def main():
     except Exception as e:                        # noqa: BLE001
         print("오픈API 건너뜀:", e)
 
+    print("확인한 실제 판매가(verified_prices.json) 반영")
+    cp.apply_verified()
+
     print("live_prices.json 정리 (쿠팡 사진·대표 후보)")
     cleared, trimmed = cp.sanitize_live()
     print(f"다른 쇼핑몰 사진 비움 {cleared}개 · 후보 정리 {trimmed}개")

@@ -2,6 +2,8 @@
 """모든 재료의 쿠팡 최저가를 식비세이버에서 받아 data/live_prices.json 과 data/prices.json 을 갱신한다.
 
 - 소분 우선: 요리에 1~2번 쓸 양(기준 사용량의 1.5~30배)에 들어오는 가장 작은 팩을 고른다.
+- 2차 탐색: 1차 소분 창에서 하나도 안 걸린 재료만 창을 한 단계 넓혀(가정용 규격 900ml·1.8L·1kg까지)
+  최저가를 한 번 더 찾는다(2026-12-16 태진님 지시 — 업소용 3kg·18L 박스는 계속 뺀다).
 - 결과는 기존 prices.json 과 같은 스키마 + unit_price·leftover_uses 를 저장.
 - 실패한 재료는 기존 단가를 유지하고 목록을 남긴다.
 
@@ -179,17 +181,18 @@ def photo_ok(name, title):
     return False
 
 
-def pick_cands(name, cards, target, want=3, max_head=8, relax=False):
+def pick_cands(name, cards, target, want=3, max_head=8, relax=False, tier=0):
     """쿠팡 카드 → 1~3순위 후보(사진 포함).
 
     2026-12-16 부터 고르는 규칙은 small_pack.py 하나만 본다(1~2인분 소분 창 → 결제금액 작은 순).
     '사진이 열리고 그 재료가 맞는 상품'만 남기고, 사진이 깨진 후보는 다음 후보로 넘긴다.
+    tier=1 은 2차 탐색(가정용 기본 규격까지 한 단계 넓힌 창)이다.
     """
     import small_pack as spk
     if name in DENY:
         return None
     got = spk.pick(name, CAT.get(name), cards, target, ref_unit(name),
-                   CAT_CAP.get(CAT.get(name) or ""), ps.PROCESSED, want=want)
+                   CAT_CAP.get(CAT.get(name) or ""), ps.PROCESSED, want=want, tier=tier)
     if got:
         got["n"] = name
         got["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -344,6 +347,35 @@ def _pick_price_only(name, cards, target, relax=False):
     }
 
 
+def _skip_wide(name):
+    """2차 탐색을 해도 상품이 붙지 않는 이름 (물·얼음·두루뭉술한 말·사진 금지 재료)."""
+    import small_pack as spk
+    return name in DENY or name in spk.NO_PRICE or name in spk.GENERIC_NAMES or name in GENERIC
+
+
+def wide_queries(name, limit=3):
+    """2차 탐색 검색어 — 가정용 규격(900ml·1.8L·1kg)까지 넣은 사다리(1차 '이름'은 뺀다)."""
+    import small_pack as spk
+    try:
+        qs = spk.queries(name, CAT.get(name), tier=1)
+    except Exception:                                   # noqa: BLE001
+        qs = []
+    return [q for q in qs if q and q != name][:limit]
+
+
+def pick_wide(name, pick_name, cards, target, want=3):
+    """2차 탐색 — 1차 소분 창에서 못 찾은 재료를 한 단계 넓힌 창으로 다시 고른다.
+
+    규칙은 1차와 같다: 쿠팡 카드만 · 그 재료가 맞는 상품명 · 쿠팡 CDN 사진 · 결제금액 가장 싼 것.
+    넓힌 창에서도 업소용 대용량(HOME_PRICE_CAP·HOME_PACK_CAP_G)은 뺀다.
+    """
+    got = pick_cands(pick_name, cards, target, want=want, tier=1)
+    if got:
+        got["n"] = name
+        got["tier"] = 2
+    return got
+
+
 def pick_small(name, cards, target):
     """기존 호출부 호환: 1순위 후보 하나만."""
     got = pick_cands(name, cards, target, want=1)
@@ -358,7 +390,57 @@ def names_from_menu():
     return names
 
 
-def collect(names, workers=3, delay=1.0, out=LIVE):
+def load_verified(path=None):
+    """data/verified_prices.json — 사람이 직접 확인한 실제 판매가(재료 → 상품·규격·가격).
+
+    자동 수집이 '실제로 파는 단위'가 아닌 값을 잡으면(예: 순두부 350g 납개) 이 값을 쓴다.
+    """
+    p = path or os.path.join(HERE, "data", "verified_prices.json")
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+        return {k: v for k, v in (d.get("items") or {}).items() if v.get("price") and v.get("pack_g")}
+    except Exception:                                   # noqa: BLE001
+        return {}
+
+
+def apply_verified(out=LIVE):
+    """확인한 실제 판매가를 수집 결과에 덮어쓴다(사진·링크·단가까지 같은 상품으로 맞춤).
+
+    순서: 수집 → 이 함수 → sanitize_live → merge_book.
+    사진은 쿠팡 CDN 사진일 때만 붙이고, 없으면 기존 사진을 지키도록 비운다.
+    """
+    ver = load_verified()
+    if not ver:
+        return 0
+    data = ps.load(out)
+    items = data.setdefault("items", {})
+    n_done = 0
+    for n, v in ver.items():
+        rec = dict(v)
+        rec["n"] = n
+        pg = int(rec["pack_g"])
+        rec["pack_g"] = pg
+        rec["price"] = int(rec["price"])
+        rec["unit_price"] = int(round(rec["price"] * 100.0 / pg))
+        rec["leftover_uses"] = round(pg / max(1.0, target_grams(n)), 1)
+        rec.setdefault("checked", time.strftime("%Y-%m-%d"))
+        rec.setdefault("src", "확인")
+        img = ps.thumb(rec.get("img") or "")
+        if img and ps.coupang_img(img):
+            rec["img"] = img
+        else:
+            old = (items.get(n) or {}).get("img") or ""
+            rec["img"] = old if ps.coupang_img(ps.thumb(old)) else ""
+        rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        rec.pop("cands", None)
+        items[n] = rec
+        n_done += 1
+    ps.save(data, out)
+    print("확인한 실제 판매가 반영 %d개: %s" % (n_done, ", ".join(list(ver)[:8])), flush=True)
+    return n_done
+
+
+def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
     load_deny()
     load_cat()
     try:
@@ -375,17 +457,34 @@ def collect(names, workers=3, delay=1.0, out=LIVE):
     def work(n):
         try:
             got = None
-            for q in [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else []):
-                page = ps.fetch(q)
-                cards = [dict(c, title=c["title"]) for c in ps.parse_cards(page)]
-                got = pick_cands(n if q == n else q, cards, target_grams(n), want=3)
-                if got:
-                    got["n"] = n
-                    # 후보의 상품명·링크는 원래 재료 이름 기준으로 다시 만든다(별칭 검색 대비)
-                    for cd in got.get("cands") or []:
-                        cd["url"] = ("https://www.coupang.com/np/search?q="
-                                     + urllib.parse.quote(cd["prod"]) + "&lptag=" + LPTAG)
-                    break
+            last = None                              # (검색에 쓴 이름, 카드) — 2차 탐색에 다시 쓴다
+            tgt = target_grams(n)
+            if not second_only:
+                for q in [n] + ([ps.ALIAS_QUERY[n]] if n in getattr(ps, "ALIAS_QUERY", {}) else []):
+                    page = ps.fetch(q)
+                    cards = [dict(c, title=c["title"]) for c in ps.parse_cards(page)]
+                    last = (q, cards)
+                    got = pick_cands(q, cards, tgt, want=3)
+                    if got:
+                        break
+                    time.sleep(delay)
+            # 2차 탐색 — 1차 소분 창에서 못 찾은 재료만, 창을 한 단계 넓혀 최저가로 한 번 더
+            if not got and not _skip_wide(n):
+                if last is not None:
+                    got = pick_wide(n, last[0], last[1], tgt)
+                # 1차 페이지가 없으면(2차만 다시 돌릴 때) 이름으로 한 번은 받아 본다
+                for q in ([] if last is not None else [n]) + wide_queries(n):
+                    if got:
+                        break
+                    page = ps.fetch(q)
+                    got = pick_wide(n, n, ps.parse_cards(page), tgt)
+                    time.sleep(delay)
+            if got:
+                got["n"] = n
+                # 후보의 상품명·링크는 원래 재료 이름 기준으로 다시 만든다(별칭 검색 대비)
+                for cd in got.get("cands") or []:
+                    cd["url"] = ("https://www.coupang.com/np/search?q="
+                                 + urllib.parse.quote(cd["prod"]) + "&lptag=" + LPTAG)
             time.sleep(delay)
             return n, got, None
         except Exception as e:                       # noqa: BLE001
@@ -399,10 +498,12 @@ def collect(names, workers=3, delay=1.0, out=LIVE):
             if got:
                 items[n] = got
                 ok += 1
+                stage = " [2차·넓힌 창]" if got.get("tier") == 2 else ""
                 print(f"[{i}/{len(names)}] {n}: {got['price']}원 {got['pack']} "
-                      f"({got['unit_price']}원/100g, 약 {got['leftover_uses']}회분)", flush=True)
+                      f"({got['unit_price']}원/100g, 약 {got['leftover_uses']}회분){stage}", flush=True)
             else:
-                fail.append((n, err or "쿠팡 카드 없음/용량 파싱 실패"))
+                fail.append((n, err or ("쿠팡 카드 없음/용량 파싱 실패" if not second_only
+                                        else "2차 넓힌 창에도 맞는 상품 없음")))
                 print(f"[{i}/{len(names)}] {n}: 실패", flush=True)
             if i % 25 == 0:
                 data["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -520,6 +621,7 @@ def main():
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--no-merge", action="store_true")
     ap.add_argument("--only-missing", action="store_true", help="사진이 아직 없는 재료만")
+    ap.add_argument("--second", action="store_true", help="2차 탐색(넓힌 창)만 — price_fail.json 의 실패 재료")
     a = ap.parse_args()
     if a.names:
         names = [x.strip() for x in a.names.split(",") if x.strip()]
@@ -531,10 +633,17 @@ def main():
         except Exception:                               # noqa: BLE001
             have = {}
         names = [n for n in names if not (have.get(n) or {}).get("img")]
+    if a.second:
+        try:
+            names = [x["n"] for x in json.load(open(os.path.join(HERE, "data", "price_fail.json"),
+                                                    encoding="utf-8")) if x.get("n")]
+        except Exception:                               # noqa: BLE001
+            print("price_fail.json 이 없습니다")
+            return
     if a.limit:
         names = names[:a.limit]
-    print(f"대상 {len(names)}개", flush=True)
-    ok, fail = collect(names, workers=a.workers, delay=a.delay)
+    print(f"대상 {len(names)}개" + (" (2차 탐색만)" if a.second else ""), flush=True)
+    ok, fail = collect(names, workers=a.workers, delay=a.delay, second_only=a.second)
     print(f"\n성공 {ok} · 실패 {len(fail)}")
     for n, why in fail[:40]:
         print("  실패:", n, "-", why)

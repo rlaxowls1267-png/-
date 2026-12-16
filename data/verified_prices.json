@@ -1,0 +1,18 @@
+{
+ "note": "태진님이 쿠팡 앱에서 직접 확인한 실제 판매가. 자동 수집이 '실제로 파는 단위'가 아닌 값을 잡거나(예: 순두부 350g 낱개 950원) 실제 판매가와 크게 어긋나면 이 값을 쓴다. 값을 고칠 때는 checked 날짜를 같이 고친다.",
+ "items": {
+  "순두부": {
+   "n": "순두부",
+   "prod": "CJ 행복한콩 고소한 순두부 350g 2개입",
+   "pack": "350g×2",
+   "pack_g": 700,
+   "price": 1990,
+   "url": "https://www.coupang.com/np/search?q=CJ%20%ED%96%89%EB%B3%B5%ED%95%9C%EC%BD%A9%20%EA%B3%A0%EC%86%8C%ED%95%9C%20%EC%88%9C%EB%91%90%EB%B6%80%20350g&lptag=AF0945470",
+   "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/555277595675404-bc8190e5-9290-4762-aa3a-34a1e833eeec.jpg",
+   "unit_price": 284,
+   "via": "태진님 확인 2026-12-16 (쿠팡 앱 1,990원 · 350g 2개입)",
+   "checked": "2026-12-16 태진님 확인",
+   "src": "확인"
+  }
+ }
+}
