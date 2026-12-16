@@ -549,9 +549,15 @@ def main():
         for gone in ('id="xmasHat"', 'id="xmasGift"', 'class="xhat"', 'class="xgift"'):
             if gone in html_k:
                 errors["kit"].append(f"index.html 에 제거한 장식 {gone} 이 남아 있음")
-        # 새 로고 아래 메인 부제
+        # 새 로고 아래 메인 부제 — v22: 로고와 어울리는 둥근 서체(NanumSquareRound)로 축소·정리
         if 'class="sign-lead"' not in html_k or not re.search(r'배달보다\s*(<[^>]+>)?집밥(<[^>]+>)?,\s*한 끼 얼마 아낄까\?', html_k):
             errors["kit"].append("index.html 에 메인 부제 '배달보다 집밥, 한 끼 얼마 아낄까?' 없음")
+        if 'class="sign-line"' not in html_k or '유튜브 100만+ 레시피와 장보기를 한 번에' not in html_k:
+            errors["kit"].append("index.html 에 서브 문구 '유튜브 100만+ 레시피와 장보기를 한 번에' 없음")
+        if '레시피와 쿠팡 장보기를 한 번에' in html_k or 'sign-stat' in html_k or 'homeStat' in html_k:
+            errors["kit"].append("index.html 에 삭제한 통계 줄/쿠팡 서브 문구가 남아 있음")
+        if '@font-face' not in html_k or 'NanumSquareRound' not in html_k:
+            errors["kit"].append("index.html 에 부제 둥근 서체(NanumSquareRound) @font-face 없음")
         # 크리스마스 시즌 간판(전구 로고) 교체 · 12/26 0시 자동 복귀 · 가랜드 제거
         if 'id="signImg"' not in html_k or '/babgap-sign-xmas.png' not in html_k:
             errors["kit"].append("index.html 에 크리스마스 시즌 간판(babgap-sign-xmas.png) 교체 없음")
@@ -561,8 +567,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v21' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v21 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v22' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v22 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
             errors["kit"].append("static/badges/kit.png 없음")
         kit_dir = os.path.join(HERE, "static", "kit")

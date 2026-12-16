@@ -27,7 +27,10 @@
 // v21: 🎄 홈 간판에 크리스마스 전구 로고(babgap-sign-xmas.png, 12/1~12/25 한국시간) 적용 — 12/26 0시에 기본 로고로 자동 복귀.
 //     상단 등불 가랜드 제거(간판 로고에 전구가 들어감), 눈송이·'메리 크리스마스' 배지는 12/25까지 유지.
 //     메인 부제를 '배달보다 집밥, 한 끼 얼마 아낄까?' 로 교체 (2026-12-17)
-const CACHE = "babgap-v21";
+// v22: 부제를 로고와 어울리는 둥근 서체(NanumSquareRound)로 바꾸고 크기·굵기 축소(15.5px/700, 데스크톱 16.5px),
+//     서브 문구를 '유튜브 100만+ 레시피와 장보기를 한 번에'(쿠팡 제거, 12px/500)로 정리,
+//     간판 아래 '유튜브 100만+ 영상 705개 · 요리 10,561개...' 통계 줄과 관련 JS·CSS 삭제 (2026-12-17)
+const CACHE = "babgap-v22";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
