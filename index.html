@@ -820,7 +820,7 @@
       <div id="reuseBox"></div>
       <div id="showsBox"></div>
       <p class="disc"><b>구매 안내</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡에서 확인해 주세요.</p>
-      <button class="sharebtn" id="shareCard" type="button">공유 카드 만들기</button>
+      <button class="sharebtn" id="shareCard" type="button">해당 레시피 공유</button>
     </section>
   </section>
 
@@ -1180,6 +1180,7 @@ const TRACK = (() => {
 let VIEW = "home", LAST_HITS = [], LAST_Q = "";
 
 function setView(v){
+  const prevView = VIEW;
   VIEW = v;
   $("viewHome").hidden = v !== "home";
   $("viewResults").hidden = v !== "results";
@@ -1198,6 +1199,16 @@ function setView(v){
   if($("tabKit")) $("tabKit").setAttribute("aria-selected", String(v === "kit"));
   if($("tabCommunity")) $("tabCommunity").setAttribute("aria-selected", String(v === "community"));
   try { sessionStorage.setItem("view", v); } catch(e){}
+  /* 상세 화면을 떠나면 주소의 dish 파라미터를 지운다(상세 화면 주소는 ?dish=요리키) */
+  try {
+    if(v !== "detail" && prevView === "detail"){
+      const u = new URL(location.href);
+      if(u.searchParams.has("dish")){
+        u.searchParams.delete("dish");
+        history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+      }
+    }
+  } catch(e){}
   window.scrollTo(0, 0);
 }
 
@@ -1386,7 +1397,7 @@ function drawConv(d){
     const show = !CONV.q && CONV.cat === "전체";
     const list2 = show ? CONV.videos.slice(0, 6) : [];
     vb.innerHTML = list2.length
-      ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>편의점 꿀조합 조회수 100만 넘는 영상</div><div class="shows-list">' + convYtCards(list2, 6) + '</div>'
+      ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div><div class="shows-list">' + convYtCards(list2, 6) + '</div>'
       : "";
   }
 }
@@ -1473,7 +1484,7 @@ function renderConv(d){
     : "";
   const vids = (d.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
   $("cdVideos").innerHTML = vids.length
-    ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>조회수 100만 넘는 영상</div><div class="shows-list cdvideo">' + convYtCards(vids, 4) + '</div>'
+    ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div><div class="shows-list cdvideo">' + convYtCards(vids, 4) + '</div>'
     : "";
 }
 
@@ -1943,8 +1954,17 @@ function openDish(x){
       if(!d || !d.dish) return;
       const cur = LAST_HITS.some(h => h.k === x.k);
       LAST_HITS = cur ? LAST_HITS : [];
+      const _k = String(d.dish.k || x.k || "");
+      /* 해당 요리가 열린 주소(?dish=요리키)로 바꿔 — 주소 표시줄·공유 링크가 그 요리를 가리키게 한다 */
+      try {
+        const u = new URL(location.href);
+        if(_k && u.searchParams.get("dish") !== _k){
+          u.searchParams.set("dish", _k);
+          history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+        }
+      } catch(e){}
       renderData(d.dish);
-      TRACK.send("dish", {k: String(d.dish.k || x.k || ""), name: String(d.dish.name || x.name || "").slice(0, 60)});
+      TRACK.send("dish", {k: _k, name: String(d.dish.name || x.name || "").slice(0, 60)});
       setView("detail");
       $("backBtn").hidden = !LAST_HITS.length;
       $("backBtn").textContent = "← 검색 결과 " + LAST_HITS.length + "개 다시 보기";
@@ -2703,7 +2723,7 @@ function renderData(d){
       const list = (o && o.shows) || [];
       if(!list.length) return;
       const fmtV = v => v >= 10000 ? Math.round(v / 10000).toLocaleString("ko-KR") + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
-      let h = '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>조회수 100만 넘는 영상</div><div class="shows-list">';
+      let h = '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div><div class="shows-list">';
       list.slice(0, 4).forEach(x=>{
         const v = x.video || {};
         const url = v.url || "";
@@ -2877,135 +2897,44 @@ function babgapImgFail(img){
   img.replaceWith(box);
 }
 
-function loadImage(url){
-  return new Promise((res, rej) => {
-    const im = new Image();
-    im.crossOrigin = "anonymous";
-    const t = setTimeout(() => rej(new Error("timeout")), 6000);
-    im.onload = () => { clearTimeout(t); res(im); };
-    im.onerror = () => { clearTimeout(t); rej(new Error("load")); };
-    im.src = url;
-  });
-}
-
 let SHARING = false;
+/* 해당 레시피 공유 — 지금 열린 요리 화면의 주소(?dish=요리키)와 요리명·핵심 요약을
+   Web Share API로 공유한다. 지원하지 않는 브라우저는 주소를 복사하고 토스트로 알린다. */
 async function shareCard(){
   if(SHARING || !LAST_DISH) return;
   SHARING = true;
   const btn = $("shareCard");
   const label = btn.textContent;
-  btn.disabled = true; btn.textContent = "카드 만드는 중…";
+  btn.disabled = true;
   try{
-    const cv = document.createElement("canvas");
-    cv.width = 1080; cv.height = 1350;
-    const g = cv.getContext("2d");
-    g.fillStyle = "#fdf7ec";
-    g.fillRect(0, 0, 1080, 1350);
-
-    // 위쪽 사진 (안 열리면 색면)
-    const topH = 600;
-    let drew = false;
-    if(LAST_DISH.image){
-      try{
-        const im = await loadImage("cardimg?u=" + encodeURIComponent(LAST_DISH.image));
-        const s0 = Math.max(1080 / im.width, topH / im.height);
-        const w = im.width * s0, h = im.height * s0;
-        g.drawImage(im, (1080 - w) / 2, (topH - h) / 2, w, h);
-        drew = true;
-      }catch(e){ drew = false; }
-    }
-    if(!drew){
-      const grad = g.createLinearGradient(0, 0, 1080, topH);
-      grad.addColorStop(0, "#e8d8bc");
-      grad.addColorStop(1, "#c2342a");
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 1080, topH);
-    }
-
-    const FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
-    g.fillStyle = "#241f1a";
-    g.textAlign = "center";
-    g.font = "700 78px " + FONT;
-    g.fillText(LAST_DISH.name || "", 540, 690, 940);
-
     const share = (LAST_SHARE && LAST_SHARE.name === (LAST_DISH.name || "")) ? LAST_SHARE : {};
     const per = share.per || 0, del = share.del || 0;
-    const gap = (del && per) ? del - per : 0;
-    g.fillStyle = "#8b7c66";
-    g.font = "600 32px " + FONT;
-    g.fillText((LAST_DISH.servings || 2) + "인분 " + (share.cost ? fmtWon(share.cost) : "") + " · 사 둔 재료 하나도 안 버리고", 540, 745, 900);
-
-    // 배달 vs 집밥 — 한 줄 대조
-    if (del && per) {
-      g.font = "700 42px " + FONT;
-      g.fillStyle = "#8f8f97";
-      g.fillText("배달 " + fmtWon(del), 300, 845, 470);
-      g.fillStyle = "#241f1a";
-      g.fillText("→", 540, 845, 80);
-      g.fillStyle = "#0e8a5f";
-      g.fillText("집밥 " + fmtWon(per), 790, 845, 470);
-    }
-
-    // 가장 큰 숫자: 절약 차액
-    if (gap > 0) {
-      g.fillStyle = "#ff4a2d";
-      g.font = "900 132px " + FONT;
-      g.fillText(fmtWon(gap), 540, 985, 940);
-      g.fillStyle = "#241f1a";
-      g.font = "800 44px " + FONT;
-      g.fillText("배달보다 아껴요", 540, 1048, 900);
-      const rate = Math.round(gap / del * 100) + "% 절약";
-      g.font = "900 34px " + FONT;
-      const bw = Math.max(220, g.measureText(rate).width + 72);
-      g.fillStyle = "#ff4a2d";
-      g.beginPath();
-      if (g.roundRect) g.roundRect(540 - bw / 2, 1076, bw, 62, 31);
-      else g.rect(540 - bw / 2, 1076, bw, 62);
-      g.fill();
-      g.fillStyle = "#fff";
-      g.fillText(rate, 540, 1119, bw - 40);
-    } else {
-      g.fillStyle = "#241f1a";
-      g.font = "900 76px " + FONT;
-      g.fillText(per ? "배달이 더 싸요" : "재료 값 확인 중", 540, 980, 940);
-      g.fillStyle = "#8b7c66";
-      g.font = "600 34px " + FONT;
-      g.fillText("그래도 직접 해 먹으면 재료비만 들어요", 540, 1050, 900);
-    }
-
-    // 아래 고정 막: 밥값 · 주소
-    g.fillStyle = "#17171a";
-    g.fillRect(0, 1190, 1080, 160);
-    g.fillStyle = "#fff";
-    g.font = "900 46px " + FONT;
-    g.fillText("밥값", 540, 1256);
-    g.fillStyle = "rgba(255,255,255,.8)";
-    g.font = "600 32px " + FONT;
-    g.fillText("babgap.onrender.com", 540, 1310, 900);
-
-    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
-    if(!blob) throw new Error("no blob");
+    const bits = [];
+    if(share.cost) bits.push((share.serv || LAST_DISH.servings || 2) + "인분 재료비 " + fmtWon(share.cost));
+    if(per) bits.push("한 그릇 " + fmtWon(per));
+    if(del && per && del > per) bits.push("배달 " + fmtWon(del) + "보다 " + fmtWon(del - per) + " 아껴요");
+    const text = (LAST_DISH.name || "") + (bits.length ? " — " + bits.join(" · ") : "") + " · 밥값";
+    const url = location.href;                 // openDish 가 해당 요리가 열린 주소(?dish=키)로 맞춰 둔다
     TRACK.send("ev", {name: "share_card", dish: (LAST_DISH && LAST_DISH.name) || ""});
     TRACK.flush();
-    const file = new File([blob], "밥값_" + (LAST_DISH.name || "recipe") + ".png", {type: "image/png"});
-    let shared = false;
-    if(navigator.canShare && navigator.canShare({files: [file]})){
+    if(navigator.share){
       try{
-        await navigator.share({files: [file], title: "밥값 · " + LAST_DISH.name});
-        shared = true;
+        await navigator.share({title: "밥값 · " + (LAST_DISH.name || ""), text: text, url: url});
+        return;
       }catch(e){
-        if(e && e.name === "AbortError") shared = true;   // 사용자가 그냥 닫은 경우
+        if(e && e.name === "AbortError") return;   // 사용자가 공유 시트를 그냥 닫은 경우
       }
     }
-    if(!shared){
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = file.name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    // Web Share API 미지원(또는 실패) — 링크 복사 + 토스트 안내
+    try{
+      if(!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(url);
+      footToast("레시피 주소를 복사했어요. 붙여 넣어 보내 주세요.");
+    }catch(e){
+      footToast("주소: " + url);
     }
   }catch(e){
-    alert("공유 카드를 만들지 못했어요. 한 번 더 눌러 주세요.");
+    footToast("공유를 열지 못했어요. 한 번 더 눌러 주세요.");
   }finally{
     SHARING = false;
     btn.disabled = false; btn.textContent = label;
@@ -3520,6 +3449,13 @@ setInterval(() => {                 // 날짜가 바뀌어 12/26 0시를 넘기�
   if(on !== xmasOn()) xmasApply();
 }, 600000);
 setView("home");
+/* 공유 링크(?dish=요리키)로 들어오면 그 요리 상세를 바로 연다 */
+(function(){
+  try{
+    const dk = (new URLSearchParams(location.search).get("dish") || "").trim();
+    if(dk) openDish({k: dk});
+  }catch(e){}
+})();
 TRACK.send("pv");
 fetch("api/convenience?limit=1").then(r => r.json()).then(d => {
   CONV.cats = d.cats || [];
