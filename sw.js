@@ -55,7 +55,9 @@
 //   설명 '요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요.' (2026-12-17)
 // v31: 앱 이름 정리 — 홈 화면·설치 이름(매니페스트 name)을 '밥값 — 집밥 원가·최저가 장보기·레시피'로 바꿨다.
 //   레시피·장보기·원가만 남기고 낡아서 쓰지 않는 항목 표기는 화면·매니페스트에서 모두 걷어냈다 (2026-12-17)
-const CACHE = "babgap-v31";
+// v32: 검색 등록 — /robots.txt(홈·요리 주소 허용, /api/ 제외)와 /sitemap.xml(홈 + 요리 10,561개 ?dish= 주소)를
+//   서버에 추가. 서비스워커는 이 두 주소를 가로채지 않고 서버 응답을 그대로 보낸다 (2026-12-17)
+const CACHE = "babgap-v32";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
@@ -97,6 +99,9 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // 검색로봇용 robots.txt·sitemap.xml 은 가로채지 않는다 — 항상 서버 응답 그대로
+  if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") return;
 
   // API는 항상 네트워크 우선 (가격·레시피는 최신이어야 함)
   if (url.pathname.startsWith("/api/")) {

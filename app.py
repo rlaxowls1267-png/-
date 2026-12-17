@@ -3277,6 +3277,72 @@ def web_og_image():
     return resp
 
 
+# ── 검색 등록: robots.txt · sitemap.xml ─────────────────────────
+# 홈과 요리 주소(?dish=키)를 검색로봇이 그대로 읽게 두고, 내부 API만 제외한다.
+SITE_URL = "https://babgap.onrender.com"
+_SITEMAP = {"xml": None, "count": 0}
+
+
+@app.get("/robots.txt")
+def web_robots():
+    body = ("User-agent: *\n"
+            "Allow: /\n"
+            "Disallow: /api/\n"
+            "Sitemap: %s/sitemap.xml\n" % SITE_URL)
+    resp = app.response_class(body, mimetype="text/plain")
+    resp.headers["Cache-Control"] = "public, max-age=3600"
+    return resp
+
+
+def sitemap_keys():
+    """사이트맵에 넣을 요리 key 전체 — 기본 데이터 10,561개 + 검색으로 새로 만든 요리."""
+    seen = set()
+    out = []
+    for r in menu_rows() or []:
+        k = str(r.get("k") or "").strip()
+        if k and k not in seen:
+            seen.add(k)
+            out.append(k)
+    try:
+        for k in (generated() or {}):
+            k = str(k or "").strip()
+            if k and k not in seen:
+                seen.add(k)
+                out.append(k)
+    except Exception:
+        pass
+    return out
+
+
+def sitemap_xml():
+    """사이트맵 XML. 첫 요청 때 한 번 만들어 두고 그대로 다시 내보낸다."""
+    if _SITEMAP["xml"] is not None:
+        return _SITEMAP["xml"]
+    import urllib.parse
+    from xml.sax.saxutils import escape
+    keys = sitemap_keys()
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+             '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>'
+             % (SITE_URL, today)]
+    for k in keys:
+        parts.append('<url><loc>%s/?dish=%s</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>'
+                     % (SITE_URL, escape(urllib.parse.quote(k))))
+    parts.append("</urlset>")
+    xml = "\n".join(parts) + "\n"
+    _SITEMAP["xml"] = xml
+    _SITEMAP["count"] = len(keys) + 1
+    return xml
+
+
+@app.get("/sitemap.xml")
+def web_sitemap():
+    resp = app.response_class(sitemap_xml(), mimetype="application/xml")
+    resp.headers["Cache-Control"] = "public, max-age=3600"
+    return resp
+
+
 @app.get("/")
 def web_index():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
