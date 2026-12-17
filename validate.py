@@ -361,10 +361,22 @@ def main():
                 errors["copy"].append(f"index.html 에 {need} 없음")
         # 상세 화면 정체성 — 배달 vs 집밥 충격 비교, 남은 재료로 이어 먹기, 공유 카드 주소
         for need in ('id="shockBanner"', 'id="shDel"', 'id="shDiy"', 'id="shSave"',
-                     "id=\"shRate\"", 'id="relatedBox"', "related_dishes",
-                     "배달보다 아껴요", "이 재료로 내일 또 해 먹을 수 있어요"):
+                     "id=\"shRate\"", "배달보다 아껴요", 'id="reuseBox"',
+                     '남은 재료로 한 끼 더 — 사 둔 재료 하나도 안 버리고',
+                     '방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 사 둔 재료 하나도 안 버리고 한 끼 값은 더 낮게, 내일 한 끼 더 아끼는 길이에요.',
+                     'class="reuse-item"'):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
+        # v29 — 겹치는 '이 재료로 내일 또' 구간 제거, '남은 재료로 한 끼 더' 카드에 음식 사진 추가
+        for gone in ('id="relatedBox"', "related_dishes", "이 재료로 내일 또 해 먹을 수 있어요",
+                     "이 재료로 내일 한 끼 더 아끼기", "같은 재료를 쓰는 요리입니다, 남은 재료로 한 끼 더 만들 수 있는 요리입니다.",
+                     ".rel-item", ".relnote", ".rsec-sub"):
+            if gone in html:
+                errors["copy"].append(f"v29에서 지운 것 {gone} 이 남아 있음")
+        if not re.search(r"reuse-item[^\n]*\n?[^\n]*<img src=", html) and 'img ? \'<img src="' not in html:
+            errors["copy"].append("index.html 남은 재료 카드에 음식 사진(<img>)이 없음")
+        if "it.image_t" not in html:
+            errors["copy"].append("index.html 남은 재료 카드가 it.image_t 사진을 읽지 않음")
         # v28 — 배달비 제거: 배달 값 = 배달 플랫폼 메뉴 판매가의 평균치(추가 요금 없음)
         for need in ('id="priceBasis"', 'id="priceExtra"', 'id="shSub"',
                      '실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외',
@@ -388,9 +400,10 @@ def main():
         if not re.search(r"\.total \.lb\{font-size:1[45]", html):
             errors["copy"].append("합계 라벨(재료비·한 그릇) 글씨가 14~15px 로 키워지지 않음")
         app_src2 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
-        for need in ("def related_dishes", '\"related_dishes\": related_dishes(d)'):
-            if need not in app_src2:
-                errors["copy"].append(f"app.py 에 {need} 없음")
+        if "def related_dishes" in app_src2 or '"related_dishes"' in app_src2:
+            errors["copy"].append("app.py 에 제거한 related_dishes 가 남아 있음")
+        if '"image_t": d.get("image_t")' not in app_src2:
+            errors["copy"].append("app.py /api/reuse 응답에 image_t 가 없음")
         if "쿠팡 파트너스 활동의 일환으로" not in html:
             errors["copy"].append("공정위 대가성 문구(쿠팡 파트너스) 없음")
         if html.count("쿠팡 파트너스 활동의 일환으로") < 2:
@@ -677,8 +690,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v28' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v28 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v29' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v29 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")

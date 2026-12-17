@@ -1647,87 +1647,6 @@ def _ing_w(nm):
     return 1.0
 
 
-def related_dishes(d, limit=5):
-    """이 요리의 주재료를 그대로 써서 내일 또 해 먹을 수 있는 요리.
-
-    1만 개 요리를 다 읽지 않고 index 행(main·ing·1인분값)으로만 견준다.
-    양념(소금·물·설탕·간장 …)은 빼고 주재료가 겹치는 요리를 먼저 보며, 첫 주재료를
-    가장 무겹게 센다. 같은 주재료가 많을수록, 한 그릇 값이 쌀수록 앞에 둔다.
-    """
-    menu, _ = dataset()
-    me = str(d.get("k"))
-    mains = [x for x in (d.get("main") or []) if _squash(x) and _squash(x) not in REL_COND]
-    my_ing = {_squash(x) for x in (list(d.get("ing") or []) + list(d.get("main") or []))}
-    my_ing = {x for x in my_ing if x and x not in REL_COND}
-    if not mains and not my_ing:
-        return []
-    pool = {}
-    pop = pop_map()
-    base_set = frozenset(_squash(x) for x in mains)
-    base_name = _squash(d.get("name"))
-    for i, m in enumerate(mains):
-        weight = 3 if i == 0 else 2
-        for r in main_index().get(_squash(m), []):
-            rk = str(r.get("k"))
-            if rk == me:
-                continue
-            rname = _squash(r.get("name"))
-            if rname and base_name and (rname in base_name or base_name in rname):
-                continue                     # 이름만 다른 같은 음식은 빼고 다른 요리를 보여 준다
-            rset = frozenset(_squash(x) for x in (r.get("main") or []) if _squash(x) not in REL_COND)
-            if rset and rset == base_set:
-                continue                     # 주재료 구성이 똑같은 변종(미역국 ↔ 소고기미역국)도 뺀다
-            e = pool.get(rk)
-            if e is None:
-                e = pool[rk] = {"row": r, "score": 0, "shared": [], "ov": []}
-                e["ov"] = [x for x in (r.get("ing") or []) if _squash(x) in my_ing]
-                e["score"] += min(4, sum(_ing_w(x) for x in e["ov"]))   # 같이 쓰는 주재료·채소가 많을수록 앞에
-            e["score"] += weight + pop.get(rname, 0) * 1.5                   # 유명한 집밥·100만+ 영상 요리를 앞에
-            if m not in e["shared"]:
-                e["shared"].append(m)
-    if len(pool) < limit:                     # 주재료가 드문 요리는 재료 겹침으로 보충
-        for r in menu:
-            rk = str(r.get("k"))
-            if rk == me or rk in pool:
-                continue
-            rname = _squash(r.get("name"))
-            if rname and base_name and (rname in base_name or base_name in rname):
-                continue
-            shared = [x for x in (r.get("ing") or []) if _squash(x) in my_ing]
-            if sum(_ing_w(x) for x in shared) >= 2.5:
-                pool[rk] = {"row": r, "score": 1, "shared": shared[:3]}
-    ranked = sorted(pool.values(), key=lambda e: (
-        -e["score"],
-        0 if (e["row"].get("per") or 0) >= 1000 else 1,   # 값이 다 계산된 요리를 앞에
-        e["row"].get("per") or 10 ** 9, e["row"].get("name") or ""))
-    out, seen = [], set()
-    for e in ranked:
-        r = e["row"]
-        nm = r.get("name") or ""
-        if not nm or nm in seen:
-            continue
-        seen.add(nm)
-        shared = list(e["shared"])
-        for x in e.get("ov") or []:
-            if len(shared) >= 3:
-                break
-            if x not in shared:
-                shared.append(x)
-        out.append({
-            "k": r.get("k"),
-            "name": nm,
-            "cuisine": r.get("cuisine", ""),
-            "per": r.get("per") or 0,
-            "servings": r.get("servings") or 2,
-            "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
-            "steps": r.get("steps") or 0,
-            "shared": shared[:3],
-        })
-        if len(out) >= limit:
-            break
-    return out
-
-
 @app.get("/api/search")
 def api_search():
     q_raw = (request.args.get("q") or "").strip()
@@ -1924,7 +1843,6 @@ def api_dish():
         "image_from": image_from_out(d),
         "video": show_of(d),
         "est": d.get("est", 0),
-        "related_dishes": related_dishes(d),
         "price_basis": "소분 최저가 상품 가격 × 이 요리에 실제로 쓰는 양의 비율",
         "price_asof": price_asof(),
     })
@@ -2158,6 +2076,8 @@ def api_reuse():
                 "search": "https://www.coupang.com/np/search?q=" + q,
             })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
+                    "image": d.get("image") or "",
+                    "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
                     "per": d.get("per") or 0, "extra": prices, "shared": len(shared),
                     "w_shared": round(w_shared, 1), "pop": pop.get(_squash(d.get("name")), 0),
                     "score": round(pop.get(_squash(d.get("name")), 0) * 1.5 + w_shared * 1.5
