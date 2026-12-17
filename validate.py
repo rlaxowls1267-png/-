@@ -704,8 +704,15 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v31' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v31 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v32' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v32 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
+        if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
+            errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
+        if '@app.get("/sitemap.xml")' not in app_src or 'urlset' not in app_src:
+            errors["kit"].append("app.py 에 /sitemap.xml 라우트(urlset)가 없음")
+        if 'url.pathname === "/robots.txt"' not in sw_src_k or 'url.pathname === "/sitemap.xml"' not in sw_src_k:
+            errors["kit"].append("sw.js 가 robots.txt·sitemap.xml 을 가로채지 않도록 통과시키지 않음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
