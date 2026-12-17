@@ -28,8 +28,8 @@ def run(cmd, **kw):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--delay", type=float, default=0.9)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--delay", type=float, default=0.35)
     ap.add_argument("--commit", action="store_true")
     ap.add_argument("--skip-collect", action="store_true")
     a = ap.parse_args()
