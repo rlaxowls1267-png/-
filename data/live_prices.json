@@ -1,5 +1,5 @@
 {
-"at": "2026-12-18T00:38:51",
+"at": "2026-12-18T00:42:46",
 "src": "sikbisaver",
 "items": {
 "가리비": {
@@ -4826,7 +4826,7 @@
 "checked": "2026-12-16 태진님 확인",
 "src": "확인",
 "leftover_uses": 2.3,
-"at": "2026-12-18T00:38:55"
+"at": "2026-12-18T00:42:49"
 },
 "슈가파우더": {
 "n": "슈가파우더",
@@ -6705,32 +6705,31 @@
 },
 "참기름": {
 "n": "참기름",
-"pack": "700g",
-"pack_g": 700,
-"price": 14800,
-"prod": "[들녘] 전통압착 더 진한 통참깨100% 참기름  350ml 1병 + 통들깨100%들기름 350ml 1병",
-"url": "https://www.coupang.com/np/search?q=%5B%EB%93%A4%EB%85%98%5D%20%EC%A0%84%ED%86%B5%EC%95%95%EC%B0%A9%20%EB%8D%94%20%EC%A7%84%ED%95%9C%20%ED%86%B5%EC%B0%B8%EA%B9%A8100%25%20%EC%B0%B8%EA%B8%B0%EB%A6%84%20%20350ml%201%EB%B3%91%20%2B%20%ED%86%B5%EB%93%A4%EA%B9%A8100%25%EB%93%A4%EA%B8%B0%EB%A6%84%20350ml%201%EB%B3%91&lptag=AF0945470",
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/fe98/4011025baa04f034044d5721ce04b62192928e489c65f160c3d5f2637c1d.png",
-"unit_price": 2114,
-"leftover_uses": 80.8,
-"pack_tier": "가정용",
-"checked": "",
+"pack": "500ml",
+"pack_g": 500,
+"price": 6980,
+"unit_price": 1396,
+"prod": "오뚜기옛날 참기름, 500ml, 1개",
+"url": "https://www.coupang.com/np/search?q=%EC%98%A4%EB%9A%9C%EA%B8%B0%EC%98%9B%EB%82%A0%20%EC%B0%B8%EA%B8%B0%EB%A6%84%2C%20500ml%2C%201%EA%B0%9C&lptag=AF0945470",
 "src": "sikbisaver",
-"via": "식비세이버 p-9825859339",
+"checked": "12. 16. 오후 04:31 확인",
+"at": "2026-12-16T22:11:49",
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/673962320202552-6c09bb29-0190-4d50-a024-87ebe639c224.jpg",
 "cands": [
 {
-"prod": "[들녘] 전통압착 더 진한 통참깨100% 참기름  350ml 1병 + 통들깨100%들기름 350ml 1병",
-"price": 14800,
-"pack": "700g",
-"pack_g": 700,
-"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/fe98/4011025baa04f034044d5721ce04b62192928e489c65f160c3d5f2637c1d.png",
-"url": "https://www.coupang.com/np/search?q=%5B%EB%93%A4%EB%85%98%5D%20%EC%A0%84%ED%86%B5%EC%95%95%EC%B0%A9%20%EB%8D%94%20%EC%A7%84%ED%95%9C%20%ED%86%B5%EC%B0%B8%EA%B9%A8100%25%20%EC%B0%B8%EA%B8%B0%EB%A6%84%20%20350ml%201%EB%B3%91%20%2B%20%ED%86%B5%EB%93%A4%EA%B9%A8100%25%EB%93%A4%EA%B8%B0%EB%A6%84%20350ml%201%EB%B3%91&lptag=AF0945470",
-"pid": "p-9825859339",
-"unit_price": 2114,
-"checked": ""
+"prod": "오뚜기옛날 참기름, 500ml, 1개",
+"price": 6980,
+"pack": "500ml",
+"pack_g": 500,
+"img": "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/673962320202552-6c09bb29-0190-4d50-a024-87ebe639c224.jpg",
+"url": "https://www.coupang.com/np/search?q=%EC%98%A4%EB%9A%9C%EA%B8%B0%EC%98%9B%EB%82%A0%20%EC%B0%B8%EA%B8%B0%EB%A6%84%2C%20500ml%2C%201%EA%B0%9C&lptag=AF0945470",
+"pid": "p-6c48c52e19",
+"unit_price": 1396,
+"checked": "12. 16. 오후 04:31 확인"
 }
 ],
-"at": "2026-12-18T00:35:21"
+"leftover_uses": 57.7,
+"via": "식비세이버 쿠팡 · p-6c48c52e19"
 },
 "참깨": {
 "n": "참깨",
