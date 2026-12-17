@@ -193,6 +193,68 @@ def clean_steps(steps, limit=40):
 NO_ITEM_NAMES = {"채소", "야채", "해물", "재료", "양념", "약간", "기", "스테비올배당체", "스테비아"}
 
 
+def parse_use(use):
+    """'1/2개'·'200g' 같은 표기 → (수량, 단위). validate.py 와 같은 식."""
+    m = QTY_STEP_FULL.search(str(use or ""))
+    if not m:
+        return None
+    v = m.group(1)
+    if "/" in v:
+        a, b = v.split("/")
+        try:
+            v = float(a) / float(b)
+        except Exception:                          # noqa: BLE001
+            return None
+    else:
+        v = float(v)
+    return v, m.group(2)
+
+
+QTY_STEP_FULL = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
+                           r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
+
+
+def prices_only():
+    """가격만 다시 계산한다 — 레시피 본문(items 의 n·use·gu, steps·tools·ing·ref)은 그대로 둔다.
+
+    매일 갱신이 build_items.py 를 통째로 돌리면 외부 레시피 출처로 steps 를 다시 써서
+    355개 요리의 조리 순서가 바뀌고 검사(tools 72건 등 105건)가 깨졌다(2026-12-17).
+    단가표(prices.json)만 바뀐 날에는 이 안전 모드로 금액·상품·링킬만 맞춘다.
+    """
+    menu = json.load(open(MENU, encoding="utf-8"))
+    book = json.load(open(PRICES, encoding="utf-8"))
+    n_changed = n_priced = n_unpriced = 0
+    for d in menu:
+        for it in d.get("items") or []:
+            nm = it.get("n")
+            pu = parse_use(it.get("use"))
+            if not nm or not pu:
+                continue
+            g = rs.grams_of(nm, pu[0], pu[1], Q)
+            pr = price_of(nm, g, book)
+            before = (it.get("price"), it.get("pack"), it.get("pack_g"), it.get("cost"))
+            it["price"] = pr["price"]
+            it["pack"] = pr["pack"]
+            it["pack_g"] = pr["pack_g"]
+            it["prod"] = pr["prod"]
+            it["url"] = pr["url"]
+            if pr["cost"] is None:
+                it.pop("cost", None)
+            else:
+                it["cost"] = pr["cost"]
+            if pr["price"]:
+                n_priced += 1
+            else:
+                n_unpriced += 1
+            if before != (it.get("price"), it.get("pack"), it.get("pack_g"), it.get("cost")):
+                n_changed += 1
+    with open(MENU, "w", encoding="utf-8") as f:
+        json.dump(menu, f, ensure_ascii=False, separators=(",", ":"))
+    print("가격만 갱신: 금액 바뀐 재료 %d줄 · 단가 있음 %d · 없음 %d" % (n_changed, n_priced, n_unpriced))
+    print("저장:", MENU, os.path.getsize(MENU) // 1024, "KB")
+    return menu
+
+
 def build(dry=False, sample=None, only=None):
     menu = json.load(open(MENU, encoding="utf-8"))
     book = json.load(open(PRICES, encoding="utf-8"))
@@ -452,6 +514,11 @@ if __name__ == "__main__":
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--sample")
     ap.add_argument("--only")
+    ap.add_argument("--prices-only", action="store_true",
+                    help="단가만 다시 계산(조리 순서·재료 본문은 그대로) — 매일 가격 갱신용")
     a = ap.parse_args()
+    if a.prices_only:
+        prices_only()
+        sys.exit(0)
     build(dry=a.dry, sample=a.sample,
           only=set(x.strip() for x in a.only.split(",")) if a.only else None)

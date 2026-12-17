@@ -495,6 +495,15 @@ def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
                 for cd in got.get("cands") or []:
                     cd["url"] = ("https://www.coupang.com/np/search?q="
                                  + urllib.parse.quote(cd["prod"]) + "&lptag=" + LPTAG)
+                # 마지막 관문: 재료 이름 기준 단가 규칙(price_rules)에 걸리면 담지 않는다.
+                # (별칭 검색이 다른 재료 상품을 잡아 오는 경우 — '마늘가루'의 '마늘분말'처럼
+                #  같은 재료는 price_rules.SYNONYM 이 통과시킨다)
+                try:
+                    import price_rules as _pr
+                    if _pr.problems(n, got, _spk.vcat(n)):
+                        return n, None, "단가 규칙에 걸리는 상품(다른 재료)"
+                except Exception:                  # noqa: BLE001
+                    pass
             time.sleep(delay)
             return n, got, None
         except Exception as e:                       # noqa: BLE001

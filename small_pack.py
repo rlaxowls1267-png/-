@@ -13,6 +13,64 @@ import urllib.parse
 
 LPTAG = "AF0945470"
 
+try:                                                 # 단가 상식 규칙은 price_rules 한 곳만 본다
+    import price_rules as PR
+    HOUSEHOLD = PR.HOUSEHOLD
+    CAT_UNIT_CAP = PR.CAT_UNIT_CAP
+except Exception:                                    # noqa: BLE001
+    PR = None
+    HOUSEHOLD, CAT_UNIT_CAP = {}, {}
+
+# validate.py 10-1 과 같은 값 — 수집 단계에서 먼저 걸러 검사에서 막힐 값을 담지 않는다
+SANE_PRICE = {"채소": 20000, "과일·견과": 30000, "육류": 40000, "해산물": 40000,
+              "곡물·면": 25000, "양념·소스": 15000, "양념·향신": 22000, "장·소스": 15000,
+              "기름·오일": 25000, "유제품·계란": 25000, "음료·주류": 30000, "기타": 40000}
+SANE_GRAM = {"채소": 10000, "음료·주류": 9000, "과일·견과": 8000}
+_VCAT = {}
+
+
+def vcat(name):
+    """단가 상한을 볼 때 쓰는 분류 — validate.py 와 같은 표(data/ing_cat.json)를 읽는다."""
+    if not _VCAT:
+        try:
+            import json
+            import os
+            p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "ing_cat.json")
+            _VCAT.update(json.load(open(p, encoding="utf-8")))
+        except Exception:                            # noqa: BLE001
+            _VCAT["__"] = ""
+    return _VCAT.get(name) or "기타"
+
+
+def sane_ok(name, price, pg, title=None):
+    """검사(validate.py 10-1·10-2)에 걸리지 않는 단가인가.
+
+    여기서 걸리면 그 상품은 아예 쓰지 않는다 — 엉뚱한 대용량·가공품(포두부 500g 9,500원,
+    고춧가루 1kg 23,200원, 참기름 500ml 4,229원/100g)을 담아 두고 검사에서 되돌리지 않으려고.
+    """
+    if not price or not pg:
+        return False
+    c = vcat(name)
+    u = price * 100.0 / pg
+    if price > SANE_PRICE.get(c, 40000) or pg > SANE_GRAM.get(c, 6000) or u > 60000:
+        return False
+    hb = HOUSEHOLD.get(name)
+    if hb:
+        lo_g, hi_g, lo_u, hi_u = hb
+        if not (lo_g <= pg <= hi_g) or not (lo_u <= u <= hi_u):
+            return False
+    else:
+        cap = CAT_UNIT_CAP.get(c)
+        if cap and u > cap:
+            return False
+    if PR is not None and title:
+        try:
+            if PR.problems(name, {"prod": title, "price": price, "pack_g": pg}, c):
+                return False
+        except Exception:                            # noqa: BLE001
+            pass
+    return True
+
 # ── 재료 이름별 소분 창 (g/ml). 브리프 기준을 그대로 옮겼다 ──────────────
 NAME_WINDOW = {
     # 김치류: 400g~1kg
@@ -618,8 +676,9 @@ def bad_title(name, title, processed=()):
     for w in ("없이", "무첨가", "첨가", "풍미가", "들어간", "사용한", "함유", "대신", "겸용"):
         if w in t and w not in name:
             return True
-    # 형태가 다른 것: 참깨 자리에 참기름, 깨 자리에 깨가루가 오면 안 된다
-    for w in ("기름", "오일", "가루", "분말", "파우더", "즙", "주스"):
+    # 형태가 다른 것: 참깨 자리에 참기름, 깨 자리에 깨가루, 생과일 자리에 식초·음용액이 오면 안 된다
+    # (2026-12-18: '석류' 자리에 '홍초 음용식초 석류 900ml'가 잡혔다)
+    for w in ("기름", "오일", "가루", "분말", "파우더", "즙", "주스", "음용", "홍초", "발효액"):
         if w in ("가루", "분말", "파우더") and (name.endswith("분") or name.endswith("가루")):
             continue                  # 밀가루·박력분·강력분 자리에 '가루'는 같은 재료다
         if w in t and w not in name and not any(w in a for a in alias):
@@ -647,6 +706,11 @@ def _multipack(spec):
     return False
 
 
+def _multipack_card(card):
+    """규격 칸과 상품명 둘 다 본다 — '국내산 새우젓 1kg x 3병'처럼 상품명에만 붙는 묶음이 있다."""
+    return _multipack(card.get("spec")) or _multipack(card.get("title"))
+
+
 def pack_g(spec, name):
     """상품 규격 → 총 용량(g/ml). '18g, 10개입'·'500ml×3'처럼 여러 개입이면 곱한다.
 
@@ -672,6 +736,12 @@ def pack_g(spec, name):
     return ps.pack_grams(raw, name)
 
 
+def card_g(card, name):
+    """상품 카드 → 총 용량(g/ml). 규격 칸 → 100g당 단가 역산 → 상품명 규격 → qty 표."""
+    import price_source as ps
+    return ps.card_pack_g(card, name)
+
+
 def rows_of(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), tier=0):
     """카드 → (pack_g, price, per100, card). 소분(또는 가정용) 조건에 맞는 것만."""
     import price_source as ps
@@ -691,9 +761,9 @@ def rows_of(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), 
             continue
         if bad_title(name, t, processed):
             continue
-        if _multipack(c.get("spec")):
+        if _multipack_card(c):
             continue
-        pg = pack_g(c.get("spec"), name)
+        pg = card_g(c, name)
         if not pg:
             continue
         price = c.get("price") or 0
@@ -704,6 +774,8 @@ def rows_of(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), 
         per100 = price * 100.0 / pg
         if per100 > cap:
             continue
+        if not sane_ok(name, price, pg, t):
+            continue                       # 단가 상식(정상대·상한) 밖 → 엉뚱한 상품으로 본다
         out.append((pg, price, per100, c))
     return [r for r in out if r[0] >= need], lo, hi
 
@@ -727,10 +799,10 @@ NAME_HOUSEHOLD = {
 
 
 def household_rows(name, cards, hh, processed=()):
-    """양념·조미료: 가정용 규격 창 + 100g당 정상 단가대에 드는 상품만. 값 상한은 두지 않는다."""
-    import price_source as ps
+    """양념·조미료: 가정용 규격 창 + 100g당 정상 단가대에 드는 상품만."""
     h_lo, h_hi, u_lo, u_hi = hh
     out = []
+    cap = NAME_PRICE_CAP.get(name) or 20000
     for c in cards if isinstance(cards, list) else []:
         if "쿠팡" not in (c.get("platform") or ""):
             continue
@@ -741,14 +813,18 @@ def household_rows(name, cards, hh, processed=()):
             continue
         if bad_title(name, t, processed):
             continue
-        if _multipack(c.get("spec")):
+        if _multipack_card(c):
             continue
-        pg = pack_g(c.get("spec") or t, name)
+        pg = card_g(c, name)
         price = c.get("price") or 0
         if not pg or not price or not (h_lo <= pg <= h_hi):
             continue
+        if price > cap:
+            continue                       # 1~2인분 장보기에 큰 통은 사지 않는다
         per100 = price * 100.0 / pg
         if not (u_lo <= per100 <= u_hi):
+            continue
+        if not sane_ok(name, price, pg, t):
             continue
         out.append((pg, price, per100, c))
     return out
@@ -759,8 +835,10 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
 
     tier=1 이면 가정용 기본 규격(900ml·1.8L·1kg 등) 창으로 같은 규칙을 다시 본다.
     """
+    # 가정용 규격·단가로 고르는 재료는 양념·조미료 목록(NAME_HOUSEHOLD)만 —
+    # 채소·고기를 가정용 표까지 넓히면 대파 1.5kg·마늘 1kg 같은 큰 팩이 잡힌다.
+    hh = (HOUSEHOLD.get(name) or NAME_HOUSEHOLD.get(name)) if name in NAME_HOUSEHOLD else None
     import price_source as ps
-    hh = NAME_HOUSEHOLD.get(name)
     chosen = []
     if hh:
         chosen = sorted(household_rows(name, cards, hh, processed), key=lambda r: (r[2], r[0]))
@@ -776,15 +854,14 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
                 break
     if not chosen:
         return None
-    # 상식 단가·오매칭 규칙(price_rules.py)에 걸리는 상품은 매일 갱신에서도 쓰지 않는다
-    try:
-        import price_rules as _pr
+    # 상식 단가·오매칭 규칙(price_rules.py)에 걸리는 상품은 매일 갱신에서도 쓰지 않는다.
+    # 규칙에 걸리는 것만 남았다면 값을 비워 두고 기존 단가를 지키게 None 을 돌려준다.
+    if PR is not None:
         keep = [(pg, price, per100, c) for pg, price, per100, c in chosen
-                if not _pr.problems(name, {"prod": c.get("title"), "price": price, "pack_g": pg}, cat)]
-        if keep:
-            chosen = keep
-    except Exception:                                  # noqa: BLE001
-        pass
+                if not PR.problems(name, {"prod": c.get("title"), "price": price, "pack_g": pg}, vcat(name))]
+        if not keep:
+            return None
+        chosen = keep
     cands, seen = [], set()
     for pg, price, per100, c in chosen:
         key = (c.get("pid") or "") + "|" + c["title"]

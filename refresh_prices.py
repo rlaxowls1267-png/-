@@ -63,12 +63,11 @@ def main():
     changed, total = cp.merge_book()
     print(f"prices.json 갱신 {changed}건 · 총 {total}개 재료")
 
-    print("menu.json 금액 재계산")
-    r = run([sys.executable, "build_items.py"])
+    print("menu.json 금액 재계산 (가격만 — 조리 순서·재료 본문은 그대로)")
+    r = run([sys.executable, "build_items.py", "--prices-only"])
     if r.returncode != 0:
-        print("build_items 실패 — 중단")
+        print("build_items --prices-only 실패 — 중단")
         return 2
-    run([sys.executable, "build_tools.py"])
 
     print("분할 데이터(10,560개) 단가·사진·1인분 값 재계산")
     r = run([sys.executable, "apply_parts_prices.py"])
@@ -87,7 +86,9 @@ def main():
         return 1
 
     if a.commit:
-        run(["git", "add", "-A"])
+        # data/ 안에서 이미 추적 중인 파일만 올린다 — 설계 중인 파일(price_rotator.py·tests/·work/·
+        # coupang_api.py 등)은 커밋하지 않는다(2026-12-17 사고).
+        run(["git", "add", "-u", "data/"])
         msg = "가격 갱신: 식비세이버 수집 · 재료 %d개 · 실패 %d개" % (len(names) - len(fail), len(fail))
         run(["git", "commit", "-m", msg])
         run(["git", "push", "origin", "HEAD:main"])

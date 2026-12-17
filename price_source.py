@@ -91,12 +91,19 @@ def fetch(keyword, timeout=20):
 
 
 def parse_cards(page):
-    """검색 결과 HTML → 상품 카드 목록."""
+    """검색 결과 HTML → 상품 카드 목록.
+
+    2026-12-18: 식비세이버가 상품 카드를 두 가지로 내려보낸다.
+      · 새 카드: <h3 class="pack-title">상품명</h3> … <b class="spec">460g×2</b> · 100g당 805원
+      · 옛 카드: <h3>상품명</h3> … 100ml당 1,414원          (규격 칸이 없다)
+    예전 정규식은 `<h3>`만 찾아 새 카드(규격이 붙은 쪽)를 통째로 놓쳤다.
+    규격 칸이 없는 카드는 사이트가 적어 준 '100g당 ○원'으로 팩 용량을 되돌려 계산한다.
+    """
     out = []
     for chunk in page.split('<article class="card"')[1:]:
         pid = re.search(r'data-pid="([^"]+)"', chunk)
         plat = re.search(r'class="badge platform">(.*?)</span>', chunk, re.S)
-        title = re.search(r"<h3>(.*?)</h3>", chunk, re.S)
+        title = re.search(r"<h3[^>]*>(.*?)</h3>", chunk, re.S)
         price = re.search(r'<div class="price"><strong>(.*?)</strong>', chunk, re.S)
         spec = re.search(r'<b class="spec">(.*?)</b>', chunk, re.S)
         unit = re.search(r'<div class="unit">(.*?)</div>', chunk, re.S)
@@ -109,13 +116,17 @@ def parse_cards(page):
         if not m:
             continue
         text = _clean(chunk[:1200])
+        unit_txt = _clean(unit.group(1)) if unit else ""
+        u100 = re.search(r"100\s*(g|ml)\s*당\s*([\d,]+)\s*원", unit_txt, re.I)
         out.append({
             "pid": pid.group(1) if pid else "",
             "platform": _clean(plat.group(1)) if plat else "",
             "title": _clean(title.group(1)),
             "price": int(m.group(1).replace(",", "")),
             "spec": _clean(spec.group(1)) if spec else "",
-            "unit": _clean(unit.group(1)) if unit else "",
+            "unit": unit_txt,
+            # 사이트가 적어 준 100g(ml)당 단가 — 규격 칸이 없는 카드의 팩 용량 역산에 쓴다
+            "unit100": [float(u100.group(2).replace(",", "")), u100.group(1).lower()] if u100 else None,
             "checked": _clean(meta.group(1)) if meta else "",
             "img": html_mod.unescape(img.group(1)) if img else "",
             # 품절·판매중지·구매불가 표시가 있으면 후보에서 뺐다
@@ -153,6 +164,69 @@ def pack_grams(spec, name=None):
     if not (5 <= total <= 40000):
         return None
     return total
+
+
+def pack_from_unit(card):
+    """규격 칸이 없는 카드 → 사이트가 적어 준 '100g(ml)당 ○원'으로 팩 용량을 역산.
+
+    100g당 805원 · 7,410원 → 920g. 사이트가 실제 판매 단위로 계산해 둔 값이라
+    (예: '참기름 각 350ml 총 700ml' 카드 → 100ml당 1,414원 · 9,900원 → 700ml) 규격 칸과 같은 값을 준다.
+    """
+    u = card.get("unit100")
+    price = card.get("price") or 0
+    if not u or not price:
+        return None
+    per, _unit = u
+    if per <= 0:
+        return None
+    g = price * 100.0 / per
+    if g >= 1000:
+        g = round(g / 10.0) * 10
+    elif g >= 100:
+        g = round(g / 5.0) * 5
+    else:
+        g = round(g)
+    if 5 <= g <= 40000:
+        return round(g, 1)
+    return None
+
+
+def title_grams(title, name=None):
+    """상품명에 적힌 규격 → 총 용량(g/ml).
+
+    '곰곰 국산콩 두부 300g, 1개' → 300 · '500ml×3' → 1500 · '참기름 들기름 각 350ml 총 700ml' → 700
+    여러 규격이 적히면 가장 큰 값(총량을 밝힌 쪽)을 쓰고, ×N·N개 표기가 있으면 곱한다.
+    """
+    t = str(title or "").replace(",", " ")
+    vals = []
+    for num, unit in re.findall(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b", t, re.I):
+        v = float(num) * MASS[unit.lower()]
+        if 5 <= v <= 40000:
+            vals.append(v)
+    if not vals:
+        return None
+    total = max(vals)
+    mul = re.search(r"[×xX*]\s*(\d+)", t)
+    if mul and 2 <= int(mul.group(1)) <= 12:
+        total *= int(mul.group(1))
+    if 5 <= total <= 40000:
+        return round(total, 1)
+    return None
+
+
+def card_pack_g(card, name=None):
+    """상품 카드 → 총 용량(g/ml). 규격 칸 → 단가 역산 → 상품명 규격 → 개수×1개 무게(qty)."""
+    spec = str(card.get("spec") or "")
+    g = pack_grams(spec, name) if spec else None
+    if g:
+        return g
+    g = pack_from_unit(card)
+    if g:
+        return g
+    g = title_grams(card.get("title"), name)
+    if g:
+        return g
+    return None
 
 
 def _bad_words(name):
