@@ -362,14 +362,15 @@ def main():
         # 상세 화면 정체성 — 배달 vs 집밥 충격 비교, 남은 재료로 이어 먹기, 공유 카드 주소
         for need in ('id="shockBanner"', 'id="shDel"', 'id="shDiy"', 'id="shSave"',
                      "id=\"shRate\"", "배달보다 아껴요", 'id="reuseBox"',
-                     '남은 재료로 한 끼 더 — 사 둔 재료 하나도 안 버리고',
+                     '남은 재료로 한 끼 더!',
                      '방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 사 둔 재료 하나도 안 버리고 한 끼 값은 더 낮게, 내일 한 끼 더 아끼는 길이에요.',
                      'class="reuse-item"'):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
         # v29 — 겹치는 '이 재료로 내일 또' 구간 제거, '남은 재료로 한 끼 더' 카드에 음식 사진 추가
         for gone in ('id="relatedBox"', "related_dishes", "이 재료로 내일 또 해 먹을 수 있어요",
-                     "이 재료로 내일 한 끼 더 아끼기", "같은 재료를 쓰는 요리입니다, 남은 재료로 한 끼 더 만들 수 있는 요리입니다.",
+                     "이 재료로 내일 한 끼 더 아끼기", "남은 재료로 한 끼 더 — 사 둔 재료 하나도 안 버리고",
+                     "같은 재료를 쓰는 요리입니다, 남은 재료로 한 끼 더 만들 수 있는 요리입니다.",
                      ".rel-item", ".relnote", ".rsec-sub"):
             if gone in html:
                 errors["copy"].append(f"v29에서 지운 것 {gone} 이 남아 있음")
