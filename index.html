@@ -264,8 +264,9 @@
   .reuse-item img{width:100%;height:96px;object-fit:cover;background:var(--paper2);display:block}
   .reuse-item b{padding:0 11px;font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
   .reuse-item u{padding:0 11px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.45}
-  .reuse-item s{padding:0 11px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.55;word-break:keep-all}
-  .reuse-item s .pr{white-space:nowrap}
+  .reuse-item s{padding:0 11px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.55;display:flex;flex-wrap:wrap;column-gap:5px;row-gap:1px}
+  .reuse-item s .buy{white-space:nowrap}
+  .reuse-item s .lab{white-space:nowrap}
   .reuse-item em{padding:0 11px;font-size:11.5px;font-style:normal;font-weight:800;color:var(--accent2)}
   .reuse-item .buy{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
   .sharebtn{display:block;width:100%;margin:18px 0 0;padding:13px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
@@ -2704,7 +2705,7 @@ function renderData(d){
         (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr(it.name || "") + '" loading="lazy" onerror="this.remove()">' : '') +
         '<b>' + escHtml(it.name) + '</b>' +
         (sh ? '<u>겹치는 재료 ' + (it.shared || 0) + '개 · ' + escHtml(sh) + '</u>' : '') +
-        '<s>추가 ' + ex + '</s>' +
+        '<s><span class="lab">추가</span>' + ex + '</s>' +
         (it.per ? '<em>1인분 ' + won(it.per) + '</em>' : '') + '</div>';
     });
     html += '</div><p class="note">방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 사 둔 재료 하나도 안 버리고 한 끼 값은 더 낮게, 내일 한 끼 더 아끼는 길이에요.</p>';
