@@ -45,7 +45,9 @@
 //   ('실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외 (날짜 기준)')로 줄이고, 검은 박스 2개(.gain+.verdict)와
 //   4줄 .basis 설명을 없애 검은 카드 1개(아껴요 + % 절약 + 한 줄 서브)와 막대 2줄만 남겼다.
 //   배달·집밥 금액이 390px에서 '약 13,00...'으로 잘리던 문제를 폰트 clamp·여백 조정으로 고침 (2026-12-17)
-const CACHE = "babgap-v27";
+// v28: 추가 요금 제거 — 배달 값은 배달 플랫폼에서 팔리는 메뉴 가격의 평균치를 그대로 쓴다(요금 가산 없음).
+//   화면·문구·공유 카드에서 '포함'·'+3,000' 같은 요금 표기를 전부 걷어내고, 계산식도 범위 중간값+요금에서 메뉴 평균가로 바꿈 (2026-12-17)
+const CACHE = "babgap-v28";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([

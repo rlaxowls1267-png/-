@@ -460,7 +460,7 @@
 .note{margin:14px 2px 0;font-size:11.5px;line-height:1.7;color:var(--sub)}
 .note b{color:var(--ink)}
 
-/* ── 배달 vs 집밥 충격 비교 (상세 위쪽) — v27: 핵심 카드 1개 + 막대 2줄 ── */
+/* ── 배달 vs 집밥 충격 비교 (상세 위쪽) — v28: 핵심 카드 1개 + 막대 2줄 ── */
 .shock{margin:12px 0 0;padding:14px 13px 15px;border-radius:18px;border:1px solid #ffd9ce;background:linear-gradient(180deg,#fff2ec 0%,#fffaf6 100%)}
 .shock .kicker{font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.35;color:#c2342a;text-align:center}
 .shock .duel{display:flex;align-items:stretch;gap:6px;margin:11px 0 0}
@@ -806,7 +806,7 @@
       <div class="shock" id="shockBanner" hidden>
         <div class="kicker">배달 한 번 참으면 일주일 식비가 달라져요</div>
         <div class="duel">
-          <div class="side del"><small>배달 한 그릇</small><b id="shDel">-</b><i>배달비 포함</i></div>
+          <div class="side del"><small>배달 한 그릇</small><b id="shDel">-</b><i>배달 메뉴 평균</i></div>
           <div class="vs">vs</div>
           <div class="side diy"><small>집밥 한 그릇</small><b id="shDiy">-</b><i>재료비만</i></div>
         </div>
@@ -819,7 +819,7 @@
           <div class="track"><div class="fill a" id="diyBar"></div></div>
         </div>
         <div class="bar b">
-          <div class="top"><span>배달 (배달비 포함)</span><span id="delWon">-</span></div>
+          <div class="top"><span>배달 메뉴 평균</span><span id="delWon">-</span></div>
           <div class="track"><div class="fill b" id="delBar"></div></div>
         </div>
       </div>
@@ -2768,20 +2768,19 @@ function renderData(d){
     }).catch(()=>{});
   }
 
-  const deliv = d.deliv || [0,0], fee = d.fee != null ? d.fee : 3000;
-  const delMin = deliv[0] + fee, delMax = deliv[1] + fee;
-  const delMid = Math.round((delMin + delMax) / 2 / 10) * 10;
+  /* v28: 배달 값 = 배달 플랫폼 메뉴 판매가의 평균치. 추가 요금은 더하지 않는다. */
+  const deliv = d.deliv || [0,0];
+  const delMid = Math.round(((deliv[0] + deliv[1]) / 2) / 10) * 10;
   if(LAST_SHARE && LAST_SHARE.name === (d.name || "")){
-    LAST_SHARE.del = delMid; LAST_SHARE.fee = fee; LAST_SHARE.deliv = deliv;
+    LAST_SHARE.del = delMid; LAST_SHARE.deliv = deliv;
   }
-  /* 배달 vs 집밥 — 상세 화면 맨 위 충격 비교 (v27: 검은 카드 1개 + 막대 2줄) */
+  /* 배달 vs 집밥 — 상세 화면 맨 위 충격 비교 (v28: 검은 카드 1개 + 막대 2줄) */
   const shock = $("shockBanner");
   if(shock){
     if(per && delMid){
       const gap = delMid - per;
       $("shDel").textContent = "약 " + won(delMid);
       $("shDiy").textContent = won(per);
-      const delBase = Math.round((deliv[0] + deliv[1]) / 2) || (delMid - fee);
       if(gap > 0){
         $("shSave").textContent = won(gap);
         $("shSaveWord").textContent = "아껴요";
@@ -2796,7 +2795,7 @@ function renderData(d){
         $("shSaveWord").textContent = "차이 없어요";
         $("shRate").hidden = true;
       }
-      $("shSub").textContent = "배달 평균(" + won(delBase) + "+배달비 " + won(fee) + ") 대비 한 그릇 기준";
+      $("shSub").textContent = "배달 메뉴 평균 " + won(delMid) + " 대비 한 그릇 기준";
       shock.hidden = false;
     } else {
       shock.hidden = true;
@@ -3004,7 +3003,7 @@ async function shareCard(){
       g.fillText(per ? "배달이 더 싸요" : "재료 값 확인 중", 540, 980, 940);
       g.fillStyle = "#8b7c66";
       g.font = "600 34px " + FONT;
-      g.fillText("그래도 직접 해 먹으면 배달비가 없어요", 540, 1050, 900);
+      g.fillText("그래도 직접 해 먹으면 재료비만 들어요", 540, 1050, 900);
     }
 
     // 아래 고정 막: 밥값 · 주소
@@ -3206,7 +3205,7 @@ function footToast(msg){
         <li>조리 순서는 영상과 자료의 순서를 그대로 따랐습니다.</li>
         <li>재료비는 소분 상품의 최저가에 그 요리에 실제로 쓰는 양의 비율을 곱해 계산합니다.</li>
       </ul>
-      <p>배달 값은 같은 요리를 배달로 주문했을 때의 메뉴 평균가에 배달비를 더한 참고값입니다.</p>
+      <p>배달 값은 배달 플랫폼에서 팔리는 같은 메뉴 가격의 평균값입니다.</p>
       <p>모든 가격은 확인일을 기준으로 표시하며, 실제 판매가와 다를 수 있습니다.</p>`},
     guide: {t: "이용안내", h: `
       <h4>검색</h4>
@@ -3214,7 +3213,7 @@ function footToast(msg){
       <h4>가격과 시세</h4>
       <p>재료비는 쿠팡에서 판매 중인 1~2인분 소분 상품의 최저가를 기준으로 하고, 요리에 실제로 쓰는 양의 비율만 반영합니다. 상품 가격과 배달 메뉴 가격은 수시로 변동하므로 화면에 표시된 확인일 기준의 참고가로 보아 주시고, 실제 결제·주문 금액과 다를 수 있습니다.</p>
       <h4>배달 비교</h4>
-      <p>한 그릇 값을 배달 메뉴 평균가에 배달비를 더한 값과 견주어 보여 드립니다. 최소 주문 금액이나 지역별 배달 조건에 따라 차이가 날 수 있습니다.</p>
+      <p>한 그릇 값을 배달 플랫폼에서 팔리는 메뉴 평균가와 견주어 보여 드립니다. 최소 주문 금액이나 지역별 조건에 따라 차이가 날 수 있습니다.</p>
       <h4>커뮤니티</h4>
       <p>활동 닉네임을 2~12자로 정하면 글(300자), 댓글(200자), 음식 사진 1장을 남길 수 있습니다. 닉네임과 공감 기록은 기기에 저장되고, 글·댓글·사진은 서버에 저장되어 모든 방문자에게 공개됩니다.</p>
       <h4>홈 화면 추가와 공유</h4>
