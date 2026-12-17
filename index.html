@@ -264,7 +264,8 @@
   .reuse-item img{width:100%;height:96px;object-fit:cover;background:var(--paper2);display:block}
   .reuse-item b{padding:0 11px;font-size:13px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
   .reuse-item u{padding:0 11px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.45}
-  .reuse-item s{padding:0 11px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.5}
+  .reuse-item s{padding:0 11px;font-size:10.5px;color:var(--sub);text-decoration:none;line-height:1.55;word-break:keep-all}
+  .reuse-item s .pr{white-space:nowrap}
   .reuse-item em{padding:0 11px;font-size:11.5px;font-style:normal;font-weight:800;color:var(--accent2)}
   .reuse-item .buy{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
   .sharebtn{display:block;width:100%;margin:18px 0 0;padding:13px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
@@ -2696,7 +2697,7 @@ function renderData(d){
     let html = '<div class="rsec">남은 재료로 한 끼 더!</div><div class="reuse">';
     list.forEach(it=>{
       const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
-        escHtml(e.name) + (e.use ? ' <small>' + escHtml(e.use) + '</small>' : "") + (e.price ? " " + won(e.price) : "") + '</a>').join(" ");
+        escHtml(e.name) + (e.use ? ' <small>' + escHtml(e.use) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
       const sh = (it.shared_names || []).join(" · ");
       const img = it.image_t || it.image || "";
       html += '<div class="reuse-item" data-k="' + escAttr(it.k) + '">' +
