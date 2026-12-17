@@ -262,6 +262,13 @@ def main():
                 errors["pwa"].append(f"manifest {key}={man.get(key)!r} (원하는 값 {want!r})")
         if not str(man.get("start_url") or "").startswith("/"):
             errors["pwa"].append("manifest start_url")
+        WANT_NAME = "밥값 — 집밥 원가·최저가 장보기·레시피"
+        if man.get("name") != WANT_NAME:
+            errors["pwa"].append(f"manifest name={man.get('name')!r} (원하는 값 {WANT_NAME!r})")
+        # 쓰지 않는 '가계부' 표기가 다시 들어오지 않게 — 화면·매니페스트·서버 문구에 남으면 실패
+        for _f in ("index.html", "manifest.webmanifest", "app.py"):
+            if "가계부" in open(os.path.join(HERE, _f), encoding="utf-8").read():
+                errors["pwa"].append(f"{_f} 에 없앤 '가계부' 표기가 남아 있음")
     except Exception as e:                             # noqa: BLE001
         errors["pwa"].append(f"manifest 읽기 실패 {e!r}")
 
@@ -697,8 +704,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v30' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v30 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v31' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v31 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v23: 캐시 버그 근본 수정 — 화면(HTML)·간판·아이콘은 네트워크 우선, 서버 헤더도 no-cache/no-store
         if 'cache: "no-cache"' not in sw_src_k or 'FRESH_PATHS' not in sw_src_k:
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")

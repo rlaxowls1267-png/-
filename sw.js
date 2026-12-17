@@ -53,7 +53,9 @@
 //   (해당 요리 주소 ?dish=키 + 요약을 Web Share API로 공유, 미지원은 링크 복사+토스트)로 바꿨다 (2026-12-17)
 // v30: 링크 공유 미리보기(OG·트위터·매니페스트) 문구를 새 문구로 교체 — 제목 '밥값 — 배달보다 집밥, 한 끼 얼마 아낄까?',
 //   설명 '요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요.' (2026-12-17)
-const CACHE = "babgap-v30";
+// v31: 앱 이름 정리 — 홈 화면·설치 이름(매니페스트 name)을 '밥값 — 집밥 원가·최저가 장보기·레시피'로 바꿨다.
+//   레시피·장보기·원가만 남기고 낡아서 쓰지 않는 항목 표기는 화면·매니페스트에서 모두 걷어냈다 (2026-12-17)
+const CACHE = "babgap-v31";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
