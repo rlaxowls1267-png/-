@@ -67,7 +67,10 @@
 // v35: 무료 라이선스 음식 사진 2차 50종 반영 — 워터마크가 있던 인기 요리 24종 포함 50종을 Wikimedia Commons
 //   공개 라이선스 사진(CC0·퍼블릭 도메인·CC BY)으로 교체(1차 30종 + 2차 50종 = 80종). CC BY 2차 30장을 더해
 //   상세 사진 아래 작가·라이선스 표시, 푸터 '사진 출처' 안내에 CC BY 47장·전체 80장 수록 (2026-12-18)
-const CACHE = "babgap-v35";
+// v36: 무료 라이선스 음식 사진 3차 60종 반영 — 중식·일식·양식·세계요리·한식을 Wikimedia Commons 공개 라이선스
+//   사진(CC0·퍼블릭 도메인·CC BY)으로 교체(1차 30 + 2차 50 + 3차 60 = 140종). CC BY 3차 33장을 더해
+//   상세 사진 아래 작가·라이선스 표시, 푸터 '사진 출처' 안내에 CC BY 80장·전체 140장 수록 (2026-12-18)
+const CACHE = "babgap-v36";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
