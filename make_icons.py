@@ -1,67 +1,33 @@
-"""밥값 아이콘·파비콘·링크 미리보기 이미지를 새 로고에서 다시 만든다.
+# -*- coding: utf-8 -*-
+"""밥값 아이콘·파비콘·링크 미리보기 — 웜피치(A1 미니멀 웜피치 · B1 대표 배너) 기준 (2026-12-18).
 
-    python make_icons.py            # marketing/babgap-profile-logo-3d.png, babgap-sign.png 로 생성
-    python make_icons.py --logo ../marketing/babgap-profile-logo-3d.png --sign babgap-sign.png
+    python make_icons.py
 
 규칙
-- 홈 화면 아이콘(icon-512 / icon-192 / apple-touch-icon)은 로고 전체(밥그릇 + '밥값' 글씨)를
-  흰 배경 가운데에 놓는다. 로고의 흰 여백은 잘라 내고 타일의 78%를 채운다.
-- 파비콘(favicon.ico)은 16·32·48px 이라 글씨가 뭉개지므로 밥그릇+가격표 표식만 쓴다.
-- 링크 미리보기(og-image.png)는 간판(babgap-sign.png)을 1200×630 순백 배경 가운데에 놓는다.
+- 홈 화면 아이콘(icon-512 / icon-192 / apple-touch-icon)은 A1 미니멀 웜피치(웜 피치 바탕 + 크림 글로우 +
+  그릇·'밥값' 세로 조합)를 그 크기 그대로 다시 그린다.
+  (marketing/brand-refresh-v1/assets/a1-profile-1080.png 와 같은 코드 — build_logo.a1_asset)
+- 파비콘(favicon.ico)은 16·32·48px 이라 글씨가 뭉개지므로 A1 의 밥그릇+가격표 표식만
+  웜 피치 바탕에 크게 놓는다.
+- 링크 미리보기(og-image.png)는 B1 대표 배너(1200×630)를 그대로 쓴다.
 """
-import argparse
 import os
+import struct
 import sys
 
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEF_LOGO = os.path.join(HERE, "..", "marketing", "babgap-profile-logo-3d.png")
-DEF_SIGN = os.path.join(HERE, "babgap-sign.png")
-WHITE = (255, 255, 255)
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+sys.path.insert(0, os.path.join(ROOT, "marketing", "brand-refresh-v1", "src"))
+import bfkit as K  # noqa: E402
 
-
-def _mask(im):
-    """흰 배경을 뺀 실제 그림 영역(마스크)."""
-    g = im.convert("RGB")
-    px = g.load()
-    w, h = g.size
-    m = Image.new("L", (w, h), 0)
-    mp = m.load()
-    for y in range(h):
-        for x in range(w):
-            r, gg, b = px[x, y]
-            if max(255 - r, 255 - gg, 255 - b) > 12:
-                mp[x, y] = 255
-    return m
-
-
-def bbox_of(im, y_from=0, y_to=None):
-    m = _mask(im)
-    if y_to is None:
-        y_to = im.size[1]
-    box = m.crop((0, y_from, im.size[0], y_to)).getbbox()
-    if not box:
-        raise SystemExit("로고에서 그림 영역을 찾지 못했습니다.")
-    x0, y0, x1, y1 = box
-    return x0, y0 + y_from, x1, y1 + y_from
-
-
-def tile(logo, box, size, fill):
-    x0, y0, x1, y1 = box
-    crop = logo.crop((x0, y0, x1, y1))
-    w, h = crop.size
-    s = (size * fill) / max(w, h)
-    crop = crop.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
-    canvas = Image.new("RGB", (size, size), WHITE)
-    canvas.paste(crop, ((size - crop.size[0]) // 2, (size - crop.size[1]) // 2), crop)
-    return canvas
+B1 = os.path.join(ROOT, "marketing", "brand-refresh-v1", "assets", "b1-banner-1200x630.png")
 
 
 def write_ico(path, items):
     """크기마다 따로 그린 PNG 를 한 ICO 파일에 담는다(PIL 은 한 장을 줄여 쓰기 때문)."""
     import io as _io
-    import struct
     blobs = []
     for size, im in items:
         buf = _io.BytesIO()
@@ -78,35 +44,40 @@ def write_ico(path, items):
         f.write(head + entries + body)
 
 
+def a1_tile(size):
+    """A1 미니멀 웜피치 — 앱 아이콘용 정사각 타일 (1080 자산과 같은 비율)."""
+    c = K.bg_peach(size, size).convert("RGBA")
+    K.logo_lockup(c, size / 2, size * 0.50, size * 0.52, gap_ratio=0.10)
+    return c.convert("RGB")
+
+
+def a1_bowl(size):
+    """A1 의 밥그릇+가격표 표식만 크게 — 작은 파비콘용."""
+    c = K.bg_peach(size, size).convert("RGBA")
+    bowl = K.sign_piece("bowl")
+    bw = int(round(size * 0.80))
+    bh = int(round(bw * bowl.height / bowl.width))
+    K.paste_multiply(c, bowl, ((size - bw) / 2, (size - bh) / 2), (bw, bh))
+    return c.convert("RGB")
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--logo", default=DEF_LOGO)
-    ap.add_argument("--sign", default=DEF_SIGN)
-    a = ap.parse_args()
-
-    logo = Image.open(a.logo).convert("RGBA")
-    full = bbox_of(logo)                       # 밥그릇 + '밥값'
-    bowl = bbox_of(logo, 0, int(full[3] * 0.72))   # 밥그릇 + 가격표만 (글씨 위까지)
-
     made = []
-    # 홈 화면 아이콘 — 로고 전체
+    # 홈 화면 아이콘 — A1 미니멀 웜피치
     for name, size in (("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)):
-        tile(logo, full, size, 0.78).save(os.path.join(HERE, name), "PNG", optimize=True)
+        a1_tile(size).save(os.path.join(HERE, name), "PNG", optimize=True)
         made.append(name)
-    # 파비콘 — 16·32·48 한 파일에. 작은 칸은 그림을 조금 더 키워야 알아보인다.
+    # 파비콘 — 16·32·48 한 파일에. 작은 칸은 밥그릇+가격표 표식만 크게.
     write_ico(os.path.join(HERE, "favicon.ico"),
-              [(16, tile(logo, bowl, 16, 0.96)),
-               (32, tile(logo, bowl, 32, 0.88)),
-               (48, tile(logo, bowl, 48, 0.86))])
+              [(16, a1_bowl(16)),
+               (32, a1_bowl(32)),
+               (48, a1_bowl(48))])
     made.append("favicon.ico")
 
-    # 링크 미리보기 — 간판을 순백 배경 가운데에
-    sign = Image.open(a.sign).convert("RGBA")
-    sw, sh = sign.size
-    og = Image.new("RGB", (1200, 630), WHITE)
-    k = min((1200 * 0.90) / sw, (630 * 0.80) / sh)
-    rs = sign.resize((round(sw * k), round(sh * k)), Image.LANCZOS)
-    og.paste(rs, ((1200 - rs.size[0]) // 2, (630 - rs.size[1]) // 2), rs)
+    # 링크 미리보기 — B1 대표 배너(1200×630)를 그대로
+    og = Image.open(B1).convert("RGB")
+    if og.size != (1200, 630):
+        raise SystemExit("B1 배너 크기가 1200×630 이 아닙니다: %s" % (og.size,))
     og.save(os.path.join(HERE, "og-image.png"), "PNG", optimize=True)
     made.append("og-image.png")
 

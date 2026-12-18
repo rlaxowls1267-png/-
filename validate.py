@@ -54,6 +54,15 @@ TOOL_WORDS = {"냄비": ["냄비"], "프라이팬": ["프라이팬", "팬에", "
               "거품기": ["거품기", "휘핑"], "채반": ["채반", "소쿠리"]}
 
 
+def man_theme_check(text):
+    try:
+        m2 = json.loads(text)
+    except Exception:                                   # noqa: BLE001
+        return True
+    return (str(m2.get("theme_color") or "").upper() != "#FAF8F5"
+            or str(m2.get("background_color") or "").upper() != "#FAF8F5")
+
+
 def parse_use(use):
     m = UNIT_RE.search(str(use or ""))
     if not m:
@@ -369,7 +378,7 @@ def main():
         # 상세 화면 정체성 — 배달 vs 집밥 충격 비교, 남은 재료로 이어 먹기, 공유 주소
         for need in ('id="shockBanner"', 'id="shDel"', 'id="shDiy"', 'id="shSave"',
                      "id=\"shRate\"", 'id="shSaveWord"', 'id="reuseBox"',
-                     '남은 재료로 한 끼 더!',
+                     '남은 재료로 내일 한 끼',
                      '방금 산 재료를 그대로 쓸 수 있는 다른 요리예요. 사 둔 재료 하나도 안 버리고 한 끼 값은 더 낮게, 내일 한 끼 더 아끼는 길이에요.',
                      'class="reuse-item"',
                      '해당 레시피 공유', '가장 인기 있는 관련 영상', 'navigator.share',
@@ -704,8 +713,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v32' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v32 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v33' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v33 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -756,7 +765,22 @@ def main():
         # 크리스마스 자동 복귀: 12월 25일 이하만 켜지는 조건
         if "k.m === 12 && k.d <= 25" not in html_k:
             errors["kit"].append("크리스마스 테마 자동 복귀 조건(12/25 이하) 없음")
-        print(f"\n[주방꿀템] 카드 {len(cards)}개 · 사진 {len(photos)}장 · 크리스마스 테마 조건 확인")
+        # v33: 웜피치 브랜드 통일 — 팔레트·A1 로고 자리·상세 비교/재료/장보기 CTA·안심 문구
+        for need in ('--paper:#FAF8F5', '--peach:#FFF4EE', '--glow:#FFE9DD', '--accent:#FF5830',
+                     '--ink:#23201E', '--accent2:#0B7652', '--acc-dk:#E2421C',
+                     'class="toplogo"', 'id="topInstall"', 'id="quickChips"', 'class="assure"',
+                     'class="inghead"', 'id="moreIng"', 'id="shopBox"', 'id="shopCta"',
+                     'id="shopSheet"', 'id="shopList"', '최저가로 한 번에 담기', '2인분 장보기',
+                     'class="reusehead"', '남은 재료로 내일 한 끼'):
+            if need not in html_k:
+                errors["kit"].append(f"index.html 에 v33 웜피치 요소 {need} 없음")
+        if "결제는 쿠팡에서 안전하게" not in html_k:
+            errors["kit"].append("index.html 첫 화면 안심 문구('결제는 쿠팡에서 안전하게') 없음")
+        if "결제는 쿠팡에서 안전하게" not in open(MANIFEST, encoding="utf-8").read():
+            errors["kit"].append("manifest.webmanifest 설명에 안심 문구 없음")
+        if man_theme_check(open(MANIFEST, encoding="utf-8").read()):
+            errors["kit"].append("manifest theme/background 색이 웜피치(#FAF8F5)가 아님")
+        print(f"\n[주방꿀템] 카드 {len(cards)}개 · 사진 {len(photos)}장 · 크리스마스 테마 조건 확인 · v33 웜피치 요소 확인")
     except Exception as e:                             # noqa: BLE001
         errors["kit"].append(f"index.html 주방꿀템 검사 실패 {e!r}")
 

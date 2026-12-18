@@ -57,7 +57,11 @@
 //   레시피·장보기·원가만 남기고 낡아서 쓰지 않는 항목 표기는 화면·매니페스트에서 모두 걷어냈다 (2026-12-17)
 // v32: 검색 등록 — /robots.txt(홈·요리 주소 허용, /api/ 제외)와 /sitemap.xml(홈 + 요리 10,561개 ?dish= 주소)를
 //   서버에 추가. 서비스워커는 이 두 주소를 가로채지 않고 서버 응답을 그대로 보낸다 (2026-12-17)
-const CACHE = "babgap-v32";
+// v33: 웜피치 브랜드 전면 적용 — 홈·상세·전 화면을 웜 크림(#FAF8F5)·소프트 피치(#FFE9DD)·포인트 오렌지(#FF5830)
+//   팔레트로 통일(시안 A1·B1·C·D). 상단 바에 A1 로고·'홈 화면에 추가' 알약 버튼, 상세에 배달 vs 집밥 비교 →
+//   아낀 금액(차콜 카드) → 막대 → 재료 4줄+더 보기 → 2인분 장보기 CTA. 파비콘·앱 아이콘은 A1 미니멀 웜피치,
+//   링크 미리보기는 B1 배너(1200×630). 첫 화면에 안심 문구 추가 (2026-12-18)
+const CACHE = "babgap-v33";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([

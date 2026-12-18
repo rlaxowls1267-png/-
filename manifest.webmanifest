@@ -7,9 +7,9 @@
   "display": "standalone",
   "orientation": "portrait",
   "lang": "ko",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
-  "description": "요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요.",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
+  "description": "요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.",
   "icons": [
     {
       "src": "/favicon.ico",
