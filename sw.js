@@ -61,7 +61,10 @@
 //   팔레트로 통일(시안 A1·B1·C·D). 상단 바에 A1 로고·'홈 화면에 추가' 알약 버튼, 상세에 배달 vs 집밥 비교 →
 //   아낀 금액(차콜 카드) → 막대 → 재료 4줄+더 보기 → 2인분 장보기 CTA. 파비콘·앱 아이콘은 A1 미니멀 웜피치,
 //   링크 미리보기는 B1 배너(1200×630). 첫 화면에 안심 문구 추가 (2026-12-18)
-const CACHE = "babgap-v33";
+// v34: 인기 요리 30종 사진을 무료 라이선스 사진(Wikimedia Commons, CC0·퍼블릭 도메인·CC BY)으로 교체 —
+//   출처 글자(워터마크)가 박힌 사진을 없애고, CC BY 사진 17장은 상세 사진 아래에 작가·라이선스를 표시.
+//   푸터에 '사진 출처' 안내(작가·라이선스·원문 링크) 추가 (2026-12-18)
+const CACHE = "babgap-v34";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
