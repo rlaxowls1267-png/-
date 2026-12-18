@@ -7,7 +7,7 @@
  3. steps 본문의 재료 수치 ↔ items 의 use 일치
  4. use 표기 파싱(g/ml/큰술/작은술/개/대 …)
  5. cost = price × (사용량/pack_g) 재계산 일치
- 6. 모든 items 에 쿠팡 상품 링크(lptag 포함) 존재
+ 6. 모든 items 에 공식 쿠팡 링크(jz0sMaaSBg) 존재
  7. 요리별 도구 1~5개, steps 에 나온 도구 누락 없음
  8. 요리 이름 표준 표기(금지 표기 목록)
  9. 재료 대체재(sub) 역할·맥락 불일치 0건 (data/sub_rules.json 기준)
@@ -37,6 +37,7 @@ PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
 ING = os.path.join(HERE, "data", "ingredients.json")
 SUB_RULES = os.path.join(HERE, "data", "sub_rules.json")
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 CONV = os.path.join(HERE, "data", "convenience.json")
 SEASON = os.path.join(HERE, "data", "seasonal.json")
 
@@ -94,6 +95,9 @@ def main():
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs"]}
+    for _g in ings:
+        if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
+            errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
         items = d.get("items") or []
@@ -118,10 +122,10 @@ def main():
                 want = max(10, want)   # 1팩 초과 사용도 쓴 만큼 값을 매긴다(상한 없음)
                 if abs(want - it["cost"]) > 20:
                     errors["cost"].append(f"{name}/{it['n']}: cost {it['cost']} vs {want}")
-            # 6) 링크
+            # 6) 링크 — 모든 상품 클릭은 공식 추적 링크 하나로 통일
             url = str(it.get("url") or "")
-            if not url.startswith("http") or LPTAG not in url:
-                errors["link"].append(f"{name}/{it['n']}: {url[:50]}")
+            if url != OFFICIAL_LINK:
+                errors["link"].append(f"{name}/{it['n']}: {url[:70]}")
         # 6-1) 완성 사진
         img = d.get("image")
         if img:
@@ -159,6 +163,12 @@ def main():
             for tn, words in ([] if len(tools) >= 5 else TOOL_WORDS.items()):
                 if any(w in text for w in words) and tn not in have:
                     errors["tools"].append(f"{name}: steps 의 '{tn}' 누락")
+            for t in tools:
+                lks = t.get("links")
+                if isinstance(lks, dict):
+                    for kk, lv in lks.items():
+                        if lv and lv != OFFICIAL_LINK:
+                            errors["link"].append(f"{name}/{t.get('n')} links.{kk}: {str(lv)[:70]}")
         # 8) 이름 표기
         if name in BANNED_NAMES:
             errors["name"].append(f"{name} → {BANNED_NAMES[name]}")
@@ -206,10 +216,12 @@ def main():
                 continue        # 상품 사진 자체가 없는 재료(식비세이버 카드에 사진 없음)는 넘어간다
             if not c.get("img") or not c.get("url"):
                 errors["ing_photo"].append(f"{nm}: 후보에 사진·링크 없음")
-            elif LPTAG not in c["url"]:
-                errors["ing_photo"].append(f"{nm}: 후보 링크에 lptag 없음")
+            elif c["url"] != OFFICIAL_LINK:
+                errors["ing_photo"].append(f"{nm}: 후보 링크가 공식 링크가 아님 {str(c['url'])[:60]}")
             elif not c.get("prod"):
                 errors["ing_photo"].append(f"{nm}: 후보 상품명 없음")
+        if v.get("url") and v.get("url") != OFFICIAL_LINK:
+            errors["link"].append(f"{nm}: 대표 링크가 공식 링크가 아님 {str(v.get('url'))[:60]}")
         if cands and v.get("img") and cands[0].get("img") != v.get("img"):
             errors["ing_photo"].append(f"{nm}: 1순위 사진과 대표 사진 불일치")
     # 10-1) 가격 상식 (엉뚱한 대용량·가공품)
@@ -580,12 +592,8 @@ def main():
                     errors["conv"].append(f"{nm}: 품목명·수량 빔")
                 for f in ("l", "p"):
                     u = str(it.get(f) or "")
-                    if u not in ("", "") and (not u.startswith("https://www.coupang.com/np/search?q=") or LPTAG not in u):
-                        errors["conv"].append(f"{nm}/{it.get('n')}: {f} 링크 {u[:50]}")
-                if not str(it.get("l") or "").count("sorter=salePriceAsc"):
-                    errors["conv"].append(f"{nm}/{it.get('n')}: 최저가 정렬 없음")
-                if not str(it.get("p") or "").count("sorter=saleCountDesc"):
-                    errors["conv"].append(f"{nm}/{it.get('n')}: 판매많은 정렬 없음")
+                    if u and u != OFFICIAL_LINK:
+                        errors["conv"].append(f"{nm}/{it.get('n')}: {f} 링크가 공식 링크가 아님 {u[:60]}")
             steps = d.get("steps") or []
             if not (2 <= len(steps) <= 8):
                 errors["conv"].append(f"{nm}: 조리 순서 {len(steps)}단계")
@@ -715,8 +723,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v36' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v36 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v37' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v37 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -762,8 +770,8 @@ def main():
         cards = re.findall(r"\{k:\"([a-z-]+)\", img:\"/static/kit/([^\"]+)\"", html_k)
         if len(cards) < 7:
             errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(7개 이상이어야 함)")
-        if "sorter=salePriceAsc&lptag=AF0945470" not in html_k or "sorter=saleCountDesc&lptag=AF0945470" not in html_k:
-            errors["kit"].append("주방꿀템 카드에 쿠팡 최저가·판매많은 링크(파트너스 ID) 틀이 없음")
+        if OFFICIAL_LINK not in html_k or "www.coupang.com" in html_k:
+            errors["kit"].append("index.html 쿠팡 링크가 공식 추적 링크(jz0sMaaSBg)로 통일되지 않음")
         # 크리스마스 자동 복귀: 12월 25일 이하만 켜지는 조건
         if "k.m === 12 && k.d <= 25" not in html_k:
             errors["kit"].append("크리스마스 테마 자동 복귀 조건(12/25 이하) 없음")

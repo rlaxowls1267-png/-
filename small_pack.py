@@ -12,6 +12,7 @@ import re
 import urllib.parse
 
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 
 try:                                                 # 단가 상식 규칙은 price_rules 한 곳만 본다
     import price_rules as PR
@@ -883,8 +884,7 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
             "prod": c["title"], "price": price, "pack": c.get("spec") or "%dg" % pg,
             "pack_g": int(round(pg)),
             "img": img,
-            "url": ("https://www.coupang.com/np/search?q="
-                    + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
+            "url": OFFICIAL_LINK,
             "pid": c.get("pid") or "",
             "unit_price": int(round(per100)),
             "checked": c.get("checked") or "",
@@ -896,8 +896,7 @@ def pick(name, cat, cards, use_g, ref_unit=None, cat_cap=None, processed=(), wan
     return {
         "n": name, "pack": top_card.get("spec") or "%dg" % top_pg,
         "pack_g": int(round(top_pg)), "price": top_price, "prod": top_card["title"],
-        "url": ("https://www.coupang.com/np/search?q="
-                + urllib.parse.quote(top_card["title"]) + "&lptag=" + LPTAG),
+        "url": OFFICIAL_LINK,
         "img": top_img if ps.coupang_img(top_img) else "",
         "unit_price": int(round(top_per100)),
         "leftover_uses": round(top_pg / max(1.0, use_g or 1), 1),

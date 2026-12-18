@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MENU = os.path.join(HERE, "data", "menu.json")
 OUT = os.path.join(HERE, "data", "dish_tools.json")
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 
 # 표준 도구: (이름, steps 에서 찾을 낱말들, 쓰임)
 TOOLS = [
@@ -96,12 +97,7 @@ def dish_type(name, cuisine=""):
 
 
 def link(n):
-    import urllib.parse
-    q = urllib.parse.quote(n)
-    return {
-        "low": "https://www.coupang.com/np/search?q=" + q + "&sorter=salePriceAsc&lptag=" + LPTAG,
-        "pop": "https://www.coupang.com/np/search?q=" + q + "&sorter=saleCountDesc&lptag=" + LPTAG,
-    }
+    return {"low": OFFICIAL_LINK, "pop": OFFICIAL_LINK}
 
 
 def build():

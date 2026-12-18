@@ -28,14 +28,14 @@ import validate_split as vsplit      # noqa: E402
 from qty import Q                    # noqa: E402
 
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 BOOK = os.path.join(DATA, "prices.json")
 INDEX = os.path.join(DATA, "menu_index.json")
 PARTS = int(os.environ.get("MENU_PARTS", "11"))
 
 
 def search_url(name):
-    return ("https://www.coupang.com/np/search?q=" + urllib.parse.quote(name)
-            + "&sorter=salePriceAsc&lptag=" + LPTAG)
+    return OFFICIAL_LINK
 
 
 def coupang_img(url):
@@ -99,7 +99,7 @@ def main():
                 price, pg = int(price), int(pg)
                 prod = v.get("prod") or it.get("prod") or n
                 url = str(v.get("url") or "")
-                if not url.startswith("http") or LPTAG not in url:
+                if url != OFFICIAL_LINK:
                     url = search_url(prod)
                     stat["url"] += 1
                 if it.get("price") != price or it.get("pack") != v.get("pack") or it.get("pack_g") != pg:

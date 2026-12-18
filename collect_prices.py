@@ -32,6 +32,7 @@ MENU = os.path.join(HERE, "data", "menu.json")
 LIVE = os.path.join(HERE, "data", "live_prices.json")
 BOOK = os.path.join(HERE, "data", "prices.json")
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 # 물·얼음은 파는 상품이 아니어서 사진을 붙이지 않는다
 NO_PHOTO = {"물", "얼음", "끓는물", "뜨거운물", "찬물"}
 # 사람이 직접 확인해 '사진을 붙이면 안 되는' 재료 (data/photo_deny.json)
@@ -140,8 +141,7 @@ def cand_row(name, c, pg=None):
         "pack": c["spec"],
         "pack_g": int(round(pg)),
         "img": ps.thumb(c.get("img") or ""),
-        "url": ("https://www.coupang.com/np/search?q="
-                + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
+        "url": OFFICIAL_LINK,
         "pid": c.get("pid") or "",
         "unit_price": int(round(c["price"] * 100.0 / pg)) if pg else None,
         "checked": c.get("checked") or "",
@@ -337,8 +337,7 @@ def _pick_price_only(name, cards, target, relax=False):
     return {
         "n": name, "pack": c["spec"], "pack_g": int(round(pg)), "price": c["price"],
         "prod": c["title"],
-        "url": ("https://www.coupang.com/np/search?q=" + urllib.parse.quote(c["title"])
-                + "&lptag=" + LPTAG),
+        "url": OFFICIAL_LINK,
         "unit_price": int(round(per100)),
         "leftover_uses": round(pg / max(1.0, target), 1),
         "checked": c.get("checked") or time.strftime("%m. %d."),
@@ -493,8 +492,7 @@ def collect(names, workers=3, delay=1.0, out=LIVE, second_only=False):
                 got["n"] = n
                 # 후보의 상품명·링크는 원래 재료 이름 기준으로 다시 만든다(별칭 검색 대비)
                 for cd in got.get("cands") or []:
-                    cd["url"] = ("https://www.coupang.com/np/search?q="
-                                 + urllib.parse.quote(cd["prod"]) + "&lptag=" + LPTAG)
+                    cd["url"] = OFFICIAL_LINK
                 # 마지막 관문: 재료 이름 기준 단가 규칙(price_rules)에 걸리면 담지 않는다.
                 # (별칭 검색이 다른 재료 상품을 잡아 오는 경우 — '마늘가루'의 '마늘분말'처럼
                 #  같은 재료는 price_rules.SYNONYM 이 통과시킨다)
@@ -545,7 +543,7 @@ def clean_cands(cands):
     for c in cands or []:
         img = ps.thumb(c.get("img") or "")
         url = str(c.get("url") or "")
-        if not ps.coupang_img(img) or LPTAG not in url or not c.get("prod"):
+        if not ps.coupang_img(img) or url != OFFICIAL_LINK or not c.get("prod"):
             continue
         out.append(dict(c, img=img))
     return out

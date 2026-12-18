@@ -25,6 +25,7 @@ ALIAS = os.path.join(HERE, "work", "alias.json")
 OUT = os.path.join(HERE, "data", "ing_price_fill.json")
 CAT = os.path.join(HERE, "data", "ing_cat.json")
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"
 FREE = {"물", "얼음", "찬물", "뜨거운물", "끓는물", "따뜻한물", "미지근한물", "정수물", "생수",
         "정수한물", "김치국물", "김칫국물"}
 # 분류별 기본 팩 (어림값을 만들 때)
@@ -35,7 +36,7 @@ DEF_PACK = {"채소": 300, "과일·견과": 200, "육류": 300, "해산물": 30
 
 def search_url(name):
     import urllib.parse
-    return "https://www.coupang.com/np/search?q=" + urllib.parse.quote(name) + "&lptag=" + LPTAG
+    return OFFICIAL_LINK
 
 
 def main():

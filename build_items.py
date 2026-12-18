@@ -24,6 +24,7 @@ import recipe_sources as rs                        # noqa: E402
 from qty import Q                                  # noqa: E402
 
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 MENU = os.path.join(HERE, "data", "menu.json")
 PRICES = os.path.join(HERE, "data", "prices.json")
 SRC = os.path.join(HERE, "data", "recipe_src.json")
@@ -142,17 +143,12 @@ def fmt_use(v, unit):
 
 
 def csearch(name):
-    import urllib.parse
-    return ("https://www.coupang.com/np/search?q=" + urllib.parse.quote(name)
-            + "&sorter=salePriceAsc&lptag=" + LPTAG)
+    return OFFICIAL_LINK
 
 
 def with_tag(url):
-    if not url:
-        return url
-    if "lptag=" in url:
-        return url
-    return url + ("&" if "?" in url else "?") + "lptag=" + LPTAG
+    # 쿠팡 클릭 링크는 상품이 무엇이든 공식 추적 링크 하나로 통일한다
+    return OFFICIAL_LINK if url else url
 
 
 def price_of(name, grams, book):

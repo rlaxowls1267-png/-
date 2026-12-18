@@ -30,6 +30,7 @@ IMGM = os.path.join(HERE, "work", "img_map.json")
 LIVE = os.path.join(HERE, "data", "live_prices.json")
 INDEX = os.path.join(HERE, "data", "menu_index.json")
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"
 PARTS = 11
 FREE_LOCAL = {"물": "/static/ing_imgs/water.jpg", "찬물": "/static/ing_imgs/water.jpg",
               "뜨거운물": "/static/ing_imgs/water.jpg", "끓는물": "/static/ing_imgs/water.jpg",
@@ -80,7 +81,7 @@ def fix_gu(it):
 
 
 def search_url(name):
-    return "https://www.coupang.com/np/search?q=" + urllib.parse.quote(name) + "&lptag=" + LPTAG
+    return OFFICIAL_LINK
 
 
 def cost_of(price, pg, gu):

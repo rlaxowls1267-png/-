@@ -23,12 +23,11 @@ MENU = os.path.join(HERE, "data", "menu.json")
 LIVE = os.path.join(HERE, "data", "live_prices.json")
 BOOK = os.path.join(HERE, "data", "prices.json")
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 
 
 def name_search(name):
-    import urllib.parse
-    return ("https://www.coupang.com/np/search?q=" + urllib.parse.quote(name)
-            + "&sorter=salePriceAsc&lptag=" + LPTAG)
+    return OFFICIAL_LINK
 
 
 def cost_of(name, use, price, pg):
@@ -93,9 +92,7 @@ def main():
                 it["pack_g"] = None
                 it["prod"] = None
                 it["cost"] = None
-                if not str(it.get("url") or "").startswith("http") or LPTAG not in it["url"]:
-                    it["url"] = name_search(n)
-                elif "coupang.com/np/search" not in it["url"]:
+                if str(it.get("url") or "") != OFFICIAL_LINK:
                     it["url"] = name_search(n)
     print(f"menu items 갱신 {changed}줄 · 가격 비움 {blanked}줄 · 재료 {len(items)}개")
     if not a.write:

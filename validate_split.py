@@ -7,7 +7,7 @@
  3. items 비어 있는 요리 0
  4. items 의 n 과 ing[] 일치
  5. cost = price × (사용량/pack_g) 재계산 일치 (오차 20원)
- 6. 모든 items 에 쿠팡 링크(lptag) 존재
+ 6. 모든 items·tools 에 공식 쿠팡 링크(jz0sMaaSBg) 존재
  7. 사진 주소 형식, 1인분 값(index.per) = 재료비/인원
  8. 이름 중복 0, 필수 필드 존재
 
@@ -26,6 +26,7 @@ from qty import Q                    # noqa: E402
 import recipe_sources as rs          # noqa: E402
 
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 PARTS = int(os.environ.get("MENU_PARTS", "11"))
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
@@ -115,8 +116,14 @@ def main():
                         errs["cost"].append("%s/%s: %s vs %s" % (name, it.get("n"),
                                                                   it.get("cost"), want))
                 url = str(it.get("url") or "")
-                if not url.startswith("http") or LPTAG not in url:
-                    errs["link"].append("%s/%s: %s" % (name, it.get("n"), url[:40]))
+                if url != OFFICIAL_LINK:
+                    errs["link"].append("%s/%s: %s" % (name, it.get("n"), url[:70]))
+            for t in (d.get("tools") or []):
+                lks = t.get("links")
+                if isinstance(lks, dict):
+                    for kk, lv in lks.items():
+                        if lv and lv != OFFICIAL_LINK:
+                            errs["link"].append("%s/%s links.%s: %s" % (name, t.get("n"), kk, str(lv)[:70]))
             tot = sum(int(i.get("cost") or 0) for i in items)
             serv = d.get("servings") or 2
             want_per = int(round(tot / float(serv) / 10.0) * 10) if tot else 0

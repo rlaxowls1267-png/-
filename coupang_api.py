@@ -28,6 +28,7 @@ HOST = "https://api-gateway.coupang.com"
 SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
 DEEPLINK_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink"
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 CALLS_PER_HOUR = int(os.environ.get("COUPANG_CALLS_PER_HOUR", "8"))
 
 
@@ -117,8 +118,7 @@ def pick(name, products):
     _, p, grams = best
     return {"n": name, "pack": "%d%s" % (round(grams), "g"), "pack_g": int(round(grams)),
             "price": p["price"], "prod": p["prod"],
-            "url": p["url"] or ("https://www.coupang.com/np/search?q="
-                                + urllib.parse.quote(name) + "&lptag=" + LPTAG),
+            "url": OFFICIAL_LINK,
             "checked": time.strftime("%m. %d.", time.localtime()),
             "src": "coupang-api", "via": "쿠팡파트너스 오픈API"}
 

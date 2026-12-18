@@ -70,7 +70,9 @@
 // v36: 무료 라이선스 음식 사진 3차 60종 반영 — 중식·일식·양식·세계요리·한식을 Wikimedia Commons 공개 라이선스
 //   사진(CC0·퍼블릭 도메인·CC BY)으로 교체(1차 30 + 2차 50 + 3차 60 = 140종). CC BY 3차 33장을 더해
 //   상세 사진 아래 작가·라이선스 표시, 푸터 '사진 출처' 안내에 CC BY 80장·전체 140장 수록 (2026-12-18)
-const CACHE = "babgap-v36";
+// v37: 모든 쿠팡 상품 클릭 링크를 공식 추적 링크(https://link.coupang.com/a/jz0sMaaSBg) 하나로 통일 —
+//   재료·조리도구·편의점·주방꿀템·부위 칩·장보기 시트·온디맨드 요리 기본값까지 전부. (2026-12-18)
+const CACHE = "babgap-v37";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([

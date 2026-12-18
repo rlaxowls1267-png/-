@@ -83,6 +83,7 @@ LIVE_PRICES = os.path.join(DATA_DIR, "data", "live_prices.json")
 KST = timezone(timedelta(hours=9))
 
 LPTAG = "AF0945470"
+COUPANG_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 쿠팡파트너스 공식 추적 링크(모든 상품 클릭 링크의 단일 주소)
 
 # ---- 요리·재료 데이터셋 (recipes/data/) ----
 _DCACHE = {"at": 0.0, "menu": None, "ing": None}
@@ -1938,7 +1939,7 @@ def _ing_items(d):
             "n": nm,
             "use": _amount_text(d, nm),
             "est": True,
-            "url": g.get("cp") or "",
+            "url": g.get("cp") or COUPANG_LINK,
             "pick": g.get("pick", ""),
             "prep": g.get("prep", ""),
             "keep": g.get("keep", ""),
@@ -2074,8 +2075,8 @@ def api_reuse():
                 "name": nm,
                 "price": p.get("price"),
                 "src": p.get("src") or "coupang",
-                "url": p.get("url") or ("https://www.coupang.com/np/search?q=" + q),
-                "search": "https://www.coupang.com/np/search?q=" + q,
+                "url": COUPANG_LINK,
+                "search": COUPANG_LINK,
             })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
                     "image": d.get("image") or "",

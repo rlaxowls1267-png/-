@@ -8,7 +8,7 @@
 - 동시 요청 없음, 1.5초 간격 순차 요청.
 - 결과는 data/live_prices.json 에 기존 prices.json 과 같은 스키마로 저장한다.
     {재료명: {n, pack, pack_g, price, prod, url, checked, src, via, unit_price}}
-- 링크는 쿠팡 검색 URL + lptag=AF0945470 (상품명을 함께 보여 주어 값과 링크가 어긋나지 않게 한다).
+- 링크는 공식 추적 링크 https://link.coupang.com/a/jz0sMaaSBg 하나로 통일한다(상품명을 함께 보여 주어 값과 링크가 어긋나지 않게 한다).
 
 사용법:
     python3 price_source.py --all                    # 재료 484개 전부
@@ -27,6 +27,7 @@ import urllib.request
 
 BASE = "https://sikbisaver.kr/search?q="
 LPTAG = "AF0945470"
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -293,8 +294,7 @@ def pick(name, cards):
         "pack_g": int(round(pg)),
         "price": c["price"],
         "prod": c["title"],
-        "url": ("https://www.coupang.com/np/search?q="
-                + urllib.parse.quote(c["title"]) + "&lptag=" + LPTAG),
+        "url": OFFICIAL_LINK,
         "unit_price": int(round(per100)),
         "checked": c["checked"],
         "src": "sikbisaver",
