@@ -48,7 +48,7 @@ def http_status(u, cache, timeout=12):
     for attempt in range(3):
         try:
             req = urllib.request.Request(u, method="HEAD", headers={
-                "User-Agent": UA, "Referer": "https://babgap.onrender.com/"})
+                "User-Agent": UA, "Referer": "https://babgap.app/"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return int(r.status), str(r.headers.get("Content-Type") or "")
         except urllib.error.HTTPError as e:

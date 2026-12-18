@@ -643,6 +643,8 @@ def _an_src_internal(host, req_host=""):
         return True
     if h == "babgap.onrender.com" or h.endswith(".onrender.com"):
         return True
+    if h == "babgap.app" or h.endswith(".babgap.app"):
+        return True
     rh = str(req_host or "").split(":")[0].lower()
     if rh and h == rh:
         return True
@@ -3279,7 +3281,7 @@ def web_og_image():
 
 # ── 검색 등록: robots.txt · sitemap.xml ─────────────────────────
 # 홈과 요리 주소(?dish=키)를 검색로봇이 그대로 읽게 두고, 내부 API만 제외한다.
-SITE_URL = "https://babgap.onrender.com"
+SITE_URL = "https://babgap.app"
 _SITEMAP = {"xml": None, "count": 0}
 
 

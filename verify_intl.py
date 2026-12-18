@@ -10,7 +10,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "data", "dish_images.json")
 OUT = os.path.join(HERE, "data", "intl_verify.json")
-UA = "BabgapRecipeApp/1.0 (https://babgap.onrender.com; rlaxowls1267@gmail.com)"
+UA = "BabgapRecipeApp/1.0 (https://babgap.app; rlaxowls1267@gmail.com)"
 
 
 def check(url):

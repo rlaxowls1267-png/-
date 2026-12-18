@@ -320,7 +320,7 @@ def main():
     try:
         html_head = open(INDEX, encoding="utf-8").read()
         for need in ('href="/favicon.ico"', 'href="/icon-192.png"', 'href="/apple-touch-icon.png"',
-                     'property="og:image" content="https://babgap.onrender.com/og-image.png"'):
+                     'property="og:image" content="https://babgap.app/og-image.png"'):
             if need not in html_head:
                 errors["pwa"].append(f"index.html 에 {need} 없음")
         if "/icon.svg" in html_head or "/icon.svg" in open(MANIFEST, encoding="utf-8").read():
@@ -418,8 +418,10 @@ def main():
             errors["copy"].append("배달·집밥 금액(.shock .side b)이 말줄임 없이 한 줄로 고정되지 않음")
         if not re.search(r"\.shock \.side b\{[^}]*font-size:clamp\(", html):
             errors["copy"].append("배달·집밥 금액 글씨 크기가 clamp()로 390px에 맞춰지지 않음")
-        if "babgap.onrender.com" not in html:
-            errors["copy"].append("공유 카드에 주소(babgap.onrender.com) 없음")
+        if "https://babgap.app" not in html:
+            errors["copy"].append("공유 카드에 주소(babgap.app) 없음")
+        if "onrender.com" in html:
+            errors["copy"].append("공유 카드에 옛 주소(onrender.com) 가 남아 있음")
         if not re.search(r"\.total \.lb\{font-size:1[45]", html):
             errors["copy"].append("합계 라벨(재료비·한 그릇) 글씨가 14~15px 로 키워지지 않음")
         app_src2 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()

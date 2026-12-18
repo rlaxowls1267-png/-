@@ -31,7 +31,7 @@ DATA = os.path.join(HERE, "data")
 MENU = os.path.join(DATA, "menu.json")
 OUT = os.path.join(DATA, "dish_images.json")
 CACHE = os.path.join(DATA, "intl_cache.json")
-UA = ("BabgapRecipeApp/1.0 (https://babgap.onrender.com; rlaxowls1267@gmail.com) "
+UA = ("BabgapRecipeApp/1.0 (https://babgap.app; rlaxowls1267@gmail.com) "
       "python-urllib")
 
 WIKI_LANGS = ("en", "ko", "ja", "zh", "th", "vi", "id", "ms", "tl", "hi", "bn", "ur",
