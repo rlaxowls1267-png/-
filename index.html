@@ -224,7 +224,7 @@
   .row:last-of-type{border-bottom:0}
   .row3{grid-template-columns:52px 1fr auto;min-width:0;align-items:center}
   .row3 .ith{grid-row:1 / span 2;width:52px;height:52px;border-radius:13px;object-fit:cover;background:var(--paper2);border:1px solid var(--line);display:block}
-  .row3 .ith.empty{display:flex;align-items:center;justify-content:center;font-size:16px;color:#b9b9c0;font-weight:800}
+  .row3 .ith.empty{display:flex;align-items:center;justify-content:center;font-size:17px;color:#D98767;font-weight:800;background:#F8EFE8;border-color:#F0E0D5}
   .row3 .nm{grid-column:2}
   .row3 .won{grid-column:3}
   .row3 .meta{grid-column:2 / -1}
@@ -856,8 +856,20 @@
   .lk.low{background:var(--accent);border-color:var(--accent);color:#fff}
   .lk.pop{background:#fff;border-color:#FFC4B4;color:var(--acc-dk)}
   .lk.low:active{background:var(--acc-dk)}
-  .moreing{display:block;width:100%;margin:10px 0 0;padding:6px 0;border:0;background:none;text-align:left;
-    font-family:inherit;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:-.2px;cursor:pointer}
+  /* v39: 양념·조미료 펼침 버튼 · 연피치 펼침 박스 */
+  .sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin:12px 0 4px;
+    border-radius:14px;background:var(--accent);border:1.5px solid var(--accent);color:#fff;cursor:pointer;
+    font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.4px;
+    box-shadow:0 10px 20px rgba(255,88,48,.26)}
+  .sbtn:active{transform:scale(.99)}
+  .sbtn .sico{font-size:16px;line-height:1}
+  .sbtn .schev{font-size:13px;margin-left:1px}
+  .sbtn.open{background:#FFF3EC;color:#E2421C;border-color:var(--accent);box-shadow:none}
+  .seasonwrap{margin:8px 0 2px;padding:8px 10px 4px;border-radius:16px;background:#FDF4EE;border:1px solid #F3E1D6}
+  .seasonlabel{margin:2px 4px 2px;font-size:11px;font-weight:800;color:#E2421C;letter-spacing:-.1px}
+  .seasonwrap .row{padding:10px 0;border-bottom-color:#F3E4DA}
+  .seasonwrap .row:last-child{border-bottom:0}
+  .seasonwrap .row3 .ith{width:48px;height:48px;border-radius:12px}
   .totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
   .total{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:9px 12px;border-radius:12px;
     background:#FFFBF7;border:1px solid #F4EEE9;font-family:inherit}
@@ -1065,7 +1077,7 @@
       </div>
       <div class="inghead" id="ingHead" hidden><b id="ingHeadTitle">재료</b><span id="ingHeadSub">2인분 · 양념 포함</span></div>
       <div id="rows"></div>
-      <button class="moreing" id="moreIng" type="button" hidden></button>
+      <button class="sbtn" id="moreIng" type="button" hidden></button>
       <div class="shopbox" id="shopBox" hidden>
         <div class="shopline"><span class="slab">2인분 장보기</span><b id="shopTotal">-</b></div>
         <button class="shopcta" id="shopCta" type="button">최저가로 한 번에 담기</button>
@@ -2886,8 +2898,8 @@ function renderData(d){
     sum += c;
     const r = document.createElement("div");
     r.className = "row row3";
-    const cands = (it.cands && it.cands.length) ? it.cands
-                : (it.img ? [{img: it.img, url: it.url, prod: it.prod, price: it.price, pack: it.pack}] : []);
+    const cands = ((it.cands && it.cands.length) ? it.cands
+                : (it.img ? [{img: it.img, url: it.url, prod: it.prod, price: it.price, pack: it.pack}] : [])).filter(c => c && c.img);
     const thumb = cands.length
       ? '<img class="ith" alt="" loading="lazy" src="' + cands[0].img + '" data-i="0" data-cands="' + escAttr(JSON.stringify(cands)) + '"' +
         ' onerror="babgapImgFail(this)">'
@@ -2953,20 +2965,66 @@ function renderData(d){
   if(staleBasket) staleBasket.remove();   // 장바구니 안내 줄은 없앴다(공유 카드 값으로만 쓴다)
   LAST_SHARE = {name: d.name || "", basket: basketNoPantry, all: basket, per: per, serv: serv, cost: sum};
 
-  /* v33: 재료 머리(개수·기준) · 4줄까지 먼저 보여 주고 '더 보기' · 2인분 장보기 CTA */
+  /* v39: 메인 재료는 개수와 무관하게 전부 노출 · 양념·조미료는 버튼으로 펼쳐 보기 */
   const _rowEls = Array.from(rows.querySelectorAll(".row3"));
   const _ih = $("ingHead"), _iht = $("ingHeadTitle"), _ihs = $("ingHeadSub"), _mi = $("moreIng");
+  const _SEASON_EXACT = new Set(["간마늘", "감식초", "강황가루", "검은깨", "겨자", "계피", "계피가루", "고추기름", "구운소금", "굴소스", "까나리액젓", "깨", "깨소금", "꽃소금", "꿀", "다시다", "다진 마늘", "다진마늘", "다짐마늘", "된장", "두반장", "들기름", "들깨가루", "땅콩기름", "라유", "레드와인식초", "마늘기름", "마늘소금", "마늘청", "마요네즈", "맛소금", "맛술", "매실식초", "매실엑기스", "매실원액", "매실청", "머스터드", "메이플시럽", "멸치액젓", "모과청", "물엿", "미림", "미원", "미향", "믹스페퍼", "바질가루", "발사믹", "배청", "백설탕", "백후추", "백후추가루", "사과식초", "사과청", "산초기름", "새우젓", "생강청", "설탕", "소금", "소금후추", "식용유", "식초", "쌈장", "아가베시럽", "아보카도오일", "알룰로스", "액젓", "에리스리톨", "엑스트라버진올리브오일", "오레가노", "오레가노가루", "오미자청", "올리고당", "올리브오일", "월계수잎", "유자청", "자일리톨", "재래된장", "정종", "조미료", "조청", "죽염", "쯔유", "찌개된장", "참기름", "참깨", "참치액", "천연조미료", "천일염", "청주", "초고추장", "춘장", "치킨스톡", "카놀라유", "카레가루", "커리가루", "커리파우더", "케첩", "코코넛오일", "콩기름", "토장", "통계피", "통깨", "통후추", "트러플오일", "포도씨유", "핑크솔트", "함초소금", "해바라기유", "현미식초", "현미유", "혼다시", "화이트와인식초", "황설탕", "후추", "후추가루", "후춧가루", "흑설탕", "흑임자", "흑초", "흑후추"]);
+  const _SEASON_ROOTS = ["소금", "설탕", "간장", "된장", "고추장", "고춧가루", "고추가루", "다진마늘", "후추",
+    "맛술", "식초", "물엿", "올리고당", "굴소스", "참치액", "액젓", "육수", "다시다",
+    "조미료", "소스", "깨소금", "통깨", "참깨", "흑임자", "청주", "미림", "미향",
+    "매실청", "꿀", "조청", "시럽", "카레", "커리", "계피", "파프리카가루", "마늘가루",
+    "생강가루", "양파가루", "칠리가루", "치킨파우더", "파슬리가루"];
+  const isSeasoning = n => {
+    n = String(n || "").trim();
+    if(!n) return false;
+    if(_SEASON_EXACT.has(n)) return true;
+    if(n.indexOf("장아찌") >= 0 || n === "치커리" || n.indexOf("빵") >= 0 || n === "엿기름") return false;
+    if(/우유|분유|연유|두유/.test(n)) return false;
+    for(let i = 0; i < _SEASON_ROOTS.length; i++){ if(n.indexOf(_SEASON_ROOTS[i]) >= 0) return true; }
+    return /(기름|오일|유)$/.test(n);
+  };
+  const _mainIx = [], _seaIx = [];
+  _items.forEach((it, i) => { (isSeasoning(it && it.n) ? _seaIx : _mainIx).push(i); });
+  const _M = _mainIx.length, _S = _seaIx.length;
   if(_ih){
     if(_items.length){
       _ih.hidden = false;
       if(_iht) _iht.textContent = "재료 " + _items.length + "가지";
-      if(_ihs) _ihs.textContent = serv + "인분 · 양념 포함";
+      if(_ihs) _ihs.textContent = serv + "인분 · 메인 " + _M + (_S ? " · 양념·조미료 " + _S : "");
     } else _ih.hidden = true;
   }
   if(_mi){
-    _mi.hidden = true; _mi.onclick = null;
+    _mi.hidden = true; _mi.onclick = null; _mi.className = "sbtn"; _mi.removeAttribute("aria-expanded");
+    const _oldWrap = document.getElementById("seasonWrap"); if(_oldWrap) _oldWrap.remove();
     _rowEls.forEach(el => { el.hidden = false; });
-    if(_rowEls.length > 5){
+    if(_rowEls.length === _items.length && _rowEls.length){
+      _rowEls.forEach(el => el.remove());
+      _mainIx.forEach(i => { rows.appendChild(_rowEls[i]); });
+      if(_S){
+        const wrap = document.createElement("div");
+        wrap.className = "seasonwrap"; wrap.id = "seasonWrap"; wrap.hidden = true;
+        const lab = document.createElement("div"); lab.className = "seasonlabel";
+        lab.textContent = "양념·조미료 " + _S + "가지";
+        wrap.appendChild(lab);
+        _seaIx.forEach(i => { wrap.appendChild(_rowEls[i]); });
+        const btnHtml = open => '<span class="sico" aria-hidden="true">🧂</span><span class="stxt">양념·조미료 ' + _S + '가지 ' + (open ? "접기" : "펼쳐보기") + '</span><span class="schev">' + (open ? "▴" : "▾") + '</span>';
+        _mi.innerHTML = btnHtml(false);
+        _mi.hidden = false;
+        _mi.setAttribute("aria-expanded", "false");
+        _mi.onclick = () => {
+          const open = wrap.hidden;
+          wrap.hidden = !open;
+          _mi.className = open ? "sbtn open" : "sbtn";
+          _mi.innerHTML = btnHtml(open);
+          _mi.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+        if(rows.parentNode){
+          rows.parentNode.insertBefore(_mi, rows.nextSibling);
+          rows.parentNode.insertBefore(wrap, _mi.nextSibling);
+        }
+      }
+    } else if(_rowEls.length > 5){
+      /* 재료 행 수가 items 와 맞지 않는 예외 요리: 예전 4줄 접기 유지 */
       _rowEls.forEach((el, i) => { el.hidden = i >= 4; });
       const _rest = _items.slice(4).map(it => it.n).filter(Boolean);
       _mi.textContent = "+ 나머지 " + (_items.length - 4) + "가지 (" + _rest.slice(0, 4).join("·") + (_rest.length > 4 ? " 등" : "") + ")";

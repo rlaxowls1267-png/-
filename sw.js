@@ -72,7 +72,9 @@
 //   상세 사진 아래 작가·라이선스 표시, 푸터 '사진 출처' 안내에 CC BY 80장·전체 140장 수록 (2026-12-18)
 // v37: 모든 쿠팡 상품 클릭 링크를 공식 추적 링크(https://link.coupang.com/a/jz0sMaaSBg) 하나로 통일 —
 //   재료·조리도구·편의점·주방꿀템·부위 칩·장보기 시트·온디맨드 요리 기본값까지 전부. (2026-12-18)
-const CACHE = "babgap-v38";
+// v39: 메인 재료 전부 노출 + 양념·조미료 접어 두고 펼침 버튼 · 477건 조리순서 원문 복원 · 재료 사진 오매칭 496종 정리
+//   (상위 51종은 Wikimedia Commons 무료 사진으로 교체, 나머지는 빈 사진 타일) (2026-12-19)
+const CACHE = "babgap-v39";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
