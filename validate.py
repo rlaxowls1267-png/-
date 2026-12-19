@@ -723,8 +723,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v39' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v39 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v40' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v40 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -759,8 +759,8 @@ def main():
             errors["kit"].append("static/badges/kit.png 없음")
         kit_dir = os.path.join(HERE, "static", "kit")
         photos = sorted(f for f in os.listdir(kit_dir) if f.endswith(".jpg")) if os.path.isdir(kit_dir) else []
-        if len(photos) < 7:
-            errors["kit"].append(f"static/kit 사진 {len(photos)}장(7장 이상이어야 함)")
+        if len(photos) < 22:
+            errors["kit"].append(f"static/kit 사진 {len(photos)}장(22장 이상이어야 함)")
         for f in photos:
             if os.path.getsize(os.path.join(kit_dir, f)) < 8000:
                 errors["kit"].append(f"static/kit/{f} 파일이 너무 작음")
@@ -768,10 +768,27 @@ def main():
                 errors["kit"].append(f"index.html 에서 쓰지 않는 사진 static/kit/{f}")
         # 카드마다 최저가·판매많은 쿠팡 링크(파트너스 ID 포함)가 붙어 있는지
         cards = re.findall(r"\{k:\"([a-z-]+)\", img:\"/static/kit/([^\"]+)\"", html_k)
-        if len(cards) < 7:
-            errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(7개 이상이어야 함)")
+        if len(cards) < 22:
+            errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(22개 이상이어야 함)")
         if OFFICIAL_LINK not in html_k or "www.coupang.com" in html_k:
             errors["kit"].append("index.html 쿠팡 링크가 공식 추적 링크(jz0sMaaSBg)로 통일되지 않음")
+        # v40: 쿠팡 이동 버튼(최저가상품·판매많은상품·도구표시·부위칩·장보기·재사용)은 같은 창에서 이동 — target="_blank" 금지
+        _cp_mark = ("coupang.com", "CP_LINK", 'data-ck="conv"', 'data-ck="low"', 'data-ck="pop"', 'data-ck="tool"',
+                    'data-ck="cut"', 'data-ck="reuse"', 'class="lk ', 'class="sb"', 'class="toolmark"',
+                    'class="cut ', 'class="buy"')
+        _bad_cp = [t for t in re.findall(r"<a\b[^>]*>", html_k)
+                   if any(x in t for x in _cp_mark) and 'target="_blank"' in t]
+        if _bad_cp:
+            errors["kit"].append(f"쿠팡 링크 {len(_bad_cp)}곳에 target=_blank 가 남아 있음: {_bad_cp[0][:140]}")
+        if 'a1.target = "_blank"' in html_k or 'a2.target = "_blank"' in html_k:
+            errors["kit"].append("makeLinks() 쿠팡 링크에 target=_blank 지정이 남아 있음")
+        if 'function isCoupangA' not in html_k or 'if(isCoupangA(a))' not in html_k:
+            errors["kit"].append("extLinks() 가 쿠팡 링크를 새 창에서 제외하지 않음(isCoupangA 없음)")
+        # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
+        if 'if(logo) logo.src = "/babgap-sign.png?v=25";' not in html_k:
+            errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.png) 고정이 아님")
+        if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
+            errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
         # 크리스마스 자동 복귀: 12월 25일 이하만 켜지는 조건
         if "k.m === 12 && k.d <= 25" not in html_k:
             errors["kit"].append("크리스마스 테마 자동 복귀 조건(12/25 이하) 없음")

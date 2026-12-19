@@ -74,7 +74,10 @@
 //   재료·조리도구·편의점·주방꿀템·부위 칩·장보기 시트·온디맨드 요리 기본값까지 전부. (2026-12-18)
 // v39: 메인 재료 전부 노출 + 양념·조미료 접어 두고 펼침 버튼 · 477건 조리순서 원문 복원 · 재료 사진 오매칭 496종 정리
 //   (상위 51종은 Wikimedia Commons 무료 사진으로 교체, 나머지는 빈 사진 타일) (2026-12-19)
-const CACHE = "babgap-v39";
+// v40: 주방꿀템 확장 — 쿠팡에서 판매 확인된 15종 추가(기존 7종+신규 15종=22종), Wikimedia Commons 무료 사진·출처 표기.
+//   쿠팡 이동 버튼(최저가상품·판매많은상품 등)의 target="_blank" 제거 — 인앱 웹 창이 겹쳐 열리지 않게 같은 창에서 이동.
+//   첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고(babgap-sign.png) 고정 (2026-12-19)
+const CACHE = "babgap-v40";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
