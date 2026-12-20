@@ -69,13 +69,14 @@
   .brand{border:0;background:none;padding:0;font-size:16px;font-weight:900;letter-spacing:-.7px;color:var(--ink);cursor:pointer}
   .brandtag{margin:0;font-size:10.5px;font-weight:800;color:#E2421C;letter-spacing:-.1px}
   /* 상단 탭 5개(제철·편의점·요리이야기·주방꿀템·커뮤니티) — 390px에서도 잘리지 않게 균등 5칸 */
-  .utils{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:5px -12px 0;min-width:0}
+  .utils{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:5px -12px 0;min-width:0}
   .util{
     border:1px solid var(--line);background:#fff;color:#68625C;border-radius:999px;
     padding:7px 3px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;
     display:inline-flex;align-items:center;justify-content:center;gap:3px;letter-spacing:-.7px;min-width:0;
   }
   .util span{overflow:hidden;text-overflow:ellipsis}
+  .util .fire{font-size:10px;margin-right:1px;line-height:1}
   @media(max-width:380px){
     .util{font-size:10px;letter-spacing:-.8px;gap:2px}
     .util .bdg{width:12px;height:12px}
@@ -878,24 +879,6 @@
   .total .num{font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
   .pricebasis{margin:10px 2px 0;font-size:11px;color:var(--mute)}
 
-  /* 2인분 장보기 CTA */
-  .shopbox{margin:16px 0 2px}
-  .shopline{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
-  .shopline .slab{font-size:12.5px;font-weight:800;color:var(--sub)}
-  .shopline b{font-size:17px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
-  .shopcta{display:block;width:100%;border:0;border-radius:16px;padding:16px 14px;background:var(--accent);color:#fff;
-    font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.4px;cursor:pointer;
-    box-shadow:0 10px 22px rgba(226,66,28,.30)}
-  .shopcta:active{background:var(--acc-dk)}
-  .shoplist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:2px}
-  .shoplist li{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #F4EEE9}
-  .shoplist li:last-child{border-bottom:0}
-  .shoplist .sn{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;letter-spacing:-.2px;color:var(--ink)}
-  .shoplist .sn small{display:block;margin-top:1px;font-size:11px;font-weight:500;color:var(--sub)}
-  .shoplist .sp{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap}
-  .shoplist a.sb{flex:0 0 auto;font-size:11px;font-weight:800;text-decoration:none;padding:6px 10px;border-radius:10px;
-    background:var(--accent);color:#fff;white-space:nowrap}
-
   /* 조리 순서 · 꿀팁 · 남은 재료 · 영상 */
   .rsec{font-size:16px;font-weight:900;letter-spacing:-.5px;color:var(--ink);margin:22px 0 8px}
   .steps{font-size:13.5px;line-height:1.85;color:#2F2A27}
@@ -943,6 +926,130 @@
     .signbox{max-width:340px}
     .magcard{flex-basis:40%}
   }
+
+  /* ══ v42: 홈 — 유튜브 황금레시피 TOP100 · 배너 아래 검색창 · 실시간 1~10위 드롭다운 ══ */
+  .utils{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:5px;margin:8px -2px 0;padding:1px 2px 2px;
+    min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .utils::-webkit-scrollbar{display:none}
+  .util{flex:0 0 auto;flex-shrink:0;padding:8px 11px;font-size:11px;letter-spacing:-.4px;white-space:nowrap}
+  .util .fire{font-size:10px;margin-right:2px;line-height:1}
+  #tabViral[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 4px 12px rgba(226,66,28,.30)}
+  .v2hero{position:relative;overflow:hidden;margin:8px 0 0;padding:10px 16px 11px;border-radius:22px;
+    background:linear-gradient(135deg,#FFE2D2 0%,#FFF1E8 55%,#FFF9F5 100%);
+    border:1.3px solid #FFD3C2;box-shadow:0 10px 22px rgba(226,66,28,.11)}
+  .v2hero::before{content:"";position:absolute;right:-44px;top:-60px;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,88,48,.24) 0%,rgba(255,88,48,0) 70%)}
+  .v2hero::after{content:"";position:absolute;left:-36px;bottom:-56px;width:130px;height:130px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,186,140,.30) 0%,rgba(255,186,140,0) 70%)}
+  .v2hero>*{position:relative;z-index:1}
+  .v2hero-title{margin:0;font-size:20px;font-weight:900;line-height:1.28;letter-spacing:-.9px;color:#1B1613}
+  .hero-pt{color:#FF5830}
+  .gold-recipe{display:inline-block;position:relative;isolation:isolate;padding:0;margin:0 -1px 0 0;
+    border:0;border-radius:0;background:none;box-shadow:none;
+    line-height:1.12;transform:translateY(.5px);vertical-align:baseline}
+  .gold-recipe-txt{display:inline-block;font-size:1em;font-weight:900;letter-spacing:inherit;padding:0;
+    color:#FF5830;-webkit-text-fill-color:#FF5830;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.85)) drop-shadow(0 2px 4px rgba(255,88,48,.30))}
+  .v2hero-sub{margin:6px 0 0;font-size:11.5px;font-weight:700;line-height:1.35;letter-spacing:-.3px;color:var(--sub)}
+  .tp-searchwrap{position:relative;margin:8px 0 0}
+  .tp-search{position:relative;display:flex;align-items:center;gap:0;height:50px;padding:0 7px 0 46px;
+    background:#fff;border:1.4px solid #FFECE3;border-radius:18px;box-shadow:0 8px 22px rgba(120,78,58,.09)}
+  .tp-lens{position:absolute;left:17px;top:50%;width:19px;height:19px;margin-top:-10px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239C958F' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center/contain no-repeat}
+  .tp-input{flex:1;min-width:0;height:100%;padding:0 6px;font-size:15px;font-weight:500;color:var(--ink);
+    background:transparent;border:0;border-radius:0;appearance:none;outline:0;font-family:inherit}
+  .tp-input::-webkit-search-cancel-button{display:none}
+  .tp-input::placeholder{color:var(--mute);opacity:1}
+  .tp-btn{flex:0 0 auto;height:38px;padding:0 17px;border:0;border-radius:12px;background:var(--accent);
+    color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;font-family:inherit;
+    box-shadow:0 5px 12px rgba(226,66,28,.26)}
+  .tp-searchwrap.open .tp-search{border:1.8px solid #FF5830;
+    box-shadow:0 0 0 3px rgba(255,88,48,.13),0 10px 26px rgba(120,78,58,.12)}
+  .tp-searchwrap.open .tp-lens{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF5830' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")}
+  .tp-scrim{position:fixed;left:0;right:0;top:262px;bottom:0;z-index:48;
+    background:rgba(253,248,244,.82);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+  .tp-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;
+    background:#fff;border:1.4px solid #FFD9C9;border-radius:20px;padding:11px 9px 10px;
+    box-shadow:0 20px 44px rgba(120,78,58,.20),0 3px 10px rgba(226,66,28,.08)}
+  .tp-panelhead{display:flex;align-items:center;justify-content:space-between;padding:0 6px 8px}
+  .tp-paneltitle{margin:0;display:flex;align-items:center;gap:4px;font-size:15.5px;font-weight:900;
+    letter-spacing:-.5px;color:var(--ink);line-height:1.2}
+  .tp-fire{font-size:14px;line-height:1}
+  .tp-range{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;
+    background:#FFF1EB;border:1px solid #FFD3C2;color:var(--acc-dk);font-size:10px;font-weight:800;
+    letter-spacing:-.1px;white-space:nowrap}
+  .tp-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .tp-ranks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .tp-row{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 4px;border-radius:12px;box-sizing:border-box;cursor:pointer}
+  .tp-row:hover{background:#FFF8F4}
+  .tp-row.is-top{background:#FFF6F1}
+  .tp-no{flex:0 0 18px;text-align:center;font-family:var(--mono);font-size:13px;font-weight:900;
+    color:#B8B0A9;letter-spacing:-.4px;line-height:1}
+  .tp-row:nth-child(-n+3) .tp-no{color:var(--accent)}
+  .tp-thumb{flex:0 0 auto;width:32px;height:32px;border-radius:10px;overflow:hidden;background:var(--paper2);display:block}
+  .tp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .tp-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .tp-nm{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.45px;color:var(--ink);
+    line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tp-sub{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--sub);
+    letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
+  .tp-price{font-family:var(--mono);font-size:10.5px;font-weight:900;color:#3A3531;letter-spacing:-.3px}
+  .tp-new{font-style:normal;font-size:8.5px;font-weight:800;color:#fff;background:var(--accent);
+    border-radius:5px;padding:1.5px 4.5px;letter-spacing:.01em;line-height:1.2}
+  .tp-go{flex:0 0 auto;font-size:15px;font-weight:800;color:#C4BDB7;line-height:1}
+  .tp-hint{margin:7px 0 0;text-align:center;font-size:9.5px;font-weight:600;color:var(--mute);
+    letter-spacing:-.15px;line-height:1.4}
+  .v2sec{margin:9px 0 0}
+  .v2head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px}
+  .v2head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.7px;color:var(--ink);display:flex;align-items:center;gap:5px}
+  .gold-h2{display:inline-block;background:linear-gradient(180deg,#E04800 0%,#C93B00 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .top100{color:#FF5830;font-weight:900;font-size:.95em;letter-spacing:-.4px}
+  .v2when{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;letter-spacing:-.2px}
+  .v2when .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .v2grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .v2card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--card-border);border-radius:18px;overflow:hidden;
+    box-shadow:0 6px 16px rgba(120,78,58,.07);min-width:0;text-decoration:none;color:inherit;cursor:pointer}
+  .v2card:first-child{border-color:#FFD3C2;box-shadow:0 8px 20px rgba(226,66,28,.13)}
+  .v2thumb{position:relative;display:block;aspect-ratio:4/5;background:#2a2a30;overflow:hidden;text-decoration:none}
+  .v2thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .v2topbadges{position:absolute;left:7px;top:7px;right:7px;display:flex;align-items:center;gap:4px;z-index:3}
+  .v2rank{flex:0 0 auto;background:var(--accent);color:#fff;font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:8px;
+    letter-spacing:-.2px;box-shadow:0 2px 6px rgba(0,0,0,.24);line-height:1.15}
+  .v2views{flex:0 0 auto;background:rgba(15,14,13,.64);color:#fff;font-size:9.5px;font-weight:800;padding:3px 6px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.25);letter-spacing:-.1px;line-height:1.15;white-space:nowrap}
+  .v2play{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;z-index:2;
+    background:rgba(255,255,255,.93);color:#FF5830;font-size:10px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.26);padding-left:2px}
+  .v2grad{position:absolute;left:0;right:0;bottom:0;height:78px;z-index:1;
+    background:linear-gradient(180deg,rgba(15,14,13,0) 0%,rgba(15,14,13,.74) 100%)}
+  .v2price{position:absolute;left:7px;right:7px;bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:3px;z-index:3;white-space:nowrap}
+  .v2save{flex:0 0 auto;font-size:9.3px;font-weight:800;color:var(--green);background:#E2F5EC;border-radius:999px;padding:2.5px 6px;
+    letter-spacing:-.15px;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+  .v2per{display:inline-flex;align-items:baseline;gap:2px;font-size:16px;font-weight:900;letter-spacing:-.5px;color:#fff;
+    text-shadow:0 1px 4px rgba(0,0,0,.4);line-height:1.1}
+  .v2per small{font-size:8.5px;font-weight:700;opacity:.86;letter-spacing:-.1px}
+  .v2body{padding:6px 8px 7px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .v2name{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.6px;color:var(--ink);line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v2meta{margin:0;display:flex;align-items:center;gap:2px;min-width:0;font-size:9.2px;font-weight:600;color:var(--sub);
+    letter-spacing:-.5px;line-height:1.35;white-space:nowrap;overflow:hidden}
+  .v2yt{flex:0 0 auto;color:#FF3B30;font-size:6.5px;line-height:1;display:inline-block}
+  .v2ch{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+  .v2dot{flex:0 0 auto;color:#C4BDB7}
+  .v2ings{flex:0 0 auto;color:#7C746E}
+  .v2more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:11px;height:44px;border-radius:14px;
+    background:#fff;border:1px solid var(--card-border);color:var(--sub);font-size:12px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(120,78,58,.05)}
+  .v2note{margin:10px 2px 0;font-size:9.5px;line-height:1.5;color:var(--mute);text-align:center;letter-spacing:-.15px}
+  /* 상세 하단 통합 장보기 배너 (v2) */
+  .shopbanner{margin:18px 0 2px;padding:14px 14px 12px;border-radius:18px;background:#FFF4EC;border:1px solid #F5D6C4;text-align:center}
+  .shopbanner .sb-lead{font-size:13px;font-weight:800;color:#8A5A45;letter-spacing:-.3px}
+  .shopbanner .sb-btn{display:block;margin:9px 0 7px;padding:15px 12px;border-radius:14px;background:var(--accent);color:#fff;
+    font-size:15.5px;font-weight:900;letter-spacing:-.4px;text-decoration:none;box-shadow:0 10px 22px rgba(226,66,28,.28)}
+  .shopbanner .sb-btn:active{background:var(--acc-dk)}
+  .shopbanner .sb-sub{font-size:11px;color:#9A8378;font-weight:600;letter-spacing:-.1px}
 </style>
 </head>
 <body>
@@ -980,27 +1087,47 @@
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
     <nav class="utils" id="topUtils" aria-label="화면 바로가기">
-      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 음식"><span>제철</span></button>
-      <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 꿀조합"><span>편의점</span></button>
-      <button class="util" id="tabStory" type="button" aria-selected="false" aria-label="요즘 요리 이야기"><span>요리이야기</span></button>
-      <button class="util" id="tabKit" type="button" aria-selected="false" aria-label="주방꿀템"><span>주방꿀템</span></button>
-      <button class="util" id="tabCommunity" type="button" aria-selected="false" aria-label="커뮤니티"><span>커뮤니티</span></button>
+      <button class="util" id="tabViral" type="button" aria-selected="true" aria-label="화제 영상"><span><span class="fire" aria-hidden="true">🔥</span>화제영상</span></button>
+      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 식재료"><span>제철 식재료</span></button>
+      <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 레시피"><span>편의점 레시피</span></button>
+      <button class="util" id="tabStory" type="button" aria-selected="false" aria-label="식재료 뉴스"><span>식재료 뉴스</span></button>
+      <button class="util" id="tabKit" type="button" aria-selected="false" aria-label="주방 필수템"><span>주방 필수템</span></button>
+      <button class="util" id="tabCommunity" type="button" aria-selected="false" aria-label="집밥 수다방"><span>집밥 수다방</span></button>
     </nav>
   </header>
 
   <!-- 홈 -->
   <section class="view" id="viewHome">
-    <div class="signwrap">
-      <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.png?v=25" alt="밥값" width="880" height="366">
-      </span>
-      <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
-      <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
+    <div class="tpHome" id="tpHome">
+      <section class="v2hero" id="v2Hero">
+        <h1 class="v2hero-title">대한민국에서 가장 <span class="hero-pt">이슈되는</span><br>
+          <span class="gold-recipe"><span class="gold-recipe-txt">황금레시피</span></span> 영상들이 한눈에!</h1>
+        <p class="v2hero-sub">레시피·재료·원가·장보기까지 한 번에</p>
+      </section>
+      <div class="tp-searchwrap" id="tpSearchWrap">
+        <form class="tp-search" id="searchForm" role="search" autocomplete="off">
+          <span class="tp-lens" aria-hidden="true"></span>
+          <input class="tp-input" id="q" type="search" inputmode="search" placeholder="음식·재료 검색" aria-label="음식 또는 재료 검색" autocomplete="off">
+          <button class="tp-btn" type="submit">검색</button>
+        </form>
+        <div class="tp-scrim" id="tpScrim" hidden></div>
+        <section class="tp-panel" id="tpPanel" role="listbox" aria-label="실시간 검색 순위 1위~10위" hidden>
+          <div class="tp-panelhead">
+            <h3 class="tp-paneltitle"><span class="tp-fire" aria-hidden="true">🔥</span>실시간 검색 순위</h3>
+            <span class="tp-range"><i class="tp-dot" aria-hidden="true"></i>1위~10위</span>
+          </div>
+          <ol class="tp-ranks" id="tpRanks"></ol>
+          <p class="tp-hint">요리를 누르면 재료·원가·2인분 레시피를 바로 보여드려요</p>
+        </section>
+      </div>
+      <section class="v2sec" id="v2Box">
+        <div class="v2head"><h2>유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span></h2>
+          <span class="v2when"><span class="dot"></span>실시간 · 조회수순</span></div>
+        <div class="v2grid" id="v2Grid"></div>
+        <button class="v2more" id="v2More" type="button">화제 영상 더 보기 <span aria-hidden="true">›</span></button>
+        <p class="v2note" id="v2Note">조회수·원가는 2026.12.20 기준 · 원가는 쿠팡 최저가 단가<br>배달가 비교는 밥값 앱 배달 평균가 기준</p>
+      </section>
     </div>
-    <form class="searchbar" id="searchForm" role="search" autocomplete="off">
-      <input id="q" type="search" inputmode="search" placeholder="음식·재료 검색" aria-label="음식 또는 재료 검색">
-      <button type="submit">검색</button>
-    </form>
     <div class="quickline" id="quickChips" role="group" aria-label="많이 찾는 요리">
       <span class="qlabel">많이 찾는</span>
       <button class="qk" type="button" data-q="된장찌개">된장찌개</button>
@@ -1079,10 +1206,6 @@
       <div class="inghead" id="ingHead" hidden><b id="ingHeadTitle">재료</b><span id="ingHeadSub">2인분 · 양념 포함</span></div>
       <div id="rows"></div>
       <button class="sbtn" id="moreIng" type="button" hidden></button>
-      <div class="shopbox" id="shopBox" hidden>
-        <div class="shopline"><span class="slab">2인분 장보기</span><b id="shopTotal">-</b></div>
-        <button class="shopcta" id="shopCta" type="button">최저가로 한 번에 담기</button>
-      </div>
       <div class="totals">
         <div class="total"><span class="lb">재료비</span><span class="num" id="sum">-</span></div>
         <div class="total"><span class="lb">한 그릇</span><span class="num" id="per">-</span></div>
@@ -1092,6 +1215,7 @@
       <p class="pricenote" id="priceNote">재료·배달 가격은 시세에 따라 변동될 수 있습니다.</p>
       <div class="coverbox" id="coverBox"></div>
       <div id="stepsBox"></div>
+      <div id="shopBanner" class="shopbanner" hidden></div>
       <div id="reuseBox"></div>
       <div id="showsBox"></div>
       <p class="disc"><b>구매 안내</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡에서 확인해 주세요.</p>
@@ -1357,17 +1481,6 @@
       <button class="sheet-btn ghost" id="sheetClose" type="button">닫기</button>
     </div>
   </div>
-  <!-- 2인분 장보기 — 최저가 상품 링크 모음 -->
-  <div class="sheet" id="shopSheet" hidden>
-    <div class="sheet-bg" id="shopBg"></div>
-    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
-      <div class="sheet-grip"></div>
-      <h3 id="shopTitle">2인분 장보기</h3>
-      <p class="sheet-lead" id="shopSub"></p>
-      <ul class="shoplist" id="shopList"></ul>
-      <button class="sheet-btn primary" id="shopClose" type="button">닫기</button>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -1481,11 +1594,13 @@ function setView(v){
   if($("viewKit")) $("viewKit").hidden = v !== "kit";
   if($("viewCommunity")) $("viewCommunity").hidden = v !== "community";
   $("tabStory").setAttribute("aria-selected", String(v === "story" || v === "storyitem"));
+  if($("tabViral")) $("tabViral").setAttribute("aria-selected", String(v === "home"));
   if($("tabSeason")) $("tabSeason").setAttribute("aria-selected", String(v === "season" || v === "seasonitem"));
   if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
   if($("tabKit")) $("tabKit").setAttribute("aria-selected", String(v === "kit"));
   if($("tabCommunity")) $("tabCommunity").setAttribute("aria-selected", String(v === "community"));
   try { sessionStorage.setItem("view", v); } catch(e){}
+  if(v !== "home") hpClose();
   /* 상세 화면을 떠나면 주소의 dish 파라미터를 지운다(상세 화면 주소는 ?dish=요리키) */
   try {
     if(v !== "detail" && prevView === "detail"){
@@ -1502,7 +1617,7 @@ function setView(v){
 function goHome(){
   setView("home");
   loadTrending();
-  $("q").focus({preventScroll: true});
+  hpClose();
 }
 
 const ING_EMOJI = [
@@ -1560,6 +1675,8 @@ function drawTrending(d){
   const rows = (d && d.trending) || [];
   const box = $("rankList");
   $("rankBox").hidden = !rows.length;
+  TREND = rows.slice(0, 10);
+  drawTpRanks();
   drawMagazine(rows);
   box.innerHTML = "";
   rows.slice(0, 10).forEach(t => {
@@ -1587,6 +1704,108 @@ async function loadTrending(){
     const r = await fetch("api/trending");
     drawTrending(await r.json());
   }catch(e){}
+}
+
+/* ---------- 홈: 실시간 검색 순위 1~10위 드롭다운 · 유튜브 황금레시피 TOP100 ---------- */
+let TREND = [];
+function drawTpRanks(){
+  const ol = $("tpRanks");
+  if(!ol) return;
+  if(!TREND.length){
+    ol.innerHTML = '<li class="tp-row"><span class="tp-body"><b class="tp-nm">불러오는 중…</b></span></li>';
+    return;
+  }
+  ol.innerHTML = "";
+  TREND.slice(0, 10).forEach((t, i) => {
+    const li = document.createElement("li");
+    li.className = "tp-row" + (i === 0 ? " is-top" : "");
+    li.setAttribute("role", "option");
+    li.tabIndex = 0;
+    const img = t.image_t
+      ? '<span class="tp-thumb"><img loading="lazy" alt="" src="' + escAttr(t.image_t) + '" onerror="this.style.display=\'none\'"></span>'
+      : '<span class="tp-thumb"></span>';
+    li.innerHTML = '<span class="tp-no">' + String(t.rank || i + 1) + '</span>' + img +
+      '<span class="tp-body"><b class="tp-nm">' + escHtml(t.name || "") + '</b>' +
+      '<span class="tp-sub">한 그릇 <b class="tp-price">' + (Number(t.per) || 0).toLocaleString("ko-KR") + '원</b>' +
+      (t.live ? '<i class="tp-new">방금</i>' : "") + '</span></span>' +
+      '<span class="tp-go" aria-hidden="true">›</span>';
+    const go = () => { hpClose(); openDish({k: t.k, name: t["name"]}); };
+    li.onclick = go;
+    li.onkeydown = (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
+    ol.appendChild(li);
+  });
+}
+function hpPosScrim(){
+  const w = $("tpSearchWrap"), s = $("tpScrim");
+  if(w && s) s.style.top = Math.max(0, Math.round(w.getBoundingClientRect().bottom)) + "px";
+}
+function hpOpen(){
+  const q = $("q"), w = $("tpSearchWrap");
+  if(!q || !w || String(q.value || "").trim()) return;
+  w.classList.add("open");
+  const p = $("tpPanel"), s = $("tpScrim");
+  if(p) p.hidden = false;
+  if(s) s.hidden = false;
+  drawTpRanks();
+  hpPosScrim();
+}
+function hpClose(){
+  const w = $("tpSearchWrap");
+  if(!w || !w.classList.contains("open")) return;
+  w.classList.remove("open");
+  const p = $("tpPanel"), s = $("tpScrim");
+  if(p) p.hidden = true;
+  if(s) s.hidden = true;
+}
+
+let VIRAL = {items: [], expanded: false};
+async function loadViral(){
+  try{
+    const r = await fetch("api/viral");
+    const d = await r.json();
+    VIRAL.items = d.items || [];
+    drawViral();
+  }catch(e){}
+}
+function viralCard(it){
+  const art = document.createElement("article");
+  art.className = "v2card";
+  art.tabIndex = 0;
+  art.setAttribute("role", "button");
+  art.setAttribute("aria-label", (it.name || "") + " 레시피 보기");
+  const per = Number(it.per) || 0;
+  art.innerHTML =
+    '<div class="v2thumb">' +
+      '<img src="' + escAttr(it.thumb || "") + '" alt="' + escAttr(it.name || "") + ' 완성 사진" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+      '<span class="v2topbadges"><span class="v2rank">' + escHtml(String(it.rank || "")) + '위</span>' +
+        '<span class="v2views">▶ ' + escHtml(it.views_txt || fmtViews(it.views)) + '</span></span>' +
+      '<span class="v2play" aria-hidden="true">▶</span>' +
+      '<span class="v2grad" aria-hidden="true"></span>' +
+      '<span class="v2price"><span class="v2save">' + (it.save_pct ? escHtml(String(it.save_pct)) + '% 절약' : '') + '</span>' +
+        '<span class="v2per"><small>1인분</small>' + (per ? won(per) : "-") + '</span></span>' +
+    '</div>' +
+    '<div class="v2body"><b class="v2name">' + escHtml(it.name || "") + '</b>' +
+      '<p class="v2meta"><span class="v2yt" aria-hidden="true">▶</span><span class="v2ch">' + escHtml(it.channel || "") + '</span>' +
+      '<span class="v2dot">·</span><span class="v2ings">' + escHtml(it.ings3 || "") + '</span></p></div>';
+  const go = () => openDish({k: it.k, name: it.name});
+  art.onclick = go;
+  art.onkeydown = (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
+  return art;
+}
+function drawViral(){
+  const grid = $("v2Grid"), more = $("v2More");
+  if(!grid) return;
+  grid.innerHTML = "";
+  const list = VIRAL.expanded ? VIRAL.items : VIRAL.items.slice(0, 6);
+  list.forEach(it => grid.appendChild(viralCard(it)));
+  if(more){
+    if(VIRAL.items.length > 6){
+      more.hidden = false;
+      more.innerHTML = VIRAL.expanded
+        ? '화제 영상 접기 <span aria-hidden="true">▴</span>'
+        : '화제 영상 더 보기 <span aria-hidden="true">›</span>';
+    } else more.hidden = true;
+  }
 }
 
 /* ---------- 편의점 꿀조합 (일반 요리 검색과 완전히 별도) ---------- */
@@ -2704,7 +2923,24 @@ $("cq").addEventListener("input", () => {
   window._cTimer = setTimeout(() => { CONV.cat = "전체"; loadConv(); }, 240);
 });
 
-$("searchForm").onsubmit = (e) => { e.preventDefault(); runSearch($("q").value, true); };
+$("searchForm").onsubmit = (e) => { e.preventDefault(); hpClose(); runSearch($("q").value, true); };
+(function(){
+  const q = $("q"), w = $("tpSearchWrap"), sc = $("tpScrim");
+  if(!q || !w) return;
+  q.addEventListener("focus", hpOpen);
+  q.addEventListener("click", hpOpen);
+  q.addEventListener("input", () => { if(String(q.value || "").trim()) hpClose(); else hpOpen(); });
+  q.addEventListener("keydown", (e) => { if(e.key === "Escape") hpClose(); });
+  if(sc) sc.addEventListener("click", hpClose);
+  document.addEventListener("click", (e) => {
+    if(w.classList.contains("open") && !(e.target && e.target.closest && e.target.closest("#tpSearchWrap"))) hpClose();
+  });
+  const re = () => { if(w.classList.contains("open")) hpPosScrim(); };
+  window.addEventListener("scroll", re, {passive: true});
+  window.addEventListener("resize", re);
+})();
+if($("tabViral")) $("tabViral").onclick = () => { TRACK.send("ev", {name: "viral_open"}); setView("home"); loadTrending(); };
+if($("v2More")) $("v2More").onclick = () => { VIRAL.expanded = !VIRAL.expanded; drawViral(); };
 $("searchTopForm").onsubmit = (e) => { e.preventDefault(); runSearch($("qTop").value, true); };
 $("qTop").addEventListener("input", () => {
   clearTimeout(sTimer);
@@ -2911,10 +3147,7 @@ function renderData(d){
       thumb +
       '<div class="nm">' + it.n + '<small>' + useTxt(it) + '</small>' + (it.est ? '<em>어림값</em>' : '') + '</div>' +
       '<div class="won">' + (isFreeIng(it.n) ? "" : (it.price ? won(c) : "-")) + '</div>' +
-      '<div class="meta"><span class="prod">' + prodHtml + '</span>' +
-        '<div class="links" data-slot="1"></div>' + cutBox(it.prod || it.n) + '</div>';
-    const _slot = r.querySelector('.links[data-slot]');
-    if(_slot) _slot.replaceWith(makeLinks(it));
+      '<div class="meta"><span class="prod">' + prodHtml + '</span>' + cutBox(it.prod || it.n) + '</div>';
     rows.appendChild(r);
   });
   if(!(d.items || []).length){
@@ -2968,6 +3201,7 @@ function renderData(d){
   const _rowEls = Array.from(rows.querySelectorAll(".row3"));
   const _ih = $("ingHead"), _iht = $("ingHeadTitle"), _ihs = $("ingHeadSub"), _mi = $("moreIng");
   const _SEASON_EXACT = new Set(["간마늘", "감식초", "강황가루", "검은깨", "겨자", "계피", "계피가루", "고추기름", "구운소금", "굴소스", "까나리액젓", "깨", "깨소금", "꽃소금", "꿀", "다시다", "다진 마늘", "다진마늘", "다짐마늘", "된장", "두반장", "들기름", "들깨가루", "땅콩기름", "라유", "레드와인식초", "마늘기름", "마늘소금", "마늘청", "마요네즈", "맛소금", "맛술", "매실식초", "매실엑기스", "매실원액", "매실청", "머스터드", "메이플시럽", "멸치액젓", "모과청", "물엿", "미림", "미원", "미향", "믹스페퍼", "바질가루", "발사믹", "배청", "백설탕", "백후추", "백후추가루", "사과식초", "사과청", "산초기름", "새우젓", "생강청", "설탕", "소금", "소금후추", "식용유", "식초", "쌈장", "아가베시럽", "아보카도오일", "알룰로스", "액젓", "에리스리톨", "엑스트라버진올리브오일", "오레가노", "오레가노가루", "오미자청", "올리고당", "올리브오일", "월계수잎", "유자청", "자일리톨", "재래된장", "정종", "조미료", "조청", "죽염", "쯔유", "찌개된장", "참기름", "참깨", "참치액", "천연조미료", "천일염", "청주", "초고추장", "춘장", "치킨스톡", "카놀라유", "카레가루", "커리가루", "커리파우더", "케첩", "코코넛오일", "콩기름", "토장", "통계피", "통깨", "통후추", "트러플오일", "포도씨유", "핑크솔트", "함초소금", "해바라기유", "현미식초", "현미유", "혼다시", "화이트와인식초", "황설탕", "후추", "후추가루", "후춧가루", "흑설탕", "흑임자", "흑초", "흑후추"]);
+  _SEASON_EXACT.add("라면 스프"); _SEASON_EXACT.add("라면스프");  // v42: 쪽파라면 양념 분류
   const _SEASON_ROOTS = ["소금", "설탕", "간장", "된장", "고추장", "고춧가루", "고추가루", "다진마늘", "후추",
     "맛술", "식초", "물엿", "올리고당", "굴소스", "참치액", "액젓", "육수", "다시다",
     "조미료", "소스", "깨소금", "통깨", "참깨", "흑임자", "청주", "미림", "미향",
@@ -3032,11 +3266,7 @@ function renderData(d){
       if(_mi.parentNode === rows.parentNode) rows.parentNode.insertBefore(_mi, rows.nextSibling);
     }
   }
-  const _sbox = $("shopBox"), _stot = $("shopTotal");
-  if(_sbox){
-    if(_items.length && sum){ _sbox.hidden = false; if(_stot) _stot.textContent = won(sum); }
-    else _sbox.hidden = true;
-  }
+  const _sbox = null;  // v42: 장보기 CTA 버튼 제거(조리 순서 아래 통합 배너 하나로)
   $("coverBox").innerHTML = "";
 
   const sb = $("stepsBox");
@@ -3045,6 +3275,15 @@ function renderData(d){
       markTools(d.steps).map(t=>"<li>" + t + "</li>").join("") + "</ol>" +
       (d.tip ? '<div class="tip-card"><span class="tip-badge" aria-hidden="true">💡</span><div class="tip-body"><b>꿀팁</b><span>' + d.tip + '</span></div></div>' : '');
   } else sb.innerHTML = "";
+  /* v42: 조리 순서·꿀팁 바로 아래 통합 장보기 배너 (같은 창에서 이동) */
+  const bnr = $("shopBanner");
+  if(bnr){
+    bnr.className = "shopbanner";
+    bnr.innerHTML = '<div class="sb-lead">이 레시피가 도움이 됐다면 👉</div>' +
+      '<a class="sb-btn" href="' + CP_LINK + '" data-ck="shop">🛒 쿠팡에서 바로 장보기</a>' +
+      '<div class="sb-sub">' + escHtml(d.name || "") + ' 재료 ' + _items.length + '가지' + (per ? ' · 1인분 ' + won(per) : '') + '</div>';
+    bnr.hidden = false;
+  }
 
   const rb = $("reuseBox");
   rb.innerHTML = "";
@@ -3439,36 +3678,6 @@ function footToast(msg){
   if(bg) bg.onclick = closeSheet;
   document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
   window.addEventListener("appinstalled", () => { TRACK.send("ev", {name: "install_accept"}); TRACK.flush(); });
-})();
-
-/* 🛒 2인분 장보기 — 최저가 상품 링크를 한 화면에 모아 보여 준다 */
-(function(){
-  const cta = $("shopCta"), box = $("shopSheet"), list = $("shopList"), sub = $("shopSub");
-  const bg = $("shopBg"), close = $("shopClose");
-  if(!cta || !box) return;
-  function closeShop(){ box.hidden = true; }
-  cta.onclick = () => {
-    const d = LAST_DISH;
-    if(!d) return;
-    const items = ((d.items && d.items.length) ? d.items : (d.ing || []).map(n => ({n: n})));
-    let n = 0, rows = "";
-    items.forEach(it => {
-      if(!it.n || isFreeIng(it.n)) return;
-      n++;
-      const href = CP_LINK;
-      rows += '<li><span class="sn">' + escHtml(it.n) + (it.use ? '<small>' + escHtml(useTxt(it)) + '</small>' : '') + '</span>' +
-        '<span class="sp">' + (it.price ? won(it.price) : '-') + '</span>' +
-        '<a class="sb" href="' + escAttr(href) + '" data-ck="low" data-ing="' + escAttr(it.n) + '">최저가상품</a></li>';
-    });
-    if(list) list.innerHTML = rows;
-    if(sub) sub.textContent = "최저가 상품 " + n + "가지를 한 화면에 모았어요. 하나씩 열어 쿠팡에서 담아 보세요. 결제는 쿠팡에서 안전하게 이뤄져요.";
-    box.hidden = false;
-    TRACK.send("ev", {name: "shop_sheet", dish: d.name || ""});
-    TRACK.flush();
-  };
-  if(bg) bg.onclick = closeShop;
-  if(close) close.onclick = closeShop;
-  document.addEventListener("keydown", e => { if(e.key === "Escape") closeShop(); });
 })();
 
 /* 🔗 공유 — 지금 화면 주소를 공유 시트로 (안 되면 복사) */
@@ -3908,6 +4117,7 @@ function xmasApply(){
 
 /* ---------- 시작 ---------- */
 loadTrending();
+loadViral();
 xmasApply();
 /* ---------- 앱 첫 진입 스플래시 (탭 세션 최초 1회) ---------- */
 (function(){

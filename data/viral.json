@@ -1,0 +1,97 @@
+{
+ "updated": "2026-12-20",
+ "note": "조회수·원가는 2026.12.20 기준 · 원가는 쿠팡 최저가 단가",
+ "items": [
+  {
+   "rank": 1,
+   "k": "ssalal-bokkeum-ramyeon",
+   "name": "쌀알 볶음라면",
+   "channel": "Capuchino7899",
+   "views": 3053319,
+   "views_txt": "305.3만",
+   "video_url": "https://www.youtube.com/shorts/SKUbSiJEtks",
+   "thumb": "/static/viral/ssalal-bokkeum-ramyeon.jpg",
+   "ings3": "라면·달걀·대파",
+   "deliv_name": "배달 볶음밥",
+   "dur": "2:46"
+  },
+  {
+   "rank": 2,
+   "k": "musubun-bapsot-baeksuk",
+   "name": "무수분 밥솥 백숙",
+   "channel": "골고루 bearwife",
+   "views": 2137140,
+   "views_txt": "213.7만",
+   "video_url": "https://www.youtube.com/watch?v=y7pTlXMS_yg",
+   "thumb": "/static/viral/musubun-bapsot-baeksuk.jpg",
+   "ings3": "닭다리·찬밥·부추",
+   "deliv_name": "배달 닭백숙",
+   "dur": "0:44"
+  },
+  {
+   "rank": 3,
+   "k": "wonpan-ganjang-chikin",
+   "name": "원팬 간장치킨",
+   "channel": "골고루 bearwife",
+   "views": 1994155,
+   "views_txt": "199.4만",
+   "video_url": "https://www.youtube.com/watch?v=6OEVSyKATTQ",
+   "thumb": "/static/viral/wonpan-ganjang-chikin.jpg",
+   "ings3": "닭날개·전분·간장",
+   "deliv_name": "배달 간장치킨",
+   "dur": "0:57"
+  },
+  {
+   "rank": 4,
+   "k": "sundubu-gyerantang-yt",
+   "name": "순두부 계란탕",
+   "channel": "추추의 한끼식사",
+   "views": 1348127,
+   "views_txt": "134.8만",
+   "video_url": "https://www.youtube.com/shorts/Cd1zCCjy_XA",
+   "thumb": "/static/viral/sundubu-gyerantang-yt.jpg",
+   "ings3": "순두부·계란·대파",
+   "deliv_name": "배달 순두부계란탕",
+   "dur": "1:01"
+  },
+  {
+   "rank": 5,
+   "k": "seongsigyeong-yangbaechu-saelreodeu",
+   "name": "성시경 양배추 샐러드",
+   "channel": "한입두입 a mouthful",
+   "views": 952800,
+   "views_txt": "95.3만",
+   "video_url": "https://www.youtube.com/shorts/9XwGhy4OsN4",
+   "thumb": "/static/viral/seongsigyeong-yangbaechu-saelreodeu.jpg",
+   "ings3": "양배추·마늘·참기름",
+   "deliv_name": "배달 샐러드",
+   "dur": "0:49"
+  },
+  {
+   "rank": 6,
+   "k": "jjokpa-ramyeon",
+   "name": "쪽파라면",
+   "channel": "젼언니 jeon_unni",
+   "views": 488884,
+   "views_txt": "48.9만",
+   "video_url": "https://www.youtube.com/shorts/Cyls7u-SsTU",
+   "thumb": "/static/viral/jjokpa-ramyeon.jpg",
+   "ings3": "신라면·쪽파·양파",
+   "deliv_name": "배달 라면",
+   "dur": "1:44"
+  },
+  {
+   "rank": 7,
+   "k": "gim-gyeran-guksu",
+   "name": "김 계란국수",
+   "channel": "가성비도감",
+   "views": 260314,
+   "views_txt": "26.0만",
+   "video_url": "https://www.youtube.com/shorts/AR6_BQ0yh88",
+   "thumb": "/static/viral/gim-gyeran-guksu.jpg",
+   "ings3": "조미김·소면·달걀",
+   "deliv_name": "배달 잔치국수",
+   "dur": "0:30"
+  }
+ ]
+}

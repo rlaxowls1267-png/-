@@ -78,7 +78,10 @@
 //   쿠팡 이동 버튼(최저가상품·판매많은상품 등)의 target="_blank" 제거 — 인앱 웹 창이 겹쳐 열리지 않게 같은 창에서 이동.
 //   첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고(babgap-sign.png) 고정 (2026-12-19)
 // v41: 🔍 구글 서치콘솔 소유 확인 메타태그(google-site-verification) 추가 (2026-12-20)
-const CACHE = "babgap-v41";
+// v42: 홈 — 대한민국에서 가장 이슈되는 황금레시피 배너 · 배너 아래 검색창(빈 검색창 포커스 시 실시간 1~10위 드롭다운) ·
+//   유튜브 황금레시피 TOP100 2열 그리드(1차 7선: 영상 원문 완성 음식 컷) · 상단 화제영상 탭(6칸).
+//   상세 — 재료 줄 최저가상품/판매많은상품 버튼·최저가로 한 번에 담기 제거, 조리 순서·꿀팁 아래 통합 장보기 배너(같은 창 이동) (2026-12-20)
+const CACHE = "babgap-v42";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([

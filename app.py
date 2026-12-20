@@ -1532,7 +1532,7 @@ def dish_summary(d):
         "ref": ("" if HIDE_SRC in str((d.get("ref") or [{}])[0].get("s") or "") else ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "")),
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
-        "video": show_of(d),
+        "video": d.get("video") or show_of(d),
     }
 
 
@@ -1558,7 +1558,7 @@ def row_summary(r):
         "ref": ("" if HIDE_SRC in str(r.get("ref") or "") else (r.get("ref") or "")),
         "image": r.get("image") or "",
         "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
-        "video": show_of(r),
+        "video": r.get("video") or show_of(r),
     }
 
 
@@ -1844,13 +1844,47 @@ def api_dish():
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
         "image_from": image_from_out(d),
-        "video": show_of(d),
+        "video": d.get("video") or show_of(d),
         "est": d.get("est", 0),
         "price_basis": "소분 최저가 상품 가격 × 이 요리에 실제로 쓰는 양의 비율",
         "price_asof": price_asof(),
     })
     s.pop("has_items", None)
     return jsonify(dish=s)
+
+
+@app.get("/api/viral")
+def api_viral():
+    """홈 '유튜브 황금레시피 TOP100' 카드 목록 — viral.json + 오늘 가격 기준 1인분·절약률."""
+    data = _read_json("viral.json") or {}
+    out = []
+    for it in (data.get("items") or []):
+        row = dict(it)
+        d = dish_by_k(row.get("k"))
+        per = 0
+        deliv = [0, 0]
+        if d:
+            items = apply_live(d.get("items") or [])
+            total = sum(item_cost(i) for i in items)
+            serv = d.get("servings") or 2
+            per = int(round(total / float(serv) / 10.0) * 10) if total else 0
+            deliv = d.get("deliv") or deliv_of(d.get("name"), d.get("idtype"), d.get("cuisine") or "")
+            row.setdefault("channel", (d.get("video") or {}).get("channel") or ((d.get("ref") or [{}])[0].get("ch") or ""))
+            row.setdefault("views", (d.get("video") or {}).get("views") or 0)
+            row.setdefault("video_url", (d.get("video") or {}).get("url") or ((d.get("ref") or [{}])[0].get("u") or ""))
+            row.setdefault("thumb", d.get("image") or d.get("image_t") or "")
+        mid = int(round((deliv[0] + deliv[1]) / 2.0 / 10.0) * 10) if deliv and deliv[1] else 0
+        gap = max(0, mid - per) if mid and per else 0
+        row["per"] = per
+        row["deliv"] = deliv
+        row["deliv_mid"] = mid
+        row["save_won"] = gap
+        row["save_pct"] = int(round(gap / float(mid) * 100)) if mid else 0
+        out.append(row)
+    out.sort(key=lambda r: -(int(r.get("views") or 0)))
+    for i, r in enumerate(out):
+        r["rank"] = r.get("rank") or (i + 1)
+    return jsonify(updated=data.get("updated") or "", note=data.get("note") or "", items=out)
 
 
 PANTRY = {"소금", "설탕", "후추", "식용유", "올리브오일", "간장", "물", "참기름", "다진마늘",

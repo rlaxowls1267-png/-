@@ -31,6 +31,8 @@ LIVE = os.path.join(HERE, "data", "live_prices.json")
 SHOWS = os.path.join(HERE, "data", "shows_expanded.json")
 SHOWS_OLD = os.path.join(HERE, "data", "shows.json")
 INDEX = os.path.join(HERE, "index.html")
+DATA = os.path.join(HERE, "data")
+INDEX_JSON = os.path.join(DATA, "menu_index.json")
 MANIFEST = os.path.join(HERE, "manifest.webmanifest")
 PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
               "favicon.ico", "og-image.png"]
@@ -94,7 +96,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
-                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs"]}
+                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -503,8 +505,10 @@ def main():
                      'def api_community_like', "data/community.json", "CM_CATS"):
             if need not in app_cm:
                 errors["community"].append(f"app.py 에 {need} 없음")
-        if 'repeat(5,1fr)' not in html_cm:
-            errors["community"].append("상단 탭 바가 5칸(균등)으로 잠히지 않음")
+        for _tab in ('overflow-x:auto', '-webkit-overflow-scrolling:touch', 'flex-shrink:0',
+                     '화제영상', '제철 식재료', '편의점 레시피', '식재료 뉴스', '주방 필수템', '집밥 수다방'):
+            if _tab not in html_cm:
+                errors["community"].append(f"상단 탭 바(가로 스크롤·확정 탭 이름)에 {_tab} 없음")
         if not os.path.exists(os.path.join(HERE, "static", "badges", "community.png")):
             errors["community"].append("커뮤니티 탭 배지 그림이 없음")
         for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
@@ -637,8 +641,8 @@ def main():
         for need in ('"/babgap-sign.png"',):
             if need not in app_src:
                 errors["conv"].append(f"app.py 에 간판 라우트 {need} 없음")
-        if 'class="signimg"' not in html2 or 'src="/babgap-sign.png' not in html2:
-            errors["conv"].append("index.html 홈 간판 이미지 없음")
+        if 'class="splash-logo"' not in html2 or 'src="/babgap-sign.png' not in html2:
+            errors["conv"].append("index.html 간판 로고(스플래시·상단) 없음")
         # 일반 요리와 섞이지 않는지: k 가 겹치면 안 된다
         overlap = seen_k & {str(d.get("k")) for d in menu}
         if overlap:
@@ -705,26 +709,28 @@ def main():
         for gone in ('id="xmasHat"', 'id="xmasGift"', 'class="xhat"', 'class="xgift"'):
             if gone in html_k:
                 errors["kit"].append(f"index.html 에 제거한 장식 {gone} 이 남아 있음")
-        # 새 로고 아래 메인 부제 — v22: 로고와 어울리는 둥근 서체(NanumSquareRound)로 축소·정리
-        if 'class="sign-lead"' not in html_k or not re.search(r'배달보다\s*(<[^>]+>)?집밥(<[^>]+>)?,\s*한 끼 얼마 아낄까\?', html_k):
-            errors["kit"].append("index.html 에 메인 부제 '배달보다 집밥, 한 끼 얼마 아낄까?' 없음")
-        if 'class="sign-line"' not in html_k or '유튜브 100만+ 레시피와 장보기를 한 번에' not in html_k:
-            errors["kit"].append("index.html 에 서브 문구 '유튜브 100만+ 레시피와 장보기를 한 번에' 없음")
+        # v42: 홈 히어로 — 대한민국에서 가장 이슈되는 / 황금레시피 영상들이 한눈에! (이슈되는·황금레시피 #FF5830)
+        if 'class="v2hero-title"' not in html_k or '대한민국에서 가장' not in html_k or '이슈되는' not in html_k or '영상들이 한눈에!' not in html_k:
+            errors["kit"].append("index.html 에 홈 히어로 카피 '대한민국에서 가장 이슈되는 황금레시피 영상들이 한눈에!' 없음")
+        if 'class="v2hero-sub"' not in html_k or '레시피·재료·원가·장보기까지 한 번에' not in html_k:
+            errors["kit"].append("index.html 에 홈 히어로 서브카피 '레시피·재료·원가·장보기까지 한 번에' 없음")
+        if 'class="gold-recipe-txt"' not in html_k or 'class="hero-pt"' not in html_k:
+            errors["kit"].append("index.html 에 히어로 포인트 색 강조(hero-pt·gold-recipe-txt) 없음")
         if '레시피와 쿠팡 장보기를 한 번에' in html_k or 'sign-stat' in html_k or 'homeStat' in html_k:
             errors["kit"].append("index.html 에 삭제한 통계 줄/쿠팡 서브 문구가 남아 있음")
         if '@font-face' not in html_k or 'Cafe24Ssurround' not in html_k or 'NanumSquareRound' not in html_k:
             errors["kit"].append("index.html 에 부제 둥근 서체(Cafe24Ssurround·NanumSquareRound) @font-face 없음")
         # 크리스마스 시즌 간판(전구 로고) 교체 · 12/26 0시 자동 복귀 · 가랜드 제거
-        if 'id="signImg"' not in html_k or '/babgap-sign-xmas.png' not in html_k:
-            errors["kit"].append("index.html 에 크리스마스 시즌 간판(babgap-sign-xmas.png) 교체 없음")
+        if 'id="splashLogo"' not in html_k or '/babgap-sign-xmas.png' not in html_k:
+            errors["kit"].append("index.html 에 스플래시 로고 또는 크리스마스 시즌 간판(babgap-sign-xmas.png) 교체 없음")
         if 'babgap-sign-xmas.png' not in app_src:
             errors["kit"].append("app.py 에 /babgap-sign-xmas.png 라우트 없음")
         if not os.path.isfile(os.path.join(HERE, "babgap-sign-xmas.png")):
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v41' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v41 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v42' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v42 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -796,8 +802,8 @@ def main():
         for need in ('--paper:#FAF8F5', '--peach:#FFF4EE', '--glow:#FFE9DD', '--accent:#FF5830',
                      '--ink:#23201E', '--accent2:#0B7652', '--acc-dk:#E2421C',
                      'class="toplogo"', 'id="topInstall"', 'id="quickChips"', 'class="assure"',
-                     'class="inghead"', 'id="moreIng"', 'id="shopBox"', 'id="shopCta"',
-                     'id="shopSheet"', 'id="shopList"', '최저가로 한 번에 담기', '2인분 장보기',
+                     'class="inghead"', 'id="moreIng"', 'id="shopBanner"', 'class="shopbanner"',
+                     '이 레시피가 도움이 됐다면', '쿠팡에서 바로 장보기',
                      'class="reusehead"', '남은 재료로 내일 한 끼'):
             if need not in html_k:
                 errors["kit"].append(f"index.html 에 v33 웜피치 요소 {need} 없음")
@@ -810,6 +816,80 @@ def main():
         print(f"\n[주방꿀템] 카드 {len(cards)}개 · 사진 {len(photos)}장 · 크리스마스 테마 조건 확인 · v33 웜피치 요소 확인")
     except Exception as e:                             # noqa: BLE001
         errors["kit"].append(f"index.html 주방꿀템 검사 실패 {e!r}")
+
+    # 18) v42: 홈 유튜브 황금레시피 TOP100 · 배너 아래 검색창 · 1~10위 드롭다운 · 상세 통합 장보기 배너
+    try:
+        html_v = open(INDEX, encoding="utf-8").read()
+        app_v = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        sw_v = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
+        vp = os.path.join(DATA, "viral.json")
+        if not os.path.exists(vp):
+            errors["viral"].append("data/viral.json 없음")
+        else:
+            vd = json.load(open(vp, encoding="utf-8"))
+            vitems = vd.get("items") or []
+            if len(vitems) < 6:
+                errors["viral"].append(f"viral.json 1차 항목 {len(vitems)}개(6개 이상이어야 함)")
+            views = [int(x.get("views") or 0) for x in vitems]
+            if views != sorted(views, reverse=True):
+                errors["viral"].append("viral.json 이 조회수 내림차순이 아님")
+            idx_v = {r.get("k"): r for r in json.load(open(INDEX_JSON, encoding="utf-8"))}
+            chunks_v = {}
+            for x in vitems:
+                k = x.get("k")
+                nm = x.get("name") or ""
+                if k not in idx_v:
+                    errors["viral"].append(f"{nm}({k}): menu_index.json 에 없음")
+                    continue
+                c = idx_v[k].get("c")
+                if c not in chunks_v:
+                    chunks_v[c] = {d2.get("k"): d2 for d2 in json.load(open(os.path.join(DATA, f"menu_{c}.json"), encoding="utf-8"))}
+                d = chunks_v[c].get(k)
+                if not d:
+                    errors["viral"].append(f"{nm}: 조각 menu_{c}.json 에 없음")
+                    continue
+                if len(d.get("items") or []) < 4:
+                    errors["viral"].append(f"{nm}: 재료 {len(d.get('items') or [])}가지")
+                if len(d.get("steps") or []) < 4:
+                    errors["viral"].append(f"{nm}: 조리 순서 {len(d.get('steps') or [])}단계")
+                if not str(d.get("tip") or "").strip():
+                    errors["viral"].append(f"{nm}: 꿀팁(유의사항) 없음")
+                if not str(x.get("video_url") or "").startswith("https://www.youtube.com/"):
+                    errors["viral"].append(f"{nm}: 유튜브 원문 주소가 아님")
+                img = str(x.get("thumb") or "")
+                if not img.startswith("/static/viral/"):
+                    errors["viral"].append(f"{nm}: 대표 사진이 로컬 완성 컷이 아님({img[:40]!r})")
+                elif not os.path.isfile(os.path.join(HERE, img.lstrip("/"))):
+                    errors["viral"].append(f"{nm}: 대표 사진 파일 없음 {img}")
+                elif os.path.getsize(os.path.join(HERE, img.lstrip("/"))) < 15000:
+                    errors["viral"].append(f"{nm}: 대표 사진 파일이 너무 작음 {img}")
+                if [str(r.get("s")) for r in (d.get("ref") or [])].count("유튜브") == 0:
+                    errors["viral"].append(f"{nm}: 유튜브 원문 출처(ref) 없음")
+                if not (d.get("video") or {}).get("url"):
+                    errors["viral"].append(f"{nm}: 원본 영상(video) 없음")
+        for need in ('id="tabViral"', "화제영상", 'id="v2Hero"', 'id="v2Grid"', 'id="v2More"',
+                     'id="searchForm"', 'id="tpPanel"', 'id="tpScrim"', 'id="tpRanks"',
+                     "실시간 검색 순위", 'role="listbox"', "api/viral", "api/trending",
+                     'class="tp-search"', 'id="tpSearchWrap"', 'id="shopBanner"', 'data-ck="shop"'):
+            if need not in html_v:
+                errors["viral"].append(f"index.html 에 {need} 없음")
+        if '유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span>' not in html_v:
+            errors["viral"].append("섹션 제목 '유튜브 황금레시피 TOP100' 없음")
+        if '🔥</span>유튜브' in html_v or '🔥 유튜브' in html_v:
+            errors["viral"].append("섹션 제목에 불 이모지가 남아 있음")
+        if html_v.count('id="searchForm"') != 1:
+            errors["viral"].append("홈 검색창(searchForm)이 1개가 아님(중복 검색창 제거 확인)")
+        if 'id="shopBox"' in html_v or 'id="shopCta"' in html_v or '최저가로 한 번에 담기' in html_v:
+            errors["viral"].append("상세에 제거하기로 한 장보기 버튼(shopBox/shopCta)이 남아 있음")
+        if 'data-slot="1"' in html_v or 'replaceWith(makeLinks(it))' in html_v:
+            errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
+        if '/api/viral' not in app_v or 'def api_viral' not in app_v:
+            errors["viral"].append("app.py 에 /api/viral 없음")
+        if 'babgap-v42' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v42 가 아님")
+        print(f"\n[황금레시피] 1차 {len(vitems)}선 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 확인")
+    except Exception as e:                             # noqa: BLE001
+        errors["viral"].append(f"황금레시피 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
