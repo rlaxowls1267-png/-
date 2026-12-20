@@ -91,10 +91,12 @@
 //   '유튜브 앱에서 보기 ↗' 보조 링크. (영상 정보가 있는 모든 요리에 적용 — 황금레시피 + shows_expanded 705선)
 //   복귀 렉·화면 잘림 수정 — activate 의 강제 w.navigate 제거(이중 새로고침 방지), FRESH_PATHS 네트워크 요청 3초 타임아웃 후 캐시본,
 //   iOS 100dvh(폴백 100vh) + pageshow(bfcache) 복원 안전장치.
+// v45: 🏆 황금레시피 TOP100 100선 완성 — 카테고리 필터 칩 6개(전체100·한식64·분식13·양식10·중식7·디저트6), 제목 정리·원가 보완
+//   쿠팡 이동 버튼(장보기·도구·부위칩·편의점·주방꿀템 등) 새 창(target=_blank rel=noopener)으로 열기 — 밥값 화면 유지.
 // v44: 홈 하단 중복 섹션('오늘의 인기 요리' 카드·'실시간 음식 검색 순위' 리스트) 제거 — 홈은 간판→배너→검색창→황금레시피 TOP100만 (2026-12-20)
 //   빈 검색창 클릭 시 뜨는 실시간 인기 검색 1~10위 드롭다운(#tpPanel)은 그대로 유지.
 //   PWA 백그라운드 복귀(visibilitychange, 홈 화면) 시 /api/viral?notrack=1 자동 갱신 — 리로드 없이 데이터만 조용히 갱신.
-const CACHE = "babgap-v44";
+const CACHE = "babgap-v45";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([

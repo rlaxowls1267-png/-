@@ -1733,17 +1733,36 @@ def api_search():
             row["why"] = k
             out.append(row)
         main_total = len(out)
-        # 이름만 비슷한 요리는 뒤에 붙인다
-        hits.sort(key=lambda x: (x[0], len(x[1].get("name") or "")))
-        for sc, d in hits:
-            if d.get("k") in seen:
-                continue
-            seen.add(d.get("k"))
-            row = row_summary(d)
-            row["match"] = "이름"
-            out.append(row)
-        return jsonify(results=out[:40], total=len(out), main_total=main_total,
-                       q=q_raw, mode="main")
+        # v45: 재료 검색 주재료 결과 — 카테고리 칩용 분포 집계 + 선택적 cuisine 필터
+        def _scat(c):
+            c = (c or "").strip()
+            return c if c in ("한식", "양식", "중식", "일식") else "분식·기타"
+        _cc = {"한식": 0, "양식": 0, "중식": 0, "일식": 0, "분식·기타": 0}
+        for _row in out:
+            _cc[_scat(_row.get("cuisine"))] += 1
+        cuisine_counts = {"전체": main_total}
+        cuisine_counts.update(_cc)
+        sel_cuisine = (request.args.get("cuisine") or "").strip()
+        if sel_cuisine == "전체":
+            sel_cuisine = ""
+        ing_rows = out
+        if sel_cuisine:
+            _g = sel_cuisine if sel_cuisine in ("한식", "양식", "중식", "일식") else "분식·기타"
+            ing_rows = [r for r in out if _scat(r.get("cuisine")) == _g]
+        # 이름만 비슷한 요리는 뒤에 붙인다 (카테고리 필터 중에는 주재료 요리만)
+        final_rows = list(ing_rows)
+        if not sel_cuisine:
+            hits.sort(key=lambda x: (x[0], len(x[1].get("name") or "")))
+            for sc, d in hits:
+                if d.get("k") in seen:
+                    continue
+                seen.add(d.get("k"))
+                row = row_summary(d)
+                row["match"] = "이름"
+                final_rows.append(row)
+        return jsonify(results=final_rows[:40], total=len(final_rows), main_total=main_total,
+                       filtered_total=len(ing_rows), cuisine=(sel_cuisine or "전체"),
+                       cuisine_counts=cuisine_counts, q=q_raw, mode="main")
 
     # 2-2) 재료인데 주재료 요리가 없으면, 그 재료가 들어가는 요리를 보여 준다(빈 화면 방지)
     if is_ing:

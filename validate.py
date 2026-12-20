@@ -748,8 +748,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v44' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v44 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v45' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v45 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -802,18 +802,20 @@ def main():
             errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(22개 이상이어야 함)")
         if OFFICIAL_LINK not in html_k or "www.coupang.com" in html_k:
             errors["kit"].append("index.html 쿠팡 링크가 공식 추적 링크(jz0sMaaSBg)로 통일되지 않음")
-        # v40: 쿠팡 이동 버튼(최저가상품·판매많은상품·도구표시·부위칩·장보기·재사용)은 같은 창에서 이동 — target="_blank" 금지
+        # v45: 쿠팡 이동 버튼(장보기·최저가상품·판매많은상품·도구표시·부위칩·편의점·재사용·주방꿀템)은 새 창(새 탭)에서 열린다 — target="_blank" rel="noopener" 필수
         _cp_mark = ("coupang.com", "CP_LINK", 'data-ck="conv"', 'data-ck="low"', 'data-ck="pop"', 'data-ck="tool"',
-                    'data-ck="cut"', 'data-ck="reuse"', 'class="lk ', 'class="sb"', 'class="toolmark"',
+                    'data-ck="cut"', 'data-ck="reuse"', 'class="lk ', 'class="sb-btn"', 'class="sb"', 'class="toolmark"',
                     'class="cut ', 'class="buy"')
-        _bad_cp = [t for t in re.findall(r"<a\b[^>]*>", html_k)
-                   if any(x in t for x in _cp_mark) and 'target="_blank"' in t]
+        _cp_anchors = [t for t in re.findall(r"<a\b[^>]*>", html_k) if any(x in t for x in _cp_mark)]
+        _bad_cp = [t for t in _cp_anchors if ('target="_blank"' not in t or 'rel="noopener"' not in t)]
         if _bad_cp:
-            errors["kit"].append(f"쿠팡 링크 {len(_bad_cp)}곳에 target=_blank 가 남아 있음: {_bad_cp[0][:140]}")
-        if 'a1.target = "_blank"' in html_k or 'a2.target = "_blank"' in html_k:
-            errors["kit"].append("makeLinks() 쿠팡 링크에 target=_blank 지정이 남아 있음")
-        if 'function isCoupangA' not in html_k or 'if(isCoupangA(a))' not in html_k:
-            errors["kit"].append("extLinks() 가 쿠팡 링크를 새 창에서 제외하지 않음(isCoupangA 없음)")
+            errors["kit"].append(f"쿠팡 링크 {len(_bad_cp)}곳에 target=_blank rel=noopener 가 없음: {_bad_cp[0][:140]}")
+        if not _cp_anchors:
+            errors["kit"].append("쿠팡 이동 링크 앵커를 찾지 못함")
+        if 'a1.target = "_blank"' not in html_k or 'a2.target = "_blank"' not in html_k or 'a1.rel = "noopener"' not in html_k:
+            errors["kit"].append("makeLinks() 쿠팡 링크에 target=_blank rel=noopener 지정이 없음")
+        if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
+            errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
         if 'if(logo) logo.src = "/babgap-sign.png?v=25";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.png) 고정이 아님")
@@ -934,8 +936,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v44' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v44 가 아님")
+        if 'babgap-v45' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v45 가 아님")
         # v44: 홈 하단 중복 섹션 제거 + PWA 백그라운드 복귀 시 /api/viral?notrack=1 자동 갱신
         for gone in ('id="magBox"', 'id="magRail"', "오늘의 인기 요리",
                      'id="rankBox"', 'id="rankList"', "실시간 음식 검색 순위"):
@@ -961,7 +963,45 @@ def main():
         old_hit = [x.get("name") for x in vitems if x.get("name") in old_names]
         if old_hit:
             errors["viral"].append(f"제거한 테스트 영상이 남아 있음: {old_hit}")
-        print(f"\n[황금레시피] 1차 {len(vitems)}선 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 · v44 홈 중복 섹션 제거·자동 갱신 확인")
+        # v45: 황금레시피 TOP100 100선 완성 · 카테고리 필터 칩 6개
+        try:
+            goto = 0
+            if len(vitems) != 100:
+                errors["viral"].append(f"v45: viral.json 이 100선이 아님({len(vitems)}개)")
+            ccount = {}
+            for x in vitems:
+                c = x.get("cat")
+                ccount[c] = ccount.get(c, 0) + 1
+                goto += 1
+            want = {"한식": 64, "분식": 13, "양식": 10, "중식": 7, "디저트·간식": 6}
+            if ccount != want:
+                errors["viral"].append(f"v45: 카테고리 분포가 다름 {ccount}")
+            for need in ('id="v2Chips"', 'V2_CATS', 'function drawViralChips', 'VIRAL.cat', 'it.cat || "한식"', 'class="uchips scroll" id="v2Chips"'):
+                if need not in html_v:
+                    errors["viral"].append(f"v45: index.html 에 카테고리 칩 요소 {need} 없음")
+            for lab in ('전체', '한식', '분식', '양식', '중식', '디저트'):
+                if ('label: "' + lab + '"') not in html_v:
+                    errors["viral"].append(f"v45: 카테고리 칩 라벨 {lab} 없음")
+            # v45: 재료 검색 카테고리 필터 (#ingChips) + /api/search cuisine_counts·cuisine 필터
+            for need in ('id="ingChips"', 'function renderIngChips', 'cuisine_counts', 'LAST_ING_CAT', '&cuisine='):
+                if need not in html_v:
+                    errors["viral"].append(f"v45: 재료 검색 카테고리 필터 요소 {need} 없음")
+            try:
+                _app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+                for need in ("cuisine_counts", "filtered_total", "sel_cuisine"):
+                    if need not in _app_src:
+                        errors["viral"].append(f"v45: app.py /api/search 에 {need} 없음")
+            except Exception as e:
+                errors["viral"].append(f"v45: app.py 읽기 실패 {e!r}")
+            if 'id="v2Chips"' in html_v:
+                _chip_pos = html_v.find('id="v2Chips"')
+                _grid_pos = html_v.find('id="v2Grid"')
+                _head_pos = html_v.find('class="v2head"')
+                if not (0 <= _head_pos < _chip_pos < _grid_pos):
+                    errors["viral"].append("v45: 카테고리 칩 바가 TOP100 헤더와 그리드 사이가 아님")
+        except Exception as e:
+            errors["viral"].append(f"v45 황금레시피 칩 검사 실패 {e!r}")
+        print(f"\n[황금레시피] TOP100 {len(vitems)}선 · 카테고리 칩 6개 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 · v45 쿠팡 새 창 열기·자동 갱신 확인")
     except Exception as e:                             # noqa: BLE001
         errors["viral"].append(f"황금레시피 검사 실패 {e!r}")
 

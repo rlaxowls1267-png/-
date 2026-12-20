@@ -1012,6 +1012,12 @@
   .top100{color:#FF5830;font-weight:900;font-size:.95em;letter-spacing:-.4px}
   .v2when{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;letter-spacing:-.2px}
   .v2when .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  /* v45: 황금레시피 TOP100 카테고리 필터 칩 바 (공통 32px .uchip · 가로 스크롤 + 우측 페이드) */
+  #v2Chips{margin:8px 0 7px;padding:1px 2px 2px}
+  #v2Chips .uchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* v45: 재료 검색 결과 카테고리 필터 칩 바 (#ingChips) — 제목·안내줄 아래 10px, 카드 위 12px */
+  #ingChips{margin:6px -4px 6px;padding:4px 4px 6px;justify-content:flex-start}
+  #ingChips .uchip b{font-family:var(--mono);font-size:10px;font-weight:800;opacity:.72}
   .v2grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .v2card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--card-border);border-radius:18px;overflow:hidden;
     box-shadow:0 6px 16px rgba(120,78,58,.07);min-width:0;text-decoration:none;color:inherit;cursor:pointer}
@@ -1309,6 +1315,7 @@
       <section class="v2sec" id="v2Box">
         <div class="v2head"><h2>유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span></h2>
           <span class="v2when"><span class="dot"></span>실시간 · 조회수순</span></div>
+        <div class="uchips scroll" id="v2Chips" role="group" aria-label="황금레시피 카테고리 필터"></div>
         <div class="v2grid" id="v2Grid"></div>
         <button class="v2more" id="v2More" type="button">화제 영상 더 보기 <span aria-hidden="true">›</span></button>
         <p class="v2note" id="v2Note">조회수·원가는 2026.12.20 기준 · 원가는 쿠팡 최저가 단가<br>배달가 비교는 밥값 앱 배달 평균가 기준</p>
@@ -1333,6 +1340,7 @@
     <p class="hit-note" id="hitNote" hidden></p>
     <div id="ingSection" hidden>
       <h2 class="sec-title" id="ingTitle"></h2>
+      <div class="uchips scroll" id="ingChips" role="group" aria-label="주재료 요리 카테고리 필터" hidden></div>
       <div class="hits" id="ingHits"></div>
     </div>
     <h2 class="sec-title" id="nameTitle" hidden>요리 이름으로 찾은 결과</h2>
@@ -1893,7 +1901,12 @@ function hpClose(){
   if(s) s.hidden = true;
 }
 
-let VIRAL = {items: [], expanded: false, sig: ""};
+let VIRAL = {items: [], expanded: false, sig: "", cat: "전체"};
+/* v45: TOP100 카테고리 필터 칩 — 전체 100 · 한식 64 · 분식 13 · 양식 10 · 중식 7 · 디저트 6 */
+const V2_CATS = [
+  {c: "전체", label: "전체"}, {c: "한식", label: "한식"}, {c: "분식", label: "분식"},
+  {c: "양식", label: "양식"}, {c: "중식", label: "중식"}, {c: "디저트·간식", label: "디저트"}
+];
 let VIRAL_BUSY = false;
 async function loadViral(silent){
   if(VIRAL_BUSY) return;
@@ -1936,18 +1949,46 @@ function viralCard(it){
   art.onkeydown = (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
   return art;
 }
+function drawViralChips(){
+  const box = $("v2Chips");
+  if(!box) return;
+  const counts = {};
+  (VIRAL.items || []).forEach(it => { const c = it.cat || "한식"; counts[c] = (counts[c] || 0) + 1; });
+  box.innerHTML = "";
+  V2_CATS.forEach(x => {
+    const n = x.c === "전체" ? (VIRAL.items || []).length : (counts[x.c] || 0);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "uchip" + (VIRAL.cat === x.c ? " on" : "");
+    b.dataset.cat = x.c;
+    b.setAttribute("aria-pressed", VIRAL.cat === x.c ? "true" : "false");
+    b.innerHTML = escHtml(x.label) + ' <b>' + n + '</b>';
+    b.onclick = () => {
+      if(VIRAL.cat === x.c) return;
+      VIRAL.cat = x.c;
+      VIRAL.expanded = false;
+      drawViral();
+      if($("v2Box") && $("v2Box").scrollIntoView) { try { $("v2Box").scrollIntoView({block: "start", behavior: "smooth"}); } catch(_){} }
+    };
+    box.appendChild(b);
+  });
+  box.classList.toggle("scroll", box.scrollWidth > box.clientWidth + 2);
+}
 function drawViral(){
   const grid = $("v2Grid"), more = $("v2More");
   if(!grid) return;
+  drawViralChips();
+  const all = (VIRAL.items || []).filter(it => VIRAL.cat === "전체" || (it.cat || "한식") === VIRAL.cat);
+  const list = VIRAL.expanded ? all : all.slice(0, 6);
   grid.innerHTML = "";
-  const list = VIRAL.expanded ? VIRAL.items : VIRAL.items.slice(0, 6);
   list.forEach(it => grid.appendChild(viralCard(it)));
   if(more){
-    if(VIRAL.items.length > 6){
+    if(all.length > 6){
       more.hidden = false;
+      const lab = VIRAL.cat === "전체" ? "TOP100 100선" : ((V2_CATS.find(x => x.c === VIRAL.cat) || {}).label || VIRAL.cat) + " " + all.length + "선";
       more.innerHTML = VIRAL.expanded
-        ? '화제 영상 접기 <span aria-hidden="true">▴</span>'
-        : '화제 영상 더 보기 <span aria-hidden="true">›</span>';
+        ? escHtml(lab) + ' 접기 <span aria-hidden="true">▴</span>'
+        : escHtml(lab) + ' 모두 보기 <span aria-hidden="true">›</span>';
     } else more.hidden = true;
   }
 }
@@ -2093,8 +2134,8 @@ function goConv(){
 
 function linkBtns(it){
   return '<div class="links">' +
-    '<a class="lk low" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.l || "#") + '">최저가상품</a>' +
-    '<a class="lk pop" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.p || "#") + '">판매많은상품</a></div>';
+    '<a class="lk low" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.l || "#") + '" target="_blank" rel="noopener">최저가상품</a>' +
+    '<a class="lk pop" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.p || "#") + '" target="_blank" rel="noopener">판매많은상품</a></div>';
 }
 
 function renderConv(d){
@@ -2477,6 +2518,7 @@ async function openSeasonItem(name){
 
 /* ---------- 검색 ---------- */
 let seq = 0, sTimer = null, genTimer = null;
+let LAST_ING_CAT = "전체";   /* v45: 재료 검색 카테고리 필터 선택값 (전체·한식·양식·중식·일식·분식·기타) */
 let SEARCH_TRACK_T = null, SEARCH_TRACK_LAST = {key: "", at: 0};
 function logSearch(q, kind, n){
   q = String(q || "").trim().slice(0, 60);
@@ -2520,9 +2562,45 @@ function fillHits(box, list){
   box.hidden = !list.length;
 }
 
+/* v45: 재료 검색 결과 카테고리 필터 칩 (전체 · 한식 · 양식 · 중식 · 일식 · 분식·기타, 0건은 숨김) */
+function renderIngChips(d){
+  const box = $("ingChips");
+  if(!box) return;
+  const counts = (d && d.cuisine_counts) || null;
+  if(!counts){
+    box.hidden = true; box.innerHTML = "";
+    return;
+  }
+  const order = ["전체", "한식", "양식", "중식", "일식", "분식·기타"];
+  box.innerHTML = "";
+  let shown = 0;
+  order.forEach(cat => {
+    const n = Number(counts[cat] || 0);
+    if(cat !== "전체" && n <= 0) return;
+    if(cat === "전체" && !n) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "uchip" + (LAST_ING_CAT === cat ? " on" : "");
+    b.dataset.cat = cat;
+    b.setAttribute("aria-pressed", LAST_ING_CAT === cat ? "true" : "false");
+    b.innerHTML = escHtml(cat) + ' <b>' + n.toLocaleString("ko-KR") + '</b>';
+    b.onclick = () => {
+      if(LAST_ING_CAT === cat) return;
+      LAST_ING_CAT = cat;
+      runSearch(LAST_Q, true);
+    };
+    box.appendChild(b);
+    shown++;
+  });
+  box.hidden = shown === 0;
+  if(box.classList.contains("scroll") === false && box.scrollWidth > box.clientWidth + 2) box.classList.add("scroll");
+  setTimeout(() => { try{ markChipScroll(); }catch(_){} }, 0);
+}
+
 async function runSearch(raw, allowGen){
   clearTimeout(genTimer);
   const q = String(raw || "").trim();
+  if(q !== LAST_Q) LAST_ING_CAT = "전체";
   setQueryValue(q);
   LAST_Q = q;
   clearTimeout(SEARCH_TRACK_T);
@@ -2530,7 +2608,8 @@ async function runSearch(raw, allowGen){
   const my = ++seq;
   let d = {};
   try{
-    const r = await fetch("api/search?q=" + encodeURIComponent(q) + (allowGen ? "&gen=1" : "&gen=0"));
+    const _cu = (LAST_ING_CAT && LAST_ING_CAT !== "전체") ? "&cuisine=" + encodeURIComponent(LAST_ING_CAT) : "";
+    const r = await fetch("api/search?q=" + encodeURIComponent(q) + (allowGen ? "&gen=1" : "&gen=0") + _cu);
     d = await r.json();
   }catch(e){ d = {}; }
   if(my !== seq) return;
@@ -2553,11 +2632,13 @@ async function runSearch(raw, allowGen){
     $("ingTitle").innerHTML = ingEmoji(q) + " '<em>" + escHtml(q) + "</em>'가 주재료인 요리 " +
       Number(ingTotal).toLocaleString("ko-KR") + "개" +
       '<small>' + (ing.length < ingTotal ? "조회수 높은 영상이 붙은 요리부터 " + ing.length + "개를 보여드려요" : "누르면 그 요리의 재료비와 조리법으로 바로 이어져요") + '</small>';
+    renderIngChips(d);
     fillHits($("ingHits"), ing);
     note.textContent = "주재료가 '" + q + "'인 요리부터 모았어요.";
   } else {
     $("ingSection").hidden = true;
     $("ingHits").innerHTML = "";
+    const _ic = $("ingChips"); if(_ic){ _ic.hidden = true; _ic.innerHTML = ""; }
   }
 
   const named = rest.filter(x => x.match !== "부재료");
@@ -3243,12 +3324,14 @@ function makeLinks(it){
   a1.dataset.ing = nm;
   // 최저가 = 위에 적힌 '1~2인분 소분 상품' 그 상품 (값·사진과 같은 상품으로 보낸다)
   a1.href = CP_LINK;
+  a1.target = "_blank"; a1.rel = "noopener";
   a1.textContent = "최저가상품";
   var a2 = document.createElement("a");
   a2.className = "lk pop";
   a2.dataset.ck = "pop";
   a2.dataset.ing = nm;
   a2.href = CP_LINK;
+  a2.target = "_blank"; a2.rel = "noopener";
   a2.textContent = "판매많은상품";
   box.appendChild(a1);
   box.appendChild(a2);
@@ -3262,7 +3345,7 @@ const markTools = steps => (steps || []).map(t => {
     const i = out.indexOf(w);
     if (i === -1) return;
     done[w] = 1;
-    const _tl = '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '" href="' + CP_LINK + '">' + w + '</a>';
+    const _tl = '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '" href="' + CP_LINK + '" target="_blank" rel="noopener">' + w + '</a>';
     if (_tl) out = out.slice(0, i) + _tl + out.slice(i + w.length);
   });
   return out;
@@ -3285,7 +3368,7 @@ const cutBox = name => {
   const nm = String(name || "");
   const chip = (label, cls) => {
     const q = encodeURIComponent(label.replace(/ (추천|대체)$/, ""));
-    return '<a class="cut ' + (cls || "") + '" href="' + CP_LINK + '">' + label + '</a>';
+    return '<a class="cut ' + (cls || "") + '" href="' + CP_LINK + '" target="_blank" rel="noopener">' + label + '</a>';
   };
   if (CUTDATA && CUTDATA.cut && cutMatch(nm, CUTDATA.meat)) {
     const subs = Array.isArray(CUTDATA.sub) ? CUTDATA.sub : [];
@@ -3356,7 +3439,7 @@ function renderData(d){
       : '<div class="ith empty">' + escHtml(String(it.n || "").slice(0, 1)) + '</div>';
     const prodTxt = (it.pack || "") + (it.price ? (it.pack ? " · " : "") + won(it.price) : "");
     const prodHtml = (it.url && prodTxt)
-      ? '<a href="' + it.url + '">' + prodTxt + '</a>'
+      ? '<a href="' + it.url + '" target="_blank" rel="noopener">' + prodTxt + '</a>'
       : prodTxt;
     r.innerHTML =
       thumb +
@@ -3495,7 +3578,7 @@ function renderData(d){
   if(bnr){
     bnr.className = "shopbanner";
     bnr.innerHTML = '<div class="sb-lead">이 레시피가 도움이 됐다면 👉</div>' +
-      '<a class="sb-btn" href="' + CP_LINK + '" data-ck="shop">🛒 쿠팡에서 바로 장보기</a>' +
+      '<a class="sb-btn" href="' + CP_LINK + '" target="_blank" rel="noopener" data-ck="shop">🛒 쿠팡에서 바로 장보기</a>' +
       '<div class="sb-sub">' + escHtml(d.name || "") + ' 재료 ' + _items.length + '가지' + (per ? ' · 1인분 ' + won(per) : '') + '</div>';
     bnr.hidden = false;
   }
@@ -3514,7 +3597,7 @@ function renderData(d){
     const _shTxt = _sh.length ? _sh.join("·") + _shJosa + " 남았어요 · " : "";
     let html = '<div class="reusehead"><b>남은 재료로 내일 한 끼</b><span>' + escHtml(_shTxt + "하나만 더 사면 되는 요리") + '</span></div><div class="reuse">';
     list.forEach(it=>{
-      const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '">' +
+      const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
         escHtml(e.name) + (e.use ? ' <small>' + escHtml(e.use) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
       const sh = (it.shared_names || []).join(" · ");
       const img = it.image_t || it.image || "";
@@ -4133,24 +4216,19 @@ window.addEventListener("pageshow", (e) => {
   }catch(_){}
 });
 
-/* 외부 링크는 새 창으로 — 동적 링크도 확실히 열리게. 단 쿠팡 링크는 같은 창에서 이동(빈 인앱 웹 창이 겹쳐 열리지 않게) */
+/* v45: 외부 링크는 새 창으로 — 쿠팡 링크도 target="_blank" rel="noopener" 로 새 창(새 탭)에서 열어 밥값 화면이 그대로 남게 한다 */
 function isCoupangA(a){
   return !!a && String(a.getAttribute("href") || "").indexOf("coupang.com") !== -1;
 }
 function extLinks(){
   document.querySelectorAll('a[href^="http"]').forEach(a=>{
-    if(isCoupangA(a)){
-      if(a.hasAttribute("target")) a.removeAttribute("target");
-      if(a.getAttribute("rel") === "noopener") a.removeAttribute("rel");
-      return;
-    }
-    if(!a.target){ a.target = "_blank"; a.rel = "noopener"; }
+    if(a.getAttribute("target") !== "_blank") a.target = "_blank";
+    a.rel = "noopener";
   });
 }
 document.addEventListener("click", e=>{
   const a = e.target.closest && e.target.closest('a[href^="http"]');
   if(!a) return;
-  if(isCoupangA(a)){ if(a.hasAttribute("target")) a.removeAttribute("target"); return; }
   if(!a.target){ a.target = "_blank"; a.rel = "noopener"; }
 }, true);
 new MutationObserver(extLinks).observe(document.documentElement, {childList:true, subtree:true});
@@ -4321,8 +4399,8 @@ function kitCard(x, i){
     '<span class="ubody"><b class="uname">' + escHtml(x.name) + '</b>' +
       '<s class="usub">' + escHtml(x.why) + '</s>' +
       '<span class="uact">' +
-        '<a class="btn ubtn-pri" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + CP_LINK + '">최저가상품</a>' +
-        '<a class="btn ubtn-line" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + CP_LINK + '">판매많은상품</a>' +
+        '<a class="btn ubtn-pri" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + CP_LINK + '" target="_blank" rel="noopener">최저가상품</a>' +
+        '<a class="btn ubtn-line" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + CP_LINK + '" target="_blank" rel="noopener">판매많은상품</a>' +
       '</span></span>';
   return art.outerHTML;
 }
