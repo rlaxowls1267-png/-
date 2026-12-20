@@ -100,7 +100,7 @@
 // v46: 검색 입력·삭제 중 자동검색 제거 — 검색은 '검색' 버튼·Enter 로만 실행, ✕ 지우기 버튼 추가.
 //   버전 자동 확인(/api/_version) + 캐시/서비스워커 갱신 후 1회 자동 리로드 — 구버전 HTML 이 남지 않게.
 //   홈(/)·HTML 네비게이션은 Network-First 유지: 네트워크에서 먼저 받고, 실패·오프라인일 때만 캐시본.
-const CACHE = "babgap-v47";
+const CACHE = "babgap-v48";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
