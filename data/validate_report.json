@@ -12,12 +12,18 @@
   "photo": 0,
   "ing_photo": 0,
   "price_sane": 0,
+  "price_rule": 0,
   "pwa": 0,
   "shows": 0,
   "copy": 0,
-  "conv": 0
+  "conv": 0,
+  "season": 0,
+  "kit": 0,
+  "community": 0,
+  "docs": 0,
+  "viral": 0
  },
- "dishes": 970,
+ "dishes": 776,
  "errors": {
   "empty_items": [],
   "ing_mismatch": [],
@@ -31,9 +37,15 @@
   "photo": [],
   "ing_photo": [],
   "price_sane": [],
+  "price_rule": [],
   "pwa": [],
   "shows": [],
   "copy": [],
-  "conv": []
+  "conv": [],
+  "season": [],
+  "kit": [],
+  "community": [],
+  "docs": [],
+  "viral": []
  }
 }
