@@ -943,6 +943,11 @@ def main():
                 errors["viral"].append(f"v44: 홈에서 뺀 섹션 {gone} 이 남아 있음")
         if 'document.visibilityState === "visible" && VIEW === "home"' not in html_v or '"/api/viral?notrack=1"' not in html_v:
             errors["viral"].append("v44: 백그라운드 복귀 시 /api/viral?notrack=1 자동 갱신 코드가 없음")
+        # v44: iOS Safari 입력창 포커스 자동 확대·상세 화면 가로 쏠림 방지
+        if 'overflow-x:clip' not in html_v or 'input[type="search"]' not in html_v or 'font-size:16px !important' not in html_v:
+            errors["viral"].append("v44: iOS 자동 확대·가로 쏠림 방지 규칙(overflow-x:clip, 입력 글씨 16px)이 없음")
+        if 'document.documentElement.scrollLeft = 0' not in html_v:
+            errors["viral"].append("v44: 화면 전환 시 가로 스크롤 0 리셋이 없음")
         # v43: 상세 상단 유튜브 레시피 플레이어 카드 + 바로 재생(embed iframe) + 유튜브 앱에서 보기
         for need in ('#dishHero.ytHero', '유튜브 레시피 영상 재생하기', 'youtube.com/embed/',
                      'autoplay=1&rel=0', '유튜브 앱에서 보기', 'function playDishVideo'):
