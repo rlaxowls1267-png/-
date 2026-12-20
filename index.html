@@ -148,7 +148,7 @@
     .ranks{grid-template-columns:1fr 1fr;gap:1px 22px}
   }
 
-  /* ── 오늘의 인기 요리 (매거진 가로 슬라이드) ───────────── */
+  /* ── v44: 홈에서 뺀 인기 카드(매거진 가로 슬라이드, 미사용) ───────────── */
   .mag{margin:22px -18px 0}
   .maghead{display:flex;align-items:baseline;justify-content:space-between;margin:0 18px 10px}
   .maghead h2{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.3px}
@@ -755,7 +755,7 @@
   .assure{margin:13px 2px 0;font-size:11px;line-height:1.5;color:var(--mute);letter-spacing:-.2px;text-align:center}
   .assure b{color:var(--sub);font-weight:800}
 
-  /* 오늘의 인기 요리 */
+  /* v44: 홈에서 뺀 인기 카드 섹션(미사용) */
   .mag{margin:22px -20px 0}
   .maghead{margin:0 20px 12px;align-items:center}
   .maghead h2{font-size:19px;font-weight:900;letter-spacing:-.6px}
@@ -771,7 +771,7 @@
   .magcard .cap b{font-size:20px;letter-spacing:-.6px}
   .magcard .cap small{margin-top:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,.92);letter-spacing:-.2px}
 
-  /* 실시간 음식 검색 순위 */
+  /* v44: 홈에서 뺀 검색 순위 리스트 섹션(미사용) */
   .rankbox{margin:22px 0 0;border-top:0;padding:0 0 6px}
   .rankhead{margin:0 2px 12px;align-items:center}
   .rankhead h2{font-size:19px;font-weight:900;letter-spacing:-.6px}
@@ -1305,20 +1305,7 @@
       <button class="qk" type="button" data-q="계란말이">계란말이</button>
     </div>
     <p class="assure">회원가입 없이 무료 · <b>결제는 쿠팡에서 안전하게</b></p>
-    <section class="mag" id="magBox" hidden>
-      <div class="maghead">
-        <h2>오늘의 인기 요리</h2>
-        <span class="magwhen"><span class="dot"></span><span id="magWhen">지금</span></span>
-      </div>
-      <div class="magrail" id="magRail" aria-label="오늘의 인기 요리 가로 슬라이드"></div>
-    </section>
-    <section class="rankbox" id="rankBox" hidden>
-      <div class="rankhead">
-        <h2>실시간 음식 검색 순위</h2>
-        <span class="rankwhen"><span class="dot"></span><span id="rankWhen">지금</span></span>
-      </div>
-      <ol class="ranks" id="rankList"></ol>
-    </section>
+    <!-- v44: 홈 하단 중복 섹션(인기 카드·검색 순위 리스트) 제거 — 검색 순위 1~10위는 빈 검색창 클릭 시 드롭다운(#tpPanel)에서만 보여 준다 -->
   </section>
 
   <!-- 검색 결과 -->
@@ -1812,7 +1799,7 @@ function ingEmoji(name){
   return "🥕";
 }
 
-/* ---------- 실시간 음식 검색 순위 ---------- */
+/* ---------- 조회수 표기 ---------- */
 function fmtViews(v){
   const n = Number(v) || 0;
   if(n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
@@ -1820,59 +1807,12 @@ function fmtViews(v){
   return n.toLocaleString("ko-KR");
 }
 
-function drawMagazine(rows){
-  const box = $("magBox"), rail = $("magRail");
-  if(!box || !rail) return;
-  const list = (rows || []).slice(0, 8);
-  if(!list.length){ box.hidden = true; rail.innerHTML = ""; return; }
-  rail.innerHTML = "";
-  list.forEach(t => {
-    const b = document.createElement("button");
-    b.className = "magcard";
-    b.type = "button";
-    b.setAttribute("aria-label", (t["name"] || "요리") + " 상세 보기");
-    const ph = t.image_t
-      ? '<img loading="lazy" alt="" src="' + escAttr(t.image_t) + '" onerror="this.remove()">'
-      : '<span class="noph" aria-hidden="true">' + escHtml(String(t["name"] || "밥").slice(0, 1)) + '</span>';
-    const view = t.views ? '<span class="badge view">▶ ' + fmtViews(t.views) + '</span>' : "";
-    b.innerHTML = ph + '<span class="grad" aria-hidden="true"></span>' +
-      '<span class="badges"><span class="badge">인기 ' + (t.rank || 1) + '위</span>' + view + '</span>' +
-      '<span class="cap"><b>' + escHtml(t["name"]) + '</b>' +
-      (t.line ? '<small>' + escHtml(t.line) + '</small>' : '') + '</span>';
-    b.onclick = () => openDish({k: t.k, name: t["name"]});
-    rail.appendChild(b);
-  });
-  const mw = $("magWhen");
-  if(mw) mw.textContent = list.some(t => t.live) ? "실시간" : "지금";
-  box.hidden = false;
-}
-
 function drawTrending(d){
+  /* v44: 홈 하단 인기 카드·검색 순위 리스트 섹션은 뺐고,
+     검색 순위 1~10위는 빈 검색창을 눌렀을 때 드롭다운(#tpPanel)에만 그린다 */
   const rows = (d && d.trending) || [];
-  const box = $("rankList");
-  $("rankBox").hidden = !rows.length;
   TREND = rows.slice(0, 10);
   drawTpRanks();
-  drawMagazine(rows);
-  box.innerHTML = "";
-  rows.slice(0, 10).forEach(t => {
-    const li = document.createElement("li");
-    const b = document.createElement("button");
-    b.className = "rank-row";
-    b.type = "button";
-    const img = t.image_t
-      ? '<img class="rank-thumb" loading="lazy" alt="" src="' + escAttr(t.image_t) + '" onerror="this.style.visibility=\'hidden\'">'
-      : '<span class="rank-thumb"></span>';
-    b.innerHTML = '<span class="rank-no">' + (t.rank || "") + '</span>' + img +
-      '<span class="rank-body"><span class="rank-nm">' + escHtml(t["name"]) + '</span>' +
-      '<span class="rank-sub">' + (t.per ? "한 그릇 " + won(t.per) : "재료비 계산 중") +
-      (t.live ? '<i class="new">방금</i>' : "") + '</span></span>' +
-      '<span class="rank-go">›</span>';
-    b.onclick = () => openDish({k: t.k, name: t["name"]});
-    li.appendChild(b);
-    box.appendChild(li);
-  });
-  $("rankWhen").textContent = rows.some(t => t.live) ? "실시간" : "지금";
 }
 
 async function loadTrending(){
@@ -1934,14 +1874,23 @@ function hpClose(){
   if(s) s.hidden = true;
 }
 
-let VIRAL = {items: [], expanded: false};
-async function loadViral(){
+let VIRAL = {items: [], expanded: false, sig: ""};
+let VIRAL_BUSY = false;
+async function loadViral(silent){
+  if(VIRAL_BUSY) return;
+  VIRAL_BUSY = true;
   try{
-    const r = await fetch("api/viral");
+    const r = await fetch(silent ? "/api/viral?notrack=1" : "api/viral");
     const d = await r.json();
-    VIRAL.items = d.items || [];
+    const items = d.items || [];
+    /* v44: 백그라운드 복귀 시 자동 갱신 — 내용이 그대로면 다시 그리지 않아 깜빡임·렉 없이 조용히 넘어간다 */
+    const sig = items.map(it => [it.k, it.per, it.save_pct, it.views, it.rank].join(":")).join("|");
+    if(silent && sig === VIRAL.sig) return;
+    VIRAL.items = items;
+    VIRAL.sig = sig;
     drawViral();
   }catch(e){}
+  finally{ VIRAL_BUSY = false; }
 }
 function viralCard(it){
   const art = document.createElement("article");
@@ -4141,6 +4090,11 @@ if("serviceWorker" in navigator){
       .catch(() => {});
   });
 }
+
+/* v44: PWA를 백그라운드에 두었다가 홈으로 돌아오면 /api/viral 을 조용히 다시 불러 TOP100을 갱신한다(리로드 없음) */
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible" && VIEW === "home") loadViral(true);
+});
 
 /* v43: iOS bfcache 복원(다른 앱·유튜브 갔다 돌아오기) 시 로딩 오버레이·스크림·스크롤 잠금을 풀어 화면 잘림을 막는다 */
 window.addEventListener("pageshow", (e) => {

@@ -91,7 +91,10 @@
 //   '유튜브 앱에서 보기 ↗' 보조 링크. (영상 정보가 있는 모든 요리에 적용 — 황금레시피 + shows_expanded 705선)
 //   복귀 렉·화면 잘림 수정 — activate 의 강제 w.navigate 제거(이중 새로고침 방지), FRESH_PATHS 네트워크 요청 3초 타임아웃 후 캐시본,
 //   iOS 100dvh(폴백 100vh) + pageshow(bfcache) 복원 안전장치.
-const CACHE = "babgap-v43";
+// v44: 홈 하단 중복 섹션('오늘의 인기 요리' 카드·'실시간 음식 검색 순위' 리스트) 제거 — 홈은 간판→배너→검색창→황금레시피 TOP100만 (2026-12-20)
+//   빈 검색창 클릭 시 뜨는 실시간 인기 검색 1~10위 드롭다운(#tpPanel)은 그대로 유지.
+//   PWA 백그라운드 복귀(visibilitychange, 홈 화면) 시 /api/viral?notrack=1 자동 갱신 — 리로드 없이 데이터만 조용히 갱신.
+const CACHE = "babgap-v44";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
@@ -160,7 +163,7 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       } catch (_) {
-        // 오프라인·서버 실패·3초 타임아웃 — 캐시본(주소에 ?v=43 같은 꼬리표가 붙어 있어도 경로로 찾는다)
+        // 오프라인·서버 실패·3초 타임아웃 — 캐시본(주소에 ?v=44 같은 꼬리표가 붙어 있어도 경로로 찾는다)
         const hit = (await caches.match(key)) || (await caches.match(req)) ||
                     (await caches.match(url.pathname)) || (await caches.match("/"));
         return hit || Response.error();

@@ -390,8 +390,8 @@ def main():
         html = open(INDEX, encoding="utf-8").read()
         for need in ('id="shareCard"', "function shareCard", 'id="hits"', 'id="backBtn"',
                      'id="installBar"', "serviceWorker", "apple-touch-icon",
-                     'id="rankList"', 'id="viewHome"', 'id="viewResults"', 'id="viewDetail"',
-                     "api/trending", "실시간 음식 검색 순위"):
+                     'id="viewHome"', 'id="viewResults"', 'id="viewDetail"',
+                     "api/trending"):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
         # 상세 화면 정체성 — 배달 vs 집밥 충격 비교, 남은 재료로 이어 먹기, 공유 주소
@@ -455,11 +455,17 @@ def main():
         if ">undefined<" in html or "q=undefined" in html:
             errors["copy"].append("index.html 에 undefined 노출")
         # v25 — 매거진 슬라이드·신뢰 푸터·시세 안내문, 그리고 감출 출처 표기가 화면에 없을 것
-        for need in ('id="magRail"', 'id="magBox"', "오늘의 인기 요리", 'id="footTrust"',
+        for need in ('id="footTrust"',
                      "집밥 원가", "All Rights Reserved", "1~2인분 기준 참고가", 'id="priceNote"',
                      'data-doc="basis"', 'data-doc="privacy"', 'id="docSheet"'):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
+        # v44: 홈 하단 중복 섹션('오늘의 인기 요리' 카드·'실시간 음식 검색 순위' 리스트)은 홈에서 제거하고,
+        #      빈 검색창 클릭 시 1~10위 드롭다운(#tpPanel)만 유지한다
+        for gone in ('id="magBox"', 'id="magRail"', "오늘의 인기 요리",
+                     'id="rankBox"', 'id="rankList"', "실시간 음식 검색 순위"):
+            if gone in html:
+                errors["copy"].append(f"v44: 홈에서 뺀 섹션 {gone} 이 남아 있음")
         for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
             if bad_src in html:
                 errors["copy"].append(f"index.html 에 감출 출처 표기 남음: {bad_src}")
@@ -742,8 +748,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v43' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v43 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v44' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v44 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -928,8 +934,15 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v43' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v43 이 아님")
+        if 'babgap-v44' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v44 가 아님")
+        # v44: 홈 하단 중복 섹션 제거 + PWA 백그라운드 복귀 시 /api/viral?notrack=1 자동 갱신
+        for gone in ('id="magBox"', 'id="magRail"', "오늘의 인기 요리",
+                     'id="rankBox"', 'id="rankList"', "실시간 음식 검색 순위"):
+            if gone in html_v:
+                errors["viral"].append(f"v44: 홈에서 뺀 섹션 {gone} 이 남아 있음")
+        if 'document.visibilityState === "visible" && VIEW === "home"' not in html_v or '"/api/viral?notrack=1"' not in html_v:
+            errors["viral"].append("v44: 백그라운드 복귀 시 /api/viral?notrack=1 자동 갱신 코드가 없음")
         # v43: 상세 상단 유튜브 레시피 플레이어 카드 + 바로 재생(embed iframe) + 유튜브 앱에서 보기
         for need in ('#dishHero.ytHero', '유튜브 레시피 영상 재생하기', 'youtube.com/embed/',
                      'autoplay=1&rel=0', '유튜브 앱에서 보기', 'function playDishVideo'):
@@ -943,7 +956,7 @@ def main():
         old_hit = [x.get("name") for x in vitems if x.get("name") in old_names]
         if old_hit:
             errors["viral"].append(f"제거한 테스트 영상이 남아 있음: {old_hit}")
-        print(f"\n[황금레시피] 1차 {len(vitems)}선 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 · v43 유튜브 플레이어 확인")
+        print(f"\n[황금레시피] 1차 {len(vitems)}선 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 · v44 홈 중복 섹션 제거·자동 갱신 확인")
     except Exception as e:                             # noqa: BLE001
         errors["viral"].append(f"황금레시피 검사 실패 {e!r}")
 
