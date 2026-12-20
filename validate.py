@@ -742,8 +742,8 @@ def main():
             errors["kit"].append("babgap-sign-xmas.png 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v42' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v42 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v43' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v43 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -764,8 +764,13 @@ def main():
                 errors["kit"].append(f"sw.js 네트워크 우선 목록에 {need_p} 없음")
         if 'updateViaCache: "none"' not in html_k:
             errors["kit"].append("index.html 서비스 워커 등록에 updateViaCache: none 없음")
-        if 'let refreshing = false' not in html_k or 'controllerchange' not in html_k:
-            errors["kit"].append("index.html 에 새 워커 반영 시 1회 새로고침(refreshing 가드) 없음")
+        # v43: 이중 강제 리로드 제거 — sw activate 의 w.navigate(w.url) 와 index.html controllerchange 의 location.reload() 가 없어야 한다
+        if 'w.navigate(w.url)' in sw_src_k or 'location.reload();' in html_k:
+            errors["kit"].append("v43: 이중 강제 리로드(sw w.navigate 또는 controllerchange location.reload)가 남아 있음")
+        if 'pageshow' not in html_k or '100dvh' not in html_k:
+            errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
+        if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
+            errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
         if 'babgap-sign.png?v=25' not in html_k or 'babgap-sign-xmas.png?v=25' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 ?v=24 캐시 버스터 없음")
         if 'no-cache, no-store, must-revalidate' not in app_src:
@@ -923,9 +928,22 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v42' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v42 가 아님")
-        print(f"\n[황금레시피] 1차 {len(vitems)}선 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 확인")
+        if 'babgap-v43' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v43 이 아님")
+        # v43: 상세 상단 유튜브 레시피 플레이어 카드 + 바로 재생(embed iframe) + 유튜브 앱에서 보기
+        for need in ('#dishHero.ytHero', '유튜브 레시피 영상 재생하기', 'youtube.com/embed/',
+                     'autoplay=1&rel=0', '유튜브 앱에서 보기', 'function playDishVideo'):
+            if need not in html_v:
+                errors["viral"].append(f"index.html 에 v43 유튜브 플레이어 요소 {need} 없음")
+        # v43: 황금레시피는 한국 요리채널 히트작만 — 100만 조회 미만 테스트 영상·옛 테스트 7선 금지
+        low_v = [x.get("name") for x in vitems if int(x.get("views") or 0) < 1000000]
+        if low_v:
+            errors["viral"].append(f"100만 조회 미만 영상이 섞임: {low_v}")
+        old_names = {"쪽파라면", "성시경 양배추 샐러드", "김 계란국수", "쌀알 볶음라면", "무수분 밥솥 백숙", "원팬 간장치킨", "순두부 계란탕"}
+        old_hit = [x.get("name") for x in vitems if x.get("name") in old_names]
+        if old_hit:
+            errors["viral"].append(f"제거한 테스트 영상이 남아 있음: {old_hit}")
+        print(f"\n[황금레시피] 1차 {len(vitems)}선 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 · v43 유튜브 플레이어 확인")
     except Exception as e:                             # noqa: BLE001
         errors["viral"].append(f"황금레시피 검사 실패 {e!r}")
 

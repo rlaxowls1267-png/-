@@ -85,7 +85,13 @@
 //   식재료 뉴스는 사진 없이 태그·번호 배지+한 그릇 값+제목+요약+이야기 읽기만 있는 텍스트 카드.
 //   상세 — 재료 줄 최저가상품/판매많은상품 버튼·최저가로 한 번에 담기 제거, 조리 순서·꿀팁 아래 통합 장보기 배너(같은 창 이동).
 //   og:image를 babgap.app 새 배너로 교체(?v=42), babgap.onrender.com → https://babgap.app 301 리다이렉트 (2026-12-20)
-const CACHE = "babgap-v42";
+// v43: 🔥 홈 '유튜브 황금레시피 TOP100'을 한국 요리채널 히트 20선으로 전면 교체(쪽파라면 등 테스트 7선 제거).
+//   상세 상단 — 음식 사진(또는 영상 썸네일) 위 유튜브 플레이어 카드(가운데 빨간 ▶ · 좌상단 조회수·채널 · 우하단 길이/안내)
+//   + 바로 아래 전체 폭 빨간 버튼 '유튜브 레시피 영상 재생하기' → 누르면 그 자리에서 youtube.com/embed/{id}?autoplay=1&rel=0 재생,
+//   '유튜브 앱에서 보기 ↗' 보조 링크. (영상 정보가 있는 모든 요리에 적용 — 황금레시피 + shows_expanded 705선)
+//   복귀 렉·화면 잘림 수정 — activate 의 강제 w.navigate 제거(이중 새로고침 방지), FRESH_PATHS 네트워크 요청 3초 타임아웃 후 캐시본,
+//   iOS 100dvh(폴백 100vh) + pageshow(bfcache) 복원 안전장치.
+const CACHE = "babgap-v43";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
@@ -100,27 +106,29 @@ self.addEventListener("install", (e) => {
   );
 });
 
-// 옛 버전 캐시를 지웠는지 — 지웠다면 이미 이 앱을 쓰던 브라우저이므로 화면을 한 번 새로 고친다
-let replacedOld = false;
-
+// v43: 새 워커가 켜져도 열려 있던 화면을 강제로 새로고침하지 않는다.
+// (예전 activate 의 clients.navigate() 가 화면의 controllerchange 리로드와 겹쳐 iOS 복귀 시 화면이 잘리고 멈추는 원인이었다)
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => {
-        const old = keys.filter((k) => k !== CACHE);
-        replacedOld = old.length > 0;
-        return Promise.all(old.map((k) => caches.delete(k)));
-      })
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
-      // 새 버전이 처음 켜질 때 한 번만 — 열려 있던 화면을 새 HTML로 다시 받게 한다.
-      // (예전 워커가 캐시 우선으로 옛 HTML을 물고 있던 브라우저도 바로 새 버전을 본다)
-      .then(() => (replacedOld ? self.clients.matchAll({ type: "window", includeUncontrolled: true }) : []))
-      .then((wins) => Promise.all((wins || []).map((w) => {
-        try { return w.navigate(w.url).catch(() => {}); } catch (_) { return null; }
-      })))
       .catch(() => {})
   );
 });
+
+// v43: 화면(HTML)·간판·아이콘은 네트워크 우선이되, 3초 안에 응답이 없으면 바로 캐시본을 먼저 띄운다(오랜만에 열 때 흰 화면·잘림 방지)
+const FRESH_TIMEOUT_MS = 3000;
+async function fetchFresh(req) {
+  let timer = null;
+  try {
+    const ctl = new AbortController();
+    timer = setTimeout(() => { try { ctl.abort(); } catch (_) {} }, FRESH_TIMEOUT_MS);
+    return await fetch(req, { cache: "no-cache", signal: ctl.signal });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -145,14 +153,14 @@ self.addEventListener("fetch", (e) => {
     e.respondWith((async () => {
       const key = isDoc ? "/" : req;
       try {
-        const res = await fetch(req, { cache: "no-cache" });
+        const res = await fetchFresh(req);
         if (res && res.status === 200 && res.type === "basic") {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(key, copy)).catch(() => {});
         }
         return res;
       } catch (_) {
-        // 오프라인·서버 실패 — 캐시본(주소에 ?v=23 같은 꼬리표가 붙어 있어도 경로로 찾는다)
+        // 오프라인·서버 실패·3초 타임아웃 — 캐시본(주소에 ?v=43 같은 꼬리표가 붙어 있어도 경로로 찾는다)
         const hit = (await caches.match(key)) || (await caches.match(req)) ||
                     (await caches.match(url.pathname)) || (await caches.match("/"));
         return hit || Response.error();
