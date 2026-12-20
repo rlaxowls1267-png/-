@@ -2407,8 +2407,9 @@ def api_seasonal_dishes():
                    dishes=out, sources=srcs[:6])
 
 
-# ── 요즘 요리 이야기 (data/stories.json) ──────────────────────────
-# 제목·한 줄 요약·본문·꿀팁·근거 자료를 사람이 쓴 글 10편. 요리·재료는 이름으로 연결한다.
+# ── 식재료 뉴스 (data/stories.json) ──────────────────────────────
+# 6대 주제(보관법·고르는법·손질법·해동·핏물·비린내·세척법) 24편 + 조리 원리·상식 10편.
+# 요리·재료는 이름으로 연결하고, 고조회수 영상 기반 편은 영상 ID·채널·조회수·길이·핵심 방법을 함께 내려준다.
 _STORY = {"data": None, "at": 0.0, "by_name": None}
 
 
@@ -2432,7 +2433,7 @@ def _story_index():
 
 @app.get("/api/stories")
 def api_stories():
-    """요즘 요리 이야기 — 글 10편과 글마다 연결한 우리 요리·재료."""
+    """식재료 뉴스 — 34편과 글마다 연결한 우리 요리·재료, 영상 정보."""
     data = stories_data()
     idx = _story_index()
     out = []
@@ -2450,11 +2451,15 @@ def api_stories():
             "id": it.get("id") or "", "tag": it.get("tag") or "",
             "title": it.get("title") or "", "sum": it.get("sum") or "",
             "body": it.get("body") or [], "tip": it.get("tip") or "",
+            "points": it.get("points") or [],
+            "vid": it.get("vid") or "", "channel": it.get("channel") or "",
+            "views": int(it.get("views") or 0), "dur": it.get("dur") or "",
             "dishes": dishes, "ings": it.get("ings") or [],
             "src": [{"t": s.get("t") or "", "u": s.get("u") or ""}
                     for s in (it.get("src") or []) if s.get("u")],
         })
     return jsonify(at=data.get("at"), note=data.get("note") or "",
+                   topics=data.get("topics") or [],
                    total=len(out), items=out)
 
 
@@ -3246,11 +3251,24 @@ def api_tools():
     return jsonify(tools=[])
 
 
+# v49: 로고는 `?v=49` 버전 꼬리표와 함께 24시간 캐시한다(매번 재검증하다 iOS 에서 물음표로 멈추던 문제 방지).
+# 경량본은 WebP(21~27KB) — 구형·실패 시 PNG 팔레트본(46~47KB)으로 자동 폴백한다.
+LOGO_CACHE = "public, max-age=86400"
+
+
 @app.get("/babgap-sign.png")
 def web_sign():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign.png",
                                mimetype="image/png")
-    resp.headers["Cache-Control"] = "no-cache, must-revalidate"   # 옛 로고를 물고 있지 않게
+    resp.headers["Cache-Control"] = LOGO_CACHE
+    return resp
+
+
+@app.get("/babgap-sign.webp")
+def web_sign_webp():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign.webp",
+                               mimetype="image/webp")
+    resp.headers["Cache-Control"] = LOGO_CACHE
     return resp
 
 
@@ -3259,7 +3277,15 @@ def web_sign_xmas():
     """크리스마스 시즌(12/1~12/25 한국시간) 홈 간판 — 12/26 0시부터 위 기본 간판으로 돌아간다."""
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign-xmas.png",
                                mimetype="image/png")
-    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    resp.headers["Cache-Control"] = LOGO_CACHE
+    return resp
+
+
+@app.get("/babgap-sign-xmas.webp")
+def web_sign_xmas_webp():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "babgap-sign-xmas.webp",
+                               mimetype="image/webp")
+    resp.headers["Cache-Control"] = LOGO_CACHE
     return resp
 
 

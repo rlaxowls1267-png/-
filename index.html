@@ -1171,7 +1171,7 @@
   .ucard.textonly .ubody{padding:12px 12px 11px;gap:3px}
   .ucard.textonly .ubadges{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 5px}
   .ucard.textonly .ubadge,.ucard.textonly .ucost{position:static;left:auto;top:auto;bottom:auto;box-shadow:none}
-  .ucard.textonly .uname{min-height:0;font-size:14.5px}
+  .ucard.textonly .uname{min-height:0;font-size:14.5px;word-break:keep-all}
   .ucard.textonly .usub{min-height:0}
 
   /* 집밥 수다방 — 같은 카드 셸 안에서 글 중심 배치 */
@@ -1243,12 +1243,59 @@
   /* ══ v44: iOS Safari 입력창 포커스 자동 확대 방지 — 입력 글씨를 16px 이상으로 ══ */
   input[type="search"],input[type="text"],input[type="email"],input[type="tel"],
   input[type="number"],input[type="password"],input[type="url"],textarea{font-size:16px !important}
+
+  /* ══ v49: 식재료 뉴스 — 6대 주제(보관법·고르는법·손질법·해동·핏물·비린내·세척법) 유튜브 카드·상세 플레이어 ══ */
+  .ucard.textonly .ubadges{align-items:center}
+  .ucard.textonly .ubadge.topic{background:#FFF1EB;border:1px solid #FFD8CB;color:#E2421C;font-weight:800}
+  .ucard.textonly .ubadge.ytb{display:inline-flex;align-items:center;gap:3px;background:#FFE9E7;border:1px solid #FFC7C2;color:#D81F17;font-weight:900;letter-spacing:-.25px}
+  .ucard.textonly .ubadge.ytb i{font-style:normal;font-size:7px;line-height:1;color:#FF1A1A}
+  .ucard.textonly .stch{margin:4px 0 0;font-size:10px;font-weight:700;color:#A39C96;letter-spacing:-.2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ucard.textonly .uact{gap:5px}
+  .ucard.textonly .uact .btn{cursor:pointer;font-family:inherit}
+  .ucard.textonly .uact .btn.ubtn-line{color:var(--sub)}
+  .stdesk{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin:10px 2px 0;font-size:12.5px;font-weight:900;color:#57524D;letter-spacing:-.35px}
+  .stdesk::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+  .stdesk span{font-size:10px;font-weight:700;color:var(--mute);letter-spacing:-.2px;white-space:nowrap}
+  /* 상세 상단 16:9 유튜브 플레이어 카드 (레시피 상세 #dishHero.ytHero 와 동일한 모양) */
+  #storyTitle{font-size:23px;letter-spacing:-.9px;line-height:1.28;word-break:keep-all}
+  #storyHero.ytHero{position:relative;display:block;margin:0 0 12px;width:100%;height:auto;aspect-ratio:16/9;
+    border-radius:18px;overflow:hidden;background:#111;box-shadow:0 10px 22px rgba(20,10,6,.22);padding:0;cursor:pointer}
+  #storyHero.ytHero > img#storyHeroImg{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}
+  #storyHero.ytHero:focus-visible{outline:2px solid #FF2D23;outline-offset:2px}
+  #storyHero.ytHero.playing{cursor:default}
+  #storyHero.ytHero.playing .ytShade,#storyHero.ytHero.playing .ytBadge,#storyHero.ytHero.playing .ytPlay,
+  #storyHero.ytHero.playing .ytHint,#storyHero.ytHero.playing .ytDur{display:none}
+  #storyHero .ytPlay svg{width:64px;height:44px}
+  .stvidwrap{margin:0 0 14px;text-align:center}
+  .stvidwrap .ytBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border:0;
+    border-radius:14px;background:linear-gradient(180deg,#FF2D23 0%,#E50000 100%);color:#fff;font-family:inherit;
+    font-size:15.5px;font-weight:900;letter-spacing:-.35px;line-height:1;cursor:pointer;
+    box-shadow:0 8px 16px rgba(226,0,0,.30),inset 0 1px 0 rgba(255,255,255,.22)}
+  .stvidwrap .ytBtn:active{filter:brightness(.95)}
+  .stvidwrap .ytBtnIco{display:inline-flex;align-items:center}
+  .stvidwrap .ytOpen{display:inline-flex;align-items:center;gap:3px;margin-top:8px;font-size:12px;font-weight:800;
+    color:#E2421C;text-decoration:none;letter-spacing:-.2px;padding:4px 8px;border-radius:8px}
+  .stmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin:8px 0 0}
+  .stmeta .stchip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#FFF1EB;
+    border:1px solid #FFD8CB;color:#E2421C;font-size:10.5px;font-weight:800;letter-spacing:-.2px}
+  .stmeta .stch2{font-size:11px;font-weight:700;color:#8B837C;letter-spacing:-.2px}
+  .stpts{margin:14px 0 0;padding:14px 14px 12px;border:1px solid #FFD9C9;border-radius:16px;background:#FFF8F4}
+  .stpts h4{margin:0 0 9px;font-size:12.5px;font-weight:900;color:#C43A12;letter-spacing:-.3px;display:flex;align-items:center;gap:5px}
+  .stpts ol{margin:0;padding:0;list-style:none;counter-reset:pt;display:grid;gap:8px}
+  .stpts li{position:relative;padding:0 0 0 25px;font-size:13px;line-height:1.6;color:#3A3532;letter-spacing:-.2px;word-break:keep-all}
+  .stpts li::before{counter-increment:pt;content:counter(pt);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;
+    background:var(--accent);color:#fff;font-family:var(--mono);font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  /* 로고 텍스트 폴백(이미지가 3회 재시도로도 안 열릴 때) */
+  .logo-fallback{display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#FF5830;letter-spacing:-1.5px;line-height:1}
+  .splash-logo.logo-fallback{display:block;width:auto;max-width:none;margin:0 auto;font-size:54px;padding:24px 0}
+  .toplogo.logo-fallback{width:auto;height:40px;font-size:24px;display:inline-flex;padding:0 4px}
+  .signimg.logo-fallback{display:flex;width:100%;height:auto;aspect-ratio:880/366;font-size:58px;background:#fff;mix-blend-mode:normal}
 </style>
 </head>
 <body>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.png?v=25" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=49" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1271,11 +1318,34 @@
   }, 4000);
 })();
 </script>
+<script>
+/* v49: 로고 이미지 자동 재시도(최대 3회, 캐시버스트 꼬리표) + 최종 텍스트 폴백 — iOS 에서 로고가 ? 로 멈추는 문제 방지 */
+window.logoFail = function(img){
+  try{
+    var n = parseInt(img.getAttribute("data-retry") || "0", 10) + 1;
+    img.setAttribute("data-retry", String(n));
+    var base = img.getAttribute("data-logo") || (img.getAttribute("src") || "").split("?")[0] || "/babgap-sign.webp";
+    if(n <= 3){
+      var next = base;
+      if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
+      else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
+      img.src = next + "?v=49&r=" + n + "&t=" + Date.now();
+      return;
+    }
+    var span = document.createElement("span");
+    span.className = "logo-fallback " + (img.className || "");
+    span.textContent = img.getAttribute("alt") || "밥값";
+    span.setAttribute("role", "img");
+    span.setAttribute("aria-label", img.getAttribute("alt") || "밥값");
+    if(img.parentNode) img.parentNode.replaceChild(span, img);
+  }catch(e){}
+};
+</script>
 <noscript><style>.splash{display:none !important}html.splashing,html.splashing body{overflow:auto}</style></noscript>
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.png?v=25" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=49" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
@@ -1292,7 +1362,7 @@
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.png?v=25" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=49" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -1597,20 +1667,22 @@
     </section>
   </section>
 
-  <!-- 식재료 뉴스 (조리 원리·상식 10편) -->
+  <!-- 식재료 뉴스 (6대 주제 유튜브 요리상식 24편 + 조리 원리·상식 10편) -->
   <section class="view" id="viewStory" hidden>
     <div class="u-backrow"><button class="backhome" id="storyBack" type="button">← 홈으로</button></div>
     <section class="uhero" id="storyHead">
       <span class="uhero-mark" aria-hidden="true"><img src="/static/badges/story.png" alt=""></span>
       <div class="uhero-main">
-        <div class="uhero-top"><h1>식재료 뉴스</h1><span class="uhero-pill" id="storyPill">10가지</span></div>
-        <p class="uhero-desc" id="storyLead">고기·양념·불조절, 왜 그런지 10가지</p>
+        <div class="uhero-top"><h1>식재료 뉴스</h1><span class="uhero-pill" id="storyPill">24가지</span></div>
+        <p class="uhero-desc" id="storyLead">보관·고르기·손질·해동·핏물·세척, 6대 주제 24편</p>
       </div>
     </section>
     <div class="uchips" id="storyChips"></div>
-    <div class="usec" id="storySec"><b id="storySecTitle">요리 이야기 10편</b><span>근거 자료 연결</span></div>
+    <div class="usec" id="storySec"><b id="storySecTitle">6대 주제 요리상식 24편</b><span id="storySecSub">고조회수 영상에서 정리</span></div>
     <div class="ugrid" id="storyList"></div>
-    <p class="none" id="storyNone" hidden>이야기를 불러오는 중이에요.</p>
+    <p class="none" id="storyNone" hidden>이야기를 불러오는 중이에요.</p>                        
+    <div class="usec" id="storyOldSec" hidden><b id="storyOldTitle">조리 원리 · 요리 상식 10편</b><span>근거 자료 연결</span></div>
+    <div class="ugrid" id="storyOldList" hidden></div>
     <section class="live" id="homeLife" hidden style="margin-top:18px">
       <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">집밥 소식</b><span class="live-src" id="homeLifeDate">6시간마다 새로</span></div>
       <div class="news" id="homeLifeList"></div>
@@ -1625,13 +1697,17 @@
       <button class="backhome" id="storyItemHome" type="button">← 홈으로</button>
     </div>
     <section class="receipt" id="storyReceipt">
+      <figure class="hero ytHero" id="storyHero" hidden></figure>
+      <div class="vidwrap stvidwrap" id="storyVidWrap" hidden></div>
       <div class="rhead"><img class="chbdg" src="/static/badges/story.png" alt=""> 식재료 뉴스</div>
       <div class="rserv" id="storyTag">고기</div>
       <h2 class="rdish" id="storyTitle">이야기</h2>
       <p class="storysum" id="storySum"></p>
+      <div class="stmeta" id="storyMeta" hidden></div>
+      <div class="stpts" id="storyPointsBox" hidden><h4>영상에서 정리한 핵심 방법 · 유의사항</h4><ol id="storyPoints"></ol></div>
       <div class="stbody" id="storyBody"></div>
       <div class="sttip" id="storyTipBox" hidden><b>그래서 이렇게</b><span id="storyTip"></span></div>
-      <div class="strel" id="storyDishBox" hidden><h4>이 이야기에 나온 요리</h4><div class="row" id="storyDishes"></div></div>
+      <div class="strel" id="storyDishBox" hidden><h4>연관 레시피 바로가기</h4><div class="row" id="storyDishes"></div></div>
       <div class="strel" id="storyIngBox" hidden><h4>이 재료로 찾아보기</h4><div class="ings" id="storyIngs"></div></div>
       <p class="stsrc" id="storySrc"></p>
       <button class="seamore" id="storyNext" type="button" hidden>다음 이야기 ›</button>
@@ -1685,7 +1761,7 @@
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
-const APP_VER = "babgap-v48";
+const APP_VER = "babgap-v49";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2313,8 +2389,10 @@ async function goSeason(){
   drawSeasonMonth();
 }
 
-/* ---------- 요즘 요리 이야기 (조리 원리·상식 10편) ---------- */
-const STORY = {data: null, cur: 0, tag: "전체"};
+/* ---------- 식재료 뉴스 — 6대 주제 유튜브 요리상식 24편 + 조리 원리·상식 10편 (v49) ---------- */
+const STORY = {data: null, cur: 0, tag: "전체", order: []};
+const STORY_TOPICS = ["보관법", "고르는법", "손질법", "해동", "핏물·비린내", "세척법"];
+const storyIsYt = s => !!(s && s.vid);
 
 async function loadStories(){
   if(STORY.data) return STORY.data;
@@ -2326,17 +2404,15 @@ async function loadStories(){
 }
 
 function storyTags(items){
-  const out = [];
-  (items || []).forEach(s => { const t = String(s.tag || "").trim(); if(t && out.indexOf(t) === -1) out.push(t); });
-  return out.slice(0, 6);   // 탭 칩은 앞 6개 태그만 (확정 시안)
+  return STORY_TOPICS.slice();   // 탭 칩은 확정된 6대 주제만 (전체 + 6개)
 }
 
 function drawStoryChips(items){
   const box = $("storyChips");
   if(!box) return;
-  const tags = storyTags(items);
-  let h = '<button class="uchip' + (STORY.tag === "전체" ? " on" : "") + '" type="button" data-tag="전체" aria-pressed="' + (STORY.tag === "전체") + '">전체 <b>' + items.length + '</b></button>';
-  tags.forEach(t => {
+  const yts = (items || []).filter(storyIsYt);
+  let h = '<button class="uchip' + (STORY.tag === "전체" ? " on" : "") + '" type="button" data-tag="전체" aria-pressed="' + (STORY.tag === "전체") + '">전체 <b>' + yts.length + '</b></button>';
+  STORY_TOPICS.forEach(t => {
     h += '<button class="uchip' + (STORY.tag === t ? " on" : "") + '" type="button" data-tag="' + escAttr(t) + '" aria-pressed="' + (STORY.tag === t) + '">' + escHtml(t) + '</button>';
   });
   box.innerHTML = h;
@@ -2347,36 +2423,129 @@ function drawStoryChips(items){
 }
 
 function storyCard(s, i){
-  const b = document.createElement("button");
-  b.className = "ucard textonly"; b.type = "button";
+  const yt = storyIsYt(s);
+  const b = document.createElement("div");
+  b.className = "ucard textonly"; b.setAttribute("role", "button"); b.tabIndex = 0;
   const d0 = (s.dishes || [])[0] || {};
-  b.innerHTML =
-    '<span class="ubody">' +
-      '<span class="ubadges"><span class="ubadge">' + escHtml(s.tag) + ' · ' + String(i + 1).padStart(2, "0") + '</span>' +
-        (d0.per ? '<span class="ucost">한 그릇 ' + won(d0.per) + '</span>' : '') + '</span>' +
-      '<b class="uname">' + escHtml(s.title) + '</b>' +
-      '<s class="usub">' + escHtml(s.sum) + '</s>' +
-      '<span class="uact"><span class="btn ubtn-soft">이야기 읽기 ›</span></span>' +
-    '</span>';
+  if(yt){
+    b.innerHTML =
+      '<span class="ubody">' +
+        '<span class="ubadges"><span class="ubadge topic">' + escHtml(s.tag) + '</span>' +
+          '<span class="ubadge ytb"><i>▶</i> 유튜브 ' + fmtViews(s.views) + '회</span></span>' +
+        '<b class="uname">' + escHtml(s.title) + '</b>' +
+        '<s class="usub">' + escHtml(s.sum) + '</s>' +
+        '<span class="stch">' + escHtml(s.channel || "") + (s.dur ? ' · ' + escHtml(s.dur) : '') + '</span>' +
+        '<span class="uact">' +
+          '<button class="btn ubtn-soft" type="button" data-act="read">이야기 읽기 ›</button>' +
+          '<button class="btn ubtn-line" type="button" data-act="dish">연관 레시피</button>' +
+        '</span>' +
+      '</span>';
+  }else{
+    b.innerHTML =
+      '<span class="ubody">' +
+        '<span class="ubadges"><span class="ubadge">' + escHtml(s.tag) + ' · ' + String(i + 1).padStart(2, "0") + '</span>' +
+          (d0.per ? '<span class="ucost">한 그릇 ' + won(d0.per) + '</span>' : '') + '</span>' +
+        '<b class="uname">' + escHtml(s.title) + '</b>' +
+        '<s class="usub">' + escHtml(s.sum) + '</s>' +
+        '<span class="uact"><span class="btn ubtn-soft">이야기 읽기 ›</span></span>' +
+      '</span>';
+  }
   b.onclick = () => openStory(i);
+  b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openStory(i); } };
+  if(yt){
+    b.querySelectorAll("[data-act]").forEach(el => {
+      el.onclick = e => {
+        e.stopPropagation();
+        if(el.dataset.act === "dish" && d0.k){ openDish({k: d0.k, name: d0.name}); }
+        else { openStory(i); }
+      };
+    });
+  }
   return b;
 }
 
 async function drawStoryList(){
   const d = await loadStories();
   const items = d.items || [];
+  const yts = items.filter(storyIsYt);
+  const olds = items.filter(s => !storyIsYt(s));
   const tags = storyTags(items);
   if(STORY.tag !== "전체" && tags.indexOf(STORY.tag) === -1) STORY.tag = "전체";
   drawStoryChips(items);
   const list = $("storyList");
   list.innerHTML = "";
-  let shown = 0;
-  items.forEach((s, i) => { if(STORY.tag === "전체" || s.tag === STORY.tag){ list.appendChild(storyCard(s, i)); shown++; } });
-  $("storyNone").hidden = !!shown;
-  if(!shown) $("storyNone").textContent = items.length ? "이 분류의 이야기는 아직 없어요." : "이야기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";
-  if($("storyPill")) $("storyPill").textContent = items.length + "가지";
-  if($("storyLead")) $("storyLead").textContent = "고기·양념·불조절, 왜 그런지 " + items.length + "가지";
-  if($("storySecTitle")) $("storySecTitle").textContent = STORY.tag === "전체" ? "요리 이야기 " + items.length + "편" : STORY.tag + " 이야기 " + shown + "편";
+  const main = STORY.tag === "전체" ? yts : yts.filter(s => s.tag === STORY.tag);
+  const mainIdx = main.map(s => items.indexOf(s));
+  const oldBox = $("storyOldList"), oldSec = $("storyOldSec");
+  const showOld = STORY.tag === "전체" && olds.length > 0;
+  if(oldBox){ oldBox.innerHTML = ""; oldBox.hidden = !showOld; }
+  if(oldSec) oldSec.hidden = !showOld;
+  main.forEach(s => list.appendChild(storyCard(s, items.indexOf(s))));
+  const oldIdx = [];
+  if(showOld){
+    olds.forEach(s => { const gi = items.indexOf(s); oldIdx.push(gi); oldBox.appendChild(storyCard(s, gi)); });
+    if($("storyOldTitle")) $("storyOldTitle").textContent = "조리 원리 · 요리 상식 " + olds.length + "편";
+  }
+  STORY.order = mainIdx.concat(oldIdx);
+  $("storyNone").hidden = !!main.length;
+  if(!main.length) $("storyNone").textContent = yts.length ? "이 주제의 이야기는 아직 없어요." : "이야기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";
+  if($("storyPill")) $("storyPill").textContent = (STORY.tag === "전체" ? yts.length : main.length) + "가지";
+  if($("storyLead")) $("storyLead").textContent = STORY.tag === "전체" ? "보관·고르기·손질·해동·핏물·세척, 6대 주제 " + yts.length + "편" : STORY.tag + " 이야기 " + main.length + "편";
+  if($("storySecTitle")) $("storySecTitle").textContent = STORY.tag === "전체" ? "6대 주제 요리상식 " + yts.length + "편" : STORY.tag + " 이야기 " + main.length + "편";
+}
+
+function drawStoryHero(s){
+  const box = $("storyHero"), wrap = $("storyVidWrap");
+  if(!box || !wrap) return;
+  if(!s || !s.vid){ box.hidden = true; box.innerHTML = ""; wrap.hidden = true; wrap.innerHTML = ""; return; }
+  const url = "https://www.youtube.com/watch?v=" + s.vid;
+  box.hidden = false;
+  box.className = "hero ytHero";
+  box.innerHTML =
+    '<img id="storyHeroImg" alt="' + escAttr((s.title || "") + " 유튜브 영상") + '" loading="lazy">' +
+    '<span class="ytShade" aria-hidden="true"></span>' +
+    '<span class="ytBadge"><span class="ytMiniWrap">' + YT_MINI_SVG + '</span><span>유튜브 ' + fmtViews(s.views) + '회' + (s.channel ? ' · ' + escHtml(s.channel) : '') + '</span></span>' +
+    '<span class="ytPlay" aria-hidden="true">' + YT_PLAY_SVG + '</span>' +
+    '<span class="ytHint" aria-hidden="true">눌러서 바로 재생</span>' +
+    (s.dur ? '<span class="ytDur" aria-hidden="true">' + escHtml(s.dur) + '</span>' : '');
+  const img = $("storyHeroImg");
+  if(img){
+    let tried = 0;
+    img.onerror = () => {
+      tried += 1;
+      if(tried === 1) img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.vid) + "/mqdefault.jpg";
+      else img.style.visibility = "hidden";
+    };
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.vid) + "/hqdefault.jpg";
+  }
+  box.setAttribute("role", "button");
+  box.tabIndex = 0;
+  box.setAttribute("aria-label", (s.title || "") + " 유튜브 영상 재생");
+  box.onclick = () => playStoryVideo();
+  box.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); playStoryVideo(); } };
+  wrap.hidden = false;
+  wrap.className = "vidwrap stvidwrap";
+  wrap.innerHTML =
+    '<button class="ytBtn" id="storyPlayBtn" type="button">' +
+      '<span class="ytBtnIco" aria-hidden="true"><svg width="22" height="16" viewBox="0 0 22 16"><rect x="0" y="0" width="22" height="16" rx="4.5" fill="#fff"/><path d="M8.8 4.6 L8.8 11.4 L14.8 8 Z" fill="#FF1A1A"/></svg></span>' +
+      '<span>유튜브 영상 재생하기</span>' +
+    '</button>' +
+    '<a class="ytOpen" href="' + escAttr(url) + '" target="_blank" rel="noopener">유튜브 앱에서 보기 <span aria-hidden="true">↗</span></a>';
+  const b = $("storyPlayBtn");
+  if(b) b.onclick = () => playStoryVideo();
+}
+
+function playStoryVideo(){
+  const box = $("storyHero"), items = (STORY.data && STORY.data.items) || [];
+  const s = items[STORY.cur];
+  if(!box || !s || !s.vid || box.classList.contains("playing")) return;
+  box.hidden = false;
+  box.classList.add("playing");
+  const fr = document.createElement("div");
+  fr.className = "ytFrame"; fr.id = "storyYtFrame";
+  fr.innerHTML = '<iframe src="https://www.youtube.com/embed/' + escAttr(s.vid) + '?autoplay=1&rel=0&playsinline=1" title="' +
+    escAttr((s.title || "") + " 유튜브 영상") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  box.appendChild(fr);
 }
 
 async function openStory(idx){
@@ -2389,7 +2558,25 @@ async function openStory(idx){
   $("storyTag").textContent = s.tag || "요리 이야기";
   $("storyTitle").textContent = s.title || "";
   $("storySum").textContent = s.sum || "";
-  $("storyBody").innerHTML = (s.body || []).map(p => "<p>" + escHtml(p) + "</p>").join("");
+  // 유튜브 플레이어 카드 + 빨간 재생 버튼 (레시피 상세와 같은 UI)
+  drawStoryHero(s);
+  const meta = $("storyMeta");
+  if(meta){
+    if(storyIsYt(s)){
+      meta.innerHTML = '<span class="stchip">' + escHtml(s.tag) + '</span>' +
+        '<span class="stch2">' + escHtml(s.channel || "") + (s.dur ? ' · ' + escHtml(s.dur) : '') + ' · 조회수 ' + fmtViews(s.views) + '회</span>';
+      meta.hidden = false;
+    } else { meta.innerHTML = ""; meta.hidden = true; }
+  }
+  const pts = s.points || [];
+  const ptsBox = $("storyPointsBox"), ptsOl = $("storyPoints");
+  if(ptsBox && ptsOl){
+    ptsOl.innerHTML = pts.map(p => "<li>" + escHtml(p) + "</li>").join("");
+    ptsBox.hidden = !pts.length;
+  }
+  const body = s.body || [];
+  $("storyBody").innerHTML = body.map(p => "<p>" + escHtml(p) + "</p>").join("");
+  $("storyBody").hidden = !body.length;
   $("storyTip").textContent = s.tip || "";
   $("storyTipBox").hidden = !s.tip;
   const db = $("storyDishes");
@@ -2416,11 +2603,16 @@ async function openStory(idx){
   });
   $("storyIngBox").hidden = !(s.ings || []).length;
   $("storySrc").innerHTML = (s.src || []).length
-    ? "<b>근거 자료</b>" + s.src.map(x => '<a href="' + escAttr(x.u) + '" target="_blank" rel="noopener">' + escHtml(x.t) + "</a>").join("")
+    ? "<b>" + (storyIsYt(s) ? "원본 영상 · 출처" : "근거 자료") + "</b>" + s.src.map(x => '<a href="' + escAttr(x.u) + '" target="_blank" rel="noopener">' + escHtml(x.t) + "</a>").join("")
     : "";
+  // 다음 이야기는 지금 보고 있는 목록 순서(주제 필터 또는 전체) 안에서 이동한다
+  const order = STORY.order && STORY.order.length ? STORY.order : items.map((_, k) => k);
+  const pos = order.indexOf(STORY.cur);
+  const nxt = pos >= 0 && pos < order.length - 1 ? order[pos + 1] : -1;
   const nx = $("storyNext");
-  nx.hidden = STORY.cur >= items.length - 1;
-  nx.textContent = "다음 이야기 " + (STORY.cur + 2) + "/" + items.length + " ›";
+  nx.hidden = nxt < 0;
+  if(nxt >= 0) nx.textContent = "다음 이야기 " + (pos + 2) + "/" + order.length + " ›";
+  nx.onclick = () => { if(nxt >= 0) openStory(nxt); };
   setView("storyitem");
 }
 
@@ -3199,7 +3391,11 @@ $("tabStory").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView(
 if($("storyAll")) $("storyAll").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); drawStoryList(); pullHomeLife(); };
 if($("storyItemBack")) $("storyItemBack").onclick = () => { setView("story"); drawStoryList(); };
 if($("storyItemHome")) $("storyItemHome").onclick = () => goHome();
-if($("storyNext")) $("storyNext").onclick = () => openStory(STORY.cur + 1);
+if($("storyNext")) $("storyNext").onclick = () => {
+  const order = STORY.order && STORY.order.length ? STORY.order : [];
+  const pos = order.indexOf(STORY.cur);
+  if(pos >= 0 && pos < order.length - 1) openStory(order[pos + 1]);
+};
 $("tabConv").onclick = () => goConv();
 $("tabSeason").onclick = () => goSeason();
 if($("tabKit")) $("tabKit").onclick = () => goKit();
@@ -4224,6 +4420,19 @@ if("serviceWorker" in navigator){
    서버 버전이 이 HTML 의 APP_VER 과 다르면 캐시와 서비스워커를 갱신한 뒤 1회만 자동 리로드한다. */
 (function(){
   let lastAt = 0, busy = false;
+  /* v49: 리로드 전에 새 로고(WebP)를 먼저 받아 캐시에 올려 둔다 — 리로드 직후 iOS 에서 로고가 ? 로 멈추지 않게. 최대 1.2초만 기다린다 */
+  function preloadLogos(ver){
+    return new Promise(resolve => {
+      let left = 2, done = false;
+      const fin = () => { if(done) return; done = true; resolve(); };
+      const timer = setTimeout(fin, 1200);
+      ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
+        const im = new Image();
+        im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
+        im.src = u + "?v=49&pre=" + encodeURIComponent(ver || "49");
+      });
+    });
+  }
   async function checkVersion(force){
     const now = Date.now();
     if(busy) return;
@@ -4252,6 +4461,7 @@ if("serviceWorker" in navigator){
           await Promise.all(regs.map(reg => reg.update().catch(() => {})));
         }
       }catch(_){}
+      await preloadLogos(serverVer);      /* v49: 로고 프리로드 안전장치 — 최대 1.2초 기다린 뒤 리로드 */
       location.replace(location.href);   /* 새 HTML 로 1회 자동 리로드 */
     }catch(_){
     }finally{
@@ -4517,8 +4727,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign.png?v=25");   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl) tl.setAttribute("src", "/babgap-sign.png?v=25");
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=49"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=49"); }
 }
 
 function xmasShow(id){
@@ -4532,8 +4742,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si) si.setAttribute("src", "/babgap-sign-xmas.png?v=25");
-  const tl = $("topLogo"); if(tl) tl.setAttribute("src", "/babgap-sign-xmas.png?v=25");
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=49"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=49"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -4572,7 +4782,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo) logo.src = "/babgap-sign.png?v=25";
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=49"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){

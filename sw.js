@@ -100,12 +100,15 @@
 // v46: 검색 입력·삭제 중 자동검색 제거 — 검색은 '검색' 버튼·Enter 로만 실행, ✕ 지우기 버튼 추가.
 //   버전 자동 확인(/api/_version) + 캐시/서비스워커 갱신 후 1회 자동 리로드 — 구버전 HTML 이 남지 않게.
 //   홈(/)·HTML 네비게이션은 Network-First 유지: 네트워크에서 먼저 받고, 실패·오프라인일 때만 캐시본.
-const CACHE = "babgap-v48";
-const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
-// 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
+// v49: 🎬 식재료 뉴스 6대 주제(보관법·고르는법·손질법·해동·핏물·비린내·세척법) 24편을 고조회수 영상에서 정리 +
+//   로고 깨짐(?) 영구 수정 — 로고를 WebP(21~27KB)·팔레트 PNG(46~47KB)로 경량화하고 `?v=49` 24시간 캐시.
+//   로고는 FRESH_PATHS(매번 재검증)에서 빼 서비스워커 캐시본을 바로 그리게 한다(버전 리로드 직후 ? 멈춤 방지).
+const CACHE = "babgap-v49";
+const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
+const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
+// 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
 const FRESH_PATHS = new Set([
-  "/", "/index.html", "/manifest.webmanifest",
-  "/babgap-sign.png", "/babgap-sign-xmas.png", "/og-image.png",
+  "/", "/index.html", "/manifest.webmanifest", "/og-image.png",
   "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/favicon.ico"
 ]);
 

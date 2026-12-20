@@ -520,7 +520,7 @@ def main():
                 errors["community"].append(f"index.html 에 {need} 없음")
         if "jinmillion@naver.com" not in html_cm or "mailto:jinmillion@naver.com" not in html_cm:
             errors["community"].append("제휴·문의 모달에 jinmillion@naver.com(mailto) 없음")
-        if "babgap-sign-xmas.png" not in html_cm:
+        if "babgap-sign-xmas.webp" not in html_cm and "babgap-sign-xmas.png" not in html_cm:
             errors["community"].append("스플래시가 크리스마스 로고를 함께 쓰지 않음")
         for need in ('@app.get("/api/community")', '@app.post("/api/community")',
                      'def api_community_like', "data/community.json", "CM_CATS"):
@@ -667,7 +667,7 @@ def main():
         for need in ('"/babgap-sign.png"',):
             if need not in app_src:
                 errors["conv"].append(f"app.py 에 간판 라우트 {need} 없음")
-        if 'class="splash-logo"' not in html2 or 'src="/babgap-sign.png' not in html2:
+        if 'class="splash-logo"' not in html2 or ('src="/babgap-sign.webp' not in html2 and 'src="/babgap-sign.png' not in html2):
             errors["conv"].append("index.html 간판 로고(스플래시·상단) 없음")
         # 일반 요리와 섞이지 않는지: k 가 겹치면 안 된다
         overlap = seen_k & {str(d.get("k")) for d in menu}
@@ -750,16 +750,17 @@ def main():
         if '@font-face' not in html_k or 'Cafe24Ssurround' not in html_k or 'NanumSquareRound' not in html_k:
             errors["kit"].append("index.html 에 부제 둥근 서체(Cafe24Ssurround·NanumSquareRound) @font-face 없음")
         # 크리스마스 시즌 간판(전구 로고) 교체 · 12/26 0시 자동 복귀 · 가랜드 제거
-        if 'id="splashLogo"' not in html_k or '/babgap-sign-xmas.png' not in html_k:
-            errors["kit"].append("index.html 에 스플래시 로고 또는 크리스마스 시즌 간판(babgap-sign-xmas.png) 교체 없음")
-        if 'babgap-sign-xmas.png' not in app_src:
-            errors["kit"].append("app.py 에 /babgap-sign-xmas.png 라우트 없음")
-        if not os.path.isfile(os.path.join(HERE, "babgap-sign-xmas.png")):
-            errors["kit"].append("babgap-sign-xmas.png 파일 없음")
+        if 'id="splashLogo"' not in html_k or '/babgap-sign-xmas.webp' not in html_k:
+            errors["kit"].append("index.html 에 스플래시 로고 또는 크리스마스 시즌 간판(babgap-sign-xmas.webp) 교체 없음")
+        if 'babgap-sign-xmas.png' not in app_src or 'babgap-sign-xmas.webp' not in app_src:
+            errors["kit"].append("app.py 에 크리스마스 간판(png 폴백·webp) 라우트 없음")
+        for _lg in ("babgap-sign-xmas.png", "babgap-sign-xmas.webp", "babgap-sign.png", "babgap-sign.webp"):
+            if not os.path.isfile(os.path.join(HERE, _lg)):
+                errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v48' not in sw_src_k or '/babgap-sign-xmas.png' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v48 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v49' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v49 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -772,9 +773,14 @@ def main():
             errors["kit"].append("sw.js 에 네트워크 우선(no-cache) 응답 로직 없음")
         if 'req.mode === "navigate"' not in sw_src_k:
             errors["kit"].append("sw.js 가 화면 이동(navigate) 요청을 따로 다루지 않음")
-        for need_h in ('"/babgap-sign.png",', '"/babgap-sign-xmas.png",', '"/og-image.png"', '"/icon-192.png"', '"/apple-touch-icon.png"', '"/favicon.ico"'):
+        for need_h in ('"/og-image.png"', '"/icon-192.png"', '"/apple-touch-icon.png"', '"/favicon.ico"'):
             if need_h not in sw_src_k:
                 errors["kit"].append(f"sw.js 네트워크 우선 목록에 {need_h} 없음")
+        # v49: 로고 4종은 캐시 우선(FRESH_PATHS 에서 뺐고 LOGO_FILES 로 SHELL 에 넣는다) — 다시 들어오지 않게 확인
+        if 'LOGO_FILES' not in sw_src_k or '"/babgap-sign.webp"' not in sw_src_k:
+            errors["kit"].append("v49: sw.js 로고 캐시 목록(LOGO_FILES)에 webp 가 없음")
+        if '"/babgap-sign.png"' in sw_src_k.split("FRESH_PATHS")[1].split("]")[0]:
+            errors["kit"].append("v49: sw.js FRESH_PATHS 에 로고가 다시 들어감(매번 재검증 → ? 멈춤 위험)")
         for need_p in ('"/index.html"', '"/",'):
             if need_p not in sw_src_k:
                 errors["kit"].append(f"sw.js 네트워크 우선 목록에 {need_p} 없음")
@@ -787,14 +793,28 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.png?v=25' not in html_k or 'babgap-sign-xmas.png?v=25' not in html_k:
-            errors["kit"].append("index.html 간판 이미지에 ?v=24 캐시 버스터 없음")
+        if 'babgap-sign.webp?v=49' not in html_k or 'babgap-sign-xmas.webp?v=49' not in html_k:
+            errors["kit"].append("index.html 간판 이미지에 v49 webp 캐시 버스터 없음")
+        # v49: 로고 깨짐(?) 영구 수정 — 경량화(35~50KB 이하) · 24시간 캐시 · onerror 3회 재시도 · 리로드 전 프리로드
+        for _lg in ("babgap-sign.webp", "babgap-sign-xmas.webp", "babgap-sign.png", "babgap-sign-xmas.png"):
+            _p = os.path.join(HERE, _lg)
+            if os.path.isfile(_p) and os.path.getsize(_p) > 50 * 1024:
+                errors["kit"].append(f"v49: 로고 {_lg} 용량이 50KB 초과({os.path.getsize(_p)}바이트)")
+        if 'LOGO_CACHE = "public, max-age=86400"' not in app_src:
+            errors["kit"].append("v49: app.py 로고 캐시 헤더(max-age=86400)가 없음")
+        for _need in ('@app.get("/babgap-sign.webp")', '@app.get("/babgap-sign-xmas.webp")'):
+            if _need not in app_src:
+                errors["kit"].append(f"v49: app.py 에 {_need} 라우트 없음")
+        if html_k.count('onerror="logoFail(this)"') < 3 or 'window.logoFail' not in html_k or 'data-retry' not in html_k:
+            errors["kit"].append("v49: 로고 3곳(#splashLogo·#topLogo·#signImg)의 onerror 자동 재시도가 없음")
+        if 'function preloadLogos' not in html_k or 'await preloadLogos(serverVer)' not in html_k:
+            errors["kit"].append("v49: 버전 리로드 전 로고 프리로드 안전장치가 없음")
         if 'no-cache, no-store, must-revalidate' not in app_src:
             errors["kit"].append("app.py 화면·sw.js 응답에 no-cache, no-store, must-revalidate 없음")
         if 'public, max-age=604800' in app_src:
             errors["kit"].append("app.py 간판 응답에 장기 캐시(max-age 604800)가 남아 있음")
         if 'no-cache, must-revalidate' not in app_src:
-            errors["kit"].append("app.py 간판·아이콘 응답에 no-cache, must-revalidate 없음")
+            errors["kit"].append("app.py 아이콘 응답에 no-cache, must-revalidate 없음")
         if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
             errors["kit"].append("static/badges/kit.png 없음")
         kit_dir = os.path.join(HERE, "static", "kit")
@@ -827,8 +847,8 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'if(logo) logo.src = "/babgap-sign.png?v=25";' not in html_k:
-            errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.png) 고정이 아님")
+        if 'logo.src = "/babgap-sign.webp?v=49";' not in html_k and 'logo.src = "/babgap-sign.png?v=49";' not in html_k:
+            errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
         # 크리스마스 자동 복귀: 12월 25일 이하만 켜지는 조건
@@ -946,8 +966,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v48' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v48 가 아님")
+        if 'babgap-v49' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v49 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -957,10 +977,43 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v48"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v49"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
+        # v49: 식재료 뉴스 6대 주제 확장 — 칩 6개, 유튜브 카드·상세 플레이어, 핵심 방법(points)
+        try:
+            _st = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
+            _sitems = _st.get("items") or []
+            _topics = ["보관법", "고르는법", "손질법", "해동", "핏물·비린내", "세척법"]
+            _yt_items = [s for s in _sitems if s.get("vid")]
+            if len(_yt_items) < 18:
+                errors["viral"].append(f"v49: 유튜브 기반 식재료 뉴스가 18편 미만({len(_yt_items)}편)")
+            for _t in _topics:
+                _n = sum(1 for s in _yt_items if s.get("tag") == _t)
+                if _n < 3:
+                    errors["viral"].append(f"v49: 주제 '{_t}' 편수가 3편 미만({_n}편)")
+            for _s in _yt_items:
+                for _f in ("title", "tag", "sum", "vid", "channel", "views", "dur", "points", "tip", "dishes"):
+                    if not _s.get(_f):
+                        errors["viral"].append(f"v49: {_s.get('id')} 필드 {_f} 없음")
+                if not (3 <= len(_s.get("points") or []) <= 5):
+                    errors["viral"].append(f"v49: {_s.get('id')} 핵심 방법이 3~5줄이 아님({len(_s.get('points') or [])})")
+                if not (isinstance(_s.get("views"), int) and _s["views"] >= 100000):
+                    errors["viral"].append(f"v49: {_s.get('id')} 조회수가 10만 미만({_s.get('views')})")
+            if sum(1 for s in _sitems if not s.get("vid")) < 10:
+                errors["viral"].append("v49: 기존 조리 원리·상식 10편이 빠짐")
+            for _need in ('const STORY_TOPICS = ["보관법", "고르는법", "손질법", "해동", "핏물·비린내", "세척법"]',
+                          'id="storyHero"', 'id="storyVidWrap"', 'id="storyPointsBox"', 'id="storyOldList"',
+                          '유튜브 영상 재생하기', 'function playStoryVideo', 'youtube.com/embed/',
+                          '연관 레시피', '영상에서 정리한 핵심 방법'):
+                if _need not in html_v:
+                    errors["viral"].append(f"v49: index.html 에 식재료 뉴스 요소 {_need} 없음")
+            if 'points' not in app_v or '"vid": it.get("vid")' not in app_v:
+                errors["viral"].append("v49: app.py /api/stories 가 points·vid·views 를 내려주지 않음")
+            print(f"\n[식재료 뉴스] 6대 주제 유튜브 {len(_yt_items)}편 · 기존 {len(_sitems) - len(_yt_items)}편 · 칩 6개 · 영상 플레이어·핵심 방법 확인")
+        except Exception as e:
+            errors["viral"].append(f"v49 식재료 뉴스 검사 실패 {e!r}")
         if '@app.get("/api/_version")' not in app_v or 'def api_version' not in app_v:
             errors["viral"].append("v46: app.py 에 /api/_version 라우트 없음")
         if 'no-cache, no-store, must-revalidate' not in app_v:
@@ -1057,6 +1110,23 @@ def main():
                         _hit += [m.group(0) for m in _r.finditer(_s)]
                     if _hit:
                         errors["banned"].append(f"{_fn} {_nm}({_tk}) 조리순서 {_i + 1}번: {sorted(set(_hit))}")
+        # v49: 식재료 뉴스 글(제목·요약·본문·핵심 방법·팁)도 같은 금지 문구 0건이어야 한다
+        try:
+            _st_b = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
+            _st_checked = 0
+            for _it in (_st_b.get("items") or []):
+                _st_checked += 1
+                _txt = " ".join([str(_it.get("id") or ""), str(_it.get("tag") or ""), str(_it.get("title") or ""),
+                                 str(_it.get("sum") or ""), " ".join(str(x) for x in (_it.get("body") or [])),
+                                 " ".join(str(x) for x in (_it.get("points") or [])), str(_it.get("tip") or "")])
+                _hit = [p for p in BANNED_TEXT if p in _txt]
+                for _r in BANNED_RE:
+                    _hit += [m.group(0) for m in _r.finditer(_txt)]
+                if _hit:
+                    errors["banned"].append(f"stories {_it.get('id')}: {sorted(set(_hit))}")
+            print(f"[금지문구] 식재료 뉴스 {_st_checked}편 제목·요약·본문·핵심방법·팁 금지 패턴 검사")
+        except Exception as e:                         # noqa: BLE001
+            errors["banned"].append(f"식재료 뉴스 금지 문구 검사 실패 {e!r}")
         print(f"\n[금지문구] 꿀팁·조리순서 전수 {_banned_checked}개 요리 · 금지 패턴 {len(BANNED_TEXT) + len(BANNED_RE)}종 검사")
     except Exception as e:                             # noqa: BLE001
         errors["banned"].append(f"꿀팁·조리순서 금지 문구 검사 실패 {e!r}")
