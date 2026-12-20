@@ -31,6 +31,14 @@ PARTS = int(os.environ.get("MENU_PARTS", "11"))
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
 
+# 꿀팁(tip)·조리순서(steps) 금지 문구 — validate.py 와 같은 기준(영구 규칙)
+BANNED_TEXT = (
+    "설명란에", "확인 권장", "영상 확인", "확인 필요", "별도 유의", "표기 없음", "미확인",
+    "----", "____", "====", "http://", "https://", "여기를 참고",
+    "영상 참조", "영상참고", "동영상", "유튜브", "유툽", "구독", "포스팅", "블로그", "만개의",
+)
+BANNED_RE = (re.compile(r"@\d{4,}"),)
+
 
 def parse_use(use):
     m = UNIT_RE.search(str(use or ""))
@@ -58,7 +66,7 @@ def main():
     want_json = "--json" in sys.argv
     index = json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))
     errs = {k: [] for k in ["count", "key", "chunk", "empty_items", "ing_mismatch",
-                            "cost", "link", "photo", "per", "field", "dup_name", "price_rule"]}
+                            "cost", "link", "photo", "per", "field", "dup_name", "price_rule", "banned"]}
     by_k = {}
     total = 0
     for c in range(PARTS):
@@ -90,6 +98,19 @@ def main():
         rows = json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
         for d in rows:
             name = d.get("name", "")
+            _tip = str(d.get("tip") or "")
+            _hits = [p for p in BANNED_TEXT if p in _tip]
+            for _r in BANNED_RE:
+                _hits += [m.group(0) for m in _r.finditer(_tip)]
+            if _hits:
+                errs["banned"].append("%s 꿀팁: %s" % (name, sorted(set(_hits))))
+            for _i, _s in enumerate(d.get("steps") or []):
+                _s = str(_s)
+                _hits = [p for p in BANNED_TEXT if p in _s]
+                for _r in BANNED_RE:
+                    _hits += [m.group(0) for m in _r.finditer(_s)]
+                if _hits:
+                    errs["banned"].append("%s 조리순서 %d번: %s" % (name, _i + 1, sorted(set(_hits))))
             items = d.get("items") or []
             ing = d.get("ing") or []
             if not items:

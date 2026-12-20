@@ -43,6 +43,16 @@ OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품
 CONV = os.path.join(HERE, "data", "convenience.json")
 SEASON = os.path.join(HERE, "data", "seasonal.json")
 
+# 꿀팁(tip)·조리순서(steps)에 절대 남기면 안 되는 내부 메모·외부 링크·구분선 문구.
+# 1건이라도 나오면 validate.py 는 무조건 FAIL(EXIT 1) 한다. (2026-12-21 태진님 지적)
+BANNED_TEXT = (
+    "설명란에", "확인 권장", "영상 확인", "확인 필요", "별도 유의", "표기 없음", "미확인",
+    "----", "____", "====", "http://", "https://", "여기를 참고",
+    # 같은 부류의 외부 링크·출처 표기가 다시 들어오지 않게 함께 막는다.
+    "영상 참조", "영상참고", "동영상", "유튜브", "유툽", "구독", "포스팅", "블로그", "만개의",
+)
+BANNED_RE = (re.compile(r"@\d{4,}"),)
+
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
 BANNED_NAMES = {
@@ -96,7 +106,7 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
-                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral"]}
+                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -1004,6 +1014,35 @@ def main():
         print(f"\n[황금레시피] TOP100 {len(vitems)}선 · 카테고리 칩 6개 · 검색창 아래 실시간 1~10위 드롭다운 · 상세 통합 장보기 배너 · v45 쿠팡 새 창 열기·자동 갱신 확인")
     except Exception as e:                             # noqa: BLE001
         errors["viral"].append(f"황금레시피 검사 실패 {e!r}")
+
+    # 23) 꿀팁(tip)·조리순서(steps) 금지 문구 전수 검사 — menu.json + menu_0..10.json 전체
+    try:
+        _banned_sources = [("menu.json", menu)]
+        for _c in range(int(os.environ.get("MENU_PARTS", "11"))):
+            _p = os.path.join(DATA, "menu_%d.json" % _c)
+            if os.path.exists(_p):
+                _banned_sources.append(("menu_%d.json" % _c, json.load(open(_p, encoding="utf-8"))))
+        _banned_checked = 0
+        for _fn, _rows in _banned_sources:
+            _banned_checked += len(_rows)
+            for _d in _rows:
+                _nm, _tk = _d.get("name") or "", _d.get("k") or ""
+                _tip = str(_d.get("tip") or "")
+                _hit = [p for p in BANNED_TEXT if p in _tip]
+                for _r in BANNED_RE:
+                    _hit += [m.group(0) for m in _r.finditer(_tip)]
+                if _hit:
+                    errors["banned"].append(f"{_fn} {_nm}({_tk}) 꿀팁: {sorted(set(_hit))}")
+                for _i, _s in enumerate(_d.get("steps") or []):
+                    _s = str(_s)
+                    _hit = [p for p in BANNED_TEXT if p in _s]
+                    for _r in BANNED_RE:
+                        _hit += [m.group(0) for m in _r.finditer(_s)]
+                    if _hit:
+                        errors["banned"].append(f"{_fn} {_nm}({_tk}) 조리순서 {_i + 1}번: {sorted(set(_hit))}")
+        print(f"\n[금지문구] 꿀팁·조리순서 전수 {_banned_checked}개 요리 · 금지 패턴 {len(BANNED_TEXT) + len(BANNED_RE)}종 검사")
+    except Exception as e:                             # noqa: BLE001
+        errors["banned"].append(f"꿀팁·조리순서 금지 문구 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
