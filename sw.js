@@ -77,7 +77,8 @@
 // v40: 주방꿀템 확장 — 쿠팡에서 판매 확인된 15종 추가(기존 7종+신규 15종=22종), Wikimedia Commons 무료 사진·출처 표기.
 //   쿠팡 이동 버튼(최저가상품·판매많은상품 등)의 target="_blank" 제거 — 인앱 웹 창이 겹쳐 열리지 않게 같은 창에서 이동.
 //   첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고(babgap-sign.png) 고정 (2026-12-19)
-const CACHE = "babgap-v40";
+// v41: 🔍 구글 서치콘솔 소유 확인 메타태그(google-site-verification) 추가 (2026-12-20)
+const CACHE = "babgap-v41";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
