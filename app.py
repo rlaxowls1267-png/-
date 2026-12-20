@@ -10,7 +10,7 @@ import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, redirect, request, send_from_directory
 
 try:
     import data_mod
@@ -60,6 +60,16 @@ def image_from_out(d):
 
 
 app = Flask(__name__)
+
+
+@app.before_request
+def _force_custom_domain():
+    """예전 주소(babgap.onrender.com)로 들어오면 공식 도메인(babgap.app)으로 301 이동."""
+    host = (request.host or "").split(":")[0].lower().strip(".")
+    if host == "babgap.onrender.com" or host.endswith(".onrender.com"):
+        qs = request.query_string.decode("utf-8", "ignore")
+        target = "https://babgap.app" + request.path + (("?" + qs) if qs else "")
+        return redirect(target, code=301)
 
 @app.after_request
 def _scrub_sources(resp):

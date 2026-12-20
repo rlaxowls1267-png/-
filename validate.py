@@ -334,9 +334,11 @@ def main():
     try:
         html_head = open(INDEX, encoding="utf-8").read()
         for need in ('href="/favicon.ico"', 'href="/icon-192.png"', 'href="/apple-touch-icon.png"',
-                     'property="og:image" content="https://babgap.app/og-image.png"'):
+                     'property="og:image" content="https://babgap.app/og-image.png?v=42"'):
             if need not in html_head:
                 errors["pwa"].append(f"index.html 에 {need} 없음")
+        if 'og:image" content="https://babgap.app/og-image.png"' in html_head:
+            errors["pwa"].append("og:image 에 캐시 무효화 ?v=42 없음")
         if "/icon.svg" in html_head or "/icon.svg" in open(MANIFEST, encoding="utf-8").read():
             errors["pwa"].append("예전 이모지 SVG 파비콘(/icon.svg) 참조가 남아 있음")
         app_src3 = open(_p.join(HERE, "app.py"), encoding="utf-8").read()
@@ -344,6 +346,9 @@ def main():
                      '@app.get("/apple-touch-icon.png")', '@app.get("/icon-192.png")'):
             if need not in app_src3:
                 errors["pwa"].append(f"app.py 에 {need} 라우트 없음")
+        for need in ('def _force_custom_domain', 'redirect(target, code=301)', 'https://babgap.app'):
+            if need not in app_src3:
+                errors["pwa"].append(f"app.py 에 onrender→babgap.app 301 리다이렉트({need}) 없음")
     except Exception as e:                             # noqa: BLE001
         errors["pwa"].append(f"아이콘 검사 실패 {e!r}")
 
@@ -505,10 +510,15 @@ def main():
                      'def api_community_like', "data/community.json", "CM_CATS"):
             if need not in app_cm:
                 errors["community"].append(f"app.py 에 {need} 없음")
-        for _tab in ('overflow-x:auto', '-webkit-overflow-scrolling:touch', 'flex-shrink:0',
-                     '화제영상', '제철 식재료', '편의점 레시피', '식재료 뉴스', '주방 필수템', '집밥 수다방'):
+        for _tab in ('grid-template-columns:repeat(5,minmax(0,1fr))',
+                     '제철 식재료', '편의점 레시피', '식재료 뉴스', '주방 필수템', '집밥 수다방'):
             if _tab not in html_cm:
-                errors["community"].append(f"상단 탭 바(가로 스크롤·확정 탭 이름)에 {_tab} 없음")
+                errors["community"].append(f"상단 탭 바(5칸 균등·확정 탭 이름)에 {_tab} 없음")
+        if 'id="tabViral"' in html_cm or '화제영상' in html_cm:
+            errors["community"].append("상단 탭에 제거한 화제영상 탭이 남아 있음")
+        _nav_m = re.search(r'<nav class="utils" id="topUtils".*?</nav>', html_cm, re.S)
+        if not _nav_m or _nav_m.group(0).count('class="util"') != 5:
+            errors["community"].append("상단 탭 버튼이 정확히 5개가 아님")
         if not os.path.exists(os.path.join(HERE, "static", "badges", "community.png")):
             errors["community"].append("커뮤니티 탭 배지 그림이 없음")
         for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
@@ -712,8 +722,11 @@ def main():
         # v42: 홈 히어로 — 대한민국에서 가장 이슈되는 / 황금레시피 영상들이 한눈에! (이슈되는·황금레시피 #FF5830)
         if 'class="v2hero-title"' not in html_k or '대한민국에서 가장' not in html_k or '이슈되는' not in html_k or '영상들이 한눈에!' not in html_k:
             errors["kit"].append("index.html 에 홈 히어로 카피 '대한민국에서 가장 이슈되는 황금레시피 영상들이 한눈에!' 없음")
-        if 'class="v2hero-sub"' not in html_k or '레시피·재료·원가·장보기까지 한 번에' not in html_k:
-            errors["kit"].append("index.html 에 홈 히어로 서브카피 '레시피·재료·원가·장보기까지 한 번에' 없음")
+        # v42 최종: 홈 상단 간판(.signwrap) 유지 — 로고·부제·서브 문구
+        for need in ('class="signwrap"', 'id="signImg"', '배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?',
+                     '유튜브 100만+ 레시피와 장보기를 한 번에'):
+            if need not in html_k:
+                errors["kit"].append(f"index.html 홈 간판(.signwrap)에 {need} 없음")
         if 'class="gold-recipe-txt"' not in html_k or 'class="hero-pt"' not in html_k:
             errors["kit"].append("index.html 에 히어로 포인트 색 강조(hero-pt·gold-recipe-txt) 없음")
         if '레시피와 쿠팡 장보기를 한 번에' in html_k or 'sign-stat' in html_k or 'homeStat' in html_k:
@@ -867,12 +880,37 @@ def main():
                     errors["viral"].append(f"{nm}: 유튜브 원문 출처(ref) 없음")
                 if not (d.get("video") or {}).get("url"):
                     errors["viral"].append(f"{nm}: 원본 영상(video) 없음")
-        for need in ('id="tabViral"', "화제영상", 'id="v2Hero"', 'id="v2Grid"', 'id="v2More"',
+        for need in ('id="v2Hero"', 'id="v2Grid"', 'id="v2More"',
                      'id="searchForm"', 'id="tpPanel"', 'id="tpScrim"', 'id="tpRanks"',
                      "실시간 검색 순위", 'role="listbox"', "api/viral", "api/trending",
                      'class="tp-search"', 'id="tpSearchWrap"', 'id="shopBanner"', 'data-ck="shop"'):
             if need not in html_v:
                 errors["viral"].append(f"index.html 에 {need} 없음")
+        # v42 최종: 홈 = 간판 → 황금레시피 배너 → 검색창 → TOP100 (홈 첫 화면 순서)
+        _hi = html_v.find('class="signwrap"')
+        _hb = html_v.find('id="v2Hero"')
+        _hs = html_v.find('id="tpSearchWrap"')
+        _hg = html_v.find('id="v2Box"')
+        if not (0 <= _hi < _hb < _hs < _hg):
+            errors["viral"].append("홈 화면 순서가 간판 → 배너 → 검색 → TOP100 이 아님")
+        # v42 최종: 5개 서브탭 통일 UI (TABS_UNIFIED_SPEC.md) — 동일 히어로·칩·카드 셸
+        if html_v.count('class="uhero"') < 5:
+            errors["viral"].append(f"5개 서브탭 통일 히어로(.uhero)가 5개 미만({html_v.count('class=\"uhero\"')}개)")
+        for need in ('class="u-backrow"', 'class="uchips"', 'class="usec"', 'class="ugrid"', 'class="ucard',
+                     'class="uhero-mark"', 'class="uhero-pill"', 'class="uhero-desc"',
+                     'ucard textonly', '.ucard.textonly', 'class="ugrid masonry"',
+                     'id="seasonChips"', 'id="seasonMonthSel"', 'id="convCats"', 'id="storyChips"',
+                     'id="kitChips"', 'id="cmFilter"', 'id="cmWriteBtn"'):
+            if need not in html_v:
+                errors["viral"].append(f"index.html 통일 탭 UI에 {need} 없음")
+        # 식재료 뉴스 탭 카드에는 음식/썸네일 사진을 넣지 않는다(태진님 최종 결정)
+        _sc = re.search(r'function storyCard\(s, i\)\{(.*?)\n\}', html_v, re.S)
+        if not _sc or 'uthumb' in _sc.group(1) or '<img' in _sc.group(1):
+            errors["viral"].append("식재료 뉴스 카드(storyCard)에 사진이 들어 있음")
+        if 'id="tabViral"' in html_v or '화제영상' in html_v:
+            errors["viral"].append("제거한 화제영상 탭/문구가 남아 있음")
+        if 'og-image.png?v=42' not in html_v:
+            errors["viral"].append("og:image 캐시 무효화(?v=42) 없음")
         if '유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span>' not in html_v:
             errors["viral"].append("섹션 제목 '유튜브 황금레시피 TOP100' 없음")
         if '🔥</span>유튜브' in html_v or '🔥 유튜브' in html_v:
