@@ -3295,6 +3295,35 @@ def web_manifest():
     resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp
 
+_VER_CACHE = {"mtime": 0.0, "ver": ""}
+
+
+def app_version():
+    """v46: 현재 배포된 sw.js 의 CACHE 상수(babgap-vXX)를 버전 문자열로 돌려준다."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sw.js")
+    try:
+        mt = os.path.getmtime(p)
+        if _VER_CACHE["ver"] and _VER_CACHE["mtime"] == mt:
+            return _VER_CACHE["ver"]
+        with open(p, encoding="utf-8") as f:
+            src = f.read()
+        m = re.search(r'const\s+CACHE\s*=\s*"([^"]+)"', src)
+        ver = m.group(1) if m else ""
+        _VER_CACHE["mtime"] = mt
+        _VER_CACHE["ver"] = ver
+        return ver
+    except Exception:
+        return ""
+
+
+@app.get("/api/_version")
+def api_version():
+    """v46: 앱이 서버 버전과 자기 HTML 버전을 비교해 스스로 새 버전으로 갈아탈 수 있게 한다."""
+    resp = jsonify(version=app_version())
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return resp
+
+
 @app.get("/sw.js")
 def web_sw():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "sw.js",
@@ -3411,6 +3440,15 @@ def web_sitemap():
 
 @app.get("/")
 def web_index():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    resp.headers["Pragma"] = "no-cache"
+    resp.headers["Expires"] = "0"
+    return resp
+
+
+@app.get("/index.html")
+def web_index_html():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
     resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     resp.headers["Pragma"] = "no-cache"

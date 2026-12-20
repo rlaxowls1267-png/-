@@ -181,12 +181,15 @@
 
   /* ── 검색 결과 ────────────────────────────────── */
   .resbar{display:flex;gap:8px;margin:6px 0 2px}
+  .res-field{position:relative;flex:1;min-width:0;display:flex}
   .resbar input{
-    flex:1;min-width:0;height:48px;padding:0 14px;font-size:15px;font-family:inherit;color:var(--ink);
+    flex:1;min-width:0;height:48px;padding:0 38px 0 14px;font-size:15px;font-family:inherit;color:var(--ink);
     background:#fff;border:1.5px solid #F0E9E3;border-radius:14px;appearance:none;
   }
+  .resbar input::-webkit-search-cancel-button{display:none}
   .resbar input:focus{outline:none;border-color:var(--ink)}
-  .resbar button{flex:0 0 auto;height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer}
+  .resbar button[type="submit"]{flex:0 0 auto;height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .srch-clear{position:absolute;right:10px;top:50%;width:26px;height:26px;margin-top:-13px;padding:0;border:0;border-radius:50%;background:#EFE8E2;color:#7A736E;font-size:11px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
   .hit-note{font-size:12.5px;color:var(--sub);margin:14px 0 0;line-height:1.5}
   .hit-note b{color:var(--ink)}
   .sec-title{margin:24px 0 10px;font-size:15px;font-weight:800;letter-spacing:-.35px;line-height:1.4}
@@ -965,6 +968,7 @@
     background:transparent;border:0;border-radius:0;appearance:none;outline:0;font-family:inherit}
   .tp-input::-webkit-search-cancel-button{display:none}
   .tp-input::placeholder{color:var(--mute);opacity:1}
+  .tp-clear{flex:0 0 auto;width:28px;height:28px;margin:0 5px 0 0;padding:0;border:0;border-radius:50%;background:#F1EBE6;color:#7A736E;font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
   .tp-btn{flex:0 0 auto;height:38px;padding:0 17px;border:0;border-radius:12px;background:var(--accent);
     color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;font-family:inherit;
     box-shadow:0 5px 12px rgba(226,66,28,.26)}
@@ -1300,6 +1304,7 @@
         <form class="tp-search" id="searchForm" role="search" autocomplete="off">
           <span class="tp-lens" aria-hidden="true"></span>
           <input class="tp-input" id="q" type="search" inputmode="search" placeholder="음식·재료 검색" aria-label="음식 또는 재료 검색" autocomplete="off">
+          <button class="tp-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
           <button class="tp-btn" type="submit">검색</button>
         </form>
         <div class="tp-scrim" id="tpScrim" hidden></div>
@@ -1334,7 +1339,10 @@
   <!-- 검색 결과 -->
   <section class="view" id="viewResults" hidden>
     <form class="resbar" id="searchTopForm" role="search" autocomplete="off">
-      <input id="qTop" type="search" inputmode="search" placeholder="음식 또는 재료 검색" aria-label="음식 또는 재료 검색">
+      <div class="res-field">
+        <input id="qTop" type="search" inputmode="search" placeholder="음식 또는 재료 검색" aria-label="음식 또는 재료 검색" autocomplete="off">
+        <button class="srch-clear" id="qTopClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
       <button type="submit">검색</button>
     </form>
     <p class="hit-note" id="hitNote" hidden></p>
@@ -1675,6 +1683,8 @@
 
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
+/* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
+const APP_VER = "babgap-v46";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2517,7 +2527,7 @@ async function openSeasonItem(name){
 }
 
 /* ---------- 검색 ---------- */
-let seq = 0, sTimer = null, genTimer = null;
+let seq = 0, genTimer = null;
 let LAST_ING_CAT = "전체";   /* v45: 재료 검색 카테고리 필터 선택값 (전체·한식·양식·중식·일식·분식·기타) */
 let SEARCH_TRACK_T = null, SEARCH_TRACK_LAST = {key: "", at: 0};
 function logSearch(q, kind, n){
@@ -2529,9 +2539,16 @@ function logSearch(q, kind, n){
   TRACK.send("search", {q: q, kind: kind, n: n || 0});
 }
 
+/* v46: 검색 입력칸 ✕(지우기) 버튼은 값이 있을 때만 보인다 */
+function syncClear(){
+  [[$("q"), $("qClear")], [$("qTop"), $("qTopClear")]].forEach(([inp, btn]) => {
+    if(inp && btn) btn.hidden = !String(inp.value || "").length;
+  });
+}
 function setQueryValue(v){
   if($("q").value !== v) $("q").value = v;
   if($("qTop").value !== v) $("qTop").value = v;
+  syncClear();
 }
 
 function hitCard(x){
@@ -3220,14 +3237,26 @@ $("cq").addEventListener("input", () => {
   window._cTimer = setTimeout(() => { CONV.cat = "전체"; loadConv(); }, 240);
 });
 
+/* v46: 검색은 '검색' 버튼 클릭·Enter(form submit) 시에만 실행한다.
+   입력·삭제 중에는 검색을 실행하지 않는다(홈은 빈 검색창일 때 1~10위 드롭다운만 여닫음). */
 $("searchForm").onsubmit = (e) => { e.preventDefault(); hpClose(); runSearch($("q").value, true); };
 (function(){
   const q = $("q"), w = $("tpSearchWrap"), sc = $("tpScrim");
   if(!q || !w) return;
   q.addEventListener("focus", hpOpen);
   q.addEventListener("click", hpOpen);
-  q.addEventListener("input", () => { if(String(q.value || "").trim()) hpClose(); else hpOpen(); });
+  q.addEventListener("input", () => {
+    syncClear();
+    if(String(q.value || "").trim()) hpClose(); else hpOpen();
+  });
   q.addEventListener("keydown", (e) => { if(e.key === "Escape") hpClose(); });
+  const qc = $("qClear");
+  if(qc) qc.addEventListener("click", () => {
+    q.value = "";
+    syncClear();
+    q.focus();
+    hpOpen();   /* 값만 비우고 포커스 유지 — 검색은 실행하지 않는다 */
+  });
   if(sc) sc.addEventListener("click", hpClose);
   document.addEventListener("click", (e) => {
     if(w.classList.contains("open") && !(e.target && e.target.closest && e.target.closest("#tpSearchWrap"))) hpClose();
@@ -3238,10 +3267,16 @@ $("searchForm").onsubmit = (e) => { e.preventDefault(); hpClose(); runSearch($("
 })();
 if($("v2More")) $("v2More").onclick = () => { VIRAL.expanded = !VIRAL.expanded; drawViral(); };
 $("searchTopForm").onsubmit = (e) => { e.preventDefault(); runSearch($("qTop").value, true); };
-$("qTop").addEventListener("input", () => {
-  clearTimeout(sTimer);
-  sTimer = setTimeout(() => runSearch($("qTop").value, false), 240);
-});
+(function(){
+  const qt = $("qTop"), qc = $("qTopClear");
+  if(!qt) return;
+  qt.addEventListener("input", syncClear);   /* v46: 입력·삭제 중에는 검색하지 않는다 */
+  if(qc) qc.addEventListener("click", () => {
+    qt.value = "";
+    syncClear();
+    qt.focus();   /* 값만 비우고 포커스 유지 — 결과 화면은 그대로 둔다 */
+  });
+})();
 $("quickChips") && $("quickChips").querySelectorAll("[data-q]").forEach(btn => {
   btn.onclick = () => runSearch(btn.dataset.q, true);
 });
@@ -4192,6 +4227,52 @@ if("serviceWorker" in navigator){
       .catch(() => {});
   });
 }
+
+/* v46: 버전 자동 확인·강제 업데이트 — 구버전 HTML/캐시가 남아 있으면 스스로 최신으로 갈아탄다.
+   페이지 로드 후 · 백그라운드 복귀(visibilitychange) · bfcache 복원(pageshow) 시 /api/_version 을 확인하고,
+   서버 버전이 이 HTML 의 APP_VER 과 다르면 캐시와 서비스워커를 갱신한 뒤 1회만 자동 리로드한다. */
+(function(){
+  let lastAt = 0, busy = false;
+  async function checkVersion(force){
+    const now = Date.now();
+    if(busy) return;
+    if(!force && now - lastAt < 5000) return;   /* 5초 이상 간격 디바운스 */
+    busy = true; lastAt = now;
+    try{
+      const r = await fetch("/api/_version?t=" + now, {cache: "no-store"});
+      if(!r.ok) return;
+      const d = await r.json();
+      const serverVer = String((d && d.version) || (typeof d === "string" ? d : "") || "").trim();
+      if(!serverVer || serverVer === APP_VER) return;
+      const flag = "reloaded_for_" + serverVer;   /* 무한 새로고침 방지 */
+      try{
+        if(sessionStorage.getItem(flag) === "1") return;
+        sessionStorage.setItem(flag, "1");
+      }catch(_){}
+      try{
+        if(window.caches && caches.keys){
+          const ks = await caches.keys();
+          await Promise.all(ks.map(k => caches.delete(k)));
+        }
+      }catch(_){}
+      try{
+        if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(reg => reg.update().catch(() => {})));
+        }
+      }catch(_){}
+      location.replace(location.href);   /* 새 HTML 로 1회 자동 리로드 */
+    }catch(_){
+    }finally{
+      busy = false;
+    }
+  }
+  window.addEventListener("load", () => { checkVersion(true); });
+  document.addEventListener("visibilitychange", () => {
+    if(document.visibilityState === "visible") checkVersion(false);
+  });
+  window.addEventListener("pageshow", () => { checkVersion(false); });
+})();
 
 /* v44: PWA를 백그라운드에 두었다가 홈으로 돌아오면 /api/viral 을 조용히 다시 불러 TOP100을 갱신한다(리로드 없음) */
 document.addEventListener("visibilitychange", () => {
