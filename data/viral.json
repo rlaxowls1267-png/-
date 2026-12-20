@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20",
- "note": "조회수·원가는 2026.12.20 기준 · 원가는 쿠팡 최저가 단가 · 유튜브 황금레시피 TOP100 100선",
+ "updated": "2026-12-21",
+ "note": "조회수·원가는 2026.12.21 기준 · 원가는 쿠팡 최저가 단가 · 유튜브 황금레시피 TOP100 100선",
  "items": [
   {
    "rank": 1,
@@ -32,6 +32,20 @@
   },
   {
    "rank": 3,
+   "k": "seodam-tanghuru",
+   "name": "딸기 귤 탕후루",
+   "cat": "디저트·간식",
+   "channel": "서담 seodam",
+   "views": 45543305,
+   "views_txt": "4,554만",
+   "video_url": "https://www.youtube.com/watch?v=JjMOtdhI7i4",
+   "thumb": "/static/viral/seodam-tanghuru.jpg",
+   "ings3": "딸기·귤·설탕",
+   "deliv_name": "배달 탕후루",
+   "dur": "8:02"
+  },
+  {
+   "rank": 4,
    "k": "folded-spam-gimbap",
    "name": "접는 스팸 사각 김밥",
    "channel": "쿠킹하루 Cooking Haru :)",
@@ -45,7 +59,7 @@
    "cat": "한식"
   },
   {
-   "rank": 4,
+   "rank": 5,
    "k": "hanguk-sijang-tteokboki-yt",
    "name": "한국 시장 떡볶이",
    "cat": "분식",
@@ -59,7 +73,7 @@
    "dur": "12:56"
   },
   {
-   "rank": 5,
+   "rank": 6,
    "k": "tofu-stirfry",
    "name": "꽈리고추 두부볶음",
    "channel": "이 남자의 cook",
@@ -73,7 +87,21 @@
    "cat": "한식"
   },
   {
-   "rank": 6,
+   "rank": 7,
+   "k": "jdessert-ham-cheese-sandwich",
+   "name": "카페 햄치즈 샌드위치",
+   "cat": "양식",
+   "channel": "J. Dessert 제이디저트",
+   "views": 12850730,
+   "views_txt": "1,285만",
+   "video_url": "https://www.youtube.com/watch?v=RvDu833RSek",
+   "thumb": "/static/viral/jdessert-ham-cheese-sandwich.jpg",
+   "ings3": "식빵·햄·체다치즈",
+   "deliv_name": "배달 샌드위치",
+   "dur": "8:06"
+  },
+  {
+   "rank": 8,
    "k": "supeulre-omeulret-yt",
    "name": "수플레 오믈렛",
    "cat": "디저트·간식",
@@ -87,7 +115,7 @@
    "dur": "4:26"
   },
   {
-   "rank": 7,
+   "rank": 9,
    "k": "gimchijjigae-yt",
    "name": "돼지고기 김치찌개",
    "cat": "한식",
@@ -101,7 +129,21 @@
    "dur": "6:47"
   },
   {
-   "rank": 8,
+   "rank": 10,
+   "k": "seodam-gyul-jelly",
+   "name": "탱글 귤 젤리",
+   "cat": "디저트·간식",
+   "channel": "서담 seodam",
+   "views": 11338750,
+   "views_txt": "1,134만",
+   "video_url": "https://www.youtube.com/watch?v=Ep0Ipb6Aqiw",
+   "thumb": "/static/viral/seodam-gyul-jelly.jpg",
+   "ings3": "귤·레몬즙·젤라틴",
+   "deliv_name": "배달 귤젤리",
+   "dur": "7:41"
+  },
+  {
+   "rank": 11,
    "k": "crispy-kimchi-pancake",
    "name": "바삭바삭 김치전",
    "channel": "백종원 PAIK JONG WON",
@@ -115,7 +157,7 @@
    "cat": "한식"
   },
   {
-   "rank": 9,
+   "rank": 12,
    "k": "sogogimiyeokguk-yt",
    "name": "소고기 미역국",
    "cat": "한식",
@@ -129,7 +171,7 @@
    "dur": "10:11"
   },
   {
-   "rank": 10,
+   "rank": 13,
    "k": "tomatodalgyalbokeum-yt",
    "name": "토마토 달걀볶음",
    "cat": "한식",
@@ -143,7 +185,7 @@
    "dur": "10:29"
   },
   {
-   "rank": 11,
+   "rank": 14,
    "k": "daepajeyukbokeum-yt",
    "name": "대파 제육볶음",
    "cat": "한식",
@@ -157,7 +199,7 @@
    "dur": "10:04"
   },
   {
-   "rank": 12,
+   "rank": 15,
    "k": "dakbokeumtang-yt",
    "name": "매콤 닭볶음탕",
    "cat": "한식",
@@ -171,7 +213,7 @@
    "dur": "18:44"
   },
   {
-   "rank": 13,
+   "rank": 16,
    "k": "karamel-sikppang-yt",
    "name": "카라멜 식빵",
    "cat": "디저트·간식",
@@ -185,7 +227,7 @@
    "dur": "3:25"
   },
   {
-   "rank": 14,
+   "rank": 17,
    "k": "jeyuk-bokkeum",
    "name": "고추장 제육볶음",
    "channel": "이 남자의 cook",
@@ -199,7 +241,7 @@
    "cat": "한식"
   },
   {
-   "rank": 15,
+   "rank": 18,
    "k": "gimchibokeumbap-yt",
    "name": "소시지 김치볶음밥",
    "cat": "한식",
@@ -213,7 +255,7 @@
    "dur": "12:25"
   },
   {
-   "rank": 16,
+   "rank": 19,
    "k": "janchiguksu-yt",
    "name": "멸치육수 잔치국수",
    "cat": "한식",
@@ -227,7 +269,7 @@
    "dur": "8:02"
   },
   {
-   "rank": 17,
+   "rank": 20,
    "k": "myeolchibokeum-yt",
    "name": "견과류 멸치볶음",
    "cat": "한식",
@@ -241,7 +283,7 @@
    "dur": "10:54"
   },
   {
-   "rank": 18,
+   "rank": 21,
    "k": "doenjangjjigae-yt",
    "name": "애호박 된장찌개",
    "cat": "한식",
@@ -255,7 +297,7 @@
    "dur": "13:58"
   },
   {
-   "rank": 19,
+   "rank": 22,
    "k": "dwaejigogigimchijjim-yt",
    "name": "돼지고기 김치찜",
    "cat": "한식",
@@ -269,7 +311,7 @@
    "dur": "14:51"
   },
   {
-   "rank": 20,
+   "rank": 23,
    "k": "omeuraiseu-yt",
    "name": "백종원 오므라이스",
    "cat": "양식",
@@ -283,7 +325,21 @@
    "dur": "17:04"
   },
   {
-   "rank": 21,
+   "rank": 24,
+   "k": "momcookbook-bokkeum-dangmyeon",
+   "name": "새우 숙주 볶음당면",
+   "cat": "한식",
+   "channel": "엄마의 요리백과",
+   "views": 8185785,
+   "views_txt": "819만",
+   "video_url": "https://www.youtube.com/watch?v=u__3eWwrk5g",
+   "thumb": "/static/viral/momcookbook-bokkeum-dangmyeon.jpg",
+   "ings3": "당면·새우·숙주",
+   "deliv_name": "배달 볶음당면",
+   "dur": "5:18"
+  },
+  {
+   "rank": 25,
    "k": "japchae-yt",
    "name": "불지 않는 실패 없는 잡채",
    "channel": "딸을 위한 레시피 Recipes for daughters",
@@ -297,7 +353,35 @@
    "cat": "한식"
   },
   {
-   "rank": 22,
+   "rank": 26,
+   "k": "cookunnyne-gamjachae-cheesejeon",
+   "name": "감자채 치즈전",
+   "cat": "한식",
+   "channel": "쿡언니네 cookunnyne",
+   "views": 7317685,
+   "views_txt": "732만",
+   "video_url": "https://www.youtube.com/watch?v=bPM7qdSpCCo",
+   "thumb": "/static/viral/cookunnyne-gamjachae-cheesejeon.jpg",
+   "ings3": "감자·양파·슬라이스치즈",
+   "deliv_name": "배달 감자전",
+   "dur": "4:14"
+  },
+  {
+   "rank": 27,
+   "k": "ssulman-bokkeun-haetang-ramyeon",
+   "name": "볶아 끓이는 해장라면",
+   "cat": "분식",
+   "channel": "마싯군 썰맨",
+   "views": 7232026,
+   "views_txt": "723만",
+   "video_url": "https://www.youtube.com/watch?v=sLbyRq_64GQ",
+   "thumb": "/static/viral/ssulman-bokkeun-haetang-ramyeon.jpg",
+   "ings3": "라면·양파·대파",
+   "deliv_name": "배달 라면",
+   "dur": "3:41"
+  },
+  {
+   "rank": 28,
    "k": "yeolmumulgimchi-yt",
    "name": "시원한 열무물김치",
    "cat": "한식",
@@ -311,7 +395,7 @@
    "dur": "11:17"
   },
   {
-   "rank": 23,
+   "rank": 29,
    "k": "1bun-raboki-yt",
    "name": "1분 라볶이",
    "cat": "분식",
@@ -325,7 +409,7 @@
    "dur": "7:16"
   },
   {
-   "rank": 24,
+   "rank": 30,
    "k": "spicy-pork-ribs",
    "name": "매콤 등갈비찜",
    "channel": "추추의 한끼식사",
@@ -339,7 +423,7 @@
    "cat": "한식"
   },
   {
-   "rank": 25,
+   "rank": 31,
    "k": "napolrisik-dubupija-twigim-yt",
    "name": "나폴리식 두부피자 튀김",
    "cat": "양식",
@@ -353,7 +437,7 @@
    "dur": "14:54"
   },
   {
-   "rank": 26,
+   "rank": 32,
    "k": "sogogimutguk-yt",
    "name": "소고기 뭇국",
    "cat": "한식",
@@ -367,7 +451,7 @@
    "dur": "14:54"
   },
   {
-   "rank": 27,
+   "rank": 33,
    "k": "musaengchaebibimbap-yt",
    "name": "무생채 비빔밥",
    "cat": "한식",
@@ -381,7 +465,7 @@
    "dur": "13:46"
   },
   {
-   "rank": 28,
+   "rank": 34,
    "k": "kodarijorim-yt",
    "name": "매콤 코다리조림",
    "cat": "한식",
@@ -395,7 +479,7 @@
    "dur": "10:43"
   },
   {
-   "rank": 29,
+   "rank": 35,
    "k": "lagalbi-yt",
    "name": "간장 LA갈비",
    "cat": "한식",
@@ -409,7 +493,7 @@
    "dur": "13:10"
   },
   {
-   "rank": 30,
+   "rank": 36,
    "k": "myeolchijorim-yt",
    "name": "매콤 멸치조림",
    "cat": "한식",
@@ -423,7 +507,7 @@
    "dur": "10:16"
   },
   {
-   "rank": 31,
+   "rank": 37,
    "k": "kkwarigochujjim-yt",
    "name": "찹쌀 꽈리고추찜",
    "cat": "한식",
@@ -437,7 +521,7 @@
    "dur": "9:18"
   },
   {
-   "rank": 32,
+   "rank": 38,
    "k": "tuna-potato-jorim",
    "name": "참치 감자조림",
    "channel": "밥상차려주는남자",
@@ -451,7 +535,7 @@
    "cat": "한식"
   },
   {
-   "rank": 33,
+   "rank": 39,
    "k": "buchujeon-yt",
    "name": "바삭 부추전",
    "cat": "한식",
@@ -465,7 +549,7 @@
    "dur": "12:20"
   },
   {
-   "rank": 34,
+   "rank": 40,
    "k": "sundubujjigae-yt",
    "name": "돼지고기 순두부찌개",
    "cat": "한식",
@@ -479,7 +563,7 @@
    "dur": "11:42"
   },
   {
-   "rank": 35,
+   "rank": 41,
    "k": "gochuyangpa-jangajji-yt",
    "name": "고추 양파 장아찌",
    "cat": "한식",
@@ -493,7 +577,7 @@
    "dur": "8:40"
   },
   {
-   "rank": 36,
+   "rank": 42,
    "k": "dubujorim-yt",
    "name": "매콤 두부조림",
    "cat": "한식",
@@ -507,7 +591,7 @@
    "dur": "8:40"
   },
   {
-   "rank": 37,
+   "rank": 43,
    "k": "so-galbijjim-yt",
    "name": "소갈비 버섯찜",
    "cat": "한식",
@@ -521,7 +605,7 @@
    "dur": "19:10"
   },
   {
-   "rank": 38,
+   "rank": 44,
    "k": "snackbar-tteokbokki",
    "name": "진짜 분식집 떡볶이",
    "channel": "반디Bandi",
@@ -535,7 +619,7 @@
    "cat": "분식"
   },
   {
-   "rank": 39,
+   "rank": 45,
    "k": "bomb-steamed-egg",
    "name": "폭탄 계란찜 (황금 비율)",
    "channel": "오늘식탁  - Today Table",
@@ -549,7 +633,7 @@
    "cat": "한식"
   },
   {
-   "rank": 40,
+   "rank": 46,
    "k": "gamjajeon-yt",
    "name": "쫄깃 감자전",
    "cat": "한식",
@@ -563,7 +647,7 @@
    "dur": "9:45"
   },
   {
-   "rank": 41,
+   "rank": 47,
    "k": "egg-rice-bowl",
    "name": "이연복 초간단 계란덮밥",
    "channel": "이연복의 복주머니",
@@ -577,7 +661,7 @@
    "cat": "한식"
   },
   {
-   "rank": 42,
+   "rank": 48,
    "k": "yangbaechumulgimchi-yt",
    "name": "양배추 물김치",
    "cat": "한식",
@@ -591,7 +675,7 @@
    "dur": "17:18"
   },
   {
-   "rank": 43,
+   "rank": 49,
    "k": "dakgalbi-yt",
    "name": "매콤 닭갈비 볶음",
    "cat": "한식",
@@ -605,7 +689,7 @@
    "dur": "13:44"
   },
   {
-   "rank": 44,
+   "rank": 50,
    "k": "gochujang-bibimguksu-yt",
    "name": "고추장 비빔국수",
    "cat": "한식",
@@ -619,7 +703,7 @@
    "dur": "7:31"
   },
   {
-   "rank": 45,
+   "rank": 51,
    "k": "bokeumramyeon-yt",
    "name": "간단 볶음라면",
    "cat": "분식",
@@ -633,7 +717,7 @@
    "dur": "2:47"
   },
   {
-   "rank": 46,
+   "rank": 52,
    "k": "mumalraengimuchim-yt",
    "name": "매콤 무말랭이무침",
    "cat": "한식",
@@ -647,7 +731,7 @@
    "dur": "12:20"
   },
   {
-   "rank": 47,
+   "rank": 53,
    "k": "gaji-bap-yangnyeomjang-yt",
    "name": "가지 밥 양념장",
    "cat": "한식",
@@ -661,7 +745,7 @@
    "dur": "14:36"
   },
   {
-   "rank": 48,
+   "rank": 54,
    "k": "seupaemmayodeopbap-yt",
    "name": "스팸마요 덮밥",
    "cat": "분식",
@@ -675,7 +759,7 @@
    "dur": "3:31"
   },
   {
-   "rank": 49,
+   "rank": 55,
    "k": "dalgyaljangjorim-yt",
    "name": "달걀 장조림",
    "cat": "한식",
@@ -689,7 +773,7 @@
    "dur": "9:58"
   },
   {
-   "rank": 50,
+   "rank": 56,
    "k": "pork-soy-bulgogi",
    "name": "간장 돼지불고기",
    "channel": "하루한끼 one meal a day",
@@ -703,7 +787,7 @@
    "cat": "한식"
   },
   {
-   "rank": 51,
+   "rank": 57,
    "k": "sobulgogi-yt",
    "name": "간장 소불고기",
    "cat": "한식",
@@ -717,7 +801,7 @@
    "dur": "11:39"
   },
   {
-   "rank": 52,
+   "rank": 58,
    "k": "sosijikecheopbokeum-yt",
    "name": "소시지 케첩볶음",
    "cat": "한식",
@@ -731,7 +815,7 @@
    "dur": "11:05"
   },
   {
-   "rank": 53,
+   "rank": 59,
    "k": "bukeo-muchim-yt",
    "name": "북어채 무침",
    "cat": "한식",
@@ -745,7 +829,7 @@
    "dur": "10:01"
   },
   {
-   "rank": 54,
+   "rank": 60,
    "k": "cream-udon",
    "name": "크림우동",
    "channel": "하루한끼 one meal a day",
@@ -759,7 +843,7 @@
    "cat": "양식"
   },
   {
-   "rank": 55,
+   "rank": 61,
    "k": "spicy-egg-soup",
    "name": "얼큰 계란탕 (당면 듬뿍)",
    "channel": "우리집오늘의요리",
@@ -773,7 +857,7 @@
    "cat": "한식"
   },
   {
-   "rank": 56,
+   "rank": 62,
    "k": "meokneun-insaeng-jjimdak-yt",
    "name": "백종원 찜닭",
    "cat": "한식",
@@ -787,7 +871,7 @@
    "dur": "11:01"
   },
   {
-   "rank": 57,
+   "rank": 63,
    "k": "dubugyeranbokeum-yt",
    "name": "두부 계란볶음",
    "cat": "한식",
@@ -801,7 +885,7 @@
    "dur": "6:04"
   },
   {
-   "rank": 58,
+   "rank": 64,
    "k": "naengramyeon-yt",
    "name": "백종원 냉라면",
    "cat": "분식",
@@ -815,7 +899,21 @@
    "dur": "6:01"
   },
   {
-   "rank": 59,
+   "rank": 65,
+   "k": "sosohwang-hobak-gaji-muchim",
+   "name": "애호박 가지 무침",
+   "cat": "한식",
+   "channel": "소소황 Cook & Eat",
+   "views": 4497485,
+   "views_txt": "450만",
+   "video_url": "https://www.youtube.com/watch?v=3jgu4Cj0RL8",
+   "thumb": "/static/viral/sosohwang-hobak-gaji-muchim.jpg",
+   "ings3": "애호박·가지·양파",
+   "deliv_name": "배달 애호박가지무침",
+   "dur": "3:05"
+  },
+  {
+   "rank": 66,
    "k": "kkwarigochujorim-yt",
    "name": "간장 꽈리고추조림",
    "cat": "한식",
@@ -829,7 +927,7 @@
    "dur": "8:14"
   },
   {
-   "rank": 60,
+   "rank": 67,
    "k": "haneun-chikin-seuteikeu-yt",
    "name": "치킨 스테이크",
    "cat": "양식",
@@ -843,7 +941,7 @@
    "dur": "16:31"
   },
   {
-   "rank": 61,
+   "rank": 68,
    "k": "gambaseualahiyo-yt",
    "name": "새우 감바스 알아히요",
    "cat": "양식",
@@ -857,7 +955,7 @@
    "dur": "8:50"
   },
   {
-   "rank": 62,
+   "rank": 69,
    "k": "ssiteungimchibokeum-yt",
    "name": "씻은 김치볶음",
    "cat": "한식",
@@ -871,7 +969,7 @@
    "dur": "11:27"
   },
   {
-   "rank": 63,
+   "rank": 70,
    "k": "one-pan-aglio-e-olio",
    "name": "원팬 알리오올리오",
    "channel": "삼플식당(Sam Simple Restaurant)",
@@ -885,7 +983,7 @@
    "cat": "양식"
   },
   {
-   "rank": 64,
+   "rank": 71,
    "k": "kongnamulbulgogi-yt",
    "name": "대패삼겹 콩나물불고기",
    "cat": "한식",
@@ -899,7 +997,7 @@
    "dur": "8:15"
   },
   {
-   "rank": 65,
+   "rank": 72,
    "k": "anneun-gogumamattang-yt",
    "name": "고구마 맛탕",
    "cat": "디저트·간식",
@@ -913,7 +1011,7 @@
    "dur": "12:44"
   },
   {
-   "rank": 66,
+   "rank": 73,
    "k": "dwitdarisalkare-yt",
    "name": "돼지 뒷다리살 카레",
    "cat": "양식",
@@ -927,7 +1025,7 @@
    "dur": "11:23"
   },
   {
-   "rank": 67,
+   "rank": 74,
    "k": "bean-sprout-soup",
    "name": "5분 콩나물국",
    "channel": "이 남자의 cook",
@@ -941,7 +1039,7 @@
    "cat": "한식"
   },
   {
-   "rank": 68,
+   "rank": 75,
    "k": "geotjeoligimchi-yt",
    "name": "알배추 겉절이",
    "cat": "한식",
@@ -955,7 +1053,7 @@
    "dur": "10:06"
   },
   {
-   "rank": 69,
+   "rank": 76,
    "k": "dakbaeksuk-yt",
    "name": "닭 한마리 백숙",
    "cat": "한식",
@@ -969,7 +1067,7 @@
    "dur": "7:16"
   },
   {
-   "rank": 70,
+   "rank": 77,
    "k": "gimchisujebi-yt",
    "name": "김치 수제비",
    "cat": "한식",
@@ -983,7 +1081,7 @@
    "dur": "15:16"
   },
   {
-   "rank": 71,
+   "rank": 78,
    "k": "junghwajeyukmyeon-yt",
    "name": "중화 제육면",
    "cat": "중식",
@@ -997,7 +1095,7 @@
    "dur": "13:43"
   },
   {
-   "rank": 72,
+   "rank": 79,
    "k": "dorajioimuchim-yt",
    "name": "도라지 오이무침",
    "cat": "한식",
@@ -1011,7 +1109,7 @@
    "dur": "10:13"
   },
   {
-   "rank": 73,
+   "rank": 80,
    "k": "budae-jjigae",
    "name": "무조건 성공하는 부대찌개",
    "channel": "하루한끼 one meal a day",
@@ -1025,7 +1123,7 @@
    "cat": "한식"
   },
   {
-   "rank": 74,
+   "rank": 81,
    "k": "20bun-yukgaejang-yt",
    "name": "20분 육개장",
    "cat": "한식",
@@ -1039,7 +1137,7 @@
    "dur": "11:52"
   },
   {
-   "rank": 75,
+   "rank": 82,
    "k": "yetnal-jjamppong-yt",
    "name": "이연복 옛날 짬뽕",
    "cat": "중식",
@@ -1053,7 +1151,7 @@
    "dur": "9:52"
   },
   {
-   "rank": 76,
+   "rank": 83,
    "k": "kongnamulmuchim-yt",
    "name": "아삭 콩나물무침",
    "cat": "한식",
@@ -1067,7 +1165,7 @@
    "dur": "6:32"
   },
   {
-   "rank": 77,
+   "rank": 84,
    "k": "tiramisu-yt",
    "name": "간단 티라미수",
    "cat": "디저트·간식",
@@ -1081,7 +1179,7 @@
    "dur": "3:27"
   },
   {
-   "rank": 78,
+   "rank": 85,
    "k": "dwaejigogijjamppongramyeon-yt",
    "name": "돼지고기 짬뽕라면",
    "cat": "분식",
@@ -1095,7 +1193,7 @@
    "dur": "10:28"
   },
   {
-   "rank": 79,
+   "rank": 86,
    "k": "eomukjeon-yt",
    "name": "모둠 어묵전",
    "cat": "분식",
@@ -1109,7 +1207,7 @@
    "dur": "15:45"
   },
   {
-   "rank": 80,
+   "rank": 87,
    "k": "huraideuchikin-yt",
    "name": "바삭 후라이드치킨",
    "cat": "한식",
@@ -1123,7 +1221,7 @@
    "dur": "12:58"
   },
   {
-   "rank": 81,
+   "rank": 88,
    "k": "paengibeoseotmatsaljeon-yt",
    "name": "팽이버섯 맛살전",
    "cat": "한식",
@@ -1137,7 +1235,7 @@
    "dur": "8:16"
   },
   {
-   "rank": 82,
+   "rank": 89,
    "k": "suyuk-yt",
    "name": "삼겹살 통수육",
    "cat": "한식",
@@ -1151,7 +1249,7 @@
    "dur": "8:16"
   },
   {
-   "rank": 83,
+   "rank": 90,
    "k": "bulmatjjamppongramyeon-yt",
    "name": "불맛 짬뽕라면",
    "cat": "분식",
@@ -1165,49 +1263,7 @@
    "dur": "6:49"
   },
   {
-   "rank": 84,
-   "k": "gochujangjjigae-yt",
-   "name": "돼지고기 고추장찌개",
-   "cat": "한식",
-   "channel": "백종원 PAIK JONG WON",
-   "views": 3296400,
-   "views_txt": "330만",
-   "video_url": "https://www.youtube.com/watch?v=B2s5seuBCn0",
-   "thumb": "/static/viral/gochujangjjigae-yt.jpg",
-   "ings3": "돼지고기·고추장·애호박",
-   "deliv_name": "배달 고추장찌개",
-   "dur": "12:32"
-  },
-  {
-   "rank": 85,
-   "k": "dongtaejjigae-yt",
-   "name": "얼큰 동태찌개",
-   "cat": "한식",
-   "channel": "백종원 PAIK JONG WON",
-   "views": 3258608,
-   "views_txt": "326만",
-   "video_url": "https://www.youtube.com/watch?v=gUYeEasWU58",
-   "thumb": "/static/viral/dongtaejjigae-yt.jpg",
-   "ings3": "동태·무·두부",
-   "deliv_name": "배달 동태찌개",
-   "dur": "10:11"
-  },
-  {
-   "rank": 86,
-   "k": "chonggakgimchi-yt",
-   "name": "알타리 총각김치",
-   "cat": "한식",
-   "channel": "요리왕비룡 셰프TV",
-   "views": 3255462,
-   "views_txt": "326만",
-   "video_url": "https://www.youtube.com/watch?v=6t8SsMvHyvo",
-   "thumb": "/static/viral/chonggakgimchi-yt.jpg",
-   "ings3": "총각무·고춧가루·쪽파",
-   "deliv_name": "배달 총각김치",
-   "dur": "10:12"
-  },
-  {
-   "rank": 87,
+   "rank": 91,
    "k": "seupaemmayogimchideopbap-yt",
    "name": "스팸마요 김치덮밥",
    "cat": "분식",
@@ -1221,7 +1277,7 @@
    "dur": "9:19"
   },
   {
-   "rank": 88,
+   "rank": 92,
    "k": "chogandan-mapadubu-yt",
    "name": "초간단 마파두부",
    "cat": "중식",
@@ -1235,7 +1291,7 @@
    "dur": "7:32"
   },
   {
-   "rank": 89,
+   "rank": 93,
    "k": "chamchihambakseuteikeu-yt",
    "name": "참치 함박스테이크",
    "cat": "양식",
@@ -1249,7 +1305,7 @@
    "dur": "12:08"
   },
   {
-   "rank": 90,
+   "rank": 94,
    "k": "jjajangramyeon-yt",
    "name": "이연복 짜장라면",
    "cat": "분식",
@@ -1263,7 +1319,7 @@
    "dur": "9:01"
   },
   {
-   "rank": 91,
+   "rank": 95,
    "k": "junggukjip-jjajangmyeon-yt",
    "name": "이연복 중국집 짜장면",
    "cat": "중식",
@@ -1277,7 +1333,7 @@
    "dur": "8:52"
   },
   {
-   "rank": 92,
+   "rank": 96,
    "k": "ganjangtteokboki-yt",
    "name": "간장 떡볶이",
    "cat": "분식",
@@ -1291,7 +1347,7 @@
    "dur": "2:48"
   },
   {
-   "rank": 93,
+   "rank": 97,
    "k": "gochujapchae-yt",
    "name": "이연복 고추잡채",
    "cat": "중식",
@@ -1305,7 +1361,7 @@
    "dur": "8:21"
   },
   {
-   "rank": 94,
+   "rank": 98,
    "k": "maneultangsuyuk-yt",
    "name": "마늘 탕수육",
    "cat": "중식",
@@ -1319,35 +1375,21 @@
    "dur": "14:00"
   },
   {
-   "rank": 95,
-   "k": "muparamyeon-yt",
-   "name": "시원한 무파라면",
-   "cat": "분식",
-   "channel": "백종원 PAIK JONG WON",
-   "views": 2353557,
-   "views_txt": "235만",
-   "video_url": "https://www.youtube.com/watch?v=HwtpISNf3wU",
-   "thumb": "/static/viral/muparamyeon-yt.jpg",
-   "ings3": "무·라면·청양고추",
-   "deliv_name": "배달 무파라면",
-   "dur": "12:21"
+   "rank": 99,
+   "k": "kimjinsun-musaengchae",
+   "name": "반찬가게 무생채",
+   "cat": "한식",
+   "channel": "김진순 점심시간",
+   "views": 2286989,
+   "views_txt": "229만",
+   "video_url": "https://www.youtube.com/watch?v=udSLzfgAiCc",
+   "thumb": "/static/viral/kimjinsun-musaengchae.jpg",
+   "ings3": "무·고춧가루·까나리액젓",
+   "deliv_name": "배달 무생채",
+   "dur": "10:16"
   },
   {
-   "rank": 96,
-   "k": "subak-juseu-yt",
-   "name": "수박 주스",
-   "cat": "디저트·간식",
-   "channel": "백종원 PAIK JONG WON",
-   "views": 2335975,
-   "views_txt": "234만",
-   "video_url": "https://www.youtube.com/watch?v=PjQfWuNHZlo",
-   "thumb": "/static/viral/subak-juseu-yt.jpg",
-   "ings3": "수박·탄산수·설탕",
-   "deliv_name": "배달 수박주스",
-   "dur": "11:08"
-  },
-  {
-   "rank": 97,
+   "rank": 100,
    "k": "chilrisaeu-yt",
    "name": "이연복 칠리새우",
    "cat": "중식",
@@ -1359,48 +1401,6 @@
    "ings3": "새우·케첩·두반장",
    "deliv_name": "배달 칠리새우",
    "dur": "8:55"
-  },
-  {
-   "rank": 98,
-   "k": "crystal-noodle",
-   "name": "크리스탈 누들",
-   "channel": "골고루 bearwife",
-   "views": 1726740,
-   "views_txt": "173만",
-   "video_url": "https://www.youtube.com/watch?v=S0Q9FvdA4ew",
-   "thumb": "/static/viral/crystal-noodle.jpg",
-   "ings3": "라이스페이퍼·연어·오이",
-   "deliv_name": "배달 월남쌈",
-   "dur": "0:43",
-   "cat": "양식"
-  },
-  {
-   "rank": 99,
-   "k": "heonibeoteobeuredeu-yt",
-   "name": "허니버터브레드",
-   "cat": "디저트·간식",
-   "channel": "백종원 PAIK JONG WON",
-   "views": 1694966,
-   "views_txt": "169만",
-   "video_url": "https://www.youtube.com/watch?v=UArNVpF7PIY",
-   "thumb": "/static/viral/heonibeoteobeuredeu-yt.jpg",
-   "ings3": "식빵·버터·아이스크림",
-   "deliv_name": "배달 허니버터브레드",
-   "dur": "8:41"
-  },
-  {
-   "rank": 100,
-   "k": "soy-pork-ribs-5kg",
-   "name": "5kg 간장 돼지갈비찜",
-   "channel": "쿡톡 (빛 & 소금)",
-   "views": 1028359,
-   "views_txt": "103만",
-   "video_url": "https://www.youtube.com/watch?v=WGeBImndfVo",
-   "thumb": "/static/viral/soy-pork-ribs-5kg.jpg",
-   "ings3": "등갈비·진간장·채소",
-   "deliv_name": "배달 돼지갈비찜",
-   "dur": "2:59",
-   "cat": "한식"
   }
  ]
 }

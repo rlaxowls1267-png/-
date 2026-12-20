@@ -96,10 +96,11 @@
 // v44: 홈 하단 중복 섹션('오늘의 인기 요리' 카드·'실시간 음식 검색 순위' 리스트) 제거 — 홈은 간판→배너→검색창→황금레시피 TOP100만 (2026-12-20)
 //   빈 검색창 클릭 시 뜨는 실시간 인기 검색 1~10위 드롭다운(#tpPanel)은 그대로 유지.
 //   PWA 백그라운드 복귀(visibilitychange, 홈 화면) 시 /api/viral?notrack=1 자동 갱신 — 리로드 없이 데이터만 조용히 갱신.
+// v47: 🏆 30만~99만 알짜 한국 요리채널(김진순 점심시간 등) 히트 레시피 8선 TOP100 편입 — 카테고리 비율 유지(한식64·분식13·양식10·중식7·디저트·간식6) (2026-12-21)
 // v46: 검색 입력·삭제 중 자동검색 제거 — 검색은 '검색' 버튼·Enter 로만 실행, ✕ 지우기 버튼 추가.
 //   버전 자동 확인(/api/_version) + 캐시/서비스워커 갱신 후 1회 자동 리로드 — 구버전 HTML 이 남지 않게.
 //   홈(/)·HTML 네비게이션은 Network-First 유지: 네트워크에서 먼저 받고, 실패·오프라인일 때만 캐시본.
-const CACHE = "babgap-v46";
+const CACHE = "babgap-v47";
 const SHELL = ["/", "/manifest.webmanifest", "/babgap-sign.png", "/babgap-sign-xmas.png", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 브랜딩/아이콘 자산
 const FRESH_PATHS = new Set([
