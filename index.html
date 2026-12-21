@@ -1146,6 +1146,31 @@
   .uchip.on b{opacity:.95}
   .uchip.sel{padding:0 9px 0 11px;color:var(--acc-dk);border-color:#FFD3C2;background:#FFF6F1}
   .uchip .car{font-size:9px;line-height:1;opacity:.8;margin-left:1px}
+  /* ══ v65: 식재료 뉴스 검색창 (태그 칩 바로 아래) ══ */
+  .stsearch{position:relative;display:flex;align-items:center;gap:4px;margin:9px 0 0;height:46px;
+    padding:0 5px 0 29px;background:#fff;border:1.3px solid #F0E1D7;border-radius:15px;
+    box-shadow:0 4px 12px rgba(120,78,58,.06);min-width:0;transition:border-color .15s,box-shadow .15s}
+  .stsearch::before{content:"";position:absolute;left:10px;top:50%;width:15px;height:15px;margin-top:-7.5px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239C958F' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center/contain no-repeat}
+  .stsearch.on{border-color:#FFB79E;box-shadow:0 0 0 3px rgba(255,88,48,.09),0 4px 12px rgba(120,78,58,.06)}
+  .stsearch.on::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF5830' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")}
+  .stsearch input{flex:1 1 auto;min-width:0;width:100%;height:100%;padding:0 0 0 1px;margin:0;border:0;outline:none;
+    background:transparent;font-family:inherit;font-size:16px !important;font-weight:600;color:var(--ink);
+    letter-spacing:-.45px;appearance:none;-webkit-appearance:none}
+  .stsearch input::placeholder{color:#A39C96;font-weight:600;opacity:1}
+  .stsearch input::-webkit-search-cancel-button{display:none}
+  .stsearch .stbtn{flex:0 0 auto;height:34px;padding:0 7px;border-radius:10px;font-family:inherit;
+    font-size:11.5px;font-weight:800;letter-spacing:-.35px;line-height:1;white-space:nowrap;cursor:pointer}
+  .stsearch .st-go{border:0;background:var(--accent);color:#fff;padding:0 9px;
+    box-shadow:0 4px 10px rgba(226,66,28,.24)}
+  .stsearch .st-go:active{background:var(--acc-dk)}
+  .stsearch .st-clr{border:1px solid #F0E1D7;background:#fff;color:var(--sub)}
+  .stsearch .st-clr:active{background:#FAF8F5}
+  .stsearch .st-clr:disabled{opacity:.45;cursor:default}
+  @media(max-width:360px){
+    .stsearch{padding-left:29px}
+    .stsearch .stbtn{padding:0 6px;font-size:11px}
+  }
   .umonth{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;width:56px;height:32px;border-radius:999px;
     border:1px solid #FFD3C2;background:#FFF6F1;color:var(--acc-dk);font-size:11.5px;font-weight:800;
     letter-spacing:-.35px;line-height:1;box-shadow:0 2px 6px rgba(120,78,58,.04)}
@@ -1783,6 +1808,11 @@ window.logoFail = function(img){
       </div>
     </section>
     <div class="uchips" id="storyChips"></div>
+    <form class="stsearch" id="storySearchForm" role="search" autocomplete="off">
+      <input id="storyQ" name="q" type="search" inputmode="search" autocomplete="off" placeholder="재료·손질·보관 검색 (예: 꽃게)" aria-label="식재료 뉴스 검색">
+      <button type="submit" class="stbtn st-go" id="storyGo">검색</button>
+      <button type="button" class="stbtn st-clr" id="storyQClear" aria-label="검색어 초기화" disabled>초기화</button>
+    </form>
     <div class="usec" id="storySec"><b id="storySecTitle">6대 주제 요리상식 24편</b><span id="storySecSub">고조회수 영상에서 정리</span></div>
     <div class="ugrid" id="storyList"></div>
     <p class="none" id="storyNone" hidden>이야기를 불러오는 중이에요.</p>                        
@@ -1867,7 +1897,7 @@ const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v64";
+const APP_VER = "babgap-v65";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2521,7 +2551,7 @@ async function goSeason(){
 }
 
 /* ---------- 식재료 뉴스 — 6대 주제 유튜브 요리상식 24편 + 조리 원리·상식 10편 (v49) ---------- */
-const STORY = {data: null, cur: 0, tag: "전체", order: []};
+const STORY = {data: null, cur: 0, tag: "전체", order: [], q: ""};
 const STORY_TOPICS = ["보관법", "고르는법", "손질법", "해동", "핏물·비린내", "세척법"];
 const storyIsYt = s => !!(s && s.vid);
 
@@ -2595,6 +2625,15 @@ function storyCard(s, i){
   return b;
 }
 
+/* v65: 식재료 뉴스 검색 — 제목·요약·태그·채널·본문·포인트·팁·재료·요리 대상, 다중 단어 AND */
+const stNorm = s => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+const stTokens = q => stNorm(q).split(" ").filter(Boolean);
+const stHay = s => stNorm([
+  s.title, s.sum, s.tag, s.channel, s.tip,
+  ...(s.body || []), ...(s.points || []), ...(s.ings || []), ...(s.dishes || [])
+].join(" "));
+const stMatches = (s, ts) => { const h = stHay(s); return ts.every(t => h.indexOf(t) !== -1); };
+
 async function drawStoryList(){
   const d = await loadStories();
   const items = d.items || [];
@@ -2605,11 +2644,46 @@ async function drawStoryList(){
   drawStoryChips(items);
   const list = $("storyList");
   list.innerHTML = "";
+  const oldBox = $("storyOldList"), oldSec = $("storyOldSec");
+  if(oldBox) oldBox.innerHTML = "";
+  const rawQ = String(STORY.q || "");
+  const q = rawQ.trim();
+  const ts = stTokens(rawQ);
+  const formEl = $("storySearchForm"), clearBtn = $("storyQClear"), inp = $("storyQ");
+  if(inp && inp.value !== rawQ) inp.value = rawQ;
+  if(formEl) formEl.classList.toggle("on", !!q);
+  if(clearBtn) clearBtn.disabled = !q;
+  /* 검색 중에는 결과에 집중하도록 하단 '집밥 소식' 섹션을 숨기고, 초기화하면 원래대로 돌린다. */
+  const life = $("homeLife");
+  if(life) life.style.display = q ? "none" : "";
+  if(ts.length){
+    const tag = STORY.tag || "전체";
+    const hit = items.map((s, i) => ({s, i}))
+      .filter(x => (tag === "전체" || x.s.tag === tag) && stMatches(x.s, ts));
+    const ytHit = hit.filter(x => storyIsYt(x.s));
+    const oldHit = hit.filter(x => !storyIsYt(x.s));
+    ytHit.forEach(x => list.appendChild(storyCard(x.s, x.i)));
+    const showOld = oldHit.length > 0;
+    if(oldBox){ oldBox.hidden = !showOld; }
+    if(oldSec) oldSec.hidden = !showOld;
+    oldHit.forEach(x => oldBox.appendChild(storyCard(x.s, x.i)));
+    if(showOld && $("storyOldTitle")) $("storyOldTitle").textContent = "조리 원리 · 요리 상식 " + oldHit.length + "편";
+    STORY.order = ytHit.map(x => x.i).concat(oldHit.map(x => x.i));
+    const none = $("storyNone");
+    none.hidden = !!(ytHit.length || oldHit.length);
+    if(!none.hidden) none.textContent = "‘" + q + "’ 검색 결과가 없어요. 다른 식재료나 주제어로 검색해 보세요.";
+    const n = hit.length;
+    const label = "‘" + q + "’ 검색 결과 " + n + "편";
+    if($("storyPill")) $("storyPill").textContent = "검색 " + n + "편";
+    if($("storyLead")) $("storyLead").textContent = label;
+    if($("storySecTitle")) $("storySecTitle").textContent = label;
+    if($("storySecSub")) $("storySecSub").textContent = (tag === "전체" ? "전체 " + yts.length + "편 중 " : tag + " 중 ") + n + "편";
+    return;
+  }
   const main = STORY.tag === "전체" ? yts : yts.filter(s => s.tag === STORY.tag);
   const mainIdx = main.map(s => items.indexOf(s));
-  const oldBox = $("storyOldList"), oldSec = $("storyOldSec");
   const showOld = STORY.tag === "전체" && olds.length > 0;
-  if(oldBox){ oldBox.innerHTML = ""; oldBox.hidden = !showOld; }
+  if(oldBox){ oldBox.hidden = !showOld; }
   if(oldSec) oldSec.hidden = !showOld;
   main.forEach(s => list.appendChild(storyCard(s, items.indexOf(s))));
   const oldIdx = [];
@@ -2623,7 +2697,17 @@ async function drawStoryList(){
   if($("storyPill")) $("storyPill").textContent = (STORY.tag === "전체" ? yts.length : main.length) + "가지";
   if($("storyLead")) $("storyLead").textContent = STORY.tag === "전체" ? "보관·고르기·손질·해동·핏물·세척, 6대 주제 " + yts.length + "편" : STORY.tag + " 이야기 " + main.length + "편";
   if($("storySecTitle")) $("storySecTitle").textContent = STORY.tag === "전체" ? "6대 주제 요리상식 " + yts.length + "편" : STORY.tag + " 이야기 " + main.length + "편";
+  if($("storySecSub")) $("storySecSub").textContent = "고조회수 영상에서 정리";
 }
+
+/* v65: 검색 입력 즉시 필터 · [검색]/Enter 제출 · [초기화] 완전 복원 */
+(function bindStorySearch(){
+  const form = $("storySearchForm"), inp = $("storyQ"), clr = $("storyQClear");
+  if(!form || !inp) return;
+  form.addEventListener("submit", e => { e.preventDefault(); STORY.q = inp.value; drawStoryList(); });
+  inp.addEventListener("input", () => { STORY.q = inp.value; drawStoryList(); });
+  if(clr) clr.addEventListener("click", () => { inp.value = ""; STORY.q = ""; drawStoryList(); });
+})();
 
 function drawStoryHero(s){
   const box = $("storyHero"), wrap = $("storyVidWrap");
