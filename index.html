@@ -1022,7 +1022,33 @@
   /* v45: 재료 검색 결과 카테고리 필터 칩 바 (#ingChips) — 제목·안내줄 아래 10px, 카드 위 12px */
   #ingChips{margin:6px -4px 6px;padding:4px 4px 6px;justify-content:flex-start}
   #ingChips .uchip b{font-family:var(--mono);font-size:10px;font-weight:800;opacity:.72}
-  .v2grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .v2carousel{position:relative;overflow:hidden;border-radius:18px;background:#fff;border:1px solid var(--line);margin:8px 0 10px;box-shadow:0 4px 14px rgba(35,32,30,.05)}
+  .v2slides{display:flex;transition:transform .38s ease}
+  .v2slide{min-width:100%;position:relative;height:146px;overflow:hidden;cursor:pointer}
+  .v2slide img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
+  .v2slide-ov{position:absolute;inset:0;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,transparent 15%,rgba(20,14,10,.80) 100%);color:#fff}
+  .v2slide-tag{display:inline-block;align-self:flex-start;font-size:10px;font-weight:800;background:#E65127;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+  .v2slide-t{font-size:16.5px;font-weight:900;letter-spacing:-.3px;line-height:1.25}
+  .v2slide-s{font-size:11.5px;opacity:.92;margin-top:2px}
+  .v2dots{position:absolute;right:12px;top:12px;display:flex;gap:5px}
+  .v2dot-b{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45);border:0;padding:0;cursor:pointer}
+  .v2dot-b.on{width:16px;background:#fff}
+  .v2grid{display:flex;flex-direction:column;gap:9px}
+  .v2row{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;align-items:center;transition:transform .12s ease}
+  .v2row:active{transform:scale(.99)}
+  .v2row-th{position:relative;width:82px;height:82px;border-radius:12px;overflow:hidden;flex-shrink:0;background:#eee}
+  .v2row-th img{width:100%;height:100%;object-fit:cover;display:block}
+  .v2row-play{position:absolute;right:5px;bottom:5px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;padding-left:1px}
+  .v2row-body{flex:1;min-width:0}
+  .v2row-top{display:flex;align-items:center;gap:5px;margin-bottom:2px;flex-wrap:wrap}
+  .v2row-rank{font-size:10px;font-weight:900;color:#C23A18;background:#FFF1EB;padding:1px 6px;border-radius:6px}
+  .v2row-views{font-size:10.5px;color:#6B655F;font-weight:700}
+  .v2row-name{display:block;font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);letter-spacing:-.3px}
+  .v2row-meta{font-size:11px;color:var(--sub);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v2row-price{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+  .v2row-per{font-size:15px;font-weight:900;color:#C23A18}
+  .v2row-save{font-size:10.5px;font-weight:800;color:#1B6E36;background:#E8F5E9;padding:1px 6px;border-radius:6px}
+  .v2row-kcal{font-size:10.5px;font-weight:800;color:#B35C00;background:#FFF3E0;padding:1px 6px;border-radius:6px}
   .v2card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--card-border);border-radius:18px;overflow:hidden;
     box-shadow:0 6px 16px rgba(120,78,58,.07);min-width:0;text-decoration:none;color:inherit;cursor:pointer}
   .v2card:first-child{border-color:#FFD3C2;box-shadow:0 8px 20px rgba(226,66,28,.13)}
@@ -1435,7 +1461,15 @@ window.logoFail = function(img){
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
     </div>
     <div class="tpHome" id="tpHome">
-      <section class="v2hero" id="v2Hero">
+      <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
+        <div class="v2slides" id="v2Slides">
+          <div class="v2slide" data-go="0"><img src="/static/banners/banner_1.jpg?v=57" alt="집밥 원가 비교"><div class="v2slide-ov"><span class="v2slide-tag">집밥 원가 비교</span><div class="v2slide-t">배달보다 평균 60% 이상 절약</div><div class="v2slide-s">100만+ 유튜브 레시피 그대로 1인분 원가 계산</div></div></div>
+          <div class="v2slide" data-go="1"><img src="/static/banners/banner_2.jpg?v=57" alt="최저가 장보기"><div class="v2slide-ov"><span class="v2slide-tag">최저가 장보기</span><div class="v2slide-t">필요한 재료만 쿠팡 최저가로</div><div class="v2slide-s">남은 재료로 내일 한 끼까지 낭비 없이</div></div></div>
+          <div class="v2slide" data-go="2"><img src="/static/banners/banner_3.jpg?v=57" alt="TOP 100 검증"><div class="v2slide-ov"><span class="v2slide-tag">TOP 100 검증</span><div class="v2slide-t">조회수 순 황금레시피 100선</div><div class="v2slide-s">재료 계량·조리 순서·칼로리까지 한눈에</div></div></div>
+        </div>
+        <div class="v2dots" id="v2Dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button></div>
+      </section>
+      <section class="v2hero" id="v2Hero" hidden>
         <h1 class="v2hero-title">대한민국에서 가장 <span class="hero-pt">이슈되는</span><br>
           <span class="gold-recipe"><span class="gold-recipe-txt">황금레시피</span></span> 영상들이 한눈에!</h1>
       </section>
@@ -1832,8 +1866,8 @@ window.logoFail = function(img){
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
-function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=56") : u; }
-const APP_VER = "babgap-v56";
+function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=57") : u; }
+const APP_VER = "babgap-v57";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2085,30 +2119,54 @@ async function loadViral(silent){
 }
 function viralCard(it){
   const art = document.createElement("article");
-  art.className = "v2card";
+  art.className = "v2row";
   art.tabIndex = 0;
   art.setAttribute("role", "button");
   art.setAttribute("aria-label", (it.name || "") + " 레시피 보기");
   const per = Number(it.per) || 0;
   art.innerHTML =
-    '<div class="v2thumb">' +
+    '<div class="v2row-th">' +
       '<img src="' + escAttr(bustImg(it.thumb || "")) + '" alt="' + escAttr(it.name || "") + ' 완성 사진" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
-      '<span class="v2topbadges"><span class="v2rank">' + escHtml(String(it.rank || "")) + '위</span>' +
-        '<span class="v2views">▶ ' + escHtml(it.views_txt || fmtViews(it.views)) + '</span></span>' +
-      '<span class="v2play" aria-hidden="true">▶</span>' +
-      '<span class="v2grad" aria-hidden="true"></span>' +
-      (Number(it.kcal) ? '<span class="v2kcal" aria-label="1인분 약 ' + Number(it.kcal) + '킬로칼로리"><b>약 ' + Number(it.kcal).toLocaleString("ko-KR") + 'kcal</b></span>' : '') +
-      '<span class="v2price"><span class="v2save">' + (it.save_pct ? escHtml(String(it.save_pct)) + '% 절약' : '') + '</span>' +
-        '<span class="v2per"><small>1인분</small>' + (per ? won(per) : "-") + '</span></span>' +
+      '<span class="v2row-play" aria-hidden="true">▶</span>' +
     '</div>' +
-    '<div class="v2body"><b class="v2name">' + escHtml(it.name || "") + '</b>' +
-      '<p class="v2meta"><span class="v2yt" aria-hidden="true">▶</span><span class="v2ch">' + escHtml(it.channel || "") + '</span>' +
-      '<span class="v2dot">·</span><span class="v2ings">' + escHtml(it.ings3 || "") + '</span></p></div>';
+    '<div class="v2row-body">' +
+      '<div class="v2row-top">' +
+        '<span class="v2row-rank">' + escHtml(String(it.rank || "")) + '위</span>' +
+        '<span class="v2row-views">▶ ' + escHtml(it.views_txt || fmtViews(it.views)) + '</span>' +
+      '</div>' +
+      '<b class="v2row-name">' + escHtml(it.name || "") + '</b>' +
+      '<p class="v2row-meta">' + escHtml(it.channel || "") + ' · ' + escHtml(it.ings3 || "") + '</p>' +
+      '<div class="v2row-price">' +
+        '<span class="v2row-per">1인분 ' + (per ? won(per) : "-") + '</span>' +
+        (it.save_pct ? '<span class="v2row-save">' + escHtml(String(it.save_pct)) + '% 절약</span>' : '') +
+        (Number(it.kcal) ? '<span class="v2row-kcal">약 ' + Number(it.kcal).toLocaleString("ko-KR") + 'kcal</span>' : '') +
+      '</div>' +
+    '</div>';
   const go = () => openDish({k: it.k, name: it.name});
   art.onclick = go;
   art.onkeydown = (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
   return art;
 }
+(function initV2Carousel(){
+  const sl = document.getElementById("v2Slides");
+  const dots = document.querySelectorAll("#v2Dots .v2dot-b");
+  if(!sl || !dots.length) return;
+  let idx = 0;
+  function goSlide(n){
+    idx = (n + 3) % 3;
+    sl.style.transform = "translateX(-" + (idx * 100) + "%)";
+    dots.forEach((d, i) => d.classList.toggle("on", i === idx));
+  }
+  dots.forEach((d, i) => d.addEventListener("click", () => goSlide(i)));
+  sl.querySelectorAll(".v2slide").forEach((el, i) => {
+    el.addEventListener("click", () => {
+      const target = (window.__v2Items && window.__v2Items[i]) || null;
+      if(target) openDish({k: target.k, name: target.name});
+      else goSlide(i + 1);
+    });
+  });
+  setInterval(() => goSlide(idx + 1), 3600);
+})();
 function drawViralChips(){
   const box = $("v2Chips");
   if(!box) return;
