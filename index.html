@@ -1832,7 +1832,8 @@ window.logoFail = function(img){
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
-const APP_VER = "babgap-v55";
+function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=56") : u; }
+const APP_VER = "babgap-v56";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2091,7 +2092,7 @@ function viralCard(it){
   const per = Number(it.per) || 0;
   art.innerHTML =
     '<div class="v2thumb">' +
-      '<img src="' + escAttr(it.thumb || "") + '" alt="' + escAttr(it.name || "") + ' 완성 사진" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+      '<img src="' + escAttr(bustImg(it.thumb || "")) + '" alt="' + escAttr(it.name || "") + ' 완성 사진" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
       '<span class="v2topbadges"><span class="v2rank">' + escHtml(String(it.rank || "")) + '위</span>' +
         '<span class="v2views">▶ ' + escHtml(it.views_txt || fmtViews(it.views)) + '</span></span>' +
       '<span class="v2play" aria-hidden="true">▶</span>' +
@@ -2206,7 +2207,7 @@ function convCard(x){
   const b = document.createElement("button");
   b.className = "ucard";
   b.type = "button";
-  const img = x.image_t || x.image || "";
+  const img = bustImg(x.image_t || x.image || "");
   const v = (x.video && x.video.views)
     ? '<span class="ubadge mono">▶ ' + escHtml(fmtViews(x.video.views)) + '</span>'
     : (x.cat ? '<span class="ubadge">' + escHtml(x.cat) + '</span>' : "");
@@ -2307,7 +2308,7 @@ function renderConv(d){
     : "근거: " + ((d.videos || []).some(v => Number(v.views) >= 1000000) ? "유튜브 100만+ 조회" : escHtml(ref.s || "밥값 레시피 검증"));
   const ch = $("convHero"), chi = $("convHeroImg"), chs = $("convHeroSrc");
   if(ch && chi){
-    const heroSrc = d.image || "";
+    const heroSrc = bustImg(d.image || "");
     if(heroSrc){
       ch.hidden = false;
       chi.onerror = () => { ch.hidden = true; };
@@ -2826,7 +2827,7 @@ function hitCard(x){
   if(x.main && x.main.length) meta.push(x.main.slice(0, 2).join("·"));
   const price = x.per ? "한 그릇 " + won(x.per) : "";
   const kc = Number(x.kcal) ? '<span class="hitkcal" aria-label="1인분 약 ' + Number(x.kcal) + '킬로칼로리">약 ' + Number(x.kcal).toLocaleString("ko-KR") + 'kcal</span>' : "";
-  const img = x.image_t || x.image || "";
+  const img = bustImg(x.image_t || x.image || "");
   const v = (x.video && x.video.views) ? '<span class="vchip">조회 ' + fmtViews(x.video.views) + '</span>' : "";
   const only = x.only ? '<span class="mi-only">' + escHtml(x.only) + '</span>' : "";
   b.innerHTML =
@@ -4078,7 +4079,7 @@ function renderData(d){
       const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
         escHtml(e.name) + (e.use ? ' <small>' + escHtml(e.use) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
       const sh = (it.shared_names || []).join(" · ");
-      const img = it.image_t || it.image || "";
+      const img = bustImg(it.image_t || it.image || "");
       html += '<div class="reuse-item" data-k="' + escAttr(it.k) + '">' +
         (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr(it.name || "") + '" loading="lazy" onerror="this.remove()">' : '') +
         '<b>' + escHtml(it.name) + '</b>' +
@@ -4239,7 +4240,7 @@ function drawHero(d){
   const vid = convYtId(v.url);
   const hasVideo = !!(vid && v.url);
   const from = d.image_from || {};
-  const src = d.image || (hasVideo ? ytThumbFallback(v.url) : "");
+  const src = bustImg(d.image || "") || (hasVideo ? ytThumbFallback(v.url) : "");
   /* CC BY 사진은 작가·라이선스를 사진 아래에 함께 표시한다. 플레이어 카드로 사진 출처 문구를 접어 넣으면 아래 줄에 남긴다 */
   if(cr){
     if(from.author && /^CC BY/i.test(from.license || "")){
