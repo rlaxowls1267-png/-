@@ -1832,7 +1832,7 @@ window.logoFail = function(img){
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
-const APP_VER = "babgap-v51";
+const APP_VER = "babgap-v52";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -4410,27 +4410,40 @@ function footToast(msg){
   const ua = navigator.userAgent || "";
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
-  const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|Snapchat/i.test(ua);
+  const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|Snapchat|Barcelona|Threads|; wv\)/i.test(ua);
   const safariIOS = isIOS && !inApp && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Whale|SamsungBrowser/.test(ua);
+  const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
 
   let deferred = null;
-  let mode = isIOS ? (safariIOS ? "ios" : "ios-inapp") : (isAndroid ? "android" : "other");
+  let mode = isIOS ? (safariIOS ? "ios" : "ios-inapp") : (isAndroid ? (inApp ? "android-inapp" : "android") : "other");
+
+  if(isStandalone && topBtn){
+    topBtn.textContent = "공유하기";
+    topBtn.setAttribute("aria-label", "밥값 공유하기");
+  }
 
   const GUIDE = {
     "android": {
-      lead: "크롬에서 세 번만 누르면 담겨요.",
+      lead: "크롬·삼성인터넷에서 세 번만 누르면 담겨요.",
       steps: [
         "오른쪽 위 <b>⋮</b> 메뉴를 눌러요.",
         "<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 골라요.",
         "<b>추가</b>를 누르면 홈 화면에 '밥값'이 생겨요."
       ]
     },
-    "ios": {
-      lead: "사파리에서 두 번만 누르면 담겨요.",
+    "android-inapp": {
+      lead: "지금은 앱 안의 브라우저예요. 기본 브라우저(크롬·삼성인터넷)로 열면 바로 홈 화면에 추가할 수 있어요.",
       steps: [
-        "화면 아래 가운데 <b>공유 ⬆️</b> 버튼을 눌러요.",
-        "목록을 내려 <b>홈 화면에 추가</b>를 눌러요. 안 보이면 <b>더 보기</b> 안에 있어요.",
-        "오른쪽 위 <b>추가</b>를 누르면 끝이에요."
+        "아래 <b>기본 브라우저로 바로 열기</b> 버튼을 눌러요.",
+        "새 브라우저가 열리면 위쪽 <b>홈 화면에 추가</b>를 누르시면 바로 담겨요."
+      ]
+    },
+    "ios": {
+      lead: "웹 안 버튼이 아니라 사파리 맨 아래 버튼으로 담아요.",
+      steps: [
+        "사파리 화면 맨 아래 가운데 <b>공유(⬆️)</b> 버튼을 눌러요.",
+        "메뉴를 위로 올리거나 <b>더 보기</b>에서 <b>홈 화면에 추가</b>를 눌러요.",
+        "오른쪽 위 <b>추가</b>를 누르면 홈 화면에 생겨요."
       ]
     },
     "ios-inapp": {
@@ -4456,14 +4469,14 @@ function footToast(msg){
     lead.textContent = g.lead;
     lead.hidden = !g.lead;
     stepsBox.innerHTML = g.steps.map(s => "<li>" + s + "</li>").join("");
-    if(key === "ios" && navigator.share){
-      actBtn.hidden = false;
-      actBtn.textContent = "공유 시트 바로 열기";
-      actBtn.setAttribute("data-act", "share");
-    } else if(key === "ios-inapp"){
+    if(key === "ios-inapp"){
       actBtn.hidden = false;
       actBtn.textContent = "사파리에 붙여 넣을 주소 복사";
       actBtn.setAttribute("data-act", "copy");
+    } else if(key === "android-inapp"){
+      actBtn.hidden = false;
+      actBtn.textContent = "기본 브라우저로 바로 열기";
+      actBtn.setAttribute("data-act", "open-android-browser");
     } else {
       actBtn.hidden = true;
       actBtn.setAttribute("data-act", "");
@@ -4475,6 +4488,10 @@ function footToast(msg){
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
 
   const onInstall = async () => {
+    if(isStandalone){
+      const sb = $("shareSite");
+      if(sb){ sb.click(); return; }
+    }
     TRACK.send("ev", {name: "install_click"});
     TRACK.flush();
     if(deferred){
@@ -4485,7 +4502,7 @@ function footToast(msg){
         deferred = null;
         if(res && res.outcome === "accepted"){ TRACK.send("ev", {name: "install_accept"}); TRACK.flush(); return; }
       } catch(e){ deferred = null; }
-      mode = isAndroid ? "android" : "other";
+      mode = isAndroid ? (inApp ? "android-inapp" : "android") : "other";
     }
     openSheet(mode);
   };
@@ -4494,6 +4511,12 @@ function footToast(msg){
 
   if(actBtn) actBtn.onclick = async () => {
     const act = actBtn.getAttribute("data-act");
+    if(act === "open-android-browser"){
+      TRACK.send("ev", {name: "install_open_browser"}); TRACK.flush();
+      const targetUrl = location.href.replace(/^https?:\/\//, "");
+      location.href = "intent://" + targetUrl + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+      return;
+    }
     if(act === "share"){
       TRACK.send("ev", {name: "install_share"}); TRACK.flush();
       try { await navigator.share({ title: "밥값", text: "유튜브 100만+ 레시피와 장보기", url: SITE_URL }); } catch(e){}
