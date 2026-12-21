@@ -1742,7 +1742,7 @@ const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v69";
+const APP_VER = "babgap-v70";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -3915,7 +3915,16 @@ function babgapImgFail(img){
 }
 
 let SHARING = false;
-/* 해당 레시피 공유 — 지금 열린 요리 화면의 주소(?dish=요리키)와 요리명·핵심 요약을
+/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v70)를 자동으로 붙여 카톡·스레드·메신저가
+   같은 주소의 OG 미리보기 캐시를 재사용하지 않고 항상 최신 OG 이미지를 읽게 한다.
+   APP_VER 이 babgap-v71·v72… 로 바뀌면 공유 주소도 따로 고치지 않고 자동으로 따라간다. */
+function shareVer(){
+  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v70";
+  return ver;
+}
+function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }
+function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }
+/* 해당 레시피 공유 — 지금 열린 요리 화면의 주소(?dish=요리키&v=v70)와 요리명·핵심 요약을
    Web Share API로 공유한다. 지원하지 않는 브라우저는 주소를 복사하고 토스트로 알린다. */
 async function shareCard(){
   if(SHARING || !LAST_DISH) return;
@@ -3931,7 +3940,8 @@ async function shareCard(){
     if(per) bits.push("한 그릇 " + fmtWon(per));
     if(del && per && del > per) bits.push("배달 " + fmtWon(del) + "보다 " + fmtWon(del - per) + " 아껴요");
     const text = (LAST_DISH.name || "") + (bits.length ? " — " + bits.join(" · ") : "") + " · 밥값";
-    const url = location.href;                 // openDish 가 해당 요리가 열린 주소(?dish=키)로 맞춰 둔다
+    const dk = String((LAST_DISH && LAST_DISH.k) || (new URLSearchParams(location.search).get("dish") || "")).trim();
+    const url = dk ? shareDishUrl(dk) : shareHomeUrl();   // v70: ?dish=키&v=v70 — 상세 주소에 현재 버전 쿼리를 자동으로 붙인다
     TRACK.send("ev", {name: "share_card", dish: (LAST_DISH && LAST_DISH.name) || ""});
     TRACK.flush();
     if(navigator.share){
@@ -3958,8 +3968,8 @@ async function shareCard(){
   }
 }
 
-/* 홈 화면에 담기 · 공유 — 푸터 버튼에서 바로 */
-const SITE_URL = location.origin + "/";
+/* 홈 화면에 담기 · 공유 — 푸터 버튼에서 바로 (v70: https://babgap.app/?v=v70 — 버전 쿼리 자동) */
+const SITE_URL = shareHomeUrl();
 function footToast(msg){
   const t = document.createElement("div");
   t.className = "sheet-toast";

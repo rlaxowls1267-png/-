@@ -115,7 +115,8 @@
 // v67: 📰 식재료 뉴스 6대 탭 126편(+조리원리 10편=136편) · 유튜브 연결요리 +85종(1,184종) · 상세 3열 그리드·개수 칩·NEW 배지 · 임베드 불가 영상(no_embed) 흔적 제거
 // v68: 🔄 no_embed 6종을 임베드 허용(oEmbed 200) 한국 요리 채널 영상으로 교체 + 원문 기준 재료·레시피 재작성 · 상세 히어로 사진 즉시 로드(빈 베이지 박스 수정) · 집밥 수다방 탭·화면·JS 삭제(상단 4탭)
 // v69: 🖼️ 로고 2종(babgap-sign·xmas) 완전 투명 RGBA WebP 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(큰 간판 숨김·4탭 바로 아래 배너 캐러셀)
-const CACHE = "babgap-v69";
+// v70: 🔗 홈·요리 상세 공유 URL 에 APP_VER 기반 버전 쿼리(?v=v70) 자동 부착 — 카톡·스레드·메신저 OG 미리보기 캐시 우회
+const CACHE = "babgap-v70";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

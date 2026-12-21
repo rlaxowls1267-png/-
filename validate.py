@@ -839,8 +839,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v69' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v69 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v70' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v70 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1064,8 +1064,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v69' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v69 가 아님")
+        if 'babgap-v70' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v70 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1075,10 +1075,22 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v69"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v70"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v70)에서 뽑은 버전 쿼리(?v=v70)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v70";',
+                       'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
+                       'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
+                       'const SITE_URL = shareHomeUrl();',
+                       'const url = dk ? shareDishUrl(dk) : shareHomeUrl();'):
+            if need70 not in html_v:
+                errors["viral"].append(f"v70: 공유 URL 자동 버전화 요소 없음 — {need70}")
+        if re.search(r'const SITE_URL = location\.origin', html_v):
+            errors["viral"].append("v70: SITE_URL 이 버전 쿼리 없는 옛 주소(location.origin)로 남아 있음")
+        if 'const url = location.href;' in html_v:
+            errors["viral"].append("v70: 상세 공유가 버전 쿼리 없는 location.href 를 그대로 씀")
         # v49: 식재료 뉴스 6대 주제 확장 — 칩 6개, 유튜브 카드·상세 플레이어, 핵심 방법(points)
         try:
             _st = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
