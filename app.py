@@ -1922,7 +1922,35 @@ def api_search():
             row = row_summary(d)
             row["match"] = "주재료"
             row["why"] = k
+            # v64: 해장 검색 — 유튜브 해장 레시피(신규 30종 + 기존 유튜브 국·탕·찌개·라면류) 표시
+            if q == "해장" and (d.get("haejang") or str(d.get("k") or "").endswith("-yt") or d.get("ref") == "유튜브"):
+                row["haejang"] = True
             out.append(row)
+        # v64: '해장' 검색은 유튜브 해장 레시피(신규 30종 + 기존 유튜브 해장 요리)를
+        #      누락 없이 전부, 조회수 높은 순으로 최상단에 먼저 보여 준다.
+        _result_limit = 40
+        if q == "해장":
+            for d in menu:
+                if d.get("haejang") and d.get("k") not in seen:
+                    seen.add(d.get("k"))
+                    row = row_summary(d)
+                    row["match"] = "주재료"
+                    row["why"] = "해장"
+                    row["haejang"] = True
+                    out.append(row)
+
+            def _views(r):
+                try:
+                    return int(((r.get("video") or {}).get("views")) or 0)
+                except Exception:
+                    return 0
+
+            _yt_h = [r for r in out if r.get("haejang")]
+            _other = [r for r in out if not r.get("haejang")]
+            _yt_h.sort(key=lambda r: (-_views(r), r.get("name") or ""))
+            _other.sort(key=lambda r: (-_views(r), not r.get("has_items", True), r.get("per") or 99999, r.get("name") or ""))
+            out = _yt_h + _other
+            _result_limit = max(60, len(_yt_h) + 20)
         main_total = len(out)
         # v45: 재료 검색 주재료 결과 — 카테고리 칩용 분포 집계 + 선택적 cuisine 필터
         def _scat(c):
@@ -1951,7 +1979,7 @@ def api_search():
                 row = row_summary(d)
                 row["match"] = "이름"
                 final_rows.append(row)
-        return jsonify(results=final_rows[:40], total=len(final_rows), main_total=main_total,
+        return jsonify(results=final_rows[:_result_limit], total=len(final_rows), main_total=main_total,
                        filtered_total=len(ing_rows), cuisine=(sel_cuisine or "전체"),
                        cuisine_counts=cuisine_counts, q=q_raw, mode="main")
 
