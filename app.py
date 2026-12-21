@@ -1369,6 +1369,28 @@ def price_asof():
     return ""
 
 
+_CAL = {"at": 0.0, "data": None}
+
+
+def calorie_data():
+    """v50: 요리별 1인분 칼로리·탄단지 (data/calories.json, 농촌진흥청 국가표준식품성분 DB 10.4).
+    모든 재료가 DB에 매핑된 요리만 담겨 있다(미매핑 재료가 하나라도 있으면 항목 자체가 없다)."""
+    now = datetime.now(KST).timestamp()
+    if _CAL["data"] is not None and now - _CAL["at"] < 3600:
+        return _CAL["data"]
+    d = _read_json("calories.json") or {}
+    _CAL.update({"data": d, "at": now})
+    return d
+
+
+def calorie_of(k):
+    """k → [kcal10, carb, protein, fat, [[재료, kcal], ...]] 또는 None."""
+    d = calorie_data()
+    if not isinstance(d, dict):
+        return None
+    return (d.get("dishes") or {}).get(str(k or ""))
+
+
 def item_cost(it):
     if it.get("cost") is not None:
         return it["cost"]
@@ -1554,7 +1576,7 @@ def row_summary(r):
     """
     serv = r.get("servings") or 2
     per = r.get("per") or 0
-    return {
+    row = {
         "k": r.get("k"),
         "name": r.get("name"),
         "cuisine": r.get("cuisine", ""),
@@ -1570,6 +1592,10 @@ def row_summary(r):
         "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
         "video": r.get("video") or show_of(r),
     }
+    _cal = calorie_of(r.get("k"))
+    if _cal:
+        row["kcal"] = _cal[0]
+    return row
 
 
 SYNONYM = {
@@ -1660,11 +1686,152 @@ def _ing_w(nm):
     return 1.0
 
 
+_INGTOK = {"at": 0.0, "set": None}
+_MULTIIDX = {"at": 0.0, "idx": None}
+
+
+def _ing_tokens():
+    """재료로 인정되는 토큰(정규화) 집합 — 재료 사전 이름·별칭 + 모든 요리의 ing 값."""
+    now = datetime.now(KST).timestamp()
+    if _INGTOK["set"] is not None and now - _INGTOK["at"] < 300:
+        return _INGTOK["set"]
+    s = set()
+    _, ing = dataset()
+    for g in ing:
+        for a in [g.get("n")] + list(g.get("alias") or []):
+            if a:
+                s.add(_squash(a))
+    for d in menu_rows():
+        for x in (d.get("ing") or []):
+            k = _squash(x)
+            if k:
+                s.add(k)
+    _INGTOK.update({"set": s, "at": now})
+    return s
+
+
+def multi_index():
+    """요리 행 × (ing 정규화 집합) — 다중 재료 교집합 검색용 역인덱스."""
+    now = datetime.now(KST).timestamp()
+    if _MULTIIDX["idx"] is not None and now - _MULTIIDX["at"] < 120:
+        return _MULTIIDX["idx"]
+    menu, _ = dataset()
+    idx = [(d, {_squash(x) for x in (d.get("ing") or []) if x}) for d in menu]
+    _MULTIIDX.update({"idx": idx, "at": now})
+    return idx
+
+
+def _mcat(c):
+    c = (c or "").strip()
+    return c if c in ("한식", "양식", "중식", "일식") else "분식·기타"
+
+
+def _has_batchim(word):
+    ch = str(word or "").strip()
+    if not ch:
+        return False
+    o = ord(ch[-1])
+    return 0xAC00 <= o <= 0xD7A3 and ((o - 0xAC00) % 28) != 0
+
+
+def _multi_search(q_raw):
+    """v50: 띄어쓰기·쉼표(+)로 이어진 여러 재료의 교집합 검색.
+    2개 이상의 재료 토큰이면 응답 dict를, 아니면 None(기존 단일 검색으로)."""
+    raw_parts = [p for p in re.split(r"[\s,，、/+]+", q_raw) if p]
+    if len(raw_parts) < 2:
+        return None
+    toks = []
+    for p in raw_parts:
+        sk = _squash(p)
+        if sk and not any(sk == t["k"] for t in toks):
+            toks.append({"raw": p.strip(), "k": sk})
+    if len(toks) < 2:
+        return None
+    known = _ing_tokens()
+    toks = [t for t in toks if t["k"] in known]
+    if len(toks) < 2:
+        return None
+    keys = [t["k"] for t in toks]
+    kset = set(keys)
+    matched, partial_by_tok = [], {t["raw"]: [] for t in toks}
+    for d, s in multi_index():
+        have = sum(1 for k in keys if k in s)
+        if have == len(keys):
+            matched.append((d, s))
+        elif len(keys) == 2 and have == 1:
+            # 하나만 들어간 추천 후보 — 그 재료가 주재료(main)인 요리만
+            for t in toks:
+                if t["k"] in s:
+                    mains = {_squash(m) for m in (d.get("main") or [])}
+                    if t["k"] in mains:
+                        partial_by_tok[t["raw"]].append(d)
+                    break
+
+    def _v(d):
+        return ((show_of(d) or {}).get("views") or 0)
+
+    def _rank_multi(x):
+        d, s = x
+        extra = len(s - kset)       # 내 재료 외에 더 필요한 재료 수
+        return (-_v(d), extra, not d.get("has_items", True), d.get("per") or 99999,
+                len(str(d.get("k") or "")), d.get("name") or "")
+
+    matched.sort(key=_rank_multi)
+    out, seen = [], set()
+    for d, s in matched:
+        if d.get("k") in seen:
+            continue
+        seen.add(d.get("k"))
+        row = row_summary(d)
+        row["match"] = "다중"
+        out.append(row)
+    total = len(out)
+    cc = {"한식": 0, "양식": 0, "중식": 0, "일식": 0, "분식·기타": 0}
+    for r in out:
+        cc[_mcat(r.get("cuisine"))] += 1
+    cuisine_counts = {"전체": total}
+    cuisine_counts.update(cc)
+    sel = (request.args.get("cuisine") or "").strip()
+    if sel == "전체":
+        sel = ""
+    ing_rows = out
+    if sel:
+        g = sel if sel in ("한식", "양식", "중식", "일식") else "분식·기타"
+        ing_rows = [r for r in out if _mcat(r.get("cuisine")) == g]
+    partial = []
+    for t in toks:
+        cand = partial_by_tok.get(t["raw"]) or []
+        cand.sort(key=lambda d: (-_v(d), not d.get("has_items", True), d.get("per") or 99999,
+                                 len(str(d.get("k") or "")), d.get("name") or ""))
+        n = 0
+        for d in cand:
+            if d.get("k") in seen:
+                continue
+            seen.add(d.get("k"))
+            row = row_summary(d)
+            row["match"] = "추천"
+            row["only"] = t["raw"] + "만"
+            partial.append(row)
+            n += 1
+            if n >= 2:
+                break
+    if out:
+        trend_hit(out[0].get("name") or "")
+    return dict(mode="multi", q=q_raw, tokens=[t["raw"] for t in toks], token_keys=keys,
+                total=total, main_total=total, filtered_total=len(ing_rows),
+                cuisine=(sel or "전체"), cuisine_counts=cuisine_counts,
+                results=ing_rows[:60], partial_results=partial, partial_total=len(partial))
+
+
 @app.get("/api/search")
 def api_search():
     q_raw = (request.args.get("q") or "").strip()
     if not q_raw:
         return jsonify(results=[], total=0, suggestions=[])
+    # v50: 재료 2개 이상이면 교집합(다중 재료) 검색
+    _mres = _multi_search(q_raw)
+    if _mres is not None:
+        return jsonify(_mres)
     q = _squash(q_raw)
     menu, ing = dataset()
 
@@ -1799,6 +1966,7 @@ def api_search():
         if dish:
             save_generated(dish["k"], dish)
             _MAINIDX["idx"] = None
+            _MULTIIDX["idx"] = None
             trend_hit(dish["name"])
             row = dish_summary(dish)
             row["match"] = "새로 만듦"
@@ -1878,6 +2046,12 @@ def api_dish():
         "price_basis": "소분 최저가 상품 가격 × 이 요리에 실제로 쓰는 양의 비율",
         "price_asof": price_asof(),
     })
+    _cal = calorie_of(d.get("k"))
+    if _cal and len(_cal) >= 5:
+        s["nutri"] = {"kcal": _cal[0], "carb": _cal[1], "protein": _cal[2], "fat": _cal[3],
+                      "chips": [{"n": _c[0], "kcal": _c[1]} for _c in (_cal[4] or [])]}
+    else:
+        s["nutri"] = None
     s.pop("has_items", None)
     return jsonify(dish=s)
 
@@ -1909,6 +2083,9 @@ def api_viral():
         row["deliv_mid"] = mid
         row["save_won"] = gap
         row["save_pct"] = int(round(gap / float(mid) * 100)) if mid else 0
+        _cal = calorie_of(row.get("k"))
+        if _cal:
+            row["kcal"] = _cal[0]
         out.append(row)
     out.sort(key=lambda r: -(int(r.get("views") or 0)))
     for i, r in enumerate(out):

@@ -103,7 +103,10 @@
 // v49: 🎬 식재료 뉴스 6대 주제(보관법·고르는법·손질법·해동·핏물·비린내·세척법) 24편을 고조회수 영상에서 정리 +
 //   로고 깨짐(?) 영구 수정 — 로고를 WebP(21~27KB)·팔레트 PNG(46~47KB)로 경량화하고 `?v=49` 24시간 캐시.
 //   로고는 FRESH_PATHS(매번 재검증)에서 빼 서비스워커 캐시본을 바로 그리게 한다(버전 리로드 직후 ? 멈춤 방지).
-const CACHE = "babgap-v49";
+// v50: 🧺 다중 재료 조합 검색(공백·쉼표·칩) — 냉장고 재료 트레이, 교집합 결과 + 하나만 들어간 추천 요리.
+//   🔥 1인분 예상 칼로리 + 탄·단·지 3칸 배지 — 홈 TOP100 카드·검색 결과 카드·상세(재료별 kcal 칩).
+//   칼로리는 농촌진흥청 국가표준식품성분 DB 10.4 기준, 모든 재료가 매핑된 요리만 표시(미매핑은 숨김).
+const CACHE = "babgap-v50";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

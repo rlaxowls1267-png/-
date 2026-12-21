@@ -1290,12 +1290,79 @@
   .splash-logo.logo-fallback{display:block;width:auto;max-width:none;margin:0 auto;font-size:54px;padding:24px 0}
   .toplogo.logo-fallback{width:auto;height:40px;font-size:24px;display:inline-flex;padding:0 4px}
   .signimg.logo-fallback{display:flex;width:100%;height:auto;aspect-ratio:880/366;font-size:58px;background:#fff;mix-blend-mode:normal}
+
+  /* ===== v50: 다중 재료 조합 검색 ===== */
+  .mi-tray{margin:10px 0 0;padding:12px 12px 11px;background:#fff;border:1.5px solid #FFD3C2;border-radius:16px;box-shadow:0 8px 22px rgba(120,78,58,.09)}
+  .mi-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 9px}
+  .mi-head b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.25px;white-space:nowrap}
+  .mi-head span{font-size:10.5px;font-weight:600;color:#8B847E;letter-spacing:-.15px;white-space:nowrap}
+  .mi-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .mi-chips.row{margin:8px 0 0}
+  .mi-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border-radius:999px;background:#FFF4EE;border:1px solid #FFD3C2;color:#D9411C;font-size:12.5px;font-weight:800;letter-spacing:-.25px;font-family:inherit;white-space:nowrap;cursor:pointer}
+  .mi-chip i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#FFD9CB;color:#B73616;font-size:9px;font-weight:900;line-height:1;flex:0 0 auto}
+  .mi-chip.add{background:#fff;border:1.2px dashed #D9D2CC;color:#6B655F;padding:0 12px}
+  .mi-chip.add em{font-style:normal;color:var(--accent);font-weight:900;font-size:14px;line-height:1;margin-right:-1px}
+  .mi-quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:9px 2px 0}
+  .mi-quick .lbl{font-size:10.5px;font-weight:700;color:#9C958F;margin-right:1px;white-space:nowrap}
+  .mi-qk{flex:0 0 auto;background:#FAF8F5;border:1px solid var(--line);color:#57524D;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;font-family:inherit;line-height:1.2;white-space:nowrap;cursor:pointer}
+  .mi-ok{display:flex;align-items:center;gap:3px;margin:10px 0 0;padding:0 2px;font-size:11.5px;font-weight:800;color:var(--accent2);letter-spacing:-.3px;line-height:1.3;width:100%;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+  .mi-ok .n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:#E6F3EE;font-family:var(--mono);font-size:11px;font-weight:800;flex:0 0 auto}
+  .mi-ok small{font-size:10px;font-weight:700;color:#7A736E;letter-spacing:-.2px}
+  .mi-rec{margin-top:26px;padding-top:20px;border-top:1.5px dashed #E3DCD6}
+  .mi-rec .sec-title{margin:0 0 10px}
+  .hit .ph .mi-only{position:absolute;right:8px;top:8px;background:#FFF6F1;border:1px solid #FFD3C2;color:#C23A18;font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;letter-spacing:-.15px;line-height:1.2;white-space:nowrap}
+  #miChips{position:relative}
+  #viewResults .hit s{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;line-height:1.38;margin-top:3px}
+  /* ===== v50: 1인분 예상 칼로리 + 탄·단·지 3칸 배지 ===== */
+  .v2kcal{position:absolute;left:7px;bottom:30px;z-index:3;display:inline-flex;align-items:center;gap:3px;height:19px;padding:0 7px;border-radius:999px;background:#FFF4EE;color:#E2421C;font-size:9.8px;font-weight:900;letter-spacing:-.25px;line-height:1;white-space:nowrap;border:1px solid rgba(255,255,255,.72);box-shadow:0 2px 6px rgba(0,0,0,.22)}
+  .v2kcal b{font-family:inherit;font-weight:900}
+  .v2kcal::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:#FF5830}
+  .hit .tx{padding:9px 10px 10px}
+  .hit .hitname{display:block;font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.3}
+  .hit .hitmeta{display:block;font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.25px}
+  .hit .hitrow{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);white-space:nowrap;min-width:0}
+  .hit .hitprice{font-size:10.8px;font-weight:800;letter-spacing:-.35px;color:var(--ink);white-space:nowrap}
+  .hit .hitkcal{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:19px;padding:0 6px;border-radius:999px;background:#FFF1EB;border:1px solid #FFD3C2;color:#E2421C;font-size:10px;font-weight:900;letter-spacing:-.3px;white-space:nowrap}
+  .hit .hitkcal::before{content:"";width:4.5px;height:4.5px;border-radius:50%;background:#FF5830}
+  #hitNote{word-break:keep-all}
+  .kcalcard{margin:12px 0 0;padding:12px 12px 11px;border-radius:18px;border:1px solid #F0E1D7;background:#fff;box-shadow:0 3px 12px rgba(120,78,58,.06);min-width:0}
+  .kcalcard .kc-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .kcalcard .kc-flame{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#FFF1EB;border:1px solid #FFD3C2;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+  .kcalcard .kc-ttl{flex:1 1 auto;min-width:0}
+  .kcalcard .kc-ttl b{display:block;font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.4px;line-height:1.25;white-space:nowrap}
+  .kcalcard .kc-ttl small{display:block;margin-top:2px;font-size:9.5px;font-weight:600;color:var(--sub);letter-spacing:-.25px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kcalcard .kc-val{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:2px;font-family:var(--mono);font-size:22px;font-weight:900;letter-spacing:-1px;color:#E2421C;line-height:1;white-space:nowrap}
+  .kcalcard .kc-val small{font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;opacity:.9}
+  .kcalcard .kc-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
+  .kcalcard .kc-macro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:7px 4px 8px;border-radius:12px;border:1px solid transparent;line-height:1}
+  .kcalcard .kc-macro .m-l{display:block;font-size:11px;font-weight:800;letter-spacing:-.3px;line-height:1.1;white-space:nowrap}
+  .kcalcard .kc-macro .m-v{display:block;font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:-.6px;line-height:1;white-space:nowrap}
+  .kcalcard .kc-macro .m-v small{font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.1px;margin-left:1px}
+  .kcalcard .kc-macro.carb{background:#FFF4E6;border-color:#FFD8B0}
+  .kcalcard .kc-macro.carb .m-l{color:#A3560F}
+  .kcalcard .kc-macro.carb .m-v{color:#7A3B05}
+  .kcalcard .kc-macro.pro{background:#EAF8EF;border-color:#BDE4CB}
+  .kcalcard .kc-macro.pro .m-l{color:#1E7A49}
+  .kcalcard .kc-macro.pro .m-v{color:#125B35}
+  .kcalcard .kc-macro.fat{background:#F3EEFF;border-color:#D6C8FF}
+  .kcalcard .kc-macro.fat .m-l{color:#5A3FB2}
+  .kcalcard .kc-macro.fat .m-v{color:#3E288C}
+  .kcalcard .kc-chips{display:flex;align-items:center;gap:4px;margin:8px -2px 0;padding:1px 2px 2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .kcalcard .kc-chips::-webkit-scrollbar{display:none;width:0;height:0}
+  .kcalcard .kc-chips.scroll{-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 26px),rgba(0,0,0,.28) calc(100% - 6px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 26px),rgba(0,0,0,.28) calc(100% - 6px),rgba(0,0,0,0) 100%)}
+  .kcalcard .kc-chip{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:2px;height:24px;padding:0 8px;border-radius:999px;background:#FFF7F3;border:1px solid #F5DDD0;color:#7A4531;font-size:10.2px;font-weight:700;letter-spacing:-.25px;white-space:nowrap;line-height:22px}
+  .kcalcard .kc-chip i{font-style:normal;font-weight:800;color:#5C463B}
+  .kcalcard .kc-chip b{font-family:var(--mono);font-weight:900;color:#E2421C;font-size:10.5px;letter-spacing:-.4px}
+  .kcalcard .kc-chip u{text-decoration:none;font-size:8.5px;font-weight:700;color:#A17865}
+  .kcalcard .kc-note{margin:7px 1px 0;font-size:9.5px;font-weight:600;line-height:1.4;color:var(--mute);letter-spacing:-.2px}
+  .kcalcard .kc-note span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kcalcard .kc-flame svg{display:block;width:15px;height:15px}
 </style>
 </head>
 <body>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=49" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=50" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1329,7 +1396,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=49&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=50&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -1345,7 +1412,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=49" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=50" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
@@ -1362,7 +1429,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=49" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=50" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -1389,13 +1456,14 @@ window.logoFail = function(img){
           <p class="tp-hint">요리를 누르면 재료·원가·2인분 레시피를 바로 보여드려요</p>
         </section>
       </div>
+      <div class="mi-tray" id="miTray" hidden></div>
       <section class="v2sec" id="v2Box">
         <div class="v2head"><h2>유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span></h2>
           <span class="v2when"><span class="dot"></span>실시간 · 조회수순</span></div>
         <div class="uchips scroll" id="v2Chips" role="group" aria-label="황금레시피 카테고리 필터"></div>
         <div class="v2grid" id="v2Grid"></div>
         <button class="v2more" id="v2More" type="button">화제 영상 더 보기 <span aria-hidden="true">›</span></button>
-        <p class="v2note" id="v2Note">조회수·원가는 2026.12.21 기준 · 원가는 쿠팡 최저가 단가<br>배달가 비교는 밥값 앱 배달 평균가 기준</p>
+        <p class="v2note" id="v2Note">조회수·원가·칼로리는 2026.12.21 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준 · 배달가 비교는 밥값 앱 배달 평균가 기준</p>
       </section>
     </div>
     <div class="quickline" id="quickChips" role="group" aria-label="많이 찾는 요리">
@@ -1417,12 +1485,14 @@ window.logoFail = function(img){
       </div>
       <button type="submit">검색</button>
     </form>
+    <div class="mi-chips row" id="miChips" hidden></div>
     <p class="hit-note" id="hitNote" hidden></p>
     <div id="ingSection" hidden>
       <h2 class="sec-title" id="ingTitle"></h2>
       <div class="uchips scroll" id="ingChips" role="group" aria-label="주재료 요리 카테고리 필터" hidden></div>
       <div class="hits" id="ingHits"></div>
     </div>
+    <section class="mi-rec" id="miRec" hidden></section>
     <h2 class="sec-title" id="nameTitle" hidden>요리 이름으로 찾은 결과</h2>
     <div class="hits" id="hits" hidden></div>
     <p class="none" id="noneBox" hidden></p>
@@ -1464,6 +1534,7 @@ window.logoFail = function(img){
           <div class="track"><div class="fill b" id="delBar"></div></div>
         </div>
       </div>
+      <section class="kcalcard" id="kcalCard" hidden aria-label="1인분 예상 칼로리"></section>
       <div class="inghead" id="ingHead" hidden><b id="ingHeadTitle">재료</b><span id="ingHeadSub">2인분 · 양념 포함</span></div>
       <div id="rows"></div>
       <button class="sbtn" id="moreIng" type="button" hidden></button>
@@ -1761,7 +1832,7 @@ window.logoFail = function(img){
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
-const APP_VER = "babgap-v49";
+const APP_VER = "babgap-v50";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2003,7 +2074,7 @@ async function loadViral(silent){
     const d = await r.json();
     const items = d.items || [];
     /* v44: 백그라운드 복귀 시 자동 갱신 — 내용이 그대로면 다시 그리지 않아 깜빡임·렉 없이 조용히 넘어간다 */
-    const sig = items.map(it => [it.k, it.per, it.save_pct, it.views, it.rank].join(":")).join("|");
+    const sig = items.map(it => [it.k, it.per, it.save_pct, it.views, it.rank, it.kcal].join(":")).join("|");
     if(silent && sig === VIRAL.sig) return;
     VIRAL.items = items;
     VIRAL.sig = sig;
@@ -2025,6 +2096,7 @@ function viralCard(it){
         '<span class="v2views">▶ ' + escHtml(it.views_txt || fmtViews(it.views)) + '</span></span>' +
       '<span class="v2play" aria-hidden="true">▶</span>' +
       '<span class="v2grad" aria-hidden="true"></span>' +
+      (Number(it.kcal) ? '<span class="v2kcal" aria-label="1인분 약 ' + Number(it.kcal) + '킬로칼로리"><b>약 ' + Number(it.kcal).toLocaleString("ko-KR") + 'kcal</b></span>' : '') +
       '<span class="v2price"><span class="v2save">' + (it.save_pct ? escHtml(String(it.save_pct)) + '% 절약' : '') + '</span>' +
         '<span class="v2per"><small>1인분</small>' + (per ? won(per) : "-") + '</span></span>' +
     '</div>' +
@@ -2748,20 +2820,24 @@ function hitCard(x){
   const b = document.createElement("button");
   b.className = "hit";
   b.type = "button";
-  const sub = [];
-  if(x.cuisine) sub.push(x.cuisine);
-  if(x.main && x.main.length) sub.push(x.main.slice(0, 2).join("·"));
-  if(x.per) sub.push("한 그릇 " + won(x.per));
+  /* v50: 제목 → 분류·재료 → (점선) 한 그릇 값 + 1인분 칼로리 배지 */
+  const meta = [];
+  if(x.cuisine) meta.push(x.cuisine);
+  if(x.main && x.main.length) meta.push(x.main.slice(0, 2).join("·"));
+  const price = x.per ? "한 그릇 " + won(x.per) : "";
+  const kc = Number(x.kcal) ? '<span class="hitkcal" aria-label="1인분 약 ' + Number(x.kcal) + '킬로칼로리">약 ' + Number(x.kcal).toLocaleString("ko-KR") + 'kcal</span>' : "";
   const img = x.image_t || x.image || "";
   const v = (x.video && x.video.views) ? '<span class="vchip">조회 ' + fmtViews(x.video.views) + '</span>' : "";
+  const only = x.only ? '<span class="mi-only">' + escHtml(x.only) + '</span>' : "";
   b.innerHTML =
     '<div class="ph">' + v +
       (img
         ? '<img loading="lazy" alt="" src="' + escAttr(img) + '" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">' +
           '<span class="empty" hidden>사진 준비 중</span>'
-        : '<span class="empty">사진 준비 중</span>') +
+        : '<span class="empty">사진 준비 중</span>') + only +
     '</div>' +
-    '<div class="tx"><b>' + escHtml(x.name) + '</b><s>' + escHtml(sub.join(" · ")) + '</s></div>';
+    '<div class="tx"><b class="hitname">' + escHtml(x.name) + '</b><s class="hitmeta">' + escHtml(meta.join(" · ")) + '</s>' +
+    '<p class="hitrow"><span class="hitprice">' + escHtml(price) + '</span>' + kc + '</p></div>';
   b.onclick = () => openDish(x);
   return b;
 }
@@ -2830,6 +2906,17 @@ async function runSearch(raw, allowGen){
   const sugg = d.suggestions || [];
   LAST_HITS = list.slice();
 
+  /* v50: 다중 재료 조합 검색 — 교집합 결과 + 하나만 들어간 추천 요리 */
+  if(mode === "multi"){
+    renderMultiSearch(d, q);
+    const tn0 = d.total || 0;
+    if(allowGen) logSearch(q, "ing", tn0);
+    else SEARCH_TRACK_T = setTimeout(() => { if(LAST_Q === q) logSearch(q, "ing", tn0); }, 900);
+    return;
+  }
+  const _mc = $("miChips"); if(_mc){ _mc.hidden = true; _mc.innerHTML = ""; }
+  const _mr = $("miRec"); if(_mr){ _mr.hidden = true; _mr.innerHTML = ""; }
+
   const ing = list.filter(x => x.match === "주재료");
   const rest = list.filter(x => x.match !== "주재료");
   const note = $("hitNote");
@@ -2844,7 +2931,7 @@ async function runSearch(raw, allowGen){
       '<small>' + (ing.length < ingTotal ? "조회수 높은 영상이 붙은 요리부터 " + ing.length + "개를 보여드려요" : "누르면 그 요리의 재료비와 조리법으로 바로 이어져요") + '</small>';
     renderIngChips(d);
     fillHits($("ingHits"), ing);
-    note.textContent = "주재료가 '" + q + "'인 요리부터 모았어요.";
+    note.textContent = "주재료가 '" + q + "'인 요리부터 모았어요 · 칼로리는 1인분 기준(농촌진흥청 식품성분표)이에요";
   } else {
     $("ingSection").hidden = true;
     $("ingHits").innerHTML = "";
@@ -2921,6 +3008,163 @@ async function runSearch(raw, allowGen){
   const tn = list.length || 0;
   if(allowGen) logSearch(q, tkind, tn);
   else SEARCH_TRACK_T = setTimeout(() => { if(LAST_Q === q) logSearch(q, tkind, tn); }, 900);
+}
+
+/* ---------- v50: 다중 재료 조합 검색 UI (홈 트레이 · 결과 칩 · 하나만 들어간 추천) ---------- */
+const MI_QUICK = ["계란", "두부", "대파", "양파", "스팸"];
+function miTokens(v){
+  return String(v || "").split(/[\s,，、/+]+/).map(x => x.trim()).filter(Boolean);
+}
+function miJosa(word, withB, withoutB){   // 받침 있으면 withB, 없으면 withoutB
+  const ch = String(word || "").trim();
+  if(!ch) return withoutB;
+  const o = ch.charCodeAt(ch.length - 1);
+  return (o >= 0xAC00 && o <= 0xD7A3 && ((o - 0xAC00) % 28)) ? withB : withoutB;
+}
+function miNote(tokens){
+  if(tokens.length === 2) return tokens[0] + miJosa(tokens[0], "과", "와") + " " + tokens[1] + "가 모두 들어간 요리부터 모았어요.";
+  return tokens.join(" · ") + "가 모두 들어간 요리부터 모았어요.";
+}
+let _miPrevSeq = 0, _miPrevT = null;
+function miTrayPaint(){
+  const tray = $("miTray"), q = $("q");
+  if(!tray || !q) return;
+  const toks = miTokens(q.value);
+  if(!toks.length){
+    tray.hidden = true; tray.innerHTML = ""; clearTimeout(_miPrevT); _miPrevSeq++;
+    return;
+  }
+  tray.hidden = false;
+  const uniq = toks.filter((t, i) => toks.indexOf(t) === i);
+  tray.innerHTML =
+    '<div class="mi-head"><b>냉장고 재료 담기</b><span>공백·쉼표(,)로 이어도 한 번에 담겨요</span></div>' +
+    '<div class="mi-chips">' +
+      uniq.map(t => '<button type="button" class="mi-chip" data-mi="' + escAttr(t) + '">' + escHtml(t) + ' <i>✕</i></button>').join("") +
+      '<button type="button" class="mi-chip add" data-miadd="1"><em>+</em> 재료 추가</button>' +
+    '</div>' +
+    '<div class="mi-quick"><span class="lbl">자주 쓰는</span>' +
+      MI_QUICK.map(x => '<button type="button" class="mi-qk" data-miq="' + escAttr(x) + '">' + escHtml(x) + '</button>').join("") +
+    '</div><div id="miOkSlot"></div>';
+  tray.querySelectorAll("[data-mi]").forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.mi;
+      q.value = toks.filter(x => x !== t).join(" ");
+      syncClear(); miTrayPaint();
+      try{ q.focus(); }catch(_){}
+    };
+  });
+  const add = tray.querySelector("[data-miadd]");
+  if(add) add.onclick = () => {
+    let v = String(q.value || "");
+    if(v && !/[\s,]$/.test(v)) v += " ";
+    q.value = v; syncClear(); miTrayPaint();
+    try{ q.focus(); }catch(_){}
+  };
+  tray.querySelectorAll("[data-miq]").forEach(btn => {
+    btn.onclick = () => {
+      const x = btn.dataset.miq;
+      const cur = miTokens(q.value);
+      if(cur.indexOf(x) === -1){ cur.push(x); q.value = cur.join(" "); }
+      syncClear(); miTrayPaint();
+      try{ q.focus(); }catch(_){}
+    };
+  });
+  if(uniq.length >= 2){
+    const my = ++_miPrevSeq, qq = uniq.join(" ");
+    clearTimeout(_miPrevT);
+    _miPrevT = setTimeout(() => {
+      fetch("api/search?q=" + encodeURIComponent(qq) + "&gen=0").then(r => r.json()).then(d => {
+        if(my !== _miPrevSeq) return;
+        const slot = $("miOkSlot");
+        if(!slot || !d || d.mode !== "multi") return;
+        slot.innerHTML = '<button type="button" class="mi-ok"><span class="n">' + Number(d.total || 0).toLocaleString("ko-KR") + '</span> ' +
+          escHtml((d.tokens || uniq).join(" + ")) + ' 모두 들어간 요리 <small>미리보기</small></button>';
+        const ok = slot.querySelector(".mi-ok");
+        if(ok) ok.onclick = () => { hpClose(); runSearch($("q").value, true); };
+      }).catch(() => {});
+    }, 240);
+  }
+}
+function renderMultiSearch(d, q){
+  const tokens = d.tokens || [];
+  const chips = $("miChips");
+  if(chips){
+    chips.hidden = false;
+    chips.innerHTML = tokens.map(t => '<button type="button" class="mi-chip" data-mtok="' + escAttr(t) + '">' + escHtml(t) + ' <i>✕</i></button>').join("") +
+      '<button type="button" class="mi-chip add" id="miAddBtn"><em>+</em> 재료 추가</button>';
+    chips.querySelectorAll("[data-mtok]").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.mtok;
+        const rest = tokens.filter(x => x !== t);
+        LAST_ING_CAT = "전체";
+        runSearch(rest.join(" "), true);
+      };
+    });
+    const add = $("miAddBtn");
+    if(add) add.onclick = () => {
+      const qt = $("qTop");
+      if(!qt) return;
+      let v = String(qt.value || "");
+      if(v && !/[\s,]$/.test(v)) v += " ";
+      qt.value = v; syncClear();
+      try{ qt.focus(); }catch(_){}
+    };
+  }
+  const total = Number(d.total || 0);
+  const note = $("hitNote");
+  note.hidden = false;
+  note.textContent = miNote(tokens);
+  const sec = $("ingSection");
+  sec.hidden = false;
+  $("ingTitle").innerHTML = ingEmoji(tokens[0] || "") + " '<em>" + tokens.map(escHtml).join("</em> + <em>") + "</em>' 모두 들어간 요리 " +
+    total.toLocaleString("ko-KR") + "개<small>" +
+    (total ? "유튜브 조회수 높은 영상이 붙은 요리부터 보여드려요" : "아래 '하나만 들어간 추천 요리'를 봐 주세요") + "</small>";
+  renderIngChips(d);
+  fillHits($("ingHits"), d.results || []);
+  const rec = $("miRec"), plist = d.partial_results || [];
+  if(rec){
+    if(plist.length){
+      rec.hidden = false;
+      rec.innerHTML = '<h2 class="sec-title">하나만 들어간 추천 요리<small>' +
+        tokens.map(t => escHtml(t) + "만").join(" · ") + '으로 만드는 요리, 조회수 높은 순</small></h2>' +
+        '<div class="hits" id="miRecHits"></div>';
+      fillHits($("miRecHits"), plist);
+    } else { rec.hidden = true; rec.innerHTML = ""; }
+  }
+  $("nameTitle").hidden = true;
+  const hits = $("hits"); hits.hidden = true; hits.innerHTML = "";
+  const nb = $("noneBox");
+  if(total === 0 && !plist.length){
+    nb.hidden = false;
+    nb.innerHTML = "'" + escHtml(tokens.join(" + ")) + "'가 모두 들어간 요리는 없어요.<br><b>재료를 줄이거나 바꿔</b> 찾아보세요.";
+  } else { nb.hidden = true; nb.innerHTML = ""; }
+}
+
+/* ---------- v50: 상세 1인분 예상 칼로리 + 탄·단·지 3칸 배지 ---------- */
+function drawNutri(nu){
+  const card = $("kcalCard");
+  if(!card) return;
+  if(!nu || !nu.kcal){ card.hidden = true; card.innerHTML = ""; return; }
+  const fmt = n => Number(n || 0).toLocaleString("ko-KR");
+  const chips = (nu.chips || []).map(c => '<span class="kc-chip" role="listitem"><i>' + escHtml(c.n) + '</i><b>' + fmt(c.kcal) + '</b><u>kcal</u></span>').join("");
+  const flame = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.5c.4 3.1-1.7 4.6-2.9 6.2-1.2 1.6-1.4 3.3-.4 5.1-1.1-.4-1.9-1.3-2.2-2.5-1.2 1.5-1.8 3.2-1.6 5 .4 3.5 3.3 5.7 6.8 5.7 3.9 0 6.7-2.7 6.7-6.5 0-4.3-3.2-7.7-6.4-13z" fill="#FF5830"/></svg>';
+  card.innerHTML =
+    '<div class="kc-top">' +
+      '<span class="kc-flame" aria-hidden="true">' + flame + '</span>' +
+      '<div class="kc-ttl"><b>1인분 예상 칼로리</b><small>농촌진흥청 식품성분표 기준</small></div>' +
+      '<div class="kc-val">약 ' + fmt(nu.kcal) + '<small>kcal</small></div>' +
+    '</div>' +
+    '<div class="kc-macros" id="kcMacros" role="list" aria-label="1인분 탄수화물·단백질·지방">' +
+      '<div class="kc-macro carb" role="listitem"><span class="m-l">탄수화물</span><span class="m-v">' + fmt(nu.carb) + '<small>g</small></span></div>' +
+      '<div class="kc-macro pro" role="listitem"><span class="m-l">단백질</span><span class="m-v">' + fmt(nu.protein) + '<small>g</small></span></div>' +
+      '<div class="kc-macro fat" role="listitem"><span class="m-l">지방</span><span class="m-v">' + fmt(nu.fat) + '<small>g</small></span></div>' +
+    '</div>' +
+    '<div class="kc-chips" id="kcChips" role="list" aria-label="재료별 1인분 칼로리">' + chips + '</div>' +
+    '<p class="kc-note"><span>조리 중 기름 흡수·수분 증발에 따라 달라질 수 있어요</span></p>';
+  card.hidden = false;
+  const applyMask = () => { const row = $("kcChips"); if(row && row.scrollWidth > row.clientWidth + 1) row.classList.add("scroll"); };
+  applyMask();
+  setTimeout(applyMask, 0);   /* 상세 화면이 보이기 전(display:none)에 호출돼도 마스크가 붙도록 */
 }
 
 /* ---------- 요리 상세 ---------- */
@@ -3445,6 +3689,7 @@ $("searchForm").onsubmit = (e) => { e.preventDefault(); hpClose(); runSearch($("
   q.addEventListener("input", () => {
     syncClear();
     if(String(q.value || "").trim()) hpClose(); else hpOpen();
+    try{ miTrayPaint(); }catch(_){}
   });
   q.addEventListener("keydown", (e) => { if(e.key === "Escape") hpClose(); });
   const qc = $("qClear");
@@ -3453,6 +3698,7 @@ $("searchForm").onsubmit = (e) => { e.preventDefault(); hpClose(); runSearch($("
     syncClear();
     q.focus();
     hpOpen();   /* 값만 비우고 포커스 유지 — 검색은 실행하지 않는다 */
+    try{ miTrayPaint(); }catch(_){}
   });
   if(sc) sc.addEventListener("click", hpClose);
   document.addEventListener("click", (e) => {
@@ -3924,6 +4170,7 @@ function renderData(d){
   }
   $("diyWon").textContent = per ? won(per) : "-";
   $("delWon").textContent = delMid ? "약 " + won(delMid) : "-";
+  drawNutri(d.nutri);
   if(per && delMid){
     const mx = Math.max(per, delMid);
     $("diyBar").style.width = Math.round(per / mx * 100) + "%";
@@ -4429,7 +4676,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=49&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=50&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -4727,8 +4974,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=49"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=49"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=50"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=50"); }
 }
 
 function xmasShow(id){
@@ -4742,8 +4989,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=49"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=49"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=50"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=50"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -4782,7 +5029,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=49"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=50"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){
