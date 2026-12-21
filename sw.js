@@ -109,7 +109,7 @@
 // v51: 🧂 TOP100 양념·간 누락 33건 조리순서 교정(유튜브 원문 근거) + 재료 교정(고추장 삭제·버터 삭제·밀가루떡 등)
 //   validate.py 에 '조리순서 양념 누락' 영구 규칙 추가 — TOP100·-yt 는 FAIL, 레거시는 WARN.
 // v52: 📲 홈 화면 추가(안드로이드 인앱 기본 브라우저 열기·아이폰 사파리 안내 정리·설치 후 공유하기 전환)
-const CACHE = "babgap-v61";
+const CACHE = "babgap-v62";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
