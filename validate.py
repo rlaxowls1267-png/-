@@ -15,6 +15,7 @@
 사용: python3 validate.py [--quick] [--json]
 """
 import argparse
+import collections
 import json
 import os
 import re
@@ -52,6 +53,92 @@ BANNED_TEXT = (
     "영상 참조", "영상참고", "동영상", "유튜브", "유툽", "구독", "포스팅", "블로그", "만개의",
 )
 BANNED_RE = (re.compile(r"@\d{4,}"),)
+
+# v51(2026-12-21): 조리순서 양념 누락 검사 — items[]의 '핵심 간·양념'이 steps 어느 문장에도 없으면 잡는다.
+#   운영 정책: TOP100(data/viral.json)과 신규 -yt 레시피는 FAIL(배포 차단 0건), 기존 레거시는 WARN 보고만.
+#   어떤 재료를 다루는지·동의어·선택 항목 제외는 work/seasoning-steps-audit-2026-12-21/seasoning_step_rule_draft.py 초안 그대로.
+SEASON_CORE = {
+    '소금', '꽃소금', '맛소금', '구운소금', '마늘소금',
+    '간장', '진간장', '국간장', '양조간장', '맛간장', '집간장', '조림간장', '어간장', '저염간장', '양념간장',
+    '장아찌간장', '게장간장',
+    '설탕', '흑설탕', '백설탕', '황설탕',
+    '후추', '통후추', '흑후추', '백후추', '소금후추',
+    '고춧가루', '청양고추가루', '칠리가루',
+    '고추장', '태양초고추장', '집고추장', '된장', '찌개된장', '재래된장', '초고추장',
+    '참기름', '들기름', '고추기름', '마늘기름',
+    '식초', '사과식초', '현미식초', '감식초', '매실식초', '레드와인식초', '레몬즙', '라임즙',
+    '올리고당', '물엿', '매실액', '매실청',
+    '맛술', '미림', '청주',
+    '다시다', '소고기다시다', '치킨스톡', '미원',
+    '액젓', '멸치액젓', '까나리액젓', '새우젓',
+    '버터', '무염버터', '가염버터', '발효버터',
+    '마요네즈', '케첩', '머스타드',
+    '굴소스', '쯔유', '카레가루', '커리가루', '강황가루', '계피가루', '바질가루', '오레가노가루',
+    '파프리카가루', '파슬리가루', '생강가루', '마늘가루', '양파가루',
+    '깨소금', '통깨', '들깨가루', '깻가루',
+    '토마토소스', '파스타소스', '스테이크소스', '칠리소스', '핫소스', '우스터소스', '바비큐소스',
+    '스리라차소스', '피시소스', '피자소스', '마라소스', '데리야끼소스', '핫치킨소스', '스위트칠리소스',
+    '돈까스소스', '돈카츠소스', '살사소스', '초고추장', '돼지갈비양념', '닭볶음탕양념', '불고기양념장',
+    '갈비양념장', '양념장', '양념', '소스', '양념간장', '뿌링클', '허니버터',
+}
+SEASON_SYN = {
+    '흑설탕': ['설탕'], '백설탕': ['설탕'], '황설탕': ['설탕'],
+    '꽃소금': ['소금'], '맛소금': ['소금'], '구운소금': ['소금'], '마늘소금': ['소금'],
+    '진간장': ['간장'], '국간장': ['간장'], '양조간장': ['간장'], '맛간장': ['간장'], '집간장': ['간장'],
+    '조림간장': ['간장'], '어간장': ['간장'], '저염간장': ['간장'], '양념간장': ['간장'],
+    '장아찌간장': ['간장'], '게장간장': ['간장'],
+    '무염버터': ['버터'], '가염버터': ['버터'], '발효버터': ['버터'],
+    '통후추': ['후추'], '흑후추': ['후추'], '백후추': ['후추'], '소금후추': ['소금', '후추'], '후추': ['후춧가루'],
+    '고춧가루': ['고추가루'], '청양고추가루': ['고추가루'], '칠리가루': ['고춧가루'],
+    '케첩': ['케찹'], '마요네즈': ['마요'],
+    '멸치액젓': ['액젓', '멸치젓'], '까나리액젓': ['액젓', '까나리'], '새우젓': ['젓'],
+    '다시다': ['소고기다시다'], '소고기다시다': ['다시다'], '미원': ['MSG'],
+    '맛술': ['청주', '미림'], '미림': ['맛술', '청주'], '청주': ['맛술', '미림'],
+    '올리고당': ['물엿', '조청'], '물엿': ['올리고당', '조청'],
+    '들깨가루': ['깻가루'], '깻가루': ['들깨가루'], '깨소금': ['통깨', '깨'], '통깨': ['깨소금', '깨'],
+    '사과식초': ['식초'], '현미식초': ['식초'], '감식초': ['식초'], '매실식초': ['식초'], '레드와인식초': ['식초'],
+    '레몬즙': ['레몬'], '라임즙': ['라임'], '생강가루': ['생강'], '마늘가루': ['마늘'], '양파가루': ['양파'],
+    '굴소스': ['굴 소스'], '카레가루': ['커리가루'], '커리가루': ['카레가루'],
+    '초고추장': ['초장'], '매실청': ['매실액'], '매실액': ['매실청'],
+    '돼지갈비양념': ['갈비양념'], '닭볶음탕양념': ['닭볶음탕'], '불고기양념장': ['불고기양념'],
+    '갈비양념장': ['갈비양념'], '핫치킨소스': ['핫치킨'], '스위트칠리소스': ['스위트칠리'],
+    '돈까스소스': ['돈카츠소스'], '돈카츠소스': ['돈까스소스'],
+}
+# 양념이 아닌 가루·조미 외(검사 제외) — 밀가루·쌀가루·빵가루 등
+SEASON_NON = {
+    '밀가루', '밀가루박력분', '밀가루강력분', '밀가루중력분', '밀가루면', '쌀가루', '찹쌀가루', '빵가루',
+    '튀김가루', '부침가루', '아몬드가루', '코코넛가루', '코코아가루', '옥수수가루', '통밀가루', '호밀가루',
+    '오트밀가루', '고구마가루', '감자전분가루', '옥수수전분가루', '한천가루', '귀리가루', '콩가루',
+    '볶은콩가루', '잣가루', '땅콩가루', '호두가루', '김가루', '청국장가루', '버터넛스쿼시', '버터밀크',
+    '연두부', '기름', '배즙',
+}
+SEASON_OPTIONAL = ('선택', '기호', '곁들', '토핑', '고명', '장식', '찍', '취향', '생략')
+
+
+def season_norm(t):
+    t = str(t).replace(' ', '')
+    t = t.replace('고추가루', '고춧가루').replace('케찹', '케첩')
+    t = t.replace('후춧가루', '후추').replace('훗춧가루', '후추').replace('후추가루', '후추')
+    return t
+
+
+def seasoning_missing(dish):
+    """요리 → (steps 에 이름이 없는 핵심 양념 list, detail list)."""
+    steps = season_norm(' '.join(str(s) for s in (dish.get('steps') or [])))
+    out, detail = [], []
+    for it in dish.get('items') or []:
+        nm = str(it.get('n') or '').strip()
+        if not nm or nm not in SEASON_CORE or nm in SEASON_NON:
+            continue
+        if any(w in str(it.get('use') or '') for w in SEASON_OPTIONAL):
+            continue
+        keys = [nm] + SEASON_SYN.get(nm, [])
+        if any(season_norm(x) and season_norm(x) in steps for x in keys):
+            continue
+        kind = 'B' if any(w in steps for w in ('양념', '소스', '밑간', '간을', '버무')) else 'E'
+        out.append(nm)
+        detail.append({'ing': nm, 'use': it.get('use', ''), 'kind': kind})
+    return out, detail
 
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
@@ -106,7 +193,8 @@ def main():
 
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
-                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned"]}
+                              "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
+                              "seasoning_steps"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -759,8 +847,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v50' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v50 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v51' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v51 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -966,8 +1054,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v50' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v50 가 아님")
+        if 'babgap-v51' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v51 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -977,7 +1065,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v50"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v51"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1130,6 +1218,42 @@ def main():
         print(f"\n[금지문구] 꿀팁·조리순서 전수 {_banned_checked}개 요리 · 금지 패턴 {len(BANNED_TEXT) + len(BANNED_RE)}종 검사")
     except Exception as e:                             # noqa: BLE001
         errors["banned"].append(f"꿀팁·조리순서 금지 문구 검사 실패 {e!r}")
+
+    # 24) v51: 조리순서 양념 누락 — TOP100(data/viral.json)·신규 -yt 레시피는 FAIL, 기존 레거시는 WARN 보고만(빌드 통과)
+    try:
+        try:
+            _vkeys = {str(x.get("k")) for x in (json.load(open(os.path.join(DATA, "viral.json"), encoding="utf-8")).get("items") or [])}
+        except Exception:                              # noqa: BLE001
+            _vkeys = set()
+        _seas_sources = []
+        for _c in range(int(os.environ.get("MENU_PARTS", "11"))):
+            _p = os.path.join(DATA, "menu_%d.json" % _c)
+            if os.path.exists(_p):
+                _seas_sources.append(("menu_%d.json" % _c, json.load(open(_p, encoding="utf-8"))))
+        _seas_sources.append(("menu.json", menu))            # 조각에 없는 레거시만 보탬(최신 데이터 우선)
+        _seas_seen = set()
+        _seas_fail = 0
+        _seas_warn = 0
+        _seas_wocc = collections.Counter()
+        for _fn, _rows in _seas_sources:
+            for _d in _rows:
+                _k = _d.get("k")
+                if _k in _seas_seen:
+                    continue
+                _seas_seen.add(_k)
+                _miss, _det = seasoning_missing(_d)
+                if not _miss:
+                    continue
+                if _k in _vkeys or str(_k).endswith("-yt"):
+                    errors["seasoning_steps"].append(f"{_d.get('name')}({_k}): {_miss}")
+                    _seas_fail += 1
+                else:
+                    _seas_warn += 1
+                    for _x in _det:
+                        _seas_wocc[_x["ing"]] += 1
+        print(f"\n[양념누락 v51] FAIL 대상(TOP100·-yt) {_seas_fail}건 · 레거시 WARN {_seas_warn}요리(빌드 통과) · 레거시 누락 상위 {_seas_wocc.most_common(8)}")
+    except Exception as e:                             # noqa: BLE001
+        errors["seasoning_steps"].append(f"양념 누락 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

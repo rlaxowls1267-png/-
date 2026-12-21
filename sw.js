@@ -106,7 +106,9 @@
 // v50: 🧺 다중 재료 조합 검색(공백·쉼표·칩) — 냉장고 재료 트레이, 교집합 결과 + 하나만 들어간 추천 요리.
 //   🔥 1인분 예상 칼로리 + 탄·단·지 3칸 배지 — 홈 TOP100 카드·검색 결과 카드·상세(재료별 kcal 칩).
 //   칼로리는 농촌진흥청 국가표준식품성분 DB 10.4 기준, 모든 재료가 매핑된 요리만 표시(미매핑은 숨김).
-const CACHE = "babgap-v50";
+// v51: 🧂 TOP100 양념·간 누락 33건 조리순서 교정(유튜브 원문 근거) + 재료 교정(고추장 삭제·버터 삭제·밀가루떡 등)
+//   validate.py 에 '조리순서 양념 누락' 영구 규칙 추가 — TOP100·-yt 는 FAIL, 레거시는 WARN.
+const CACHE = "babgap-v51";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
