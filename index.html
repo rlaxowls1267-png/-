@@ -80,8 +80,8 @@
   .brandrow{display:flex;align-items:center;gap:8px;height:30px}
   .brand{border:0;background:none;padding:0;font-size:16px;font-weight:900;letter-spacing:-.7px;color:var(--ink);cursor:pointer}
   .brandtag{margin:0;font-size:10.5px;font-weight:800;color:#E2421C;letter-spacing:-.1px}
-  /* 상단 탭 5개(제철 식재료·편의점 레시피·식재료 뉴스·주방 필수템·집밥 수다방) — 390px에서도 잘리지 않게 균등 5칸 */
-  .utils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px -4px 0;min-width:0}
+  /* 상단 탭 4개(제철 식재료·편의점 레시피·식재료 뉴스·주방 필수템) — 390px에서도 잘리지 않게 균등 4칸 */
+  .utils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px -4px 0;min-width:0}
   .util{
     border:1px solid var(--line);background:#fff;color:#68625C;border-radius:999px;
     padding:8px 0;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;
@@ -616,78 +616,6 @@
 .sheet-btn.ghost{margin-top:8px;background:#fff;color:#68625C;border:1px solid var(--line);font-size:13px;font-weight:700}
 .sheet-toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(35,32,30,.92);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;z-index:70;pointer-events:none;max-width:90vw;text-align:center}
 
-/* ── 커뮤니티 (회원가입 없이 닉네임만) ─────────────── */
-.cmhead{display:flex;align-items:center;gap:12px;margin:0 0 14px}
-.cmhead .mk{flex:0 0 auto;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
-.cmhead .mk img{width:44px;height:44px;border-radius:13px;object-fit:contain}
-.cmhead h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.7px}
-.cmhead p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
-.cmnick{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border:1px solid #FFD8CB;background:#FFF1EB;border-radius:12px;font-size:12px;color:#8a4a3a;letter-spacing:-.2px}
-.cmnick b{color:#E2421C;font-weight:900}
-.cmnick button{margin-left:auto;border:1px solid #FFD8CB;background:#fff;color:#E2421C;border-radius:999px;padding:4px 10px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
-.cmcard{border:1px solid var(--line);border-radius:16px;background:#fff;padding:13px 14px 14px;margin:0 0 12px;box-shadow:0 2px 10px var(--shadow)}
-.cmcard.lock{background:#FBF7F4}
-.cmct{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.4px}
-.cmnote{margin:5px 0 0;font-size:11.5px;color:#8C857E;line-height:1.6;letter-spacing:-.15px}
-.cmnickrow{display:flex;gap:8px;margin:11px 0 0}
-.cmnickrow input{flex:1;min-width:0;height:44px;padding:0 13px;font-size:14px;font-family:inherit;color:var(--ink);border:1.5px solid #E9E5E1;border-radius:12px;appearance:none}
-.cmnickrow input:focus{outline:none;border-color:var(--ink)}
-.cmnickrow button{flex:0 0 auto;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.cmerr{margin:8px 0 0;font-size:11.5px;font-weight:700;color:#E2421C;letter-spacing:-.2px}
-.cmcats{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding:0 0 2px;scrollbar-width:none}
-.cmcats::-webkit-scrollbar{display:none}
-.cmcat-b{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#68625C;border-radius:999px;padding:6px 11px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:-.3px}
-.cmcat-b[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.cmcard textarea{display:block;width:100%;margin:10px 0 0;padding:10px 12px;min-height:74px;font-family:inherit;font-size:13.5px;line-height:1.6;color:var(--ink);border:1.5px solid #E9E5E1;border-radius:12px;resize:vertical;appearance:none;letter-spacing:-.2px}
-.cmcard textarea:focus{outline:none;border-color:var(--ink)}
-.cmcard textarea::placeholder{color:#ABA39C}
-.cmrow2{display:flex;align-items:center;gap:8px;margin:9px 0 0}
-.cmrow2 input{flex:1;min-width:0;height:38px;padding:0 12px;font-size:12.5px;font-family:inherit;border:1.5px solid #E9E5E1;border-radius:11px;appearance:none}
-.cmrow2 input:focus{outline:none;border-color:var(--ink)}
-.cmcount{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:#A39C96}
-.cmphoto{margin:9px 0 0}
-.cmphoto-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #d9d9e2;background:#FBF7F4;color:#68625C;border-radius:11px;padding:9px 12px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;letter-spacing:-.3px}
-.cmphoto-btn:active{background:#F6EFE9}
-.cmphoto-hint{margin:6px 0 0;font-size:10.5px;line-height:1.5;color:#9C958F;letter-spacing:-.1px}
-.cmphotoprev{position:relative;display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 68px 8px 8px;border:1px solid var(--line);border-radius:12px;background:#FBF7F4}
-.cmphotoprev img{flex:0 0 auto;width:76px;height:76px;border-radius:10px;object-fit:cover;background:#ededf1}
-.cmphoto-meta{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:11px;line-height:1.45;color:#6b6b73;letter-spacing:-.2px}
-.cmphoto-meta b{font-size:12px;font-weight:900;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cmphoto-del{position:absolute;top:7px;right:7px;height:25px;padding:0 9px;border:1px solid #e0e0e6;background:#fff;color:#7a7a82;border-radius:999px;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.cmphoto-del:active{background:#F6EFE9;color:#E2421C}
-.cmbtn{display:block;width:100%;margin:11px 0 0;padding:12px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.3px;cursor:pointer}
-.cmbtn:disabled{opacity:.5;cursor:default}
-.cmfilter{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0}
-.cmfilter .cf{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:#68625C;border-radius:999px;padding:6px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:-.4px}
-.cmfilter .cf[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.cmposts{display:grid;gap:10px;margin:12px 0 0}
-.cmpost{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 13px 11px}
-.cmpost .cmtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cmpost .cmcat{font-size:10px;font-weight:800;color:#E2421C;background:#FFF1EB;border:1px solid #FFD8CB;border-radius:999px;padding:2px 8px;letter-spacing:-.2px}
-.cmpost .cmwho{font-size:12.5px;font-weight:900;letter-spacing:-.3px}
-.cmpost time{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:#A39C96}
-.cmpost .cmtext{margin:8px 0 0;font-size:13px;line-height:1.68;color:#3A3532;letter-spacing:-.2px;white-space:pre-wrap;word-break:break-word}
-.cmpost .cmpostimg{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin:9px 0 0;background:#f1f1f5}
-.cmpost .cmdish{display:inline-flex;align-items:center;gap:5px;margin:9px 0 0;padding:5px 10px;border:1px solid var(--line);background:#FBF7F4;border-radius:999px;font-family:inherit;font-size:11.5px;font-weight:800;color:#68625C;cursor:pointer}
-.cmpost .cmacts{display:flex;align-items:center;gap:10px;margin:9px 0 0}
-.cmpost .cmlike{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:11.5px;font-weight:800;color:#68625C;cursor:pointer;letter-spacing:-.2px}
-.cmpost .cmlike[aria-pressed="true"]{border-color:#FFD8CB;background:#FFF1EB;color:#E2421C}
-.cmpost .cmcmt-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-family:inherit;font-size:11.5px;font-weight:800;color:#68625C;cursor:pointer;letter-spacing:-.2px}
-.cmpost .cmcmt-btn[aria-expanded="true"]{border-color:#bfd4f7;background:#f2f7ff;color:#2a5bb8}
-.cmpost .cmcbox{margin:10px 0 0;border-top:1px dashed var(--line);padding:8px 0 0}
-.cmpost .cmcline{padding:6px 0}
-.cmpost .cmcline + .cmcline{border-top:1px solid #f3f3f6}
-.cmpost .cmcmeta{display:flex;align-items:baseline;gap:6px}
-.cmpost .cmcnick{font-size:11.5px;font-weight:900;color:#2F2A27;letter-spacing:-.3px}
-.cmpost .cmcmeta time{font-family:var(--mono);font-size:10px;color:#A39C96}
-.cmpost .cmctext{margin:3px 0 0;font-size:12.5px;line-height:1.6;color:#3A3532;letter-spacing:-.2px;white-space:pre-wrap;word-break:break-word}
-.cmpost .cmcnone{margin:2px 0 4px;font-size:11.5px;color:#9C958F;letter-spacing:-.2px}
-.cmpost .cmcrow{display:flex;align-items:stretch;gap:6px;margin:8px 0 0}
-.cmpost .cmc-input{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:10px;background:#FBF7F4;padding:8px 10px;font-family:inherit;font-size:12.5px;color:#2F2A27;letter-spacing:-.2px}
-.cmpost .cmc-input:focus{outline:none;border-color:#bfd4f7;background:#fff}
-.cmpost .cmc-send{flex:0 0 auto;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:8px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:-.2px}
-.cmfoot{margin:14px 0 0;font-size:10.5px;line-height:1.6;color:#9C958F;text-align:center;letter-spacing:-.1px}
-
 /* ── 신뢰 푸터 (쿠팡 스타일) ─────────────────────── */
 .foot{margin:34px 0 0;border-top:1px solid var(--line);padding:16px 0 4px;font-size:11.5px;color:var(--sub);line-height:1.65}
 .f2top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1195,8 +1123,6 @@
   .usec b{font-size:13px;font-weight:900;letter-spacing:-.45px;color:var(--ink);white-space:nowrap}
   .usec span{font-size:10px;font-weight:700;color:var(--mute);letter-spacing:-.2px;white-space:nowrap}
   .ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .ugrid.masonry{display:block;columns:2;column-gap:10px}
-  .ugrid.masonry .ucard{display:inline-flex;width:100%;margin:0 0 10px;break-inside:avoid}
   .ucard{display:flex;flex-direction:column;width:100%;height:100%;padding:0;margin:0;text-align:left;font-family:inherit;
     color:inherit;cursor:pointer;background:#fff;border:1px solid #F3E1D6;border-radius:16px;overflow:hidden;
     box-shadow:0 6px 16px rgba(120,78,58,.07);min-width:0;box-sizing:border-box;text-decoration:none}
@@ -1233,20 +1159,6 @@
   .ucard.textonly .uname{min-height:0;font-size:14.5px;word-break:keep-all}
   .ucard.textonly .usub{min-height:0}
 
-  /* 집밥 수다방 — 같은 카드 셸 안에서 글 중심 배치 */
-  .cmtoolbar{display:flex;align-items:center;gap:8px;margin:9px 0 0}
-  .cmtoolbar .cmnick{flex:1 1 auto;min-width:0;margin:0}
-  .cmwritebtn{flex:0 0 auto;margin-left:auto;height:34px;padding:0 13px;border-radius:999px;border:1px solid #FFD3C2;
-    background:#FFF1EB;color:var(--acc-dk);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer}
-  .cmtop{display:flex;align-items:center;gap:4px;min-width:0}
-  .ucat{flex:0 0 auto;display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:999px;
-    background:#FFF1EB;border:1px solid #FFD8CB;color:#E2421C;font-size:9px;font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap}
-  .cmwho{font-size:11.5px;font-weight:900;letter-spacing:-.35px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cmtime{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:9px;color:#A39C96;white-space:nowrap}
-  .cmtext{margin:5px 0 0;font-size:12px;line-height:1.58;color:#3A3532;letter-spacing:-.25px;word-break:break-word;white-space:pre-wrap;
-    display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-  .cmdish{display:inline-flex;align-items:center;align-self:flex-start;gap:3px;margin:6px 0 0;padding:4px 8px;border:1px solid #F0E1D7;
-    background:#FBF7F4;border-radius:999px;font-size:10px;font-weight:800;color:var(--sub);letter-spacing:-.2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:inherit;cursor:pointer}
   .ubody .uact .btn{font-size:10px}
   .cmlike[aria-pressed="true"]{background:#FFE3D9;border-color:#FFB79E;color:var(--acc-dk)}
   .cmcmt-btn[aria-expanded="true"]{background:#FFF1EB;border-color:#FFD3C2;color:var(--acc-dk)}
@@ -1262,20 +1174,6 @@
   .ucard .cmc-input{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:10px;background:#FBF7F4;padding:8px 10px;font-family:inherit;font-size:12px;color:#2F2A27;letter-spacing:-.2px}
   .ucard .cmc-send{flex:0 0 auto;border:0;border-radius:10px;background:var(--accent);color:#fff;padding:0 11px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
   .ucard .cmc-send:disabled{opacity:.5}
-
-  /* ══ v43: 상세 상단 유튜브 레시피 플레이어 카드 + 바로 아래 재생 버튼 ══ */
-  #dishHero.ytHero{position:relative;display:block;margin:14px 0 0;width:100%;height:auto;aspect-ratio:16/9;
-    border-radius:18px;overflow:hidden;background:#111;box-shadow:0 10px 22px rgba(20,10,6,.22);padding:0;cursor:pointer}
-  #dishHero.ytHero > img#dishHeroImg{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}
-  #dishHero.ytHero:focus-visible{outline:2px solid #FF2D23;outline-offset:2px}
-  #dishHero.ytHero.playing{cursor:default}
-  #dishHero.ytHero.playing .ytShade,#dishHero.ytHero.playing .ytBadge,#dishHero.ytHero.playing .ytPlay,
-  #dishHero.ytHero.playing .ytHint,#dishHero.ytHero.playing .ytDur{display:none}
-  .ytHero .ytShade{position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 100%)}
-  .ytHero .ytBadge{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;
-    height:26px;max-width:calc(100% - 20px);padding:0 10px 0 7px;border-radius:999px;background:rgba(15,15,15,.78);
-    color:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1;
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(0,0,0,.25);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .ytHero .ytMiniWrap{display:inline-flex;align-items:center;flex:0 0 auto}
   .ytHero .ytPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0;
@@ -1480,7 +1378,6 @@ window.logoFail = function(img){
       <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 레시피"><span>편의점 레시피</span></button>
       <button class="util" id="tabStory" type="button" aria-selected="false" aria-label="식재료 뉴스"><span>식재료 뉴스</span></button>
       <button class="util" id="tabKit" type="button" aria-selected="false" aria-label="주방 필수템"><span>주방 필수템</span></button>
-      <button class="util" id="tabCommunity" type="button" aria-selected="false" aria-label="집밥 수다방"><span>집밥 수다방</span></button>
     </nav>
   </header>
 
@@ -1694,71 +1591,6 @@ window.logoFail = function(img){
     <p class="unote" id="kitNote">가격·재고는 쿠팡에서 확인해 주세요. 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
-  <!-- 집밥 수다방 (회원가입 없이 활동 닉네임만) -->
-  <section class="view" id="viewCommunity" hidden>
-    <div class="u-backrow">
-      <button class="backhome" id="communityBack" type="button">← 홈으로</button>
-    </div>
-    <section class="uhero" id="cmHero">
-      <span class="uhero-mark" aria-hidden="true"><img src="/static/badges/community.png" alt=""></span>
-      <div class="uhero-main">
-        <div class="uhero-top"><h1>집밥 수다방</h1><span class="uhero-pill" id="cmPill">글 7</span></div>
-        <p class="uhero-desc" id="cmLead">집밥 자랑·절약 팁·레시피 추천을 나눠요</p>
-      </div>
-    </section>
-    <div class="uchips" id="cmFilter" role="group" aria-label="글 분류 보기"></div>
-    <div class="usec" id="cmSec"><b id="cmSecTitle">집밥 수다방 글 7개</b><span>회원가입 없이</span></div>
-
-    <div class="cmtoolbar" id="cmToolbar">
-      <div class="cmnick" id="cmNickBar" hidden>
-        <span>내 닉네임: <b id="cmNickNow">-</b></span>
-        <button type="button" id="cmNickChange">변경</button>
-      </div>
-      <button class="cmwritebtn" id="cmWriteBtn" type="button">✏️ 글 쓰기</button>
-    </div>
-
-    <!-- ① 아직 닉네임이 없을 때 먼저 보이는 칸 -->
-    <section class="cmcard" id="cmNickCard" hidden>
-      <b class="cmct" id="cmNickTitle">활동 닉네임을 먼저 정해 주세요</b>
-      <p class="cmnote">글·공감·댓글을 남길 때 보이는 이름이에요. 회원가입은 없고, 정한 이름은 이 기기에만 남습니다.</p>
-      <div class="cmnickrow">
-        <input id="cmNickInput" type="text" maxlength="12" autocomplete="nickname" placeholder="닉네임 (2~12자, 예: 집밥초보)" aria-label="활동 닉네임">
-        <button type="button" id="cmNickSave">저장</button>
-      </div>
-      <p class="cmerr" id="cmNickErr" hidden></p>
-    </section>
-
-    <!-- ② 닉네임을 정한 뒤 글쓰기 버튼으로 여는 칸 -->
-    <section class="cmcard" id="cmWrite" hidden>
-      <b class="cmct">글 쓰기</b>
-      <div class="cmcats" id="cmCats" role="group" aria-label="글 분류"></div>
-      <textarea id="cmText" maxlength="300" rows="3" placeholder="오늘 해 먹은 집밥, 아낀 금액, 추천하고 싶은 레시피를 남겨 보세요" aria-label="글 내용"></textarea>
-      <div class="cmrow2">
-        <input id="cmDish" type="text" maxlength="20" placeholder="관련 요리 (선택, 예: 김치찌개)" aria-label="관련 요리명">
-        <span class="cmcount" id="cmCount">0/300</span>
-      </div>
-      <div class="cmphoto" id="cmPhotoBox">
-        <button class="cmphoto-btn" id="cmPhotoBtn" type="button">📷 음식 사진 추가 (선택)</button>
-        <input id="cmPhotoInput" type="file" accept="image/*" hidden>
-        <p class="cmphoto-hint" id="cmPhotoHint">고른 사진은 긴 변 900px·JPEG로 줄여서 올라가요 (한 장, 200KB 이하)</p>
-      </div>
-      <div class="cmphotoprev" id="cmPhotoPrev" hidden>
-        <img id="cmPhotoPrevImg" alt="올린 음식 사진 미리보기">
-        <div class="cmphoto-meta">
-          <b id="cmPhotoName">음식 사진</b>
-          <span id="cmPhotoInfo"></span>
-        </div>
-        <button class="cmphoto-del" id="cmPhotoDel" type="button" aria-label="음식 사진 삭제">× 삭제</button>
-      </div>
-      <button class="cmbtn" id="cmPost" type="button">등록</button>
-      <p class="cmerr" id="cmErr" hidden></p>
-    </section>
-
-    <div class="ugrid masonry" id="cmPosts"></div>
-    <p class="none" id="cmNone" hidden>아직 글이 없어요. 첫 글을 남겨 보세요.</p>
-    <p class="unote">회원가입 없이 닉네임만으로 글·공감·댓글을 남겨요 · 음식 사진은 한 장, 200KB 이하</p>
-  </section>
-
   <!-- 제철 식재료 (12개월) -->
   <section class="view" id="viewSeason" hidden>
     <div class="u-backrow">
@@ -1907,7 +1739,7 @@ const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v67";
+const APP_VER = "babgap-v68";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2013,12 +1845,10 @@ function setView(v){
   if($("viewSeason")) $("viewSeason").hidden = v !== "season";
   if($("viewSeasonItem")) $("viewSeasonItem").hidden = v !== "seasonitem";
   if($("viewKit")) $("viewKit").hidden = v !== "kit";
-  if($("viewCommunity")) $("viewCommunity").hidden = v !== "community";
   $("tabStory").setAttribute("aria-selected", String(v === "story" || v === "storyitem"));
   if($("tabSeason")) $("tabSeason").setAttribute("aria-selected", String(v === "season" || v === "seasonitem"));
   if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
   if($("tabKit")) $("tabKit").setAttribute("aria-selected", String(v === "kit"));
-  if($("tabCommunity")) $("tabCommunity").setAttribute("aria-selected", String(v === "community"));
   try { sessionStorage.setItem("view", v); } catch(e){}
   if(v !== "home") hpClose();
   /* 상세 화면을 떠나면 주소의 dish 파라미터를 지운다(상세 화면 주소는 ?dish=요리키) */
@@ -3369,438 +3199,6 @@ function openDish(x){
     .catch(() => {});
 }
 
-/* ---------- 커뮤니티 (회원가입 없이 활동 닉네임만) ---------- */
-const CM = { cats: ["집밥인증", "절약꿀팁", "레시피추천", "자유수다"], cat: "전체",
-             posts: [], counts: {}, total: 0, nick: "", sel: "집밥인증", loaded: false,
-             photo: "", photoName: "", photoKB: 0, photoBusy: false,
-             open: {}, draft: {} };
-const NICK_KEY = "bg_nick", LIKED_KEY = "bg_liked";
-
-function nickGet(){ try{ return String(localStorage.getItem(NICK_KEY) || "").trim(); }catch(e){ return ""; } }
-function nickSet(n){ CM.nick = n; try{ localStorage.setItem(NICK_KEY, n); }catch(e){} }
-function nickOk(n){ return n.length >= 2 && n.length <= 12; }
-function likedIds(){ try{ const a = JSON.parse(localStorage.getItem(LIKED_KEY) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function likedHas(id){ return likedIds().indexOf(id) !== -1; }
-function likedAdd(id){
-  try{
-    const a = likedIds();
-    if(a.indexOf(id) === -1){ a.push(id); localStorage.setItem(LIKED_KEY, JSON.stringify(a.slice(-400))); }
-  }catch(e){}
-}
-
-function cmTime(iso){
-  const t = Date.parse(iso);
-  if(!t) return "";
-  const m = Math.floor(Math.max(0, Date.now() - t) / 60000);
-  if(m < 1) return "방금 전";
-  if(m < 60) return m + "분 전";
-  const h = Math.floor(m / 60);
-  if(h < 24) return h + "시간 전";
-  const d = Math.floor(h / 24);
-  if(d < 7) return d + "일 전";
-  const dt = new Date(t);
-  return (dt.getMonth() + 1) + "/" + dt.getDate();
-}
-
-/* 닉네임이 있으면 상단 띠 + 글쓰기 칸, 없으면 닉네임 칸만 */
-let CM_WANT_WRITE = false;
-
-/* 닉네임이 있으면 상단 띠만 보이고, 닉네임·글쓰기 칸은 글 쓰기 버튼으로 연다 */
-function cmNickPaint(){
-  const nick = nickGet();
-  CM.nick = nick;
-  if($("cmNickNow")) $("cmNickNow").textContent = nick || "-";
-  if($("cmNickBar")) $("cmNickBar").hidden = !nick;
-  if($("cmNickCard")) $("cmNickCard").hidden = true;
-  if($("cmWrite")) $("cmWrite").hidden = true;
-  if($("cmNickTitle")) $("cmNickTitle").textContent = "활동 닉네임을 먼저 정해 주세요";
-  CM_WANT_WRITE = false;
-}
-
-function cmRequireNick(why){
-  CM_WANT_WRITE = false;
-  if($("cmNickBar")) $("cmNickBar").hidden = true;
-  if($("cmNickCard")) $("cmNickCard").hidden = false;
-  if($("cmWrite")) $("cmWrite").hidden = true;
-  if($("cmNickTitle")) $("cmNickTitle").textContent = "활동 닉네임을 먼저 정해 주세요";
-  const card = $("cmNickCard");
-  if(card && card.scrollIntoView) card.scrollIntoView({block: "center"});
-  const inp = $("cmNickInput");
-  if(inp){ try{ inp.focus({preventScroll: true}); }catch(e){} }
-  if(why) footToast(why);
-}
-
-function cmOpenWrite(){
-  const nick = nickGet();
-  if(!nickOk(nick)){ cmRequireNick(""); CM_WANT_WRITE = true; return; }
-  CM_WANT_WRITE = true;
-  if($("cmNickCard")) $("cmNickCard").hidden = true;
-  if($("cmWrite")) $("cmWrite").hidden = false;
-  if($("cmCats")) cmCatsPaint();
-  const t = $("cmText");
-  if(t){ try{ t.focus({preventScroll: true}); }catch(e){} }
-  const w = $("cmWrite");
-  if(w && w.scrollIntoView) w.scrollIntoView({block: "nearest"});
-}
-
-function cmNickSave(){
-  const inp = $("cmNickInput"), err = $("cmNickErr");
-  const v = String(inp ? inp.value : "").replace(/\s+/g, " ").trim();
-  if(!nickOk(v)){
-    if(err){ err.hidden = false; err.textContent = v ? "닉네임은 2~12자로 정해 주세요." : "닉네임을 입력해 주세요."; }
-    if(inp) inp.focus();
-    return;
-  }
-  if(err) err.hidden = true;
-  const wantWrite = CM_WANT_WRITE;
-  nickSet(v);
-  if(inp) inp.value = v;
-  cmNickPaint();
-  drawCmPosts();
-  footToast("'" + v + "' 닉네임으로 이 기기에 저장했어요.");
-  TRACK.send("ev", {name: "community_nick"});
-  if(wantWrite) cmOpenWrite();
-}
-
-function cmNickEdit(){
-  CM_WANT_WRITE = false;
-  if($("cmNickBar")) $("cmNickBar").hidden = true;
-  if($("cmNickCard")) $("cmNickCard").hidden = false;
-  if($("cmNickTitle")) $("cmNickTitle").textContent = "활동 닉네임 변경";
-  const inp = $("cmNickInput");
-  if(inp){ inp.value = nickGet(); try{ inp.focus({preventScroll: true}); }catch(e){} }
-}
-
-function cmCatsPaint(){
-  const box = $("cmCats");
-  if(!box) return;
-  box.innerHTML = CM.cats.map(c =>
-    '<button class="cmcat-b" type="button" data-sel="' + escAttr(c) + '" aria-pressed="' +
-    (CM.sel === c) + '">' + escHtml(c) + '</button>').join("");
-  box.querySelectorAll("[data-sel]").forEach(b => {
-    b.onclick = () => { CM.sel = b.dataset.sel; cmCatsPaint(); };
-  });
-}
-
-function cmPaintHead(){
-  const total = CM.total || CM.posts.length || 0;
-  if($("cmPill")) $("cmPill").textContent = "글 " + total;
-  if($("cmLead")) $("cmLead").textContent = "집밥 자랑·절약 팁·레시피 추천을 나눠요";
-  if($("cmSecTitle")) $("cmSecTitle").textContent = CM.cat === "전체"
-    ? "집밥 수다방 글 " + total + "개"
-    : CM.cat + " 글 " + (CM.counts[CM.cat] || 0) + "개";
-}
-
-function cmFilterPaint(){
-  const box = $("cmFilter");
-  if(!box) return;
-  const list = ["전체"].concat(CM.cats);
-  box.innerHTML = list.map(c => {
-    const n = c === "전체" ? (CM.total || CM.posts.length || 0) : (CM.counts[c] || 0);
-    return '<button class="uchip' + (CM.cat === c ? ' on' : '') + '" type="button" data-cat="' + escAttr(c) + '" aria-pressed="' +
-      (CM.cat === c) + '">' + escHtml(c) + ' <b>' + n + '</b></button>';
-  }).join("");
-  box.querySelectorAll("[data-cat]").forEach(b => {
-    b.onclick = () => { CM.cat = b.dataset.cat; cmFilterPaint(); drawCmPosts(); };
-  });
-  markChipScroll();
-  cmPaintHead();
-}
-
-/* 댓글 — 글 카드 안에서 펼쳐지는 목록과 입력칸 */
-function cmCommentsHtml(p){
-  const rows = p.comments || [];
-  const body = rows.length
-    ? rows.map(c =>
-        '<div class="cmcline"><div class="cmcmeta"><b class="cmcnick">' + escHtml(c.nick || "집밥러") +
-        '</b><time>' + escHtml(cmTime(c.created_at)) + '</time></div>' +
-        '<p class="cmctext">' + escHtml(c.text) + '</p></div>').join("")
-    : '<p class="cmcnone">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</p>';
-  return '<div class="cmclist">' + body + '</div>' +
-    '<div class="cmcrow">' +
-    '<input class="cmc-input" type="text" maxlength="200" data-cmtin="' + escAttr(p.id) + '" value="' +
-      escAttr(CM.draft[p.id] || "") + '" placeholder="댓글 (200자까지)" aria-label="댓글 내용">' +
-    '<button class="cmc-send" type="button" data-cmtsend="' + escAttr(p.id) + '">등록</button>' +
-    '</div>';
-}
-
-function drawCmPosts(){
-  const box = $("cmPosts"), none = $("cmNone");
-  if(!box) return;
-  const list = (CM.posts || []).filter(p => CM.cat === "전체" || p.cat === CM.cat);
-  box.innerHTML = list.map(p => {
-    const on = likedHas(p.id);
-    const open = !!CM.open[p.id];
-    return '<article class="ucard">' +
-      (p.image ? '<span class="uthumb"><img src="' + escAttr(p.image) + '" alt="' +
-        escAttr((p.dish ? p.dish + " 만든 " : "") + (p.nick || "") + "님의 음식 사진") + '" loading="lazy" decoding="async"></span>' : '') +
-      '<div class="ubody">' +
-        '<div class="cmtop"><span class="ucat">' + escHtml(p.cat) + '</span>' +
-        '<b class="cmwho">' + escHtml(p.nick) + '</b><time class="cmtime">' + escHtml(cmTime(p.at)) + '</time></div>' +
-        '<p class="cmtext">' + escHtml(p.text) + '</p>' +
-        (p.dish ? '<button class="cmdish" type="button" data-dish="' + escAttr(p.dish) + '">🍚 ' + escHtml(p.dish) + ' 찾아보기 ›</button>' : '') +
-        '<div class="uact"><button class="btn ubtn-soft cmlike" type="button" data-like="' + escAttr(p.id) + '" aria-pressed="' + on +
-          '">❤️ 공감 ' + Number(p.likes || 0) + '</button>' +
-          '<button class="btn ubtn-line cmcmt-btn" type="button" data-cmt="' + escAttr(p.id) + '" aria-expanded="' + open +
-          '">💬 댓글 ' + (p.comments || []).length + '</button></div>' +
-        '<div class="cmcbox" data-cmtbox="' + escAttr(p.id) + '"' + (open ? "" : " hidden") + '>' +
-          cmCommentsHtml(p) + '</div>' +
-      '</div>' +
-      '</article>';
-  }).join("");
-  if(none) none.hidden = !!list.length;
-  box.querySelectorAll("[data-like]").forEach(b => { b.onclick = () => cmLike(b.dataset.like, b); });
-  box.querySelectorAll("[data-cmt]").forEach(b => {
-    b.onclick = () => {
-      const id = b.dataset.cmt;
-      CM.open[id] = !CM.open[id];
-      if(CM.open[id]) TRACK.send("ev", {name: "community_comment_open"});
-      drawCmPosts();
-    };
-  });
-  box.querySelectorAll("[data-cmtsend]").forEach(b => {
-    b.onclick = () => cmCommentSend(b.dataset.cmtsend, b);
-  });
-  box.querySelectorAll("[data-cmtin]").forEach(inp => {
-    inp.addEventListener("input", () => { CM.draft[inp.dataset.cmtin] = inp.value; });
-    inp.addEventListener("keydown", e => {
-      if(e.key !== "Enter") return;
-      e.preventDefault();
-      cmCommentSend(inp.dataset.cmtin, null, inp);
-    });
-  });
-  box.querySelectorAll("[data-dish]").forEach(b => {
-    b.onclick = () => { TRACK.send("ev", {name: "community_dish"}); runSearch(b.dataset.dish, true); };
-  });
-  cmPaintHead();
-}
-
-/* 댓글 등록 — 닉네임이 없으면 서버로 보내지 않고 닉네임 칸으로 안내한다 */
-function cmCommentSend(id, btn, input){
-  if(!id) return;
-  const nick = nickGet();
-  if(!nickOk(nick)){
-    cmRequireNick("댓글을 남기려면 닉네임을 먼저 정해 주세요");
-    return;
-  }
-  const inp = input || (btn && btn.closest(".cmcrow") ? btn.closest(".cmcrow").querySelector(".cmc-input") : null);
-  const text = String(inp ? inp.value : "").replace(/\r/g, "").trim();
-  if(!text){ footToast("댓글 내용을 적어 주세요."); if(inp) inp.focus(); return; }
-  if(text.length > 200){ footToast("댓글은 200자까지 쓸 수 있어요."); return; }
-  if(btn) btn.disabled = true;
-  fetch("api/community/comment", {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({post_id: id, nick: nick, text: text})})
-    .then(r => r.json().then(d => ({ok: r.ok, d: d})))
-    .then(res => {
-      if(btn) btn.disabled = false;
-      const d = res.d || {};
-      if(!res.ok || !d.ok){
-        footToast(d.error || "댓글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.");
-        return;
-      }
-      const p = (CM.posts || []).find(x => x.id === id);
-      if(p && d.comment) p.comments = (p.comments || []).concat([d.comment]);
-      CM.draft[id] = "";
-      CM.open[id] = true;
-      drawCmPosts();
-      footToast("댓글을 남겼어요.");
-      TRACK.send("ev", {name: "community_comment"});
-    })
-    .catch(() => {
-      if(btn) btn.disabled = false;
-      footToast("댓글을 남기지 못했어요. 연결을 확인해 주세요.");
-    });
-}
-
-function cmLike(id, btn){
-  if(!id || !btn) return;
-  if(likedHas(id)) return;
-  if(!nickGet()){ cmRequireNick("공감도 닉네임을 정한 뒤에 남길 수 있어요."); return; }
-  btn.disabled = true;
-  fetch("api/community/like", {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({id: id})})
-    .then(r => r.json())
-    .then(d => {
-      btn.disabled = false;
-      if(!d || !d.ok) return;
-      likedAdd(id);
-      const p = (CM.posts || []).find(x => x.id === id);
-      if(p) p.likes = Number(d.likes || 0);
-      btn.setAttribute("aria-pressed", "true");
-      btn.textContent = "❤️ 공감 " + Number(d.likes || 0);
-      TRACK.send("ev", {name: "community_like"});
-    })
-    .catch(() => { btn.disabled = false; footToast("공감을 남기지 못했어요. 잠시 뒤 다시 눌러 주세요."); });
-}
-
-/* 음식 사진 — 고른 사진을 캔버스로 긴 변 900px·JPEG(품질 0.78)로 줄여 data: URL 로 만든다 */
-function cmShrink(file){
-  return new Promise((resolve, reject) => {
-    let url = "";
-    try{ url = URL.createObjectURL(file); }catch(e){ reject(new Error("noimg")); return; }
-    const img = new Image();
-    img.onload = () => {
-      try{
-        const max = 900;
-        let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-        if(!w || !h){ URL.revokeObjectURL(url); reject(new Error("noimg")); return; }
-        const scale = Math.min(1, max / Math.max(w, h));
-        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
-        const cv = document.createElement("canvas");
-        cv.width = w; cv.height = h;
-        const ctx = cv.getContext("2d");
-        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);   /* 투명 PNG 도 흰 배경으로 */
-        ctx.drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        const LIMIT = 200 * 1024 * 4 / 3;                    /* 200KB (base64 글자수) */
-        let q = 0.78, out = cv.toDataURL("image/jpeg", q);
-        while(out.length > LIMIT && q > 0.4){ q = Math.round((q - 0.08) * 100) / 100; out = cv.toDataURL("image/jpeg", q); }
-        if(out.length > LIMIT){                              /* 그래도 크면 한 번 더 줄인다 */
-          const c2 = document.createElement("canvas");
-          c2.width = Math.max(1, Math.round(w * 0.75)); c2.height = Math.max(1, Math.round(h * 0.75));
-          c2.getContext("2d").drawImage(cv, 0, 0, c2.width, c2.height);
-          out = c2.toDataURL("image/jpeg", 0.7);
-        }
-        resolve(out);
-      }catch(e){ try{ URL.revokeObjectURL(url); }catch(e2){} reject(e); }
-    };
-    img.onerror = () => { try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error("noimg")); };
-    img.src = url;
-  });
-}
-
-function cmPhotoPaint(){
-  const box = $("cmPhotoPrev"), btn = $("cmPhotoBtn"), hint = $("cmPhotoHint");
-  const on = !!CM.photo;
-  if(box) box.hidden = !on;
-  if(btn) btn.textContent = on ? "📷 다른 사진으로 바꾸기" : "📷 음식 사진 추가 (선택)";
-  if(hint) hint.hidden = on;
-  if(on && $("cmPhotoPrevImg")) $("cmPhotoPrevImg").src = CM.photo;
-  if(on && $("cmPhotoName")) $("cmPhotoName").textContent = CM.photoName || "음식 사진";
-  if(on && $("cmPhotoInfo")) $("cmPhotoInfo").textContent = "압축 후 " + (CM.photoKB || Math.round(CM.photo.length * 3 / 4 / 1024)) + "KB · JPEG";
-}
-
-function cmPhotoClear(){
-  CM.photo = ""; CM.photoName = ""; CM.photoKB = 0; CM.photoBusy = false;
-  const inp = $("cmPhotoInput");
-  if(inp){ try{ inp.value = ""; }catch(e){} }
-  if($("cmPhotoPrevImg")) $("cmPhotoPrevImg").removeAttribute("src");
-  if($("cmErr")) $("cmErr").hidden = true;
-  cmPhotoPaint();
-}
-
-function cmPhotoPick(){
-  const inp = $("cmPhotoInput");
-  if(inp) inp.click();
-}
-
-function cmPhotoChosen(file){
-  const err = $("cmErr");
-  if(!file) return;
-  const type = String(file.type || "");
-  if(type && type.indexOf("image/") !== 0){
-    if(err){ err.hidden = false; err.textContent = "사진 파일(이미지)만 올릴 수 있어요."; }
-    return;
-  }
-  if(file.size > 25 * 1024 * 1024){
-    if(err){ err.hidden = false; err.textContent = "사진이 너무 커요. 25MB 이하 사진을 골라 주세요."; }
-    return;
-  }
-  CM.photoBusy = true;
-  if($("cmPhotoHint")){ $("cmPhotoHint").hidden = false; $("cmPhotoHint").textContent = "사진 줄이는 중…"; }
-  cmShrink(file)
-    .then(url => {
-      CM.photoBusy = false;
-      CM.photo = url;
-      CM.photoName = String(file.name || "음식 사진").replace(/\.[a-z0-9]+$/i, "").slice(0, 40) || "음식 사진";
-      CM.photoKB = Math.round(url.length * 3 / 4 / 1024);
-      if(err) err.hidden = true;
-      if($("cmPhotoHint")){ $("cmPhotoHint").hidden = true; $("cmPhotoHint").textContent = "고른 사진은 긴 변 900px·JPEG로 줄여서 올라가요 (한 장, 200KB 이하)"; }
-      cmPhotoPaint();
-      TRACK.send("ev", {name: "community_photo_pick"});
-    })
-    .catch(() => {
-      CM.photoBusy = false;
-      if($("cmPhotoHint")){ $("cmPhotoHint").hidden = false; $("cmPhotoHint").textContent = "고른 사진은 긴 변 900px·JPEG로 줄여서 올라가요 (한 장, 200KB 이하)"; }
-      cmPhotoClear();
-      if(err){ err.hidden = false; err.textContent = "이 사진은 브라우저에서 열지 못했어요. 다른 사진(JPG·PNG)으로 다시 골라 주세요."; }
-    });
-}
-
-function cmPost(){
-  const err = $("cmErr");
-  const nick = nickGet();
-  if(!nickOk(nick)){ cmRequireNick("글을 쓰려면 닉네임을 먼저 정해 주세요."); return; }
-  const text = String(($("cmText") || {}).value || "").replace(/\r/g, "").trim();
-  const dish = String(($("cmDish") || {}).value || "").trim();
-  if(!text || text.length > 300){
-    if(err){ err.hidden = false; err.textContent = text ? "글은 300자까지 쓸 수 있어요." : "내용을 적어 주세요."; }
-    return;
-  }
-  if(CM.photoBusy){
-    if(err){ err.hidden = false; err.textContent = "사진을 줄이는 중이에요. 잠깐 뒤 다시 눌러 주세요."; }
-    return;
-  }
-  if(err) err.hidden = true;
-  const btn = $("cmPost");
-  if(btn) btn.disabled = true;
-  fetch("api/community", {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({nick: nick, cat: CM.sel, text: text, dish: dish, image: CM.photo || ""})})
-    .then(r => r.json().then(d => ({ok: r.ok, d: d})))
-    .then(res => {
-      if(btn) btn.disabled = false;
-      const d = res.d || {};
-      if(!res.ok || !d.ok){
-        if(err){ err.hidden = false; err.textContent = d.error || "글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요."; }
-        return;
-      }
-      if(d.post){
-        CM.posts = [d.post].concat((CM.posts || []).filter(p => p.id !== d.post.id));
-        CM.counts[d.post.cat] = (CM.counts[d.post.cat] || 0) + 1;
-        CM.total = (CM.total || 0) + 1;
-      }
-      if($("cmText")) $("cmText").value = "";
-      if($("cmDish")) $("cmDish").value = "";
-      if($("cmCount")) $("cmCount").textContent = "0/300";
-      cmPhotoClear();
-      CM.cat = "전체";
-      if($("cmWrite")) $("cmWrite").hidden = true;
-      CM_WANT_WRITE = false;
-      cmFilterPaint();
-      drawCmPosts();
-      footToast("글을 남겼어요. 고마워요!");
-      TRACK.send("ev", {name: "community_post"});
-    })
-    .catch(() => {
-      if(btn) btn.disabled = false;
-      if(err){ err.hidden = false; err.textContent = "글을 남기지 못했어요. 연결을 확인해 주세요."; }
-    });
-}
-
-async function loadCommunity(){
-  try{
-    const r = await fetch("api/community?limit=100");
-    const d = await r.json();
-    if(!d || !d.ok) throw new Error("bad");
-    CM.posts = d.posts || [];
-    CM.counts = d.counts || {};
-    CM.total = d.total || CM.posts.length;
-    CM.loaded = true;
-  }catch(e){}
-  cmFilterPaint();
-  drawCmPosts();
-}
-
-function goCommunity(){
-  TRACK.send("ev", {name: "community_open"});
-  setView("community");
-  cmNickPaint();
-  cmCatsPaint();
-  cmFilterPaint();
-  cmPhotoPaint();
-  loadCommunity();
-}
-
 /* ---------- 시작 ---------- */
 $("brandHome").onclick = () => goHome();
 $("backHome").onclick = () => goHome();
@@ -3818,25 +3216,6 @@ if($("storyNext")) $("storyNext").onclick = () => {
 $("tabConv").onclick = () => goConv();
 $("tabSeason").onclick = () => goSeason();
 if($("tabKit")) $("tabKit").onclick = () => goKit();
-if($("tabCommunity")) $("tabCommunity").onclick = () => goCommunity();
-if($("communityBack")) $("communityBack").onclick = () => goHome();
-if($("cmWriteBtn")) $("cmWriteBtn").onclick = cmOpenWrite;
-if($("cmNickSave")) $("cmNickSave").onclick = cmNickSave;
-if($("cmNickChange")) $("cmNickChange").onclick = cmNickEdit;
-if($("cmNickInput")) $("cmNickInput").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); cmNickSave(); } });
-if($("cmPost")) $("cmPost").onclick = cmPost;
-if($("cmPhotoBtn")) $("cmPhotoBtn").onclick = cmPhotoPick;
-if($("cmPhotoDel")) $("cmPhotoDel").onclick = cmPhotoClear;
-if($("cmPhotoInput")) $("cmPhotoInput").addEventListener("change", () => {
-  const f = ($("cmPhotoInput").files || [])[0];
-  if(f) cmPhotoChosen(f);
-});
-if($("cmText")) $("cmText").addEventListener("input", () => {
-  const n = $("cmText").value.length;
-  if($("cmCount")) $("cmCount").textContent = n + "/300";
-  if(n >= 280 && $("cmCount")) $("cmCount").style.color = "#d63b1e";
-  else if($("cmCount")) $("cmCount").style.color = "";
-});
 if($("kitBack")) $("kitBack").onclick = () => goHome();
 $("seasonBack").onclick = () => goHome();
 $("seaItemBack").onclick = () => setView("season");
@@ -4446,7 +3825,7 @@ function drawHero(d){
     box.className = "hero ytHero";
     const badge = '유튜브' + (v.views ? ' ' + fmtViews(v.views) + '회' : '') + (v.channel ? ' · ' + escHtml(v.channel) : '');
     box.innerHTML =
-      '<img id="dishHeroImg" alt="' + escAttr((d.name || "") + " 유튜브 레시피 영상") + '" loading="lazy">' +
+      '<img id="dishHeroImg" alt="' + escAttr((d.name || "") + " 유튜브 레시피 영상") + '" decoding="async">' +
       '<span class="ytShade" aria-hidden="true"></span>' +
       '<span class="ytBadge"><span class="ytMiniWrap">' + YT_MINI_SVG + '</span><span>' + badge + '</span></span>' +
       '<span class="ytPlay" aria-hidden="true">' + YT_PLAY_SVG + '</span>' +
@@ -4466,7 +3845,7 @@ function drawHero(d){
   box.removeAttribute("role"); box.removeAttribute("tabindex"); box.removeAttribute("aria-label");
   box.onclick = null; box.onkeydown = null;
   box.innerHTML =
-    '<img id="dishHeroImg" alt="' + escAttr((d.name || "") + " 완성 사진") + '" loading="lazy">' +
+    '<img id="dishHeroImg" alt="' + escAttr((d.name || "") + " 완성 사진") + '" decoding="async">' +
     (from.site ? '<a class="herosrc" id="dishHeroSrc" target="_blank" rel="noopener">사진 · ' + escHtml(from.site) + '</a>' : '');
   const img = $("dishHeroImg"), cap = $("dishHeroSrc");
   img.onerror = () => { box.hidden = true; if(cr) cr.hidden = true; };
@@ -4751,7 +4130,7 @@ function footToast(msg){
     about: {t: "서비스 소개", h: `
       <p><b>밥값</b>은 같은 요리를 집에서 해 먹을 때 드는 재료비와 배달로 시켜 먹을 때의 값을 나란히 보여 주는 서비스입니다.</p>
       <p>요리 이름이나 재료를 입력하면 2인분 기준 계량과 조리 순서, 재료별 최저가 상품과 판매량이 많은 상품 링크, 남은 재료로 만들 수 있는 다른 요리를 한 화면에 정리해 보여 드립니다.</p>
-      <p>제철, 편의점, 요리이야기, 주방꿀템, 커뮤니티 화면을 함께 제공하며, 회원가입 없이 무료로 이용할 수 있습니다.</p>
+      <p>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 화면을 함께 제공하며, 회원가입 없이 무료로 이용할 수 있습니다.</p>
       <p>배달을 줄이고 집밥을 늘리는 것이 목표입니다. 오늘 한 끼 값을 직접 비교해 보세요.</p>`},
     basis: {t: "레시피 기준", h: `
       <p>레시피는 <b>유튜브 조회수 100만 회가 넘는 요리 영상</b>과 직접 조사해 정리한 레시피 자료를 바탕으로 작성했습니다.</p>
@@ -4770,43 +4149,28 @@ function footToast(msg){
       <p>재료비는 쿠팡에서 판매 중인 1~2인분 소분 상품의 최저가를 기준으로 하고, 요리에 실제로 쓰는 양의 비율만 반영합니다. 상품 가격과 배달 메뉴 가격은 수시로 변동하므로 화면에 표시된 확인일 기준의 참고가로 보아 주시고, 실제 결제·주문 금액과 다를 수 있습니다.</p>
       <h4>배달 비교</h4>
       <p>한 그릇 값을 배달 플랫폼에서 팔리는 메뉴 평균가와 견주어 보여 드립니다. 최소 주문 금액이나 지역별 조건에 따라 차이가 날 수 있습니다.</p>
-      <h4>커뮤니티</h4>
-      <p>활동 닉네임을 2~12자로 정하면 글(300자), 댓글(200자), 음식 사진 1장을 남길 수 있습니다. 닉네임과 공감 기록은 기기에 저장되고, 글·댓글·사진은 서버에 저장되어 모든 방문자에게 공개됩니다.</p>
       <h4>홈 화면 추가와 공유</h4>
       <p>푸터의 홈에 추가를 누르면 앱처럼 열 수 있고, 공유를 누르면 이 화면 주소가 공유 시트로 열립니다.</p>
       <p>일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다. 이로 인해 이용자가 부담하는 금액은 달라지지 않습니다.</p>`},
     terms: {t: "이용약관", h: `
-      <p>본 약관은 밥값(이하 “서비스”)이 제공하는 요리·장보기 정보와 커뮤니티 이용 조건을 정합니다. 서비스를 이용하면 본 약관에 동의한 것으로 봅니다.</p>
+      <p>본 약관은 밥값(이하 “서비스”)이 제공하는 요리·장보기 정보 이용 조건을 정합니다. 서비스를 이용하면 본 약관에 동의한 것으로 봅니다.</p>
       <h4>1. 서비스 내용</h4>
       <ul>
         <li>요리 검색, 2인분 기준 계량과 조리 순서, 재료별 상품 링크, 배달 값 비교</li>
-        <li>제철, 편의점, 요리이야기, 주방꿀템 정보</li>
-        <li>커뮤니티(활동 닉네임, 글, 댓글, 음식 사진, 공감)</li>
+        <li>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 정보</li>
       </ul>
       <p>서비스는 회원가입 없이 무료로 제공되며, 운영상 필요에 따라 내용을 변경하거나 일부 기능을 중단할 수 있습니다.</p>
-      <h4>2. 커뮤니티 게시물 작성 기준</h4>
-      <p>이용자는 게시물을 작성할 때 다음 행위를 해서는 안 됩니다.</p>
-      <ul>
-        <li>타인의 저작권·초상권·명예 등 권리를 침해하는 내용</li>
-        <li>특정인을 비방하거나 욕설·혐오·차별을 담은 내용</li>
-        <li>상품·서비스 광고, 홍보, 스팸, 반복 게시</li>
-        <li>실명·연락처·주소 등 타인의 개인정보를 드러내는 내용</li>
-        <li>불법 정보, 음란물, 사실과 다른 내용</li>
-        <li>사용 권한을 확보하지 않은 사진의 업로드</li>
-      </ul>
-      <h4>3. 게시물의 관리</h4>
-      <p>게시물에 대한 권리는 작성자에게 있습니다. 서비스는 게시물을 서비스 화면에 게시·저장·백업하고 다른 이용자에게 노출할 수 있습니다.</p>
-      <p>운영자는 위 기준을 위반한 게시물을 사전 통지 없이 삭제하거나 노출을 제한할 수 있으며, 반복해서 위반한 이용자의 커뮤니티 이용을 제한할 수 있습니다.</p>
-      <p>본인이 작성한 게시물의 삭제를 원하면 아래 주소로 알려 주세요. 확인 후 삭제합니다. 다만 이미 만들어진 백업본은 반영에 시간이 걸릴 수 있습니다.</p>
+      <h4>2. 문의</h4>
+      <p>서비스 이용 중 궁금한 점이나 오류 제보, 정보 삭제 요청은 아래 주소로 알려 주세요. 확인 후 처리하겠습니다.</p>
       <p><b>이메일</b> <a href="mailto:jinmillion@naver.com">jinmillion@naver.com</a></p>
-      <h4>4. 가격 정보와 제휴</h4>
+      <h4>3. 가격 정보와 제휴</h4>
       <p>서비스가 표시하는 재료비와 배달 값은 확인일 기준 참고가이며, 실제 판매가와 배달 조건에 따라 다를 수 있습니다. 상품 구매와 배달 주문은 이용자와 판매자(쿠팡 등) 사이의 계약이며, 서비스는 그 거래의 당사자가 아닙니다.</p>
       <p>서비스는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받습니다. 이로 인해 이용자가 부담하는 금액은 달라지지 않습니다.</p>
-      <h4>5. 레시피 정보의 이용</h4>
+      <h4>4. 레시피 정보의 이용</h4>
       <p>조리 순서와 계량은 참고 자료입니다. 조리 과정의 안전(화상, 식중독, 알레르기 등)은 이용자가 확인하고 책임져야 합니다.</p>
-      <h4>6. 책임의 범위</h4>
+      <h4>5. 책임의 범위</h4>
       <p>서비스는 정확한 정보를 제공하기 위해 노력하지만, 정보의 완전성과 최신성을 보증하지는 않습니다. 외부 링크로 이동한 사이트의 내용과 서비스에 대해서는 책임지지 않습니다.</p>
-      <h4>7. 약관의 변경</h4>
+      <h4>6. 약관의 변경</h4>
       <p>약관이 바뀌면 서비스 화면을 통해 알리며, 변경된 약관은 게시한 날부터 적용됩니다.</p>
       <p>본 약관은 대한민국 법률에 따릅니다. 시행일: 2026년 12월 17일</p>`},
     privacy: {t: "개인정보 처리방침", h: `
@@ -4815,29 +4179,26 @@ function footToast(msg){
       <p>서비스는 회원가입을 받지 않으며, 이름·주민등록번호·전화번호·주소·결제 정보를 수집하지 않습니다. 다만 다음 정보가 저장됩니다.</p>
       <ul>
         <li><b>이용 통계</b> — 화면 방문, 검색어, 요리 조회, 상품 링크 클릭 등의 이용 기록을 익명으로 집계합니다. 개인을 알아볼 수 없는 방문자 번호와 세션 번호, 첫 유입 경로(참조 주소와 유입 표시 값)만 기록하며, IP 주소와 브라우저 정보 원문은 저장하지 않습니다.</li>
-        <li><b>커뮤니티 게시물</b> — 커뮤니티 이용 시 이용자가 직접 입력한 활동 닉네임(2~12자), 게시글(분류·내용 300자·관련 요리명), 댓글(200자), 업로드한 음식 사진 1장이 서버로 전송되어 저장됩니다.</li>
       </ul>
-      <p>커뮤니티에 남긴 닉네임·글·댓글·사진은 회원가입 없이 서비스를 방문한 모든 사람에게 공개됩니다. 게시글은 최근 3,000건까지 보관하며, 이를 넘으면 오래된 글부터 정리합니다.</p>
-      <p>게시물과 이용 통계는 서비스 호스팅 사업자와 운영 백업 저장소에 보관됩니다.</p>
+      <p>이용 통계는 서비스 호스팅 사업자와 운영 백업 저장소에 보관됩니다.</p>
       <h4>2. 이용 목적</h4>
       <ul>
         <li>인기 요리와 검색 순위 집계, 서비스 품질 개선과 오류 점검</li>
-        <li>커뮤니티 게시판 운영과 게시물 노출</li>
         <li>문의와 오류 제보에 대한 확인 및 답변</li>
       </ul>
       <h4>3. 기기 내 저장(로컬 스토리지)</h4>
-      <p>활동 닉네임, 공감한 글 목록, 익명 방문자 번호 등 이용에 필요한 값은 이용자의 브라우저에 저장됩니다. 방문자 번호는 쿠키(bg_vid, 1년)로도 보관되며, 이 값에는 개인을 식별할 수 있는 정보가 담기지 않습니다.</p>
-      <p>브라우저의 저장 공간을 비우면 이 값은 삭제됩니다. 닉네임을 새로 정하면 이후 게시물과 댓글에는 새 닉네임이 표시됩니다.</p>
+      <p>익명 방문자 번호와 검색 기록 등 이용에 필요한 값은 이용자의 브라우저에 저장됩니다. 방문자 번호는 쿠키(bg_vid, 1년)로도 보관되며, 이 값에는 개인을 식별할 수 있는 정보가 담기지 않습니다.</p>
+      <p>브라우저의 저장 공간을 비우면 이 값은 삭제됩니다.</p>
       <h4>4. 외부 링크</h4>
       <p>상품 링크(쿠팡 파트너스)와 요리 영상 링크(유튜브)를 누르면 해당 서비스로 이동하며, 그 이후의 정보 처리에는 쿠팡과 유튜브의 개인정보 처리방침이 적용됩니다.</p>
       <h4>5. 문의 및 삭제 요청</h4>
-      <p>게시물 삭제와 정보 관련 문의는 아래 주소로 알려 주시면 확인 후 처리하겠습니다.</p>
+      <p>정보 관련 문의는 아래 주소로 알려 주시면 확인 후 처리하겠습니다.</p>
       <p><b>이메일</b> <a href="mailto:jinmillion@naver.com">jinmillion@naver.com</a></p>
       <p>서비스는 이용자의 정보를 판매하지 않습니다.</p>`},
     contact: {t: "제휴·문의", h: `
-      <p>쿠팡 파트너스 제휴, 레시피·가격 정보 오류 제보, 게시물 삭제와 신고, 서비스 제안을 받습니다.</p>
+      <p>쿠팡 파트너스 제휴, 레시피·가격 정보 오류 제보, 서비스 제안을 받습니다.</p>
       <p><b>이메일</b> <a href="mailto:jinmillion@naver.com">jinmillion@naver.com</a></p>
-      <p>오류를 알려 주실 때는 요리 이름과 화면 위치를, 게시물 관련 요청은 게시물의 닉네임과 작성 시점을 함께 적어 주시면 빠르게 확인하겠습니다.</p>
+      <p>오류를 알려 주실 때는 요리 이름과 화면 위치를 함께 적어 주시면 빠르게 확인하겠습니다.</p>
       <p>접수된 내용은 확인 순서대로 답변드리겠습니다.</p>`},
   };
   function openDoc(k){

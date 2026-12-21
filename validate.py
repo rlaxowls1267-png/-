@@ -592,16 +592,14 @@ def main():
           f"재료 사진 {photo_rows}/{all_rows}줄 ({photo_rows/max(1,all_rows)*100:.0f}%) · "
           f"사진 있는 재료 {sum(1 for v in live.values() if v.get('img'))}/{len(live)}개")
 
-    # 15-1) v25 보완 — 5탭·스플래시·제휴 메일·커뮤니티(닉네임·글·공감)
+    # 15-1) v68 — 4탭(제철 식재료·편의점 레시피·식재료 뉴스·주방 필수템)·스플래시·제휴 메일 (집밥 수다방 탭·기능 삭제)
     try:
         html_cm = open(INDEX, encoding="utf-8").read()
         app_cm = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
-        for need in ('id="tabCommunity"', "커뮤니티", "/static/badges/community.png",
-                     'id="viewCommunity"', 'id="cmNickInput"', 'id="cmNickBar"',
-                     'id="cmText"', 'id="cmFilter"', 'id="cmPosts"',
-                     "bg_nick", "api/community"):
-            if need not in html_cm:
-                errors["community"].append(f"index.html 에 {need} 없음")
+        for gone in ('id="tabCommunity"', 'id="viewCommunity"', "집밥 수다방", "커뮤니티",
+                     "cmNickInput", "cmFilter", "cmPosts", "bg_nick"):
+            if gone in html_cm:
+                errors["community"].append(f"index.html 에 삭제한 집밥 수다방 흔적 {gone} 이 남아 있음")
         for need in ('id="splash"', 'id="splashLogo"', "bg_splash",
                      "배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?", "유튜브 100만+ 레시피와 장보기를 한 번에"):
             if need not in html_cm:
@@ -610,21 +608,15 @@ def main():
             errors["community"].append("제휴·문의 모달에 jinmillion@naver.com(mailto) 없음")
         if "babgap-sign-xmas.webp" not in html_cm and "babgap-sign-xmas.png" not in html_cm:
             errors["community"].append("스플래시가 크리스마스 로고를 함께 쓰지 않음")
-        for need in ('@app.get("/api/community")', '@app.post("/api/community")',
-                     'def api_community_like', "data/community.json", "CM_CATS"):
-            if need not in app_cm:
-                errors["community"].append(f"app.py 에 {need} 없음")
-        for _tab in ('grid-template-columns:repeat(5,minmax(0,1fr))',
-                     '제철 식재료', '편의점 레시피', '식재료 뉴스', '주방 필수템', '집밥 수다방'):
+        for _tab in ('grid-template-columns:repeat(4,minmax(0,1fr))',
+                     '제철 식재료', '편의점 레시피', '식재료 뉴스', '주방 필수템'):
             if _tab not in html_cm:
-                errors["community"].append(f"상단 탭 바(5칸 균등·확정 탭 이름)에 {_tab} 없음")
+                errors["community"].append(f"상단 탭 바(4칸 균등·확정 탭 이름)에 {_tab} 없음")
         if 'id="tabViral"' in html_cm or '화제영상' in html_cm:
             errors["community"].append("상단 탭에 제거한 화제영상 탭이 남아 있음")
         _nav_m = re.search(r'<nav class="utils" id="topUtils".*?</nav>', html_cm, re.S)
-        if not _nav_m or _nav_m.group(0).count('class="util"') != 5:
-            errors["community"].append("상단 탭 버튼이 정확히 5개가 아님")
-        if not os.path.exists(os.path.join(HERE, "static", "badges", "community.png")):
-            errors["community"].append("커뮤니티 탭 배지 그림이 없음")
+        if not _nav_m or _nav_m.group(0).count('class="util"') != 4:
+            errors["community"].append("상단 탭 버튼이 정확히 4개가 아님")
         for bad_src in ("\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c", "10000recipe.com"):
             if bad_src in html_cm:
                 errors["community"].append(f"index.html 에 감출 출처 표기 남음: {bad_src}")
@@ -636,10 +628,10 @@ def main():
             if need not in html_cm:
                 errors["docs"].append(f"푸터 안내에 {need} 버튼 없음")
         doc_need = {
-            "개인정보 처리방침": ["활동 닉네임", "게시글", "댓글", "음식 사진", "로컬 스토리지",
-                          "이용 통계", "공개", "쿠팡 파트너스", "유튜브", "삭제"],
-            "이용약관": ["커뮤니티 게시물 작성 기준", "저작권", "비방", "광고", "삭제", "이용을 제한",
-                    "가격 정보와 제휴", "시행일"],
+            "개인정보 처리방침": ["이용 통계", "로컬 스토리지", "이용 목적", "쿠팡 파트너스", "유튜브",
+                          "문의", "삭제", "이메일"],
+            "이용약관": ["서비스 내용", "가격 정보와 제휴", "레시피 정보의 이용", "책임의 범위",
+                    "약관의 변경", "시행일"],
         }
         for title, needles in doc_need.items():
             key = "privacy" if title.startswith("개인정보") else "terms"
@@ -847,8 +839,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v67' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v67 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v68' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v68 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1024,14 +1016,14 @@ def main():
         _hg = html_v.find('id="v2Box"')
         if not (0 <= _hi < _hb < _hs < _hg):
             errors["viral"].append("홈 화면 순서가 간판 → 배너 → 검색 → TOP100 이 아님")
-        # v42 최종: 5개 서브탭 통일 UI (TABS_UNIFIED_SPEC.md) — 동일 히어로·칩·카드 셸
-        if html_v.count('class="uhero"') < 5:
-            errors["viral"].append(f"5개 서브탭 통일 히어로(.uhero)가 5개 미만({html_v.count('class=\"uhero\"')}개)")
-        for need in ('class="u-backrow"', 'class="uchips"', 'class="usec"', 'class="ugrid"', 'class="ucard',
+        # v68: 4개 서브탭 통일 UI (제철·편의점·뉴스·주방 — 집밥 수다방 삭제) — 동일 히어로·칩·카드 셸
+        if html_v.count('class="uhero"') < 4:
+            errors["viral"].append(f"4개 서브탭 통일 히어로(.uhero)가 4개 미만({html_v.count('class=\"uhero\"')}개)")
+        for need in ('class="u-backrow"', 'class="uchips"', 'class="usec"', 'class="ugrid"',
                      'class="uhero-mark"', 'class="uhero-pill"', 'class="uhero-desc"',
-                     'ucard textonly', '.ucard.textonly', 'class="ugrid masonry"',
+                     'ucard textonly', '.ucard.textonly',
                      'id="seasonChips"', 'id="seasonMonthSel"', 'id="convCats"', 'id="storyChips"',
-                     'id="kitChips"', 'id="cmFilter"', 'id="cmWriteBtn"'):
+                     'id="kitChips"'):
             if need not in html_v:
                 errors["viral"].append(f"index.html 통일 탭 UI에 {need} 없음")
         # 식재료 뉴스 탭 카드에는 음식/썸네일 사진을 넣지 않는다(태진님 최종 결정)
@@ -1054,8 +1046,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v67' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v67 가 아님")
+        if 'babgap-v68' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v68 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1065,7 +1057,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v67"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v68"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
