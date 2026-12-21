@@ -112,7 +112,8 @@
 // v64: 🍲 유튜브 해장 인기 레시피 30선 추가 + '해장' 검색 시 유튜브 해장 레시피(신규 30종·기존 유튜브)를 조회수 높은 순으로 최상단 노출
 // v65: 🔎 식재료 뉴스 검색창 — 재료·손질·보관 검색(제목·요약·태그·채널·본문·포인트·팁·재료·요리, 다중 단어 AND) + 태그 칩 조합 필터 + 초기화 복원
 // v66: 🎨 홈 상단 배너 캐러셀 — 방향 2 설명·비교형 배너 5종(하단 출처·사진 배지 제거, 좌측 텍스트 중앙 정렬) + 오버레이·어둡게 필터 제거 + 점 5개·스와이프
-const CACHE = "babgap-v66";
+// v67: 📰 식재료 뉴스 6대 탭 126편(+조리원리 10편=136편) · 유튜브 연결요리 +85종(1,184종) · 상세 3열 그리드·개수 칩·NEW 배지 · 임베드 불가 영상(no_embed) 흔적 제거
+const CACHE = "babgap-v67";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

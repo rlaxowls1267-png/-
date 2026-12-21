@@ -560,6 +560,18 @@
 .strel .sd2 img{width:96px;height:78px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;background:var(--paper2)}
 .strel .sd2 b{display:block;margin-top:5px;font-size:11.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strel .sd2 s{display:block;font-size:10px;color:var(--sub);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v67: 식재료 뉴스 상세 연관 레시피 3열 그리드 + 개수 칩 + NEW 배지 */
+#storyDishes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px;overflow:visible;padding:2px 0 0}
+#storyDishes .sd2{width:auto;min-width:0}
+#storyDishes .sd2 img{width:100%;height:60px}
+#storyDishes .sd2 b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;min-height:0;font-size:11px}
+#storyDishes .sd2 s{font-size:9.5px;margin-top:1px}
+#storyDishHead{display:flex;align-items:center;justify-content:space-between}
+#storyDishCount{font-size:11px;font-weight:800;color:#8a6d3b;background:#fff5e6;border:1px solid #f0d9b5;border-radius:999px;padding:2px 8px}
+#storyDishes .sd2 .newb{display:inline-block;margin-left:3px;font-size:9px;font-weight:900;color:#b45309;background:#fef3c7;border-radius:4px;padding:0 4px;vertical-align:1px}
+/* v67: 임베드 불가 영상(no_embed) — 플레이어 없이 썸네일·사진+원본 보기 링크만 */
+.ytHero.noembed{cursor:default}
+.ytHero.noembed .ytHint::before{display:none}
 .strel .ings{display:flex;flex-wrap:wrap;gap:6px}
 .strel .ing2{border:1px solid var(--line);background:#fff;color:#68625C;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .stsrc{margin:20px 0 0;font-size:10.5px;line-height:1.7;color:#9C958F}
@@ -1837,7 +1849,7 @@ window.logoFail = function(img){
       <h2 class="rdish" id="storyTitle">이야기</h2>
       <p class="storysum" id="storySum"></p>
       <div class="stmeta" id="storyMeta" hidden></div>
-      <div class="stpts" id="storyPointsBox" hidden><h4>영상에서 정리한 핵심 방법 · 유의사항</h4><ol id="storyPoints"></ol></div>
+      <div class="stpts" id="storyPointsBox" hidden><h4 id="storyPointsTitle">영상에서 정리한 핵심 방법 · 유의사항</h4><ol id="storyPoints"></ol></div>
       <div class="stbody" id="storyBody"></div>
       <div class="sttip" id="storyTipBox" hidden><b>그래서 이렇게</b><span id="storyTip"></span></div>
       <div class="strel" id="storyDishBox" hidden><h4>연관 레시피 바로가기</h4><div class="row" id="storyDishes"></div></div>
@@ -1895,7 +1907,7 @@ const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v66";
+const APP_VER = "babgap-v67";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2598,13 +2610,14 @@ function storyCard(s, i){
   b.className = "ucard textonly"; b.setAttribute("role", "button"); b.tabIndex = 0;
   const d0 = (s.dishes || [])[0] || {};
   if(yt){
+    const noEmb = !!s.no_embed;
     b.innerHTML =
       '<span class="ubody">' +
         '<span class="ubadges"><span class="ubadge topic">' + escHtml(s.tag) + '</span>' +
-          '<span class="ubadge ytb"><i>▶</i> 유튜브 ' + fmtViews(s.views) + '회</span></span>' +
+          (noEmb ? '' : '<span class="ubadge ytb"><i>▶</i> 유튜브 ' + fmtViews(s.views) + '회</span>') + '</span>' +
         '<b class="uname">' + escHtml(s.title) + '</b>' +
         '<s class="usub">' + escHtml(s.sum) + '</s>' +
-        '<span class="stch">' + escHtml(s.channel || "") + (s.dur ? ' · ' + escHtml(s.dur) : '') + '</span>' +
+        (noEmb ? '' : '<span class="stch">' + escHtml(s.channel || "") + (s.dur ? ' · ' + escHtml(s.dur) : '') + '</span>') +
         '<span class="uact">' +
           '<button class="btn ubtn-soft" type="button" data-act="read">이야기 읽기 ›</button>' +
           '<button class="btn ubtn-line" type="button" data-act="dish">연관 레시피</button>' +
@@ -2721,7 +2734,7 @@ async function drawStoryList(){
 function drawStoryHero(s){
   const box = $("storyHero"), wrap = $("storyVidWrap");
   if(!box || !wrap) return;
-  if(!s || !s.vid){ box.hidden = true; box.innerHTML = ""; wrap.hidden = true; wrap.innerHTML = ""; return; }
+  if(!s || !s.vid || s.no_embed){ box.hidden = true; box.innerHTML = ""; box.className = "hero"; box.removeAttribute("role"); box.removeAttribute("tabindex"); box.removeAttribute("aria-label"); box.onclick = null; box.onkeydown = null; wrap.hidden = true; wrap.innerHTML = ""; return; }
   const url = "https://www.youtube.com/watch?v=" + s.vid;
   box.hidden = false;
   box.className = "hero ytHero";
@@ -2762,7 +2775,7 @@ function drawStoryHero(s){
 function playStoryVideo(){
   const box = $("storyHero"), items = (STORY.data && STORY.data.items) || [];
   const s = items[STORY.cur];
-  if(!box || !s || !s.vid || box.classList.contains("playing")) return;
+  if(!box || !s || !s.vid || s.no_embed || box.classList.contains("playing")) return;
   box.hidden = false;
   box.classList.add("playing");
   const fr = document.createElement("div");
@@ -2786,7 +2799,7 @@ async function openStory(idx){
   drawStoryHero(s);
   const meta = $("storyMeta");
   if(meta){
-    if(storyIsYt(s)){
+    if(storyIsYt(s) && !s.no_embed){
       meta.innerHTML = '<span class="stchip">' + escHtml(s.tag) + '</span>' +
         '<span class="stch2">' + escHtml(s.channel || "") + (s.dur ? ' · ' + escHtml(s.dur) : '') + ' · 조회수 ' + fmtViews(s.views) + '회</span>';
       meta.hidden = false;
@@ -2795,6 +2808,8 @@ async function openStory(idx){
   const pts = s.points || [];
   const ptsBox = $("storyPointsBox"), ptsOl = $("storyPoints");
   if(ptsBox && ptsOl){
+    const ptsTitle = $("storyPointsTitle");
+    if(ptsTitle) ptsTitle.textContent = s.no_embed ? "정리한 핵심 방법 · 유의사항" : "영상에서 정리한 핵심 방법 · 유의사항";
     ptsOl.innerHTML = pts.map(p => "<li>" + escHtml(p) + "</li>").join("");
     ptsBox.hidden = !pts.length;
   }
@@ -2811,11 +2826,19 @@ async function openStory(idx){
     b.innerHTML = (x.image_t
       ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">'
       : '<img alt="">') +
-      "<b>" + escHtml(x.name) + "</b><s>" + (x.per ? "한 그릇 " + won(x.per) : "") + "</s>";
+      "<b>" + escHtml(x.name) + (x.new ? '<span class="newb">NEW</span>' : "") + "</b><s>" + (x.per ? "한 그릇 " + won(x.per) : "") + "</s>";
     b.onclick = () => openDish({k: x.k, name: x.name});
     db.appendChild(b);
   });
-  $("storyDishBox").hidden = !(s.dishes || []).length;
+  const dishBox = $("storyDishBox");
+  dishBox.hidden = !(s.dishes || []).length;
+  const dishHead = dishBox.querySelector("h4");
+  if(dishHead){
+    const nAll = (s.dishes || []).length;
+    const nVid = (s.dishes || []).filter(x => x.has_video).length;
+    dishHead.id = "storyDishHead";
+    dishHead.innerHTML = '<span>연관 레시피 바로가기</span><span id="storyDishCount">총 ' + nAll + '개' + (s.no_embed ? '' : ' · 유튜브 영상 ' + nVid + '개') + '</span>';
+  }
   const ib = $("storyIngs");
   ib.innerHTML = "";
   (s.ings || []).forEach(n => {
@@ -2826,7 +2849,7 @@ async function openStory(idx){
     ib.appendChild(b);
   });
   $("storyIngBox").hidden = !(s.ings || []).length;
-  $("storySrc").innerHTML = (s.src || []).length
+  $("storySrc").innerHTML = (!s.no_embed && (s.src || []).length)
     ? "<b>" + (storyIsYt(s) ? "원본 영상 · 출처" : "근거 자료") + "</b>" + s.src.map(x => '<a href="' + escAttr(x.u) + '" target="_blank" rel="noopener">' + escHtml(x.t) + "</a>").join("")
     : "";
   // 다음 이야기는 지금 보고 있는 목록 순서(주제 필터 또는 전체) 안에서 이동한다
@@ -2979,7 +3002,7 @@ function hitCard(x){
   const price = x.per ? "한 그릇 " + won(x.per) : "";
   const kc = Number(x.kcal) ? '<span class="hitkcal" aria-label="1인분 약 ' + Number(x.kcal) + '킬로칼로리">약 ' + Number(x.kcal).toLocaleString("ko-KR") + 'kcal</span>' : "";
   const img = bustImg(x.image_t || x.image || "");
-  const v = (x.video && x.video.views) ? '<span class="vchip">조회 ' + fmtViews(x.video.views) + '</span>' : "";
+  const v = (x.video && x.video.views && !x.video.no_embed) ? '<span class="vchip">조회 ' + fmtViews(x.video.views) + '</span>' : "";
   const only = x.only ? '<span class="mi-only">' + escHtml(x.only) + '</span>' : "";
   b.innerHTML =
     '<div class="ph">' + v +
@@ -4044,9 +4067,11 @@ function renderData(d){
     refEl.id = "refLine"; refEl.className = "refs";
     $("serv").insertAdjacentElement("afterend", refEl);
   }
+  const _noEmbedDish = !!(d.video && d.video.no_embed);
   const _seenRef = {};
   const refs = (d.ref || []).filter(r=>{
     if(!r || !(r.t || r.s)) return false;
+    if(_noEmbedDish && (String(r.s || "").indexOf("유튜브") !== -1 || /youtube\.com|youtu\.be/.test(String(r.u || "")))) return false;
     const key = r.u || r.s || r.t;
     if(_seenRef[key]) return false;
     _seenRef[key] = 1; return true;
@@ -4055,7 +4080,7 @@ function renderData(d){
     ? '<a href="' + escAttr(r.u) + '" target="_blank" rel="noopener">' + escHtml(r.s || "") + '</a>'
     : '<span>' + escHtml(r.s || "") + '</span>') +
     (r.t ? ' <span style="opacity:.75">' + escHtml(String(r.t).slice(0, 30)) + (String(r.t).length > 30 ? "…" : "") + '</span>' : "");
-  const _ytOk = d.video && Number(d.video.views) >= 1000000;
+  const _ytOk = d.video && !d.video.no_embed && Number(d.video.views) >= 1000000;
   const _refParts = (_ytOk ? ["유튜브 100만+ 조회"] : [])
     .concat(refs.filter(r => String(r.s || "") !== "밥값 레시피 검증").slice(0, 2).map(_refOne));
   if(!_refParts.length || !refs.some(r => String(r.s || "") !== "밥값 레시피 검증")) _refParts.push("밥값 레시피 검증");
@@ -4259,7 +4284,7 @@ function renderData(d){
   const shb = $("showsBox");
   if(shb){
     shb.innerHTML = "";
-    fetch("api/shows?dish=" + encodeURIComponent(d.name || "")).then(r=>r.json()).then(o=>{
+    if(!d.no_embed) fetch("api/shows?dish=" + encodeURIComponent(d.name || "")).then(r=>r.json()).then(o=>{
       const list = (o && o.shows) || [];
       if(!list.length) return;
       const fmtV = v => v >= 10000 ? Math.round(v / 10000).toLocaleString("ko-KR") + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
@@ -4397,7 +4422,7 @@ function drawHero(d){
   const box = $("dishHero"), cr = $("dishHeroCredit");
   const v = d.video || {};
   const vid = convYtId(v.url);
-  const hasVideo = !!(vid && v.url);
+  const hasVideo = !!(vid && v.url) && !v.no_embed;
   const from = d.image_from || {};
   const src = bustImg(d.image || "") || (hasVideo ? ytThumbFallback(v.url) : "");
   /* CC BY 사진은 작가·라이선스를 사진 아래에 함께 표시한다. 플레이어 카드로 사진 출처 문구를 접어 넣으면 아래 줄에 남긴다 */
@@ -4454,7 +4479,7 @@ function playDishVideo(){
   if(!box || !d) return;
   const v = d.video || {};
   const vid = convYtId(v.url);
-  if(!vid || box.classList.contains("playing")) return;
+  if(!vid || v.no_embed || box.classList.contains("playing")) return;
   box.hidden = false;
   box.classList.add("playing");
   const fr = document.createElement("div");
@@ -4468,7 +4493,7 @@ function drawVideo(d){
   const box = $("vidWrap");
   const v = d.video || {};
   const vid = convYtId(v.url);
-  if(!vid || !v.url){ box.hidden = true; box.className = "vidwrap"; box.innerHTML = ""; return; }
+  if(!vid || !v.url || v.no_embed){ box.hidden = true; box.className = "vidwrap"; box.innerHTML = ""; return; }
   box.hidden = false;
   box.className = "vidwrap ytVidWrap";
   box.innerHTML =

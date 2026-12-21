@@ -1564,7 +1564,7 @@ def dish_summary(d):
         "ref": ("" if HIDE_SRC in str((d.get("ref") or [{}])[0].get("s") or "") else ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "")),
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
-        "video": d.get("video") or show_of(d),
+        "video": ({} if (d.get("video") or {}).get("no_embed") else (d.get("video") or show_of(d))),
     }
 
 
@@ -1590,7 +1590,7 @@ def row_summary(r):
         "ref": ("" if HIDE_SRC in str(r.get("ref") or "") else (r.get("ref") or "")),
         "image": r.get("image") or "",
         "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
-        "video": r.get("video") or show_of(r),
+        "video": ({} if (r.get("video") or {}).get("no_embed") else (r.get("video") or show_of(r))),
     }
     _cal = calorie_of(r.get("k"))
     if _cal:
@@ -2079,8 +2079,14 @@ def api_dish():
         return jsonify(dish=None), 404
     trend_hit(d.get("name"), 2)
     s = dish_summary(d)
+    # v67: 임베드 불가 영상(no_embed) 메뉴는 응답에서도 유튜브 흔적(영상·출처 링크)을 내리지 않는다
+    _noemb_menu = bool((d.get("video") or {}).get("no_embed"))
+    _refs_d = d.get("ref")
+    if _noemb_menu and isinstance(_refs_d, list):
+        _refs_d = [r for r in _refs_d if not (isinstance(r, dict) and (
+            "유튜브" in str(r.get("s") or "") or "youtube.com" in str(r.get("u") or "") or "youtu.be" in str(r.get("u") or "")))]
     s.update({
-        "ref": refs_out(d.get("ref")),
+        "ref": refs_out(_refs_d),
         "tools": _tools_out(d.get("tools") or []),
         "generated": bool(d.get("generated")),
         "servings": d.get("servings") or 2,
@@ -2093,7 +2099,8 @@ def api_dish():
         "image": d.get("image") or "",
         "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
         "image_from": image_from_out(d),
-        "video": d.get("video") or show_of(d),
+        "video": ({} if _noemb_menu else (d.get("video") or show_of(d))),
+        "no_embed": _noemb_menu,
         "est": d.get("est", 0),
         "price_basis": "소분 최저가 상품 가격 × 이 요리에 실제로 쓰는 양의 비율",
         "price_asof": price_asof(),
@@ -2675,7 +2682,9 @@ def api_stories():
             seen.add(str(r.get("k")))
             dishes.append({"k": r.get("k"), "name": r.get("name"),
                            "image_t": r.get("image_t") or r.get("image") or "",
-                           "per": r.get("per") or 0})
+                           "per": r.get("per") or 0,
+                           "new": bool(r.get("new")),
+                           "has_video": bool(r.get("video")) and not bool((r.get("video") or {}).get("no_embed"))})
         out.append({
             "id": it.get("id") or "", "tag": it.get("tag") or "",
             "title": it.get("title") or "", "sum": it.get("sum") or "",
@@ -2686,6 +2695,7 @@ def api_stories():
             "dishes": dishes, "ings": it.get("ings") or [],
             "src": [{"t": s.get("t") or "", "u": s.get("u") or ""}
                     for s in (it.get("src") or []) if s.get("u")],
+            "no_embed": bool(it.get("no_embed")),
         })
     return jsonify(at=data.get("at"), note=data.get("note") or "",
                    topics=data.get("topics") or [],
