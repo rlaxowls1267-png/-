@@ -1912,8 +1912,11 @@ def api_search():
 
         matched.sort(key=_rank)
         out, seen = [], set()
+        _HAEJANG_DISH = ("국", "탕", "찌개", "라면", "국밥", "전골", "해장", "칼국수", "우동", "국수", "수제비", "짬뽕", "순대국", "곰탕", "설렁탕", "육개장", "감자탕", "해물탕", "매운탕", "어묵탕")
         for k, d in matched:
             if d.get("k") in seen:
+                continue
+            if q == "해장" and not any(hw in (d.get("name") or "") for hw in _HAEJANG_DISH):
                 continue
             seen.add(d.get("k"))
             row = row_summary(d)
