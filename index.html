@@ -669,7 +669,7 @@
   .topbar{background:rgba(250,248,245,.84);backdrop-filter:saturate(1.4) blur(14px);padding:8px 0 10px}
   .brandrow{justify-content:space-between;gap:8px;height:42px}
   .brand{display:flex;align-items:center;height:40px;padding:0;background:none}
-  .toplogo{display:block;width:104px;height:auto;mix-blend-mode:multiply}
+  .toplogo{display:block;width:104px;height:auto}
   .brandtag{margin:0 auto 0 4px;font-size:10.5px;font-weight:800;color:var(--acc-dk);letter-spacing:-.1px}
   .toppill{flex:0 0 auto;border:1px solid var(--card-border);background:rgba(255,255,255,.92);color:var(--ink);
     border-radius:999px;padding:9px 14px;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
@@ -684,7 +684,7 @@
   /* 첫 화면 — 간판 · 부제 · 검색 · 많이 찾는 */
   .signwrap{padding:12px 0 0}
   .signbox{width:84%;max-width:316px}
-  .signimg{width:100%;max-width:none;mix-blend-mode:multiply;background:transparent}
+  .signimg{width:100%;max-width:none;background:transparent}
   .sign-lead{margin:14px 0 0;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
     font-size:clamp(21px,6.6vw,25.5px);font-weight:900;letter-spacing:-1.1px;line-height:1.25;color:var(--ink)}
   .sign-lead em{color:var(--accent)}
@@ -869,7 +869,6 @@
     background-image:
       radial-gradient(520px 420px at 30% -4%, rgba(255,233,221,.95) 0%, rgba(255,233,221,0) 72%),
       radial-gradient(420px 360px at 92% 6%, rgba(255,238,229,.6) 0%, rgba(255,238,229,0) 70%)}
-  .splash-logo{mix-blend-mode:multiply}
   .splash-lead{margin-top:16px;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
     font-size:clamp(18px,5.2vw,22px);font-weight:900;letter-spacing:-.9px;color:var(--ink)}
   .splash-lead em{color:var(--accent)}
@@ -1314,12 +1313,16 @@
   .kcalcard .kc-note{margin:7px 1px 0;font-size:9.5px;font-weight:600;line-height:1.4;color:var(--mute);letter-spacing:-.2px}
   .kcalcard .kc-note span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kcalcard .kc-flame svg{display:block;width:15px;height:15px}
+  /* ===== v69: 홈 상단 레이아웃 B안 — 큰 간판(.signwrap) 숨김 · 4탭 바로 아래 배너 캐러셀 ===== */
+  .signwrap{display:none}
+  #viewHome .tpHome{margin-top:0}
+  #viewHome .v2carousel{margin-top:14px}
 </style>
 </head>
 <body>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=50" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1353,7 +1356,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=50&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=69&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -1369,7 +1372,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=50" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
@@ -1385,7 +1388,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=50" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -1739,7 +1742,7 @@ const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v68";
+const APP_VER = "babgap-v69";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -4245,7 +4248,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=50&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=69&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -4549,8 +4552,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=50"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=50"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=69"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=69"); }
 }
 
 function xmasShow(id){
@@ -4564,8 +4567,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=50"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=50"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=69"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=69"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -4604,7 +4607,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=50"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=69"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){

@@ -839,8 +839,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v68' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v68 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v69' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v69 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -873,8 +873,26 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.webp?v=50' not in html_k or 'babgap-sign-xmas.webp?v=50' not in html_k:
-            errors["kit"].append("index.html 간판 이미지에 v50 webp 캐시 버스터 없음")
+        if 'babgap-sign.webp?v=69' not in html_k or 'babgap-sign-xmas.webp?v=69' not in html_k:
+            errors["kit"].append("index.html 간판 이미지에 v69 webp 캐시 버스터 없음")
+        # v69: 투명 로고(RGBA WebP) 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(간판 숨김·배너 캐러셀 바로)
+        if 'mix-blend-mode:multiply' in html_k:
+            errors["kit"].append("v69: 투명 로고인데 mix-blend-mode:multiply 가 남아 있음")
+        for _need in ('.signwrap{display:none}', '#viewHome .tpHome{margin-top:0}', '#viewHome .v2carousel{margin-top:14px}'):
+            if _need not in html_k:
+                errors["kit"].append(f"v69: 홈 상단 B안 CSS {_need} 없음")
+        try:
+            from PIL import Image as _PILImage
+            for _lg in ("babgap-sign.webp", "babgap-sign-xmas.webp"):
+                _im = _PILImage.open(os.path.join(HERE, _lg))
+                if _im.mode != "RGBA" or _im.size != (880, 366):
+                    errors["kit"].append(f"v69: 로고 {_lg} 가 RGBA 880x366 이 아님({_im.mode}, {_im.size})")
+                else:
+                    _a = _im.getchannel("A")
+                    if _a.crop((0, 0, 880, 4)).getextrema()[1] != 0:
+                        errors["kit"].append(f"v69: 로고 {_lg} 상단 배경이 완전 투명이 아님")
+        except Exception as _e:
+            errors["kit"].append(f"v69: 로고 알파 확인 실패({_e})")
         # v49: 로고 깨짐(?) 영구 수정 — 경량화(35~50KB 이하) · 24시간 캐시 · onerror 3회 재시도 · 리로드 전 프리로드
         for _lg in ("babgap-sign.webp", "babgap-sign-xmas.webp", "babgap-sign.png", "babgap-sign-xmas.png"):
             _p = os.path.join(HERE, _lg)
@@ -927,7 +945,7 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'logo.src = "/babgap-sign.webp?v=50";' not in html_k and 'logo.src = "/babgap-sign.png?v=50";' not in html_k:
+        if 'logo.src = "/babgap-sign.webp?v=69";' not in html_k and 'logo.src = "/babgap-sign.png?v=69";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
@@ -1046,8 +1064,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v68' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v68 가 아님")
+        if 'babgap-v69' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v69 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1057,7 +1075,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v68"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v69"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
