@@ -344,11 +344,11 @@ def main():
     try:
         html_head = open(INDEX, encoding="utf-8").read()
         for need in ('href="/favicon.ico"', 'href="/icon-192.png"', 'href="/apple-touch-icon.png"',
-                     'property="og:image" content="https://babgap.app/og-image.png?v=42"'):
+                     'property="og:image" content="https://babgap.app/og-image.png?v=50"'):
             if need not in html_head:
                 errors["pwa"].append(f"index.html 에 {need} 없음")
         if 'og:image" content="https://babgap.app/og-image.png"' in html_head:
-            errors["pwa"].append("og:image 에 캐시 무효화 ?v=42 없음")
+            errors["pwa"].append("og:image 에 캐시 무효화 ?v=50 없음")
         if "/icon.svg" in html_head or "/icon.svg" in open(MANIFEST, encoding="utf-8").read():
             errors["pwa"].append("예전 이모지 SVG 파비콘(/icon.svg) 참조가 남아 있음")
         app_src3 = open(_p.join(HERE, "app.py"), encoding="utf-8").read()
@@ -952,8 +952,8 @@ def main():
             errors["viral"].append("식재료 뉴스 카드(storyCard)에 사진이 들어 있음")
         if 'id="tabViral"' in html_v or '화제영상' in html_v:
             errors["viral"].append("제거한 화제영상 탭/문구가 남아 있음")
-        if 'og-image.png?v=42' not in html_v:
-            errors["viral"].append("og:image 캐시 무효화(?v=42) 없음")
+        if 'og-image.png?v=50' not in html_v:
+            errors["viral"].append("og:image 캐시 무효화(?v=50) 없음")
         if '유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span>' not in html_v:
             errors["viral"].append("섹션 제목 '유튜브 황금레시피 TOP100' 없음")
         if '🔥</span>유튜브' in html_v or '🔥 유튜브' in html_v:
