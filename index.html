@@ -3876,14 +3876,22 @@ function makeLinks(it){
 }
 const TOOLWORDS = ["에어프라이어", "전자레인지", "프라이팬", "튀김냄비", "냄비", "팬", "그릴", "오븐", "찜기", "믹서", "블렌더", "밥솥", "볶음팬", "웍"];
 const markTools = steps => (steps || []).map(t => {
-  let out = t; const done = {};
+  let out = String(t == null ? "" : t);
+  /* v64: '프라이팬' 안의 '팬', '튀김냄비' 안의 '냄비' 처럼 짧은 도구 단어가
+     이미 넣은 링크(태그 속성·링크 글자) 안에서 또 걸려 HTML 이 깨지지 않게 한다. */
   TOOLWORDS.forEach(w => {
-    if (done[w]) return;
-    const i = out.indexOf(w);
-    if (i === -1) return;
-    done[w] = 1;
-    const _tl = '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '" href="' + CP_LINK + '" target="_blank" rel="noopener">' + w + '</a>';
-    if (_tl) out = out.slice(0, i) + _tl + out.slice(i + w.length);
+    let res = "", i = 0;
+    while (i < out.length) {
+      const j = out.indexOf(w, i);
+      if (j === -1) { res += out.slice(i); break; }
+      const before = out.slice(0, j);
+      const inTag = before.lastIndexOf("<") > before.lastIndexOf(">");
+      const inA = before.lastIndexOf("<a ") > before.lastIndexOf("</a>");
+      if (inTag || inA) { res += out.slice(i, j + w.length); i = j + w.length; continue; }
+      res += out.slice(i, j) + '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '" href="' + CP_LINK + '" target="_blank" rel="noopener">' + w + '</a>';
+      i = j + w.length;
+    }
+    out = res;
   });
   return out;
 });
