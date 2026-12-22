@@ -670,11 +670,40 @@
   .brandrow{justify-content:space-between;gap:8px;height:42px}
   .brand{display:flex;align-items:center;height:40px;padding:0;background:none}
   .toplogo{display:block;width:104px;height:auto}
-  .brandtag{margin:0 auto 0 4px;font-size:10.5px;font-weight:800;color:var(--acc-dk);letter-spacing:-.1px}
+  .brandtag{margin:0 auto 0 4px;font-size:10.5px;font-weight:800;color:var(--acc-dk);letter-spacing:-.1px;white-space:nowrap}
+  /* v72: 4개 탭 화면 상단바 '‹ 홈으로' 필 — '메리 크리스마스' 자리에 표시(높이 변화 0, 배너 안 밀림) */
+  .tophome{flex:0 0 auto;margin:0 auto 0 4px;display:inline-flex;align-items:center;justify-content:center;height:34px;
+    padding:0 14px 0 11px;border:1px solid #FFCDBB;border-radius:999px;background:var(--acc-tint);color:var(--acc-dk);
+    font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.35px;line-height:1;white-space:nowrap;cursor:pointer;
+    box-shadow:0 2px 8px rgba(226,66,28,.14)}
+  .tophome .chev{font-size:17px;font-weight:700;line-height:.8;margin-right:3px;transform:translateY(-1px)}
+  .tophome:active{background:#FFDDD0}
+  /* v72: 우측 상단 '바로장보기' — '공유하기/홈 화면에 추가' 왼쪽의 주황 필 (바로 쿠팡 장보기로 연결) */
+  .toppill.topshop{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(226,66,28,.24)}
+  .toppill.topshop:active{background:var(--acc-dk);border-color:var(--acc-dk)}
   .toppill{flex:0 0 auto;border:1px solid var(--card-border);background:rgba(255,255,255,.92);color:var(--ink);
     border-radius:999px;padding:9px 14px;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
     cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(120,78,58,.06)}
   .toppill:active{background:#fff}
+  /* v72: 390px 한 줄에 로고 · 메리 크리스마스(또는 ‹ 홈으로) · 바로장보기 · 홈 화면에 추가/공유하기가 겹치지·줄바꿈되지 않게 */
+  @media(max-width:430px){
+    .brandrow{gap:5px}
+    .toplogo{width:88px}
+    .brandtag{font-size:9.5px;margin:0 auto 0 0;letter-spacing:-.3px}
+    .toppill{padding:8px 9px;font-size:10.5px;letter-spacing:-.3px}
+    .tophome{height:32px;padding:0 10px 0 8px;font-size:11px;margin:0 auto 0 0}
+    .tophome .chev{font-size:15px;margin-right:2px}
+    .topshop{padding:8px 9px}
+  }
+  @media(max-width:360px){
+    .brandrow{gap:4px}
+    .toplogo{width:80px}
+    .brandtag{font-size:8.5px}
+    .toppill{padding:7px 7px;font-size:9.5px}
+    .tophome{height:30px;padding:0 8px 0 6px;font-size:10px}
+    .tophome .chev{font-size:13px;margin-right:1px}
+  }
   .utils{gap:4px;margin:8px -4px 0}
   .util{background:rgba(255,255,255,.62);border-color:var(--card-border);color:var(--sub);border-radius:999px;
     padding:8px 0;font-size:10.5px;font-weight:800;letter-spacing:-.6px;gap:0}
@@ -1322,6 +1351,11 @@
   #viewSeason .usec,#viewConv .usec,#viewStory .usec,#viewKit .usec{margin:12px 2px 7px}
   #viewSeason .usec b,#viewConv .usec b,#viewStory .usec b,#viewKit .usec b{font-size:17px;letter-spacing:-.7px;overflow:hidden;text-overflow:ellipsis;min-width:0}
   #viewSeason .usec b em,#viewConv .usec b em,#viewStory .usec b em,#viewKit .usec b em{font-style:normal;color:#FF5830}
+  /* v72: 4개 탭 섹션 헤더 우측 — 홈 '• 최신 데이터 · 조회수순'과 같은 점+문구 스타일 */
+  #viewSeason .usec span.v2when,#viewConv .usec span.v2when,#viewStory .usec span.v2when,#viewKit .usec span.v2when{
+    display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;flex:0 0 auto}
+  #viewSeason .usec span.v2when .dot,#viewConv .usec span.v2when .dot,#viewStory .usec span.v2when .dot,#viewKit .usec span.v2when .dot{
+    display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto;animation:pulse 1.6s infinite}
   /* 편의점·식재료 뉴스 검색창 — 홈 .tp-search(50px·18라운드·주황 검색 버튼)와 동일 */
   #viewConv .usearch,#viewStory .stsearch{position:relative;display:flex;align-items:center;gap:0;height:50px;margin:8px 0 0;
     padding:0 7px 0 46px;background:#fff;border:1.4px solid #FFECE3;border-radius:18px;
@@ -1403,6 +1437,16 @@
 })();
 </script>
 <script>
+/* v72: 배너 이미지 자동 재시도(최대 2회, 캐시버스트 꼬리표) — iOS에서 배너가 '?'로 멈추는 경우를 바로 복구 */
+window.bannerFail = function(img){
+  try{
+    var n = parseInt(img.getAttribute("data-retry") || "0", 10) + 1;
+    if(n > 2) return;
+    img.setAttribute("data-retry", String(n));
+    var base = (img.getAttribute("src") || "").split("?")[0];
+    if(base) img.src = base + "?v=72&r=" + n + "&t=" + Date.now();
+  }catch(e){}
+};
 /* v49: 로고 이미지 자동 재시도(최대 3회, 캐시버스트 꼬리표) + 최종 텍스트 폴백 — iOS 에서 로고가 ? 로 멈추는 문제 방지 */
 window.logoFail = function(img){
   try{
@@ -1431,6 +1475,10 @@ window.logoFail = function(img){
     <div class="brandrow">
       <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
+      <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
+      <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
+      <!-- v72: 우측 상단 '공유하기/홈 화면에 추가' 바로 왼쪽 — 누르면 바로 쿠팡 파트너스 장보기 링크로 연결 -->
+      <a class="toppill topshop" id="topShop" href="https://link.coupang.com/a/jz0sMaaSBg" target="_blank" rel="noopener" data-ck="shop" aria-label="바로장보기 — 쿠팡 파트너스 제휴 링크로 이동" title="쿠팡 파트너스 제휴 링크">바로장보기</a>
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
     <nav class="utils" id="topUtils" aria-label="화면 바로가기">
@@ -1453,11 +1501,11 @@ window.logoFail = function(img){
     <div class="tpHome" id="tpHome">
       <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
         <div class="v2slides" id="v2Slides">
-          <div class="v2slide" data-go="0"><img src="/static/banners/banner_info_1.jpg?v=66" alt="한 달 식비 비교 — 배달 150만 원에서 집밥 30만 원으로"></div>
-          <div class="v2slide" data-go="1"><img src="/static/banners/banner_info_2.jpg?v=66" alt="유튜브 100만+ 조회수 검증 레시피 — 황금레시피 TOP 100·해장 30선"></div>
-          <div class="v2slide" data-go="2"><img src="/static/banners/banner_info_3.jpg?v=66" alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,650원·700kcal"></div>
-          <div class="v2slide" data-go="3"><img src="/static/banners/banner_info_4.jpg?v=66" alt="냉장고 파먹기 — 남은 재료로 다음 한 끼"></div>
-          <div class="v2slide" data-go="4"><img src="/static/banners/banner_info_5.jpg?v=66" alt="홈 화면에 추가 3초 — 매일 자정 쿠팡 최저가 자동 갱신"></div>
+          <div class="v2slide" data-go="0"><img src="/static/banners/banner_info_1.jpg?v=72" alt="한 달 식비 비교 — 배달 150만 원에서 집밥 30만 원으로" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="1"><img src="/static/banners/banner_info_2.jpg?v=72" alt="유튜브 100만+ 조회수 검증 레시피 — 황금레시피 TOP 100·해장 30선" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="2"><img src="/static/banners/banner_info_3.jpg?v=72" alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,650원·700kcal" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="3"><img src="/static/banners/banner_info_4.jpg?v=72" alt="냉장고 파먹기 — 남은 재료로 다음 한 끼" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="4"><img src="/static/banners/banner_info_5.jpg?v=72" alt="홈 화면에 추가 3초 — 최신 가격 데이터 반영" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
         </div>
         <div class="v2dots" id="v2Dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
       </section>
@@ -1485,7 +1533,7 @@ window.logoFail = function(img){
       <div class="mi-tray" id="miTray" hidden></div>
       <section class="v2sec" id="v2Box">
         <div class="v2head"><h2>유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span></h2>
-          <span class="v2when"><span class="dot"></span>실시간 · 조회수순</span></div>
+          <span class="v2when"><span class="dot"></span>최신 데이터 · 조회수순</span></div>
         <div class="uchips scroll" id="v2Chips" role="group" aria-label="황금레시피 카테고리 필터"></div>
         <div class="v2grid" id="v2Grid"></div>
         <button class="v2more" id="v2More" type="button">화제 영상 더 보기 <span aria-hidden="true">›</span></button>
@@ -1585,11 +1633,11 @@ window.logoFail = function(img){
   <section class="view" id="viewConv" hidden>
     <div class="v2carousel tabcar" id="carConv" data-tab="conv" aria-label="편의점 레시피 안내 배너">
       <div class="v2slides">
-        <div class="v2slide"><img src="/static/banners/t2_01_combo.jpg?v=71" alt="편의점 꿀조합 — 편의점 재료만으로 뚝딱" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t2_02_ramen.jpg?v=71" alt="라면·컵라면 조합 — 평범한 컵라면의 변신" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t2_03_meal.jpg?v=71" alt="밥·김밥·도시락 — 전자레인지 2분이면 끝" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t2_04_snack.jpg?v=71" alt="안주·야식·스낵 — 퇴근 후 5분 야식" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t2_05_dessert.jpg?v=71" alt="간단 디저트·음료 — 편의점에서 끝내는" loading="lazy"></div>
+        <div class="v2slide"><img src="/static/banners/t2_01_combo.jpg?v=72" alt="편의점 꿀조합 — 편의점 재료만으로 뚝딱" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t2_02_ramen.jpg?v=72" alt="라면·컵라면 조합 — 평범한 컵라면의 변신" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t2_03_meal.jpg?v=72" alt="밥·김밥·도시락 — 전자레인지 2분이면 끝" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t2_04_snack.jpg?v=72" alt="안주·야식·스낵 — 퇴근 후 5분 야식" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t2_05_dessert.jpg?v=72" alt="간단 디저트·음료 — 편의점에서 끝내는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
@@ -1597,7 +1645,7 @@ window.logoFail = function(img){
       <input id="cq" type="search" inputmode="search" placeholder="편의점 조합 검색 (예: 짜파구리)" aria-label="편의점 꿀조합 검색">
       <button type="submit">검색</button>
     </form>
-    <div class="usec" id="convSec"><b id="convSecTitle">편의점 꿀조합 79가지</b><span>유튜브 인기 영상 연결</span></div>
+    <div class="usec" id="convSec"><b id="convSecTitle">편의점 꿀조합 79가지</b><span class="v2when" id="convSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
     <div class="uchips" id="convCats"></div>
     <p class="hit-note" id="convNote" hidden></p>
     <div class="v2grid" id="convHits"></div>
@@ -1637,15 +1685,15 @@ window.logoFail = function(img){
   <section class="view" id="viewKit" hidden>
     <div class="v2carousel tabcar" id="carKit" data-tab="kit" aria-label="주방 필수템 안내 배너">
       <div class="v2slides">
-        <div class="v2slide"><img src="/static/banners/t4_01_kit.jpg?v=71" alt="주방 필수템 — 요리 시간을 줄여 주는" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t4_02_chop.jpg?v=71" alt="1분 컷 다지기·채썰기 — 10분 걸리던 칼질이" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t4_03_drain.jpg?v=71" alt="물기·거르기 도구 — 물기 짜기·거르기 한 번에" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t4_04_measure.jpg?v=71" alt="계량·보관 도구 — 계량 실패 없는" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t4_05_air.jpg?v=71" alt="기름·에어프라이어 — 기름은 줄이고 설거지는 가볍게" loading="lazy"></div>
+        <div class="v2slide"><img src="/static/banners/t4_01_kit.jpg?v=72" alt="주방 필수템 — 요리 시간을 줄여 주는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t4_02_chop.jpg?v=72" alt="1분 컷 다지기·채썰기 — 10분 걸리던 칼질이" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t4_03_drain.jpg?v=72" alt="물기·거르기 도구 — 물기 짜기·거르기 한 번에" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t4_04_measure.jpg?v=72" alt="계량·보관 도구 — 계량 실패 없는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t4_05_air.jpg?v=72" alt="기름·에어프라이어 — 기름은 줄이고 설거지는 가볍게" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
-    <div class="usec" id="kitSec"><b id="kitSecTitle">주방 필수템 22가지</b><span>쿠팡 최저가 연결</span></div>
+    <div class="usec" id="kitSec"><b id="kitSecTitle">주방 필수템 22가지</b><span class="v2when" id="kitSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 번호순</span></div>
     <div class="uchips" id="kitChips"><span class="uchip on">전체 <b>22</b></span></div>
     <div class="v2grid" id="kitList"></div>
     <p class="unote" id="kitNote">가격·재고는 쿠팡에서 확인해 주세요. 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -1655,15 +1703,15 @@ window.logoFail = function(img){
   <section class="view" id="viewSeason" hidden>
     <div class="v2carousel tabcar" id="carSeason" data-tab="season" aria-label="제철 식재료 안내 배너">
       <div class="v2slides">
-        <div class="v2slide"><img src="/static/banners/t1_01_fourseason.jpg?v=71" alt="사계절 제철 총정리 — 지금이 가장 맛있는 철" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t1_02_veg.jpg?v=71" alt="제철 채소 — 아삭하고 달큰한" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t1_03_fruit.jpg?v=71" alt="제철 과일 — 당도 최고조" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t1_04_seafood.jpg?v=71" alt="제철 수산물 — 살 꽉 찬" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t1_05_cook.jpg?v=71" alt="제철 재료 바로 요리 — 장 봐서 바로 한 끼" loading="lazy"></div>
+        <div class="v2slide"><img src="/static/banners/t1_01_fourseason.jpg?v=72" alt="사계절 제철 총정리 — 지금이 가장 맛있는 철" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t1_02_veg.jpg?v=72" alt="제철 채소 — 아삭하고 달큰한" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t1_03_fruit.jpg?v=72" alt="제철 과일 — 당도 최고조" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t1_04_seafood.jpg?v=72" alt="제철 수산물 — 살 꽉 찬" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t1_05_cook.jpg?v=72" alt="제철 재료 바로 요리 — 장 봐서 바로 한 끼" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
-    <div class="usec" id="seasonSec"><b id="seasonSecTitle">12월 제철 재료 18가지</b><span>농사로·해수부 기준</span></div>
+    <div class="usec" id="seasonSec"><b id="seasonSecTitle">12월 제철 재료 18가지</b><span class="v2when" id="seasonSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 분류순</span></div>
     <div class="uchips" id="seasonChips"></div>
     <div class="v2grid" id="seasonHits"></div>
     <p class="none" id="seasonNone" hidden></p>
@@ -1703,11 +1751,11 @@ window.logoFail = function(img){
   <section class="view" id="viewStory" hidden>
     <div class="v2carousel tabcar" id="carStory" data-tab="story" aria-label="식재료 뉴스 안내 배너">
       <div class="v2slides">
-        <div class="v2slide"><img src="/static/banners/t3_01_wiki.jpg?v=71" alt="식재료 백과 — 재료 하나하나 다 파고드는" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t3_02_trim.jpg?v=71" alt="손질법 — 재료 본연의 맛 살리는" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t3_03_keep.jpg?v=71" alt="보관법·세척법 — 시들지 않게 오래 두고 먹는" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t3_04_thaw.jpg?v=71" alt="해동법 — 냉동 재료, 맛있게 살리는" loading="lazy"></div>
-        <div class="v2slide"><img src="/static/banners/t3_05_pick.jpg?v=71" alt="고르기·핏물·비린내 — 장볼 때 실패 없는" loading="lazy"></div>
+        <div class="v2slide"><img src="/static/banners/t3_01_wiki.jpg?v=72" alt="식재료 백과 — 재료 하나하나 다 파고드는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t3_02_trim.jpg?v=72" alt="손질법 — 재료 본연의 맛 살리는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t3_03_keep.jpg?v=72" alt="보관법·세척법 — 시들지 않게 오래 두고 먹는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t3_04_thaw.jpg?v=72" alt="해동법 — 냉동 재료, 맛있게 살리는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+        <div class="v2slide"><img src="/static/banners/t3_05_pick.jpg?v=72" alt="고르기·핏물·비린내 — 장볼 때 실패 없는" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
@@ -1716,11 +1764,11 @@ window.logoFail = function(img){
       <button type="submit" class="stbtn st-go" id="storyGo">검색</button>
       <button type="button" class="stbtn st-clr" id="storyQClear" aria-label="검색어 초기화" disabled>초기화</button>
     </form>
-    <div class="usec" id="storySec"><b id="storySecTitle">6대 주제 요리상식 24편</b><span id="storySecSub">고조회수 영상에서 정리</span></div>
+    <div class="usec" id="storySec"><b id="storySecTitle">6대 주제 요리상식</b><span class="v2when" id="storySecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
     <div class="uchips" id="storyChips"></div>
     <div class="v2grid" id="storyList"></div>
     <p class="none" id="storyNone" hidden>이야기를 불러오는 중이에요.</p>
-    <div class="usec" id="storyOldSec" hidden><b id="storyOldTitle">조리 원리 · 요리 상식 10편</b><span>근거 자료 연결</span></div>
+    <div class="usec" id="storyOldSec" hidden><b id="storyOldTitle">조리 원리 · 요리 상식 10편</b><span class="v2when"><span class="dot" aria-hidden="true"></span>근거 자료 기준</span></div>
     <div class="v2grid" id="storyOldList" hidden></div>
     <section class="live" id="homeLife" hidden style="margin-top:18px">
       <div class="live-head"><span class="dot"></span><b id="homeLifeTitle">집밥 소식</b><span class="live-src" id="homeLifeDate">6시간마다 새로</span></div>
@@ -1801,7 +1849,7 @@ const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v71";
+const APP_VER = "babgap-v72";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -1911,6 +1959,11 @@ function setView(v){
   if($("tabSeason")) $("tabSeason").setAttribute("aria-selected", String(v === "season" || v === "seasonitem"));
   if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
   if($("tabKit")) $("tabKit").setAttribute("aria-selected", String(v === "kit"));
+  /* v72: 4개 탭 화면에서만 상단바 '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 */
+  const _tabv = (v === "season" || v === "conv" || v === "story" || v === "kit");
+  const _topHome = $("topHome"); if(_topHome) _topHome.hidden = !_tabv;
+  const _brandTag = $("brandTag");
+  if(_brandTag){ if(_tabv) _brandTag.setAttribute("hidden", ""); else if(xmasOn()) _brandTag.removeAttribute("hidden"); }
   try { sessionStorage.setItem("view", v); } catch(e){}
   if(v !== "home") hpClose();
   /* 상세 화면을 떠나면 주소의 dish 파라미터를 지운다(상세 화면 주소는 ?dish=요리키) */
@@ -2042,6 +2095,12 @@ async function loadViral(silent){
     const r = await fetch(silent ? "/api/viral?notrack=1" : "api/viral");
     const d = await r.json();
     const items = d.items || [];
+    /* v72: 기준일을 서버 데이터(updated)에서 불러 — 문구 날짜와 실제 데이터가 어긋나지 않게 한다 */
+    const _nt = $("v2Note");
+    if(_nt && d.updated){
+      const _dt = String(d.updated).replace(/-/g, ".");
+      _nt.innerHTML = "조회수·원가·칼로리는 " + escHtml(_dt) + " 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준 · 배달가 비교는 밥값 앱 배달 평균가 기준";
+    }
     /* v44: 백그라운드 복귀 시 자동 갱신 — 내용이 그대로면 다시 그리지 않아 깜빡임·렉 없이 조용히 넘어간다 */
     const sig = items.map(it => [it.k, it.per, it.save_pct, it.views, it.rank, it.kcal].join(":")).join("|");
     if(silent && sig === VIRAL.sig) return;
@@ -2283,7 +2342,8 @@ function convCard(x){
 function drawConv(d){
   CONV.cats = (d && d.cats) || [];
   CONV.videos = (d && d.videos) || [];
-  const list = (d && d.dishes) || [];
+  /* v72: 헤더 라벨 '최신 데이터 · 조회수순'과 일치 — 연결 유튜브 영상 조회수 높은 순 */
+  const list = ((d && d.dishes) || []).slice().sort((a, b) => (Number((b.video || {}).views) || 0) - (Number((a.video || {}).views) || 0));
   CONV.total = (d && d.total) || 0;
   if(CONV.cat === "전체" && !CONV.q && CONV.total) CONV.totalAll = CONV.total;
   CONV.allTotal = CONV.allTotal || CONV.totalAll || 0;
@@ -2653,6 +2713,7 @@ async function drawStoryList(){
     const allHit = items.map((s, i) => ({s, i})).filter(x => stMatches(x.s, ts));
     const hit = allHit.filter(x => tag === "전체" || x.s.tag === tag);
     const ytHit = hit.filter(x => storyIsYt(x.s));
+    ytHit.sort((a, b) => (Number(b.s.views) || 0) - (Number(a.s.views) || 0));   // v72: 조회수순
     const oldHit = hit.filter(x => !storyIsYt(x.s));
     const allYtHit = allHit.filter(x => storyIsYt(x.s));
     ytHit.forEach(x => list.appendChild(storyCard(x.s, x.i)));
@@ -2680,10 +2741,11 @@ async function drawStoryList(){
     }
     const n = hit.length;
     if($("storySecTitle")) tabHead($("storySecTitle"), "‘" + q + "’ 검색 결과", n + "편");
-    if($("storySecSub")) $("storySecSub").textContent = (tag === "전체" ? "전체 " + yts.length + "편 중 " : tag + " 중 ") + n + "편";
+    if($("storySecSub")) $("storySecSub").innerHTML = '<span class="dot" aria-hidden="true"></span>' + escHtml((tag === "전체" ? "전체 " + yts.length + "편 중 " : tag + " 중 ") + n + "편");
     return;
   }
   const main = STORY.tag === "전체" ? yts : yts.filter(s => s.tag === STORY.tag);
+  main.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));   // v72: 조회수순 ('최신 데이터 · 조회수순' 라벨과 일치)
   const mainIdx = main.map(s => items.indexOf(s));
   const showOld = STORY.tag === "전체" && olds.length > 0;
   if(oldBox){ oldBox.hidden = !showOld; }
@@ -2698,7 +2760,7 @@ async function drawStoryList(){
   $("storyNone").hidden = !!main.length;
   if(!main.length) $("storyNone").textContent = yts.length ? "이 주제의 이야기는 아직 없어요." : "이야기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";
   if($("storySecTitle")) tabHead($("storySecTitle"), STORY.tag === "전체" ? "6대 주제 요리상식" : STORY.tag + " 이야기", main.length + "편");
-  if($("storySecSub")) $("storySecSub").textContent = "고조회수 영상에서 정리";
+  if($("storySecSub")) $("storySecSub").innerHTML = '<span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순';
 }
 
 /* v65: 검색 입력 즉시 필터 · [검색]/Enter 제출 · [초기화] 완전 복원 */
@@ -3350,10 +3412,11 @@ function openDish(x){
 
 /* ---------- 시작 ---------- */
 $("brandHome").onclick = () => goHome();
+if($("topHome")) $("topHome").onclick = () => goHome();   // v72: 4개 탭 상단바 '‹ 홈으로'
 $("backHome").onclick = () => goHome();
 if($("storyBack")) $("storyBack").onclick = () => goHome();
 $("backBtn").onclick = () => { setView("results"); };
-$("tabStory").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); drawStoryList(); pullHomeLife(); };
+$("tabStory").onclick = () => { if(VIEW === "story"){ goHome(); return; } TRACK.send("ev", {name: "story_open"}); setView("story"); drawStoryList(); pullHomeLife(); };
 if($("storyAll")) $("storyAll").onclick = () => { TRACK.send("ev", {name: "story_open"}); setView("story"); drawStoryList(); pullHomeLife(); };
 if($("storyItemBack")) $("storyItemBack").onclick = () => { setView("story"); drawStoryList(); };
 if($("storyItemHome")) $("storyItemHome").onclick = () => goHome();
@@ -3362,9 +3425,9 @@ if($("storyNext")) $("storyNext").onclick = () => {
   const pos = order.indexOf(STORY.cur);
   if(pos >= 0 && pos < order.length - 1) openStory(order[pos + 1]);
 };
-$("tabConv").onclick = () => goConv();
-$("tabSeason").onclick = () => goSeason();
-if($("tabKit")) $("tabKit").onclick = () => goKit();
+$("tabConv").onclick = () => { if(VIEW === "conv"){ goHome(); return; } goConv(); };
+$("tabSeason").onclick = () => { if(VIEW === "season"){ goHome(); return; } goSeason(); };
+if($("tabKit")) $("tabKit").onclick = () => { if(VIEW === "kit"){ goHome(); return; } goKit(); };
 if($("kitBack")) $("kitBack").onclick = () => goHome();
 if($("seasonBack")) $("seasonBack").onclick = () => goHome();
 $("seaItemBack").onclick = () => setView("season");
@@ -3786,7 +3849,12 @@ function renderData(d){
       _shJosa = (_lc >= 0xAC00 && _lc <= 0xD7A3 && ((_lc - 0xAC00) % 28)) ? "이" : "가";
     }
     const _shTxt = _sh.length ? _sh.join("·") + _shJosa + " 남았어요 · " : "";
-    let html = '<div class="reusehead"><b>남은 재료로 내일 한 끼</b><span>' + escHtml(_shTxt + "하나만 더 사면 되는 요리") + '</span></div><div class="reuse">';
+    /* v72: 부제를 실제 추가 재료 수에 맞춰 동적으로 — 0개/최대 1개/2개 이상 */
+    let _maxAdd = 0;
+    list.forEach(it => { const _n = (it.extra || []).length; if(_n > _maxAdd) _maxAdd = _n; });
+    const _addTxt = _maxAdd === 0 ? "추가 구매 없이 바로 만드는 요리"
+      : (_maxAdd <= 1 ? "하나만 더 사면 되는 요리" : "남은 재료가 많이 겹치는 요리");
+    let html = '<div class="reusehead"><b>남은 재료로 내일 한 끼</b><span>' + escHtml(_shTxt + _addTxt) + '</span></div><div class="reuse">';
     list.forEach(it=>{
       const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
         escHtml(e.name) + (e.use ? ' <small>' + escHtml(e.use) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
@@ -4061,11 +4129,11 @@ function babgapImgFail(img){
 }
 
 let SHARING = false;
-/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v71)를 자동으로 붙여 카톡·스레드·메신저가
+/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v72)를 자동으로 붙여 카톡·스레드·메신저가
    같은 주소의 OG 미리보기 캐시를 재사용하지 않고 항상 최신 OG 이미지를 읽게 한다.
-   APP_VER 이 babgap-v71·v72… 로 바뀌면 공유 주소도 따로 고치지 않고 자동으로 따라간다. */
+   APP_VER 이 babgap-v72·v73… 로 바뀌면 공유 주소도 따로 고치지 않고 자동으로 따라간다. */
 function shareVer(){
-  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v71";
+  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v72";
   return ver;
 }
 function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }

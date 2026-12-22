@@ -117,7 +117,8 @@
 // v69: 🖼️ 로고 2종(babgap-sign·xmas) 완전 투명 RGBA WebP 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(큰 간판 숨김·4탭 바로 아래 배너 캐러셀)
 // v70: 🔗 홈·요리 상세 공유 URL 에 APP_VER 기반 버전 쿼리(?v=v70) 자동 부착 — 카톡·스레드·메신저 OG 미리보기 캐시 우회
 // v71: 🎨 4개 탭 홈 B안 통일 — 탭마다 5장 배너 캐러셀 20종(t1_01~t4_05 ?v=71) + 홈 .v2row 가로형 실사 카드 · 식재료 뉴스 검색 정확 매칭(제목+대표 재료 ings[0]) · 제철 식재료 겨울 37종 싱싱 실사(?v=71) 및 수산물→과일→채소 정렬
-const CACHE = "babgap-v71";
+// v72: 🏠 4개 탭 화면 '‹ 홈으로' 필 버튼 복구(상단바 '메리 크리스마스' 자리 · 높이 변화 0) · 활성 탭 재클릭 → 홈 복귀 · 로고 클릭 홈 복귀 유지
+const CACHE = "babgap-v72";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
@@ -195,6 +196,26 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // v72: 배너 이미지는 네트워크 우선 + 실패 시 캐시본 — 잘못된 응답이 캐시에 남아 '?' 깨진 이미지로 굳는 일을 막는다
+  if (url.pathname.startsWith("/static/banners/")) {
+    e.respondWith((async () => {
+      let hit = null;
+      try { hit = await caches.match(req); } catch (_) {}
+      try {
+        const res = await fetch(req);
+        if (res && res.status === 200 && res.type === "basic") {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        }
+        return hit || res;
+      } catch (_) {
+        return hit || Response.error();
+      }
+    })());
+    return;
+  }
+
   // 그 밖의 사진·정적 파일은 캐시 먼저, 뒤에서 갱신
   e.respondWith(
     caches.match(req).then((hit) => {
@@ -206,7 +227,7 @@ self.addEventListener("fetch", (e) => {
           }
           return res;
         })
-        .catch(() => hit);
+        .catch(() => hit || Response.error());
       return hit || net;
     })
   );

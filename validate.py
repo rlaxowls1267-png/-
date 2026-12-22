@@ -861,8 +861,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v71' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v71 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v72' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v72 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1059,9 +1059,9 @@ def main():
         # v71: 4개 서브탭 홈 B안 통일 — 탭마다 5장 배너 캐러셀(총 20장 ?v=71) + 홈 .v2row 가로형 실사 카드
         if html_v.count('class="v2carousel tabcar"') < 4:
             errors["viral"].append(f"v71: 탭 배너 캐러셀이 4개 미만({html_v.count('class=\"v2carousel tabcar\"')}개)")
-        _tb = re.findall(r'/static/banners/(t[1-4]_0[1-5]_[a-z]+\.jpg)\?v=71', html_v)
+        _tb = re.findall(r'/static/banners/(t[1-4]_0[1-5]_[a-z]+\.jpg)\?v=72', html_v)
         if len(set(_tb)) != 20:
-            errors["viral"].append(f"v71: 탭 배너 20종(?v=71) 연결이 20장이 아님({len(set(_tb))}장)")
+            errors["viral"].append(f"v71: 탭 배너 20종(?v=72) 연결이 20장이 아님({len(set(_tb))}장)")
         for _bn in sorted(set(_tb)):
             if not os.path.isfile(os.path.join(HERE, "static", "banners", _bn)):
                 errors["viral"].append(f"v71: 배너 파일 없음 static/banners/{_bn}")
@@ -1094,8 +1094,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v71' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v71 가 아님")
+        if 'babgap-v72' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v72 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1105,12 +1105,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v71"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v72"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
-        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v71)에서 뽑은 버전 쿼리(?v=v71)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v71";',
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v72)에서 뽑은 버전 쿼리(?v=v72)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v72";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1121,6 +1121,77 @@ def main():
             errors["viral"].append("v70: SITE_URL 이 버전 쿼리 없는 옛 주소(location.origin)로 남아 있음")
         if 'const url = location.href;' in html_v:
             errors["viral"].append("v70: 상세 공유가 버전 쿼리 없는 location.href 를 그대로 씀")
+        # v72: 4개 탭 화면 상단바 '‹ 홈으로' 버튼 복구 — '메리 크리스마스' 자리에 표시 · 활성 탭 재클릭 → 홈 복귀 · 로고 클릭 홈 복귀
+        for need72 in ('id="topHome"', 'class="tophome"', '‹</span>홈으로',
+                       '$("topHome").onclick = () => goHome();',
+                       'const _tabv = (v === "season" || v === "conv" || v === "story" || v === "kit");',
+                       'if(_topHome) _topHome.hidden = !_tabv;',
+                       'if(VIEW === "season"){ goHome(); return; }',
+                       'if(VIEW === "conv"){ goHome(); return; }',
+                       'if(VIEW === "story"){ goHome(); return; }',
+                       'if(VIEW === "kit"){ goHome(); return; }',
+                       '$("brandHome").onclick = () => goHome();'):
+            if need72 not in html_v:
+                errors["viral"].append(f"v72: 4개 탭 홈 복귀 UI 요소 없음 — {need72}")
+        if '.tophome{' not in html_v or '.tophome[hidden]' in html_v:
+            errors["viral"].append("v72: 상단바 '‹ 홈으로' 필 CSS(.tophome) 없음")
+        # v72: 홈 배너 5종 + 탭 배너 20종 = 25장 ?v=72 · eager 로드 · 실패 시 재시도(bannerFail) · '쿠팡'·'밥값 babgap.app' 문구 제거
+        _hb = re.findall(r'/static/banners/(banner_info_[1-5]\.jpg)\?v=72', html_v)
+        if len(set(_hb)) != 5:
+            errors["viral"].append(f"v72: 홈 배너 5종(?v=72) 연결이 5장이 아님({len(set(_hb))}장)")
+        _bl = [ln for ln in html_v.split("\n") if '/static/banners/' in ln and 'class="v2slide"' in ln]
+        if len(_bl) != 25:
+            errors["viral"].append(f"v72: 배너 슬라이드 25장이 아님({len(_bl)}장)")
+        if any('loading="lazy"' in ln for ln in _bl):
+            errors["viral"].append("v72: 배너 슬라이드에 loading=lazy 가 남아 있음")
+        if sum(1 for ln in _bl if 'loading="eager"' in ln and 'onerror="bannerFail(this)"' in ln) != 25:
+            errors["viral"].append("v72: 배너 25장 eager 로드·bannerFail 재시도 누락")
+        if 'window.bannerFail = function(img)' not in html_v:
+            errors["viral"].append("v72: 배너 이미지 재시도 함수(bannerFail) 없음")
+        for bad_alt in ('매일 자정 쿠팡 최저가 자동 갱신', '유튜브 인기 영상 연결', '쿠팡 최저가 연결',
+                        '농사로·해수부 기준', '고조회수 영상에서 정리'):
+            if bad_alt in html_v:
+                errors["viral"].append(f"v72: 교체한 문구가 남아 있음 — {bad_alt}")
+        # v72: 우측 상단 '바로장보기' — '공유하기/홈 화면에 추가' 왼쪽, 바로 쿠팡 장보기 제휴 링크
+        for need72s in ('id="topShop"', 'https://link.coupang.com/a/jz0sMaaSBg', 'data-ck="shop"',
+                        '.toppill.topshop{', 'href="https://link.coupang.com/a/jz0sMaaSBg"'):
+            if need72s not in html_v:
+                errors["viral"].append(f"v72: 바로장보기 버튼 요소 없음 — {need72s}")
+        # v72: 4개 탭 섹션 헤더 우측 — 홈과 같은 점+문구 스타일 · 실제 정렬 기준과 일치
+        for need72w in ('최신 데이터 · 조회수순', '최신 데이터 · 번호순', '최신 데이터 · 분류순', '근거 자료 기준',
+                        '.usec span.v2when{'):
+            if need72w not in html_v:
+                errors["viral"].append(f"v72: 탭 헤더 우측 문구/스타일 없음 — {need72w}")
+        if html_v.count('class="v2when"') < 5:
+            errors["viral"].append("v72: v2when 적용 수가 부족함")
+        for need72o in ('const list = ((d && d.dishes) || []).slice().sort((a, b) => (Number((b.video || {}).views) || 0) - (Number((a.video || {}).views) || 0));',
+                        'main.sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));',
+                        'ytHit.sort((a, b) => (Number(b.s.views) || 0) - (Number(a.s.views) || 0));'):
+            if need72o not in html_v:
+                errors["viral"].append(f"v72: 조회수순 정렬 코드 없음 — {need72o}")
+        # v72: '남은 재료로 내일 한 끼' 부제 동적화(추가 0개/1개/2개 이상)
+        for need72r in ('let _maxAdd = 0;', '추가 구매 없이 바로 만드는 요리', '하나만 더 사면 되는 요리',
+                        '남은 재료가 많이 겹치는 요리'):
+            if need72r not in html_v:
+                errors["viral"].append(f"v72: 남은 재료 부제 동적화 요소 없음 — {need72r}")
+        if 'escHtml(_shTxt + "하나만 더 사면 되는 요리")' in html_v:
+            errors["viral"].append("v72: 남은 재료 부제가 여전히 고정 문구임")
+        # v72: sw.js 배너는 네트워크 우선 + 캐시 폴백(깨진 이미지 고착 방지)
+        if 'url.pathname.startsWith("/static/banners/")' not in sw_v:
+            errors["viral"].append("v72: sw.js 에 /static/banners/ 네트워크 우선 처리 없음")
+        # v72: 배너 25장 파일 크기·규격(1600×672 JPG) 존재 확인
+        try:
+            from PIL import Image as _PILB
+            for _bn2 in list(set(_tb)) + list(set(_hb)):
+                _bp2 = os.path.join(HERE, "static", "banners", _bn2)
+                if not os.path.isfile(_bp2):
+                    errors["viral"].append(f"v72: 배너 파일 없음 static/banners/{_bn2}")
+                    continue
+                _im2 = _PILB.open(_bp2)
+                if _im2.size != (1600, 672) or _im2.format != "JPEG":
+                    errors["viral"].append(f"v72: 배너 규격이 1600×672 JPG 가 아님 {_bn2} {_im2.size} {_im2.format}")
+        except Exception as _e2:
+            errors["viral"].append(f"v72: 배너 규격 확인 실패({_e2})")
         # v49: 식재료 뉴스 6대 주제 확장 — 칩 6개, 유튜브 카드·상세 플레이어, 핵심 방법(points)
         try:
             _st = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
