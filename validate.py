@@ -879,8 +879,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v74' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v74 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v75' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v75 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1112,8 +1112,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v74' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v74 가 아님")
+        if 'babgap-v75' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v75 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1123,12 +1123,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v74"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v75"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
         # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v74)에서 뽑은 버전 쿼리(?v=v74)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v74";',
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v75";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1247,8 +1247,8 @@ def main():
                     errors["viral"].append(f"v49: index.html 에 식재료 뉴스 요소 {_need} 없음")
             if 'points' not in app_v or '"vid": it.get("vid")' not in app_v:
                 errors["viral"].append("v49: app.py /api/stories 가 points·vid·views 를 내려주지 않음")
-            if '"thumb": thumb' not in app_v or 'i.ytimg.com/vi/%s/mqdefault.jpg' not in app_v:
-                errors["viral"].append("v71: app.py /api/stories 가 카드 썸네일(thumb — 대표 재료 제철 사진/유튜브 썸네일)을 내려주지 않음")
+            if '"thumb": thumb' not in app_v or 'i.ytimg.com' in app_v:
+                errors["viral"].append("v75: /api/stories 썸네일은 자체 사진(연결 요리 image_t)만 사용해야 하고 유튜브 썸네일은 금지")
             print(f"\n[식재료 뉴스] 6대 주제 유튜브 {len(_yt_items)}편 · 기존 {len(_sitems) - len(_yt_items)}편 · 칩 6개 · 영상 플레이어·핵심 방법 확인")
         except Exception as e:
             errors["viral"].append(f"v49 식재료 뉴스 검사 실패 {e!r}")
@@ -1375,8 +1375,8 @@ def main():
             _br74 = [(_s.get("id"), _dn) for _s in _st74 for _dn in (_s.get("dishes") or []) if _dn not in _nm74]
             if _br74:
                 errors["viral"].append(f"v74: 식재료 뉴스 연관요리 깨진 이름 {len(_br74)}건: {_br74[:5]}")
-            if "function hitCard" in html_v and ("x.video.channel" not in html_v or ".hitch" not in html_v):
-                errors["viral"].append("v74: 검색 결과 카드 채널명 부제(x.video.channel → .hitch) 없음")
+            if "function hitCard" in html_v and ('<s class=\"hitch\">' in html_v or '<s class=\"sdch\">' in html_v or "i.ytimg" in html_v):
+                errors["viral"].append("v75: 채널명 부제(.hitch/.sdch) 또는 유튜브 썸네일(i.ytimg) 흔적이 남아 있음")
             print(f"\n[v74] 요리명 접두어 0건 확인 · menu_index {len(_idx74)}종 · NEW {len(_new74)}종 · calories {_c74.get('covered')}/{_c74.get('total')}")
         except Exception as e:
             errors["viral"].append(f"v74 검사 실패 {e!r}")

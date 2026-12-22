@@ -1412,6 +1412,14 @@
   .stempty p{margin:6px 0 0;font-size:11.5px;font-weight:600;color:var(--sub);line-height:1.5}
   .stempty .btn{display:inline-flex;align-items:center;height:34px;margin-top:11px;padding:0 13px;border:0;border-radius:11px;
     background:var(--accent);color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer}
+  /* v75: 요리 한 줄 소개 부제 — 한 줄 말줄임(20~24자) · 상세 2~3문장 */
+  #viewResults .hit .hitdesc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:2px}
+  .hit .hitdesc{display:block;font-size:11.5px;color:#6b5d52;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;line-height:1.35;letter-spacing:-.2px}
+  .seadishes .sd .sddesc{display:block;color:#6b5d52;font-weight:600;padding:2px 8px 0;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+  .strel .sd2 .sddesc{display:block;color:#6b5d52;font-weight:600;font-size:9.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+  .dishdesc{margin:8px 0 2px;font-size:12.5px;line-height:1.55;color:#4a3f37;word-break:keep-all;font-weight:600}
+  .stepshold{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--sub);background:var(--paper2);border-radius:10px;padding:10px 12px}
+  .yt-meta.yt-desc{font-size:11px;line-height:1.4;color:#6b5d52;font-weight:600;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1586,6 +1594,7 @@ window.logoFail = function(img){
       <div class="rhead">오늘의 장보기</div>
       <h2 class="rdish" id="dishName">요리</h2>
       <div class="rserv" id="servRow"><span id="serv">2인분 기준</span><span class="rsdot" aria-hidden="true"> · </span><span class="refs" id="refLine"></span></div>
+      <p class="dishdesc" id="dishDesc" hidden></p>
       <figure class="hero" id="dishHero" hidden>
         <img id="dishHeroImg" alt="" loading="lazy">
         <a class="herosrc" id="dishHeroSrc" target="_blank" rel="noopener"></a>
@@ -1852,8 +1861,9 @@ window.logoFail = function(img){
 const won = n => (Number(n) || 0).toLocaleString('ko-KR') + "원";
 const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
-function bustImg(u){ return (u && typeof u === "string" && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v74";
+function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
+function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
+const APP_VER = "babgap-v75";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2048,8 +2058,9 @@ function drawTpRanks(){
     li.className = "tp-row" + (i === 0 ? " is-top" : "");
     li.setAttribute("role", "option");
     li.tabIndex = 0;
-    const img = t.image_t
-      ? '<span class="tp-thumb"><img loading="lazy" alt="" src="' + escAttr(t.image_t) + '" onerror="this.style.display=\'none\'"></span>'
+    const _timg = safeImg(t.image_t);
+    const img = _timg
+      ? '<span class="tp-thumb"><img loading="lazy" alt="" src="' + escAttr(_timg) + '" onerror="this.style.display=\'none\'"></span>'
       : '<span class="tp-thumb"></span>';
     li.innerHTML = '<span class="tp-no">' + String(t.rank || i + 1) + '</span>' + img +
       '<span class="tp-body"><b class="tp-nm">' + escHtml(t.name || "") + '</b>' +
@@ -2132,7 +2143,7 @@ function viralCard(it){
         '<span class="v2row-views">▶ ' + escHtml(it.views_txt || fmtViews(it.views)) + '</span>' +
       '</div>' +
       '<b class="v2row-name">' + escHtml(it.name || "") + '</b>' +
-      '<p class="v2row-meta">' + escHtml(it.channel || "") + ' · ' + escHtml(it.ings3 || "") + '</p>' +
+      '<p class="v2row-meta v2desc">' + escHtml(it.desc || it.ings3 || "") + '</p>' +
       '<div class="v2row-price">' +
         '<span class="v2row-per">1인분 ' + (per ? won(per) : "-") + '</span>' +
         (it.save_pct ? '<span class="v2row-save">' + escHtml(String(it.save_pct)) + '% 절약</span>' : '') +
@@ -2271,11 +2282,11 @@ function convYtId(url){
   const m = u.match(/[?&]v=([\w-]{6,})/) || u.match(/youtu\.be\/([\w-]{6,})/) || u.match(/\/shorts\/([\w-]{6,})/);
   return m ? m[1] : "";
 }
-function convYtCards(list, limit){
+function convYtCards(list, limit, dishImg){
+  dishImg = safeImg(dishImg);
   const fmtV = v => v >= 10000 ? Math.round(v / 10000).toLocaleString("ko-KR") + "만회" : (v || 0).toLocaleString("ko-KR") + "회";
   return (list || []).slice(0, limit || 4).map(v => {
-    const id = convYtId(v.url);
-    const thumb = id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "";
+    const thumb = dishImg || "";
     return '<div class="yt-card">' +
       '<a class="yt-thumb" href="' + escAttr(v.url || "#") + '" target="_blank" rel="noopener" aria-label="유튜브에서 보기">' +
         (thumb ? '<img src="' + thumb + '" alt="' + escAttr(v.title || "") + '" loading="lazy">' : '') +
@@ -2283,7 +2294,6 @@ function convYtCards(list, limit){
         '<span class="yt-views">' + (v.views ? '조회 ' + fmtV(v.views) : '유튜브') + '</span>' +
       '</a>' +
       '<div class="yt-info"><b class="yt-title">' + escHtml(v.title || "") + '</b>' +
-        (v.channel ? '<div class="yt-ch"><i aria-hidden="true">' + escHtml(String(v.channel).slice(0, 1)) + '</i><span>' + escHtml(v.channel) + '</span></div>' : '') +
         '<div class="yt-meta">' + escHtml([v.kind, v.pub].filter(Boolean).join(" · ")) + '</div>' +
       '</div>' +
       '<a class="yt-btn" href="' + escAttr(v.url || "#") + '" target="_blank" rel="noopener">유튜브에서 보기 ▶</a>' +
@@ -2463,7 +2473,7 @@ function renderConv(d){
     : "";
   const vids = (d.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
   $("cdVideos").innerHTML = vids.length
-    ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div><div class="shows-list cdvideo">' + convYtCards(vids, 4) + '</div>'
+    ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div><div class="shows-list cdvideo">' + convYtCards(vids, 4, d.image_t || d.image || "") + '</div>'
     : "";
 }
 
@@ -2639,8 +2649,8 @@ function storyCard(s, i){
   b.className = "v2row trow"; b.setAttribute("role", "button"); b.tabIndex = 0;
   b.setAttribute("aria-label", (s.title || "") + " 이야기 보기");
   const d0 = (s.dishes || [])[0] || {};
-  const thumb = s.thumb || ((yt && s.vid) ? "https://i.ytimg.com/vi/" + encodeURIComponent(s.vid) + "/mqdefault.jpg" : "/static/badges/story.png");
-  const chan = [s.channel || "", s.dur || ""].filter(Boolean).join(" · ");
+  const thumb = safeImg(s.thumb) || safeImg(s.dishes && s.dishes[0] && (s.dishes[0].image_t || s.dishes[0].image)) || "/static/badges/story.png";
+  const chan = [s.dur || ""].filter(Boolean).join(" · ");
   if(yt){
     const noEmb = !!s.no_embed;
     b.innerHTML =
@@ -2786,19 +2796,14 @@ function drawStoryHero(s){
   box.innerHTML =
     '<img id="storyHeroImg" alt="' + escAttr((s.title || "") + " 유튜브 영상") + '" loading="lazy">' +
     '<span class="ytShade" aria-hidden="true"></span>' +
-    '<span class="ytBadge"><span class="ytMiniWrap">' + YT_MINI_SVG + '</span><span>유튜브 ' + fmtViews(s.views) + '회' + (s.channel ? ' · ' + escHtml(s.channel) : '') + '</span></span>' +
+    '<span class="ytBadge"><span class="ytMiniWrap">' + YT_MINI_SVG + '</span><span>유튜브 ' + fmtViews(s.views) + '회</span></span>' +
     '<span class="ytPlay" aria-hidden="true">' + YT_PLAY_SVG + '</span>' +
     '<span class="ytHint" aria-hidden="true">눌러서 바로 재생</span>' +
     (s.dur ? '<span class="ytDur" aria-hidden="true">' + escHtml(s.dur) + '</span>' : '');
   const img = $("storyHeroImg");
   if(img){
-    let tried = 0;
-    img.onerror = () => {
-      tried += 1;
-      if(tried === 1) img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.vid) + "/mqdefault.jpg";
-      else img.style.visibility = "hidden";
-    };
-    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.vid) + "/hqdefault.jpg";
+    img.onerror = () => { img.style.visibility = "hidden"; };
+    img.src = safeImg(s.thumb) || safeImg(s.dishes && s.dishes[0] && (s.dishes[0].image_t || s.dishes[0].image)) || "/static/badges/story.png";
   }
   box.setAttribute("role", "button");
   box.tabIndex = 0;
@@ -2846,7 +2851,7 @@ async function openStory(idx){
   if(meta){
     if(storyIsYt(s) && !s.no_embed){
       meta.innerHTML = '<span class="stchip">' + escHtml(s.tag) + '</span>' +
-        '<span class="stch2">' + escHtml(s.channel || "") + (s.dur ? ' · ' + escHtml(s.dur) : '') + ' · 조회수 ' + fmtViews(s.views) + '회</span>';
+        '<span class="stch2">' + (s.dur ? escHtml(s.dur) + ' · ' : '') + '조회수 ' + fmtViews(s.views) + '회</span>';
       meta.hidden = false;
     } else { meta.innerHTML = ""; meta.hidden = true; }
   }
@@ -2868,11 +2873,12 @@ async function openStory(idx){
   (s.dishes || []).forEach(x => {
     const b = document.createElement("button");
     b.className = "sd2"; b.type = "button";
-    b.innerHTML = (x.image_t
-      ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">'
+    b.innerHTML = (safeImg(x.image_t)
+      ? '<img loading="lazy" alt="" src="' + escAttr(safeImg(x.image_t)) + '" onerror="this.style.visibility=\'hidden\'">'
       : '<img alt="">') +
       "<b>" + escHtml(x.name) + (x.new ? '<span class="newb">NEW</span>' : "") + "</b><s>" +
-      (x.per ? "한 그릇 " + won(x.per) : "") + (x.channel ? (x.per ? " · " : "") + escHtml(shortCh(x.channel)) : "") + "</s>";
+      (x.per ? "한 그릇 " + won(x.per) : "") + "</s>" +
+      (x.desc ? '<s class="sddesc">' + escHtml(x.desc) + '</s>' : "");
     b.onclick = () => openDish({k: x.k, name: x.name});
     db.appendChild(b);
   });
@@ -2896,7 +2902,7 @@ async function openStory(idx){
   });
   $("storyIngBox").hidden = !(s.ings || []).length;
   $("storySrc").innerHTML = (!s.no_embed && (s.src || []).length)
-    ? "<b>" + (storyIsYt(s) ? "원본 영상 · 출처" : "근거 자료") + "</b>" + s.src.map(x => '<a href="' + escAttr(x.u) + '" target="_blank" rel="noopener">' + escHtml(x.t) + "</a>").join("")
+    ? "<b>" + (storyIsYt(s) ? "원본 영상" : "근거 자료") + "</b>" + s.src.map((x, i) => '<a href="' + escAttr(x.u) + '" target="_blank" rel="noopener">' + (storyIsYt(s) ? "영상 " + (i + 1) : escHtml(x.t)) + "</a>").join("")
     : "";
   // 다음 이야기는 지금 보고 있는 목록 순서(주제 필터 또는 전체) 안에서 이동한다
   const order = STORY.order && STORY.order.length ? STORY.order : items.map((_, k) => k);
@@ -2912,28 +2918,14 @@ async function openStory(idx){
 /* 이 재료로 만드는 요리 — 처음 12개를 보여 주고 '더 보기'로 12개씩 이어 붙인다 */
 let SEA_ITEM = {n: "", total: 0, shown: 0, busy: false};
 
-/* v74: 작은 카드용 짧은 채널명 — '백종원 PAIK JONG WON' → '백종원', '요리왕비룡 셰프TV' → '요리왕비룡' 등 */
-function shortCh(ch){
-  let s = String(ch || "").trim();
-  if(!s) return "";
-  if(s.indexOf("딸을 위한 레시피") === 0) return "딸을 위한 레시피";
-  if(s.indexOf("엄마의 요리백과") === 0) return "엄마의 요리백과";
-  if(s.indexOf("J.") === 0 || s.indexOf("제이디저트") === 0) return "제이디저트";
-  s = s.replace(/\s*\(.*$/, "").trim();
-  const m = s.match(/^([가-힣]+)[A-Za-z]/); if(m) s = m[1];
-  s = s.split(/\s+/)[0] || s;
-  s = s.replace(/의$/, "");
-  return s;
-}
-
 function seaDishCard(x){
   const b = document.createElement("button");
   b.className = "sd";
   b.type = "button";
-  b.innerHTML = (x.image_t ? '<img loading="lazy" alt="" src="' + escAttr(x.image_t) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
+  b.innerHTML = (safeImg(x.image_t) ? '<img loading="lazy" alt="" src="' + escAttr(safeImg(x.image_t)) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
     '<b>' + escHtml(x.name) + '</b>' +
     '<s>' + (x.per ? "한 그릇 " + won(x.per) : escHtml(x.cat || "")) + (x.main ? " · 주재료" : "") + '</s>' +
-    ((x.channel && String(x.channel).trim()) ? '<s class="sdch">▶ ' + escHtml(shortCh(x.channel)) + '</s>' : '');
+    (x.desc ? '<s class="sddesc">' + escHtml(x.desc) + '</s>' : "");
   b.onclick = () => openDish({k: x.k, name: x.name});
   return b;
 }
@@ -3065,7 +3057,6 @@ function hitCard(x){
   const img = bustImg(x.image_t || x.image || "");
   const v = (x.video && x.video.views && !x.video.no_embed) ? '<span class="vchip">조회 ' + fmtViews(x.video.views) + '</span>' : "";
   const only = x.only ? '<span class="mi-only">' + escHtml(x.only) + '</span>' : "";
-  const ch = (x.ref === "유튜브" && x.video && x.video.channel && !x.video.no_embed) ? String(x.video.channel).trim() : "";
   b.innerHTML =
     '<div class="ph">' + v +
       (img
@@ -3074,7 +3065,7 @@ function hitCard(x){
         : '<span class="empty">사진 준비 중</span>') + only +
     '</div>' +
     '<div class="tx"><b class="hitname">' + escHtml(x.name) + '</b><s class="hitmeta">' + escHtml(meta.join(" · ")) + '</s>' +
-    (ch ? '<s class="hitch"><i>▶</i>' + escHtml(ch) + '</s>' : '') +
+    (x.desc ? '<s class="hitdesc">' + escHtml(x.desc) + '</s>' : '') +
     '<p class="hitrow"><span class="hitprice">' + escHtml(price) + '</span>' + kc + '</p></div>';
   b.onclick = () => openDish(x);
   return b;
@@ -3668,6 +3659,8 @@ const cBest = n => CP_LINK;
 function renderData(d){
   $("receipt").hidden = false;
   $("dishName").textContent = d.name;
+  const _dd = $("dishDesc");
+  if(_dd){ const _dt = d.desc_detail || d.desc || ""; _dd.textContent = _dt; _dd.hidden = !_dt; }
   const serv = d.servings || 2;
   $("serv").textContent = serv + "인분 기준";
   LAST_DISH = d;
@@ -3848,6 +3841,8 @@ function renderData(d){
     sb.innerHTML = '<div class="rsec">조리 순서</div><ol class="steps">' +
       markTools(d.steps).map(t=>"<li>" + t + "</li>").join("") + "</ol>" +
       (d.tip ? '<div class="tip-card"><span class="tip-badge" aria-hidden="true">💡</span><div class="tip-body"><b>꿀팁</b><span>' + d.tip + '</span></div></div>' : '');
+  } else if(d.steps_hold){
+    sb.innerHTML = '<div class="rsec">조리 순서</div><p class="stepshold">조리 순서는 우리 문장으로 다시 준비하고 있어요.</p>';
   } else sb.innerHTML = "";
   /* v42: 조리 순서·꿀팁 바로 아래 통합 장보기 배너 (같은 창에서 이동) */
   const bnr = $("shopBanner");
@@ -3911,13 +3906,8 @@ function renderData(d){
         const v = x.video || {};
         const url = v.url || "";
         const m = url.match(/[?&]v=([\w-]{6,})/) || url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/\/shorts\/([\w-]{6,})/);
-        const thumb = m ? "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" : "";
+        const thumb = safeImg(d.image_t || d.image || "");
         const title = v.title || x.name || d.name || "";
-        const ch = v.channel || "";
-        const chLow = String(ch).toLowerCase();
-        const meta = [x.chef, x.show, x.episode].filter(Boolean).map(p => String(p).trim())
-          .filter((p, i, arr) => p && chLow.indexOf(p.toLowerCase()) < 0 && arr.indexOf(p) === i)
-          .join(" · ");
         const st = (x.steps && x.steps.length) ? '<details><summary>영상 조리법 (' + x.steps.length + '단계)</summary><ol>' + x.steps.map(t=>'<li>'+t+'</li>').join("") + '</ol></details>' : '';
         h += '<div class="yt-card">' +
           '<a class="yt-thumb" href="' + escAttr(url || "#") + '" target="_blank" rel="noopener" aria-label="유튜브에서 보기">' +
@@ -3927,8 +3917,7 @@ function renderData(d){
           '</a>' +
           '<div class="yt-info">' +
             '<b class="yt-title">' + escHtml(title) + '</b>' +
-            (ch ? '<div class="yt-ch"><i aria-hidden="true">' + escHtml(ch.slice(0, 1)) + '</i><span>' + escHtml(ch) + '</span></div>' : '') +
-            (meta ? '<div class="yt-meta">' + escHtml(meta) + '</div>' : '') +
+            ((d.desc) ? '<div class="yt-meta yt-desc">' + escHtml(d.desc) + '</div>' : '') +
             st +
           '</div>' +
           (url ? '<a class="yt-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener">유튜브에서 보기 ▶</a>' : '') +
@@ -4032,17 +4021,13 @@ const fmtWon = n => (Number(n) || 0).toLocaleString("ko-KR") + "원";
 
 const YT_PLAY_SVG = '<svg class="ytPlaySvg" width="72" height="50" viewBox="0 0 72 50" aria-hidden="true"><rect x="0" y="0" width="72" height="50" rx="13" fill="#FF0000"/><path d="M29 14.5 L29 35.5 L48 25 Z" fill="#fff"/></svg>';
 const YT_MINI_SVG = '<svg class="ytMini" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect x="0" y="0" width="18" height="13" rx="4" fill="#FF0000"/><path d="M7.2 3.6 L7.2 9.4 L12 6.5 Z" fill="#fff"/></svg>';
-function ytThumbFallback(url){
-  const id = convYtId(url);
-  return id ? ("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg") : "";
-}
 function drawHero(d){
   const box = $("dishHero"), cr = $("dishHeroCredit");
   const v = d.video || {};
   const vid = convYtId(v.url);
   const hasVideo = !!(vid && v.url) && !v.no_embed;
   const from = d.image_from || {};
-  const src = bustImg(d.image || "") || (hasVideo ? ytThumbFallback(v.url) : "");
+  const src = bustImg(d.image || "");   /* v75: safeImg — /static/ 사진만 */
   /* CC BY 사진은 작가·라이선스를 사진 아래에 함께 표시한다. 플레이어 카드로 사진 출처 문구를 접어 넣으면 아래 줄에 남긴다 */
   if(cr){
     if(from.author && /^CC BY/i.test(from.license || "")){
@@ -4062,7 +4047,7 @@ function drawHero(d){
   box.classList.remove("playing");
   if(hasVideo){
     box.className = "hero ytHero";
-    const badge = '유튜브' + (v.views ? ' ' + fmtViews(v.views) + '회' : '') + (v.channel ? ' · ' + escHtml(v.channel) : '');
+    const badge = '유튜브' + (v.views ? ' ' + fmtViews(v.views) + '회' : '');
     box.innerHTML =
       '<img id="dishHeroImg" alt="' + escAttr((d.name || "") + " 유튜브 레시피 영상") + '" decoding="async">' +
       '<span class="ytShade" aria-hidden="true"></span>' +
@@ -4155,7 +4140,7 @@ let SHARING = false;
    같은 주소의 OG 미리보기 캐시를 재사용하지 않고 항상 최신 OG 이미지를 읽게 한다.
    APP_VER 이 babgap-v72·v73·v74… 로 바뀌면 공유 주소도 따로 고치지 않고 자동으로 따라간다. */
 function shareVer(){
-  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v74";
+  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v75";
   return ver;
 }
 function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }

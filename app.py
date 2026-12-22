@@ -56,6 +56,38 @@ def image_from_out(d):
     return src
 
 
+# ── v75: 화면에는 우리 사진(/static/)만 · 유튜브 설명 원문 내림 · 임베드 차단 영상 컷 ─────
+IMG_OK_PREFIX = "/static/"
+
+
+def img_out(u):
+    """v75: 우리 사진(/static/)만 내려보낸다. 외부 핫링크(만개 recipe1.ezmember.co.kr·위키 등)는 빈 값."""
+    u = str(u or "")
+    return u if u.startswith(IMG_OK_PREFIX) else ""
+
+
+_V75 = {"desc": None, "block": None, "embed": None, "at": 0.0}
+
+
+def _v75_load():
+    now = datetime.now(KST).timestamp()
+    if _V75["desc"] is None or now - _V75["at"] > 3600:
+        _V75["desc"] = _read_json("dish_desc.json") or {}
+        _V75["block"] = set((_read_json("yt_text_block.json") or {}).get("step_keys") or [])
+        _V75["embed"] = set((_read_json("yt_embed_blocked.json") or {}).get("vids") or [])
+        _V75["at"] = now
+    return _V75
+
+
+def desc_of(k, long=False):
+    d = (_v75_load()["desc"] or {}).get(str(k or "")) or {}
+    return d.get("detail" if long else "card") or ""
+
+
+def yt_text_blocked(k):
+    return str(k or "") in (_v75_load()["block"] or set())
+
+
 
 
 
@@ -169,8 +201,8 @@ def _row_of(d):
         "main": d.get("main") or [],
         "ing": d.get("ing") or [],
         "idtype": d.get("idtype") or "",
-        "image": d.get("image") or "",
-        "image_t": d.get("image_t") or "",
+        "image": img_out(d.get("image")),
+        "image_t": img_out(d.get("image_t")),
         "per": _per_serving(d),
         "steps": len(d.get("steps") or []),
         "tools": len(d.get("tools") or []),
@@ -193,6 +225,11 @@ def menu_rows():
     rows = _read_json("menu_index.json")
     if not isinstance(rows, list) or not rows:
         rows = [_row_of(d) for d in _legacy_menu()]
+    for _r in rows:                      # v75: 외부 핫링크 사진 주소는 index 단계에서 지운다
+        if not str(_r.get("image") or "").startswith(IMG_OK_PREFIX):
+            _r["image"] = ""
+        if not str(_r.get("image_t") or "").startswith(IMG_OK_PREFIX):
+            _r["image_t"] = ""
     _IDX["rows"] = rows
     return rows
 
@@ -1562,8 +1599,9 @@ def dish_summary(d):
         "steps": len(d.get("steps") or []),
         "tools": len(d.get("tools") or []),
         "ref": ("" if HIDE_SRC in str((d.get("ref") or [{}])[0].get("s") or "") else ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "")),
-        "image": d.get("image") or "",
-        "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+        "image": img_out(d.get("image")),
+        "image_t": img_out(d.get("image_t") or _thumb(d.get("image") or "")),
+        "desc": desc_of(d.get("k")),
         "video": ({} if (d.get("video") or {}).get("no_embed") else (d.get("video") or show_of(d))),
     }
 
@@ -1588,8 +1626,9 @@ def row_summary(r):
         "steps": r.get("steps") or 0,
         "tools": r.get("tools") or 0,
         "ref": ("" if HIDE_SRC in str(r.get("ref") or "") else (r.get("ref") or "")),
-        "image": r.get("image") or "",
-        "image_t": r.get("image_t") or _thumb(r.get("image") or ""),
+        "image": img_out(r.get("image")),
+        "image_t": img_out(r.get("image_t") or _thumb(r.get("image") or "")),
+        "desc": desc_of(r.get("k")),
         "video": ({} if (r.get("video") or {}).get("no_embed") else (r.get("video") or show_of(r))),
     }
     _cal = calorie_of(r.get("k"))
@@ -2094,10 +2133,13 @@ def api_dish():
         "fee": d.get("fee", 3000),
         "items": apply_live(d.get("items") or _ing_items(d)),
         "ing": d.get("ing") or infer_ing(d),
-        "steps": d.get("steps") or [],
-        "tip": d.get("tip", ""),
-        "image": d.get("image") or "",
-        "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+        "steps": ([] if yt_text_blocked(k) else (d.get("steps") or [])),
+        "tip": ("" if yt_text_blocked(k) else d.get("tip", "")),
+        "steps_hold": bool(yt_text_blocked(k)),
+        "desc": desc_of(k),
+        "desc_detail": desc_of(k, True),
+        "image": img_out(d.get("image")),
+        "image_t": img_out(d.get("image_t") or _thumb(d.get("image") or "")),
         "image_from": image_from_out(d),
         "video": ({} if _noemb_menu else (d.get("video") or show_of(d))),
         "no_embed": _noemb_menu,
@@ -2137,6 +2179,8 @@ def api_viral():
             row.setdefault("thumb", d.get("image") or d.get("image_t") or "")
         mid = int(round((deliv[0] + deliv[1]) / 2.0 / 10.0) * 10) if deliv and deliv[1] else 0
         gap = max(0, mid - per) if mid and per else 0
+        row["thumb"] = img_out(row.get("thumb") or "")
+        row["desc"] = desc_of(row.get("k"))
         row["per"] = per
         row["deliv"] = deliv
         row["deliv_mid"] = mid
@@ -2378,8 +2422,8 @@ def api_reuse():
                 "search": COUPANG_LINK,
             })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
-                    "image": d.get("image") or "",
-                    "image_t": d.get("image_t") or _thumb(d.get("image") or ""),
+                    "image": img_out(d.get("image")),
+                    "image_t": img_out(d.get("image_t") or _thumb(d.get("image") or "")),
                     "per": d.get("per") or 0, "extra": prices, "shared": len(shared),
                     "w_shared": round(w_shared, 1), "pop": pop.get(_squash(d.get("name")), 0),
                     "score": round(pop.get(_squash(d.get("name")), 0) * 1.5 + w_shared * 1.5
@@ -2424,7 +2468,17 @@ def api_shows():
     if not out and loose:
         out = loose
     out.sort(key=lambda x: -((x.get("video") or {}).get("views") or 0))
-    return jsonify(shows=out[:12])
+    # v75: 임베드 차단(oEmbed 401) 영상 컷 + 유튜브 설명 원문 조리법·팁 내림
+    _blk = _v75_load()["embed"] or set()
+    _clean = []
+    for _r in out:
+        _u = str((_r.get("video") or {}).get("url") or "")
+        _m = re.search(r"(?:v=|youtu\.be/|/shorts/)([\w-]{6,})", _u)
+        if _m and _m.group(1) in _blk:
+            continue
+        _r = {kk: vv for kk, vv in _r.items() if kk not in ("steps", "tip")}
+        _clean.append(_r)
+    return jsonify(shows=_clean[:12])
 
 
 @app.get("/api/trending")
@@ -2638,7 +2692,8 @@ def api_seasonal_dishes():
                              int(r.get("per") or 0) or 10 ** 9))
     out = [{
         "k": r.get("k"), "name": r.get("name"), "cat": r.get("idtype") or "",
-        "image_t": r.get("image_t") or r.get("image") or "",
+        "image_t": img_out(r.get("image_t") or r.get("image") or ""),
+        "desc": desc_of(r.get("k")),
         "per": r.get("per") or 0, "steps": r.get("steps") or 0,
         "main": bool(main_names & set(r.get("main") or [])),
         "channel": str((r.get("video") or {}).get("channel") or "").strip(),
@@ -2695,7 +2750,8 @@ def api_stories():
                 continue
             seen.add(str(r.get("k")))
             dishes.append({"k": r.get("k"), "name": r.get("name"),
-                           "image_t": r.get("image_t") or r.get("image") or "",
+                           "image_t": img_out(r.get("image_t") or r.get("image") or ""),
+                           "desc": desc_of(r.get("k")),
                            "per": r.get("per") or 0,
                            "new": bool(r.get("new")),
                            "channel": str((r.get("video") or {}).get("channel") or "").strip(),
@@ -2708,8 +2764,9 @@ def api_stories():
             img_path = str(sea_items[ig0].get("img"))
             if os.path.isfile(os.path.join(base_dir, img_path.split("?")[0].lstrip("/"))):
                 thumb = img_path
-        if not thumb and it.get("vid"):
-            thumb = "https://i.ytimg.com/vi/%s/mqdefault.jpg" % it.get("vid")
+        if not thumb and dishes:
+            thumb = img_out(dishes[0].get("image_t") or "")
+        thumb = img_out(thumb)
         row = {
             "id": it.get("id") or "", "tag": it.get("tag") or "",
             "title": it.get("title") or "", "sum": it.get("sum") or "",
@@ -3559,7 +3616,7 @@ def web_sign_xmas_webp():
 
 
 # 공유 카드에 사진을 그리려면 같은 주소(동일 출처)에서 받아야 캔버스가 오염되지 않는다
-CARD_IMG_HOSTS = ("recipe1.ezmember.co.kr", "upload.wikimedia.org", "www.themealdb.com")
+CARD_IMG_HOSTS = ("upload.wikimedia.org", "www.themealdb.com")   # v75: 만개 핫링크 중계 제거
 
 
 @app.get("/cardimg")
