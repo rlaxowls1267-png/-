@@ -246,6 +246,10 @@
   .row3 .meta{grid-column:2 / -1}
   .nm{font-weight:800;font-size:14.5px;letter-spacing:-.3px;min-width:0}
   .nm small{display:block;font-weight:500;color:var(--sub);font-size:11.5px;margin-top:1px;letter-spacing:0}
+  /* v75: 익숙한 단위 병기 — 주표기 뒤에 ' · 밥숟가락 1'처럼 작게 보조 */
+  .mh{font-size:10.5px;font-weight:600;color:#9A5A3C;letter-spacing:-.1px;white-space:nowrap}
+  .mnote{margin:8px 2px 0;font-size:10.5px;line-height:1.55;color:var(--mute);letter-spacing:-.15px;word-break:keep-all}
+  .mnote b{font-weight:700;color:var(--sub)}
   .nm em{font-style:normal;font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:1px}
   .won{font-family:var(--mono);font-size:14px;font-weight:700;text-align:right;white-space:nowrap;letter-spacing:-.03em}
   .meta{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:4px}
@@ -1514,7 +1518,7 @@ window.logoFail = function(img){
       <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
         <div class="v2slides" id="v2Slides">
           <div class="v2slide" data-go="0"><img src="/static/banners/banner_info_1.jpg?v=73" alt="한 달 식비 비교 — 배달 150만 원에서 집밥 30만 원으로" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="1"><img src="/static/banners/banner_info_2.jpg?v=73" alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="1"><img src="/static/banners/banner_info_2.jpg?v=76" alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
           <div class="v2slide" data-go="2"><img src="/static/banners/banner_info_3.jpg?v=73" alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
           <div class="v2slide" data-go="3"><img src="/static/banners/banner_info_4.jpg?v=73" alt="냉장고 파먹기 — 남은 재료로 다음 한 끼" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
           <div class="v2slide" data-go="4"><img src="/static/banners/banner_info_5.jpg?v=73" alt="홈 화면에 추가 3초 — 최신 가격 데이터 반영" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
@@ -1632,6 +1636,7 @@ window.logoFail = function(img){
       <p class="pricebasis" id="priceBasis">실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외</p>
       <p class="priceextra" id="priceExtra" hidden></p>
       <p class="pricenote" id="priceNote">재료·배달 가격은 시세에 따라 변동될 수 있습니다.</p>
+      <p class="mnote" id="measureNote" hidden>숟가락·종이컵·개수 표시는 <b>밥숟가락 15ml(1큰술) · 종이컵 180ml</b> 기준의 어림값이에요. 재료에 따라 조금 차이 날 수 있어요.</p>
       <div class="coverbox" id="coverBox"></div>
       <div id="stepsBox"></div>
       <div id="shopBanner" class="shopbanner" hidden></div>
@@ -1863,7 +1868,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v75";
+const APP_VER = "babgap-v76";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -3527,26 +3532,157 @@ function isFreeIng(n){
 const CP_LINK = "https://link.coupang.com/a/jz0sMaaSBg";
 const cSearch = n => CP_LINK;
 
-// 양념류 그램 옆에 숟가락 계량 병기 (주부들은 큰술·작은술로 계량)
-const SPOON_G = {"된장":20,"고추장":20,"쌈장":20,"춘장":18,"고춧가루":8,"고추가루":8,"칠리가루":7,"후춧가루":6,"후추":6,"다진마늘":15,"다진생강":15,"생강":12,"마늘":12,"들깨가루":8,"참깨":9,"통깨":9,"깨소금":8,"간장":15,"국간장":15,"진간장":15,"액젓":15,"새우젓":18,"설탕":12,"황설탕":12,"소금":18,"맛소금":15,"참기름":13,"들기름":13,"식용유":13,"올리보오일":13,"올리브오일":13,"물엿":20,"올리고당":20,"맛술":15,"청주":15,"소주":15,"전분":8,"밀가루":8,"부침가루":9,"튀김가루":9};
-const fmtN = v => (Math.round(v*2)/2).toString();
-function spoonOf(name, g){
-  let per = SPOON_G[name];
-  if(!per){ for(const k in SPOON_G){ if(name.includes(k)){ per = SPOON_G[k]; break; } } }
-  if(!per && /(소스|양념|가루|기름|젓|술|장|당|염|추|깨)$/.test(name)) per = 15;
-  if(!per || g <= 0) return "";
-  const r2 = v => (Math.round(v*100)/100).toString();
-  const big = g / per;
-  if(big >= 0.5) return r2(big) + "큰술";
-  return r2(g / (per/3)) + "작은술";
+/* v75: 익숙한 단위 병기 — 재료 계량(g·ml) 옆에 밥숟가락·종이컵·개수·공기·손바닥을 "주표기 · 보조" 형식으로 붙인다.
+   기준: 밥숟가락 15ml · 작은술 5ml · 종이컵 180ml · 고기 손바닥 100g · 밥 한 공기 210g(앱 데이터),
+   개수(개·대·장·쪽·봉…)는 앱 원가 계산에 쓰는 개당 g(gu)과 100% 일치하는 항목만 사용.
+   확신 없는 재료(g→부피·개당 표 없음)는 병기하지 않는다. 약간/적당량/범위(~)는 원문 유지. */
+const MH_SPOON_ML = 15, MH_TSP_ML = 5, MH_CUP_ML = 180;
+const MH_G_SPOON = {"물":15,"찬물":15,"뜨거운물":15,"끓는물":15,"따뜻한물":15,"미지근한물":15,"정수물":15,"생수":15,"얼음물":15,"김치국물":15,"김칫국물":15,"육수":15,"멸치육수":15,"다시마육수":15,"사골육수":15,"닭육수":15,"채수":15,"간장":15,"진간장":15,"국간장":15,"양조간장":15,"재래간장":15,"어간장":15,"액젓":15,"멸치액젓":15,"까나리액젓":15,"참치액":15,"피시소스":15,"남패":15,"식초":15,"현미식초":15,"사과식초":15,"감식초":15,"매실식초":15,"발사믹":15,"발사믹식초":15,"맛술":15,"미림":15,"미향":15,"청주":15,"소주":15,"막걸리":15,"와인":15,"화이트와인":15,"레드와인":15,"맥주":15,"사이다":15,"콜라":15,"탄산수":15,"우유":15,"두유":15,"생크림":15,"휘핑크림":15,"코코넛밀크":15,"레몬즙":15,"배즙":15,"에스프레소":15,"커피":15,"쯔유":15,"굴소스":15,"스리라차":15,"핫소스":15,"케첩":15,"토마토소스":15,"파스타소스":15,"바베큐소스":15,"돈카츠소스":15,"타르타르":15,"요거트":15,"그릭요거트":15,"머스터드":15,"참기름":14,"들기름":14,"식용유":14,"올리브오일":14,"카놀라유":14,"포도씨유":14,"콩기름":14,"현미유":14,"해바라기유":14,"코코넛오일":14,"아보카도오일":14,"마늘기름":14,"고추기름":14,"땅콩기름":14,"트러플오일":14,"기름":14,"오일":14,"된장":20,"고추장":20,"쌈장":20,"춘장":18,"두반장":18,"청국장":18,"미소":18,"초고추장":20,"집된장":20,"재래된장":20,"찌개된장":20,"토장":20,"꿀":20,"물엿":20,"올리고당":20,"조청":20,"매실청":20,"매실액":20,"매실원액":20,"매실엑기스":20,"유자청":20,"사과청":20,"생강청":20,"배청":20,"모과청":20,"메이플시럽":20,"아가베시럽":20,"땅콩버터":16,"마요네즈":14,"버터":14,"무염버터":14,"가염버터":14,"마가린":14,"설탕":12,"황설탕":12,"흑설탕":12,"백설탕":12,"슈가파우더":8,"소금":18,"꽃소금":18,"천일염":18,"구운소금":18,"핑크솔트":18,"맛소금":15,"고춧가루":8,"고추가루":8,"청양고추가루":8,"파프리카가루":7,"칠리가루":7,"후추":6,"후춧가루":6,"후추가루":6,"백후추":6,"백후추가루":6,"흑후추":6,"통후추":6,"믹스페퍼":6,"참깨":9,"통깨":9,"깨소금":8,"흑임자":9,"검은깨":9,"들깨가루":8,"밀가루":8,"박력분":8,"중력분":8,"강력분":8,"밀가루박력분":8,"밀가루중력분":8,"부침가루":9,"튀김가루":9,"쌀가루":10,"찹쌀가루":10,"메밀가루":8,"아몬드가루":6,"코코아가루":5,"빵가루":5,"카레가루":6,"커리가루":6,"커리파우더":6,"전분":8,"옥수수전분":8,"감자전분":8,"녹말":8,"베이킹파우더":12,"베이킹소다":12,"이스트":9,"드라이이스트":9,"생강가루":6,"마늘가루":6,"양파가루":6,"치킨파우더":6,"다진마늘":15,"다진생강":15,"다진고추":12,"다진파":12,"다진양파":15,"새우젓":18,"다시다":10,"미원":8,"천연조미료":10,"조미료":10,"치킨스톡":8};
+const MH_SUFFIX = [["액젓",15],["간장",15],["식초",15],["설탕",12],["소금",18],["후춧가루",6],["후추가루",6],["후추",6],["고춧가루",8],["고추가루",8],["참기름",14],["들기름",14],["우유",15],["두유",15],["생크림",15],["요거트",15],["머스터드",15],["꿀",20],["물엿",20],["올리고당",20],["맛술",15],["미림",15],["청주",15],["맛소금",15],["버터",14],["마요네즈",14],["케첩",15],["굴소스",15],["쯔유",15],["육수",15],["밀가루",8],["강력분",8],["박력분",8],["중력분",8],["부침가루",9],["튀김가루",9],["쌀가루",10],["찹쌀가루",10],["전분",8],["전분가루",8],["이스트",9],["베이킹파우더",12],["베이킹소다",12],["카레가루",6],["커리가루",6]];
+const MH_SUFFIX_EXCL = ["코인육수","육수코인","육수팩","다시마육수팩","멸치육수팩","육수용","소금빵","치킨스톡"];
+const MH_PIECE = {"아보카도":"개|200","조미김":"장|3","계란":"개|50","토마토":"개|150","파프리카":"개|150","애호박":"개|200","달걀":"개|50","양파":"개|200","당근":"개|150","햄":"장|20","모차렐라":"봉|200","청양고추":"개|8","사과":"개|250","대파":"대|30","밤":"개|12","알감자":"개|50","표고버섯":"개|25","홍고추":"개|10","노른자":"개|17","페페론치노":"개|1","오이고추":"개|25","감자":"개|150","월계수잎":"장|0.5","깻잎":"장|2","새송이버섯":"개|80","배추잎":"장|30","고추":"개|10","무":"개|1000","배":"개|400","대추":"개|8","오이":"개|150","바게트":"개|200","라면":"개|115","두부":"모|300","식빵":"장|45","체다치즈":"장|20","바나나":"개|120","카스":"개|80","반건조오징어":"마리|60","김":"장|2.5","만두피":"장|6","베이컨":"줄|30","통마늘":"개|40","메추리알":"개|10","라이스페이퍼":"장|8","슬라이스치즈":"장|20","사각어묵":"장|15","닭가슴살":"개|100","비트":"개|100","빨강파프리카":"개|130","노랑파프리카":"개|130","복숭아":"개|250","마늘":"쪽|5","젤라틴":"장|2.5","상추":"장|8","우동면":"봉|200","부라타치즈":"개|100","다시마":"장|3","고구마":"개|200","호박":"개|300","청피망":"개|80","콩나물":"봉|300","참외":"개|300","흰자":"개|33","가래떡":"개|80","소시지":"개|50","고등어":"마리|275","체리":"개|8","만두":"개|25","또띠아":"장|50","대하":"마리|30","숙주":"봉|300","레몬":"개|100","팽이버섯":"봉|150","카레가루":"봉|100","쪽파":"대|15","냉동만두":"개|20","닭다리":"개|100","꼬치":"개|80","단호박":"개|500","단무지":"줄|50","맛살":"개|15","쌀밥":"공기|210","디포리":"마리|5","삶은계란":"개|50","동태":"마리|400","방울토마토":"개|12","생강":"쪽|10","건고추":"개|4","양송이버섯":"개|18","가지":"개|200","은행":"개|2","코인육수":"개|4","피망":"개|80","크래미":"개|15","귤":"개|80","스팸":"개|200","옥수수":"개|200","관자":"개|20","게맛살":"개|15","적양파":"개|200","김밥용김":"장|2.5","버섯":"개|50","풋고추":"개|10","유부":"장|10","굴비":"마리|100","파":"대|30","우동사리":"개|200","떡볶이떡":"개|10","홍피망":"개|80","치킨스톡":"개|4","딸기":"개|15","청상추":"장|8","꽈리고추":"개|6","주황파프리카":"개|130","청경채":"개|60","하라페뇨":"개|12","알배추":"장|30","닭봉":"개|50","전복":"마리|80","육수":"개|4","꽁치통조림":"개|80","케일":"장|10","순두부":"봉|350","어묵":"개|40","로메인":"장|20","콜라비":"개|400","새우":"개|12","오징어":"마리|120","미나리":"줄|20","실파":"줄|15","무화과":"개|50","닭고기":"마리|700","낙지":"마리|300","노각":"개|300","라임":"개|60","양배추":"개|1000","브로콜리":"개|300","자두":"개|60","코다리":"마리|250","송이버섯":"개|30","번":"개|50","바닐라빈":"개|2","양상추":"장|10","열무":"단|800","연어":"개|100","느타리버섯":"팩|150","꽃게":"마리|250","비엔나소시지":"개|15","샐러리":"대|40","우엉":"줄|150","정향":"개|0.5","참치캔":"개|80","파뿌리":"개|20","냉동새우":"마리|12","단감":"개|200","스타아니스":"개|1","미니파프리카":"개|15","얼갈이배추":"단|1000","가자미":"마리|120","갑오징어":"마리|150","가시오이":"개|150","굴":"봉|150","오렌지":"개|180","소갈비":"개|100","치아바타":"개|100","키위":"개|100","냉면육수":"봉|500","딜":"줄|2","천도복숭아":"개|150","스트링치즈":"개|20","베트남고추":"개|1","단배추":"단|1000","샬롯":"개|30","돼지고기":"팩|300","얼음":"개|10","망고":"개|200","부추":"줄|20","즉석밥":"개|210"};
+const MH_MEAT = /(소고기|돼지고기|닭고기|오리고기|양고기|삼겹살|목살|항정살|갈비살|등심|안심|채끝|부채살|우둔살|사태|양지|차돌박이|갈비|가슴살|다리살|닭다리|닭봉|닭날개|닭가슴살|닭안심|베이컨|소시지|스팸|불고기감|국거리|찌개용|고기|등뼈|뼈살|닭다리살|돼지등뼈|소갈비|돼지갈비|오리)$/;
+const MH_MEAT_EXCL = /(고기만두|고기완자|고기국수|고기짬뽕|고기국밥|고기튀김|고기전|고기산적)/;
+const MH_FRAC = [[0,""],[0.5,"½"],[1/3,"⅓"],[2/3,"⅔"],[0.25,"¼"],[0.75,"¾"]];
+function mhCands(maxv){
+  const out = [];
+  for(let w = 0; w <= maxv; w++){
+    for(const f of MH_FRAC){
+      if(w === 0 && f[0] === 0) continue;
+      const v = w + f[0];
+      if(v > maxv + 0.001) continue;
+      out.push([v, (w ? String(w) : "") + f[1]]);
+    }
+  }
+  return out;
+}
+const MH_SP = mhCands(8), MH_CP = mhCands(12), MH_TSP = mhCands(2), MH_LT1 = MH_SP.filter(c => c[0] <= 1.001);
+const MH_CNT = (() => {
+  const out = [];
+  for(let w = 1; w <= 21; w++){
+    out.push([w, String(w)]); out.push([w + 0.5, String(w) + "½"]);
+    if(w <= 2){ out.push([w + 1/3, String(w) + "⅓"]); out.push([w + 2/3, String(w) + "⅔"]); }
+  }
+  return out;
+})();
+function mhIsIntLabel(lbl){ return lbl.indexOf("½") < 0 && lbl.indexOf("/") < 0 && /^[0-9]+$/.test(lbl); }
+function mhNice(val, cands){
+  let best = null, be = 1e9;
+  for(const c of cands){
+    const e = Math.abs(c[0] - val);
+    if(e < be - 1e-9 || (Math.abs(e - be) <= 1e-9 && best && mhIsIntLabel(c[1]) && !mhIsIntLabel(best[1]))){ be = e; best = c; }
+  }
+  if(!best || val <= 0 || be / val > 0.30) return "";
+  return best[1];
+}
+function mhNiceCount(v){
+  return v < 1 ? mhNice(v, MH_LT1) : mhNice(v, MH_CNT);
+}
+function mhNicePalm(v){
+  return v < 1 ? mhNice(v, MH_LT1) : mhNice(v, MH_CNT.filter(c => c[1].indexOf("⅓") < 0 && c[1].indexOf("⅔") < 0));
+}
+const MH_TOKEN = /(\d+(?:\.\d+)?(?:\s*\/\s*\d+)?(?:\s*~\s*\d+(?:\.\d+)?)?)\s*(kg|그램|큰술|작은술|티스푼|스푼|봉지|마리|공기|꼬집|ml|mL|ML|g|L|l|개|장|대|봉|줄|쪽|알|모|팩|단|컵|구|미)/;
+const MH_FAM_PAREN = /\([^)]*(?:큰술|작은술|티스푼|스푼|컵|개|장|대|마리|봉|쪽|알|모|공기|줌|꼬집|T)[^)]*\)/;
+const MH_PRE_FAM = /(?:\d+(?:\.\d+)?(?:\s*\/\s*\d+)?|[½⅓⅔¼¾])\s*(?:큰술|작은술|티스푼|스푼|컵|개|장|대|마리|봉|쪽|알|모|공기|줌|꼬집|통|캔|병|인분)|(?:반|한)\s*(?:컵|스푼|큰술|작은술|꼬집|줌|개|장|대|모|통|캔|병)/;
+const MH_FAM_UNITS = {"큰술":1,"작은술":1,"티스푼":1,"스푼":1,"개":1,"장":1,"대":1,"봉":1,"줄":1,"쪽":1,"알":1,"모":1,"팩":1,"단":1,"컵":1,"공기":1,"꼬집":1,"봉지":1,"마리":1,"구":1,"미":1};
+function mhParseQty(s){
+  let m = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if(m){ const b = Number(m[2]); return [b ? Number(m[1]) / b : null, false]; }
+  m = s.match(/^(\d+(?:\.\d+)?)\s*[~～]\s*(\d+(?:\.\d+)?)$/);
+  if(m) return [null, true];
+  m = s.match(/^(\d+(?:\.\d+)?)$/);
+  if(m) return [Number(m[1]), false];
+  m = s.match(/^(\d+(?:\.\d+)?)\s+(\d+)\s*\/\s*(\d+)$/);
+  if(m) return [Number(m[1]) + Number(m[2]) / Number(m[3]), false];
+  return [null, false];
+}
+function mhVolHint(ml){
+  const spoons = ml / MH_SPOON_ML;
+  if(spoons >= 4.0){
+    const t = mhNice(ml / MH_CUP_ML, MH_CP);
+    return t ? "종이컵 " + t : "";
+  }
+  if(spoons >= 0.5){
+    const t = mhNice(spoons, MH_SP);
+    return t ? "밥숟가락 " + t : "";
+  }
+  if(spoons >= 0.17){
+    const t = mhNice(ml / MH_TSP_ML, MH_TSP);
+    return t ? "작은술 " + t : "";
+  }
+  return "";
+}
+function mhFindSpoonG(name){
+  if(Object.prototype.hasOwnProperty.call(MH_G_SPOON, name)) return MH_G_SPOON[name];
+  for(const x of MH_SUFFIX_EXCL){ if(name.indexOf(x) >= 0) return 0; }
+  for(const s of MH_SUFFIX){ if(name.endsWith(s[0])) return s[1]; }
+  if(name.endsWith("기름") || name.endsWith("오일")) return 14;
+  return 0;
+}
+function mhCleanMain(n, use){
+  const u = String(use || "").trim();
+  n = String(n || "").trim();
+  if(!n || !u) return u;
+  const nu = n.replace(/\s+/g, "");
+  let i = 0, j = 0;
+  while(i < u.length && j < nu.length){
+    const ch = u[i];
+    if(/\s/.test(ch)){ i++; continue; }
+    if(ch === nu[j]){ i++; j++; continue; }
+    return u;
+  }
+  if(j < nu.length) return u;
+  const rest = u.slice(i).replace(/^\s+/, "");
+  return /^\d/.test(rest) ? rest : u;
+}
+function mhMeasure(it){
+  const n = String(it.n || "").trim();
+  const main = mhCleanMain(n, it.use);
+  if(!main) return {main: main, hint: ""};
+  const m = main.match(MH_TOKEN);
+  if(!m) return {main: main, hint: ""};
+  if(m.index > 0 && MH_PRE_FAM.test(main.slice(0, m.index))) return {main: main, hint: ""};
+  const q = mhParseQty(m[1]);
+  if(q[1] || q[0] === null) return {main: main, hint: ""};
+  const val = q[0], unit = m[2];
+  const tail = main.slice(m.index + m[0].length);
+  if(tail.indexOf("(") >= 0 && MH_FAM_PAREN.test(tail)) return {main: main, hint: ""};
+  if(MH_FAM_UNITS[unit]) return {main: main, hint: ""};
+  let g = null, ml = null;
+  if(unit === "kg") g = val * 1000;
+  else if(unit === "g" || unit === "그램") g = val;
+  else if(unit === "L" || unit === "l") ml = val * 1000;
+  else if(unit === "ml" || unit === "mL" || unit === "ML") ml = val;
+  else return {main: main, hint: ""};
+  if(ml !== null) return {main: main, hint: mhVolHint(ml)};
+  const per = mhFindSpoonG(n);
+  if(per){
+    const h = mhVolHint(g * MH_SPOON_ML / per);
+    if(h) return {main: main, hint: h};
+  }
+  if(Object.prototype.hasOwnProperty.call(MH_PIECE, n)){
+    const pv = MH_PIECE[n].split("|"), pu = pv[0], pg = Number(pv[1]);
+    const skipPack = MH_MEAT.test(n) && (pu === "팩" || pu === "봉");
+    if(!skipPack && pg > 0){
+      const cnt = g / pg;
+      if(cnt >= 0.25 && cnt <= 20){
+        const t = mhNiceCount(cnt);
+        if(t) return {main: main, hint: pu === "공기" ? "공기 " + t : t + pu};
+      }
+    }
+  }
+  if(MH_MEAT.test(n) && !MH_MEAT_EXCL.test(n)){
+    const palm = g / 100;
+    if(palm >= 0.5){
+      const t = mhNicePalm(palm);
+      if(t) return {main: main, hint: "손바닥 " + t};
+    }
+  }
+  return {main: main, hint: ""};
 }
 function useTxt(it){
-  const u = String(it.use || "").trim();
-  if(!u || u.includes("큰술") || u.includes("작은술")) return u;
-  const m = u.match(/^(\d+(?:\.\d+)?)\s*(g|그램)/);
-  if(!m) return u;
-  const sp = spoonOf(String(it.n || ""), parseFloat(m[1]));
-  return sp ? u + "(" + sp + ")" : u;
+  const m = mhMeasure(it);
+  return m.hint ? m.main + '<span class="mh"> · ' + m.hint + '</span>' : m.main;
 }
 
 const cPick = (n, mode) => CP_LINK;
@@ -3833,6 +3969,9 @@ function renderData(d){
       if(_mi.parentNode === rows.parentNode) rows.parentNode.insertBefore(_mi, rows.nextSibling);
     }
   }
+  /* v75: 익숙한 단위 병기가 하나라도 있으면 기준 안내 문구 표시 */
+  const _mnote = $("measureNote");
+  if(_mnote) _mnote.hidden = !document.querySelector("#rows .mh, #seasonWrap .mh");
   const _sbox = null;  // v42: 장보기 CTA 버튼 제거(조리 순서 아래 통합 배너 하나로)
   $("coverBox").innerHTML = "";
 
@@ -4136,11 +4275,11 @@ function babgapImgFail(img){
 }
 
 let SHARING = false;
-/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v74)를 자동으로 붙여 카톡·스레드·메신저가
+/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v76)를 자동으로 붙여 카톡·스레드·메신저가
    같은 주소의 OG 미리보기 캐시를 재사용하지 않고 항상 최신 OG 이미지를 읽게 한다.
    APP_VER 이 babgap-v72·v73·v74… 로 바뀌면 공유 주소도 따로 고치지 않고 자동으로 따라간다. */
 function shareVer(){
-  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v75";
+  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v76";
   return ver;
 }
 function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }

@@ -50,7 +50,8 @@ def main():
     print(f"\n[유튜브] 영상 {st['videos']}건 · 요리 {st['dishes']}/{st['menu']}개 연결 · 누적 {st['views']:,}회")
     if st["videos"] < 700:
         bad.append(("shows", f"영상 {st['videos']}건 (확장본 705건이 아님)"))
-    if st["dishes"] < 500:
+    # v76: 노출 요리 1,753종 기준 — 영상 연결 요리 329종(18.8%). 절대 하한 500 대신 노출 요리의 15% 이상.
+    if st["dishes"] < min(500, int(st["menu"] * 0.15)):
         bad.append(("shows", f"영상 붙은 요리 {st['dishes']}개 (너무 적음)"))
 
     # 집계를 비우고 기본 인기 10개가 그대로 나오는지

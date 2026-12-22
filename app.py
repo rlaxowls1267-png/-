@@ -88,6 +88,23 @@ def yt_text_blocked(k):
     return str(k or "") in (_v75_load()["block"] or set())
 
 
+# ── v76: 노출 제외(visibility.json) — 데이터는 그대로 두고 목록·검색·사이트맵에서만 뺀다 ──
+_VIS = {"set": None, "at": 0.0}
+
+
+def hidden_set():
+    now = datetime.now(KST).timestamp()
+    if _VIS["set"] is None or now - _VIS["at"] > 3600:
+        d = _read_json("visibility.json") or {}
+        _VIS["set"] = set(str(x) for x in (d.get("hidden") or []))
+        _VIS["at"] = now
+    return _VIS["set"]
+
+
+def is_hidden(k):
+    return str(k or "") in hidden_set()
+
+
 
 
 
@@ -1367,6 +1384,8 @@ def dataset():
         extra = [_row_of(d) for k, d in gen.items() if str(k) not in have]
         if extra:
             rows = list(rows) + extra
+    if hidden_set():                      # v76: 노출 제외 목록은 목록·검색·카테고리·관련요리에서 뺀다
+        rows = [r for r in rows if not is_hidden(r.get("k"))]
     ing = ingredients()
     return rows, ing
 
@@ -2143,6 +2162,7 @@ def api_dish():
         "image_from": image_from_out(d),
         "video": ({} if _noemb_menu else (d.get("video") or show_of(d))),
         "no_embed": _noemb_menu,
+        "hidden": bool(is_hidden(k)),
         "est": d.get("est", 0),
         "price_basis": "소분 최저가 상품 가격 × 이 요리에 실제로 쓰는 양의 비율",
         "price_asof": price_asof(),
@@ -2617,6 +2637,8 @@ def seasonal_by_ing():
     if _SEASON["by_ing"] is None:
         idx = {}
         for r in menu_rows():
+            if is_hidden(r.get("k")):
+                continue
             for n in set((r.get("ing") or []) + (r.get("main") or [])):
                 idx.setdefault(n, []).append(r)
         _SEASON["by_ing"] = idx
@@ -2726,6 +2748,8 @@ def _story_index():
     if _STORY["by_name"] is None:
         idx = {}
         for r in menu_rows():
+            if is_hidden(r.get("k")):
+                continue
             nm = str(r.get("name") or "")
             cur = idx.get(nm)
             if cur is None or (not cur.get("video") and r.get("video")):
@@ -3747,7 +3771,7 @@ def sitemap_keys():
     out = []
     for r in menu_rows() or []:
         k = str(r.get("k") or "").strip()
-        if k and k not in seen:
+        if k and k not in seen and not is_hidden(k):
             seen.add(k)
             out.append(k)
     try:
@@ -3790,19 +3814,23 @@ def web_sitemap():
     return resp
 
 
-@app.get("/")
-def web_index():
+def _index_response():
     resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
     resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     resp.headers["Pragma"] = "no-cache"
     resp.headers["Expires"] = "0"
+    # v76: 노출 제외된 요리의 직접 주소는 200을 유지하되 검색 색인에서만 빼도록 noindex
+    _dk = (request.args.get("dish") or "").strip()
+    if _dk and is_hidden(_dk):
+        resp.headers["X-Robots-Tag"] = "noindex, follow"
     return resp
+
+
+@app.get("/")
+def web_index():
+    return _index_response()
 
 
 @app.get("/index.html")
 def web_index_html():
-    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "index.html")
-    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    resp.headers["Pragma"] = "no-cache"
-    resp.headers["Expires"] = "0"
-    return resp
+    return _index_response()
