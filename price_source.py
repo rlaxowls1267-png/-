@@ -103,12 +103,12 @@ def parse_cards(page):
     out = []
     for chunk in page.split('<article class="card"')[1:]:
         pid = re.search(r'data-pid="([^"]+)"', chunk)
-        plat = re.search(r'class="badge platform">(.*?)</span>', chunk, re.S)
+        plat = re.search(r'class="badge platform"[^>]*>(.*?)</span>', chunk, re.S)
         title = re.search(r"<h3[^>]*>(.*?)</h3>", chunk, re.S)
         price = re.search(r'<div class="price"><strong>(.*?)</strong>', chunk, re.S)
         spec = re.search(r'<b class="spec">(.*?)</b>', chunk, re.S)
         unit = re.search(r'<div class="unit">(.*?)</div>', chunk, re.S)
-        meta = re.search(r'<div class="meta">(.*?)</div>', chunk, re.S)
+        meta = re.search(r'<div class="meta[^"]*">(.*?)</div>', chunk, re.S)
         img = re.search(r'<img src="([^"]+)"', chunk)
         if not (title and price):
             continue
