@@ -121,7 +121,8 @@
 // v73: 🛠️ 전수 점검 TOP5 보완 — 홈 배너 2·3번 문구(유튜브 표현 제거·1,920원) + 배너 25장 ?v=73 · 주재료 누락 84개 요리 보강(주재료 91종) · 식재료 뉴스 깨진 연관요리 18건 정리 + no_embed 15편 영상 흔적 제거 · 제철 months↔월별 목록 단일소스(110품목) · 칼로리 50kcal 미만·역산 불일치 재계산 + -yt 84편 추가
 // v75: 🥄 재료 계량에 익숙한 단위 병기 — g·ml 옆에 밥숟가락 15ml·종이컵 180ml(작은술 5ml)·개수/공기(210g)/손바닥(100g) 어림값을 "주표기 · 보조" 형식으로. 확신 없는 재료는 병기 생략, 재료명 앞 중복 제거로 표기 통일
 // v76: 🫥 노출 제외(visibility.json hidden 9,061종) — 데이터는 그대로 두고 홈·실시간 순위·검색·카테고리·관련요리·식재료 뉴스 연결·제철·사이트맵에서만 뺀다. 직접 주소는 200 유지 + noindex · /api/dish hidden:true
-const CACHE = "babgap-v76";
+// v77: 🥩 고기 손바닥(100g) 병기 제거 — 고기는 g만 표시(정육점 100g·200g 단위). 밥숟가락·작은술·종이컵·개수·공기 병기는 그대로
+const CACHE = "babgap-v77";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

@@ -879,8 +879,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v76' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v76 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v77' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v77 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1112,8 +1112,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v76' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v76 가 아님")
+        if 'babgap-v77' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v77 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1123,12 +1123,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v76"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v77"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
-        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v76)에서 뽑은 버전 쿼리(?v=v76)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v76";',
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v77)에서 뽑은 버전 쿼리(?v=v77)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v77";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1394,6 +1394,16 @@ def main():
             print("\n[v75] 익숙한 단위 병기 블록 확인 (밥숟가락 15ml · 작은술 5ml · 종이컵 180ml · 개당 g 표 · MH_PRE_FAM)")
         except Exception as e:
             errors["viral"].append(f"v75 검사 실패 {e!r}")
+        # v77: 고기 손바닥(100g) 병기 제거 — 고기는 g만 표시 · 밥숟가락·작은술·종이컵·개수·공기 병기는 유지
+        try:
+            if "손바닥" in html_v or "mhNicePalm" in html_v or "MH_MEAT_EXCL" in html_v:
+                errors["viral"].append("v77: 고기 손바닥 병기 흔적(손바닥/mhNicePalm/MH_MEAT_EXCL)이 index.html 에 남아 있음")
+            for _s77 in ("MH_MEAT", "MH_PIECE", '"공기 "', '"밥숟가락 "', '"종이컵 "', '"작은술 "'):
+                if _s77 not in html_v:
+                    errors["viral"].append(f"v77: 남은 병기 요소 없음 — {_s77}")
+            print("\n[v77] 고기 손바닥 병기 제거 확인 (고기는 g만 · 밥숟가락·작은술·종이컵·개수·공기 유지)")
+        except Exception as e:
+            errors["viral"].append(f"v77 검사 실패 {e!r}")
         if '@app.get("/api/_version")' not in app_v or 'def api_version' not in app_v:
             errors["viral"].append("v46: app.py 에 /api/_version 라우트 없음")
         if 'no-cache, no-store, must-revalidate' not in app_v:
