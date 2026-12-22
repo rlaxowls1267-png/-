@@ -9,10 +9,11 @@
  5. cost = price × (사용량/pack_g) 재계산 일치 (오차 20원)
  6. 모든 items·tools 에 공식 쿠팡 링크(jz0sMaaSBg) 존재
  7. 사진 주소 형식, 1인분 값(index.per) = 재료비/인원
- 8. 이름 중복 0, 필수 필드 존재
+ 8. 이름 규칙(v74): 이름·채널이 완전히 같은 중복 0 (동명 요리는 고유 키 k·채널명 부제로 구분 — 허용), 필수 필드 존재
 
 사용: python3 validate_split.py [--json]
 """
+import collections
 import json
 import os
 import re
@@ -81,6 +82,7 @@ def main():
         errs["count"].append("index %d vs 조각 합 %d" % (len(index), total))
 
     names = {}
+    same_name = collections.Counter()
     for r in index:
         k = r.get("k")
         for f in ("k", "name", "cuisine", "main", "ing", "per", "c"):
@@ -91,9 +93,17 @@ def main():
         if by_k.get(k) != r.get("c"):
             errs["chunk"].append("%s: c=%s 실제=%s" % (k, r.get("c"), by_k.get(k)))
         nm = r.get("name")
-        if nm in names:
-            errs["dup_name"].append("%s (k %s/%s)" % (nm, names[nm], k))
-        names[nm] = k
+        same_name[nm] += 1
+        # v74: 요리명 규칙 — 이름은 표시명, 식별·상세·링크는 고유 키 k(위에서 k 중복 0 검사).
+        #   동명 요리(레거시 / 유튜브 영상 등)는 채널명(video.channel) 부제와 k 로 구분하므로 이름 중복은 허용.
+        #   같은 이름 + 같은 채널(채널이 있는 경우)만 오류로 본다.
+        ch = str((r.get("video") or {}).get("channel") or "").strip()
+        if ch:
+            key = (nm, ch)
+            if key in names:
+                errs["dup_name"].append("%s [%s] (k %s/%s)" % (nm, ch, names[key], k))
+            names[key] = k
+    dup_groups = sum(1 for n, c2 in same_name.items() if c2 > 1)
     for c in range(PARTS):
         rows = json.load(open(os.path.join(DATA, "menu_%d.json" % c), encoding="utf-8"))
         for d in rows:
@@ -153,7 +163,7 @@ def main():
                 errs["per"].append("%s: index %s vs 요리 %s" % (name, row.get("per"), want_per))
 
     total_err = sum(len(v) for v in errs.values())
-    print("[분할] index %d행 · 조각 합 %d · k 중복 %d" % (len(index), total, len(errs["key"])))
+    print("[분할] index %d행 · 조각 합 %d · k 중복 %d · 동명 요리 %d그룹(k·채널명 부제로 구분)" % (len(index), total, len(errs["key"]), dup_groups))
     for k, v in errs.items():
         if v:
             print("[%s] %d건" % (k, len(v)))

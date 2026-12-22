@@ -21,7 +21,9 @@
   "kit": 0,
   "community": 0,
   "docs": 0,
-  "viral": 0
+  "viral": 0,
+  "banned": 0,
+  "seasoning_steps": 0
  },
  "dishes": 776,
  "errors": {
@@ -46,6 +48,8 @@
   "kit": [],
   "community": [],
   "docs": [],
-  "viral": []
+  "viral": [],
+  "banned": [],
+  "seasoning_steps": []
  }
 }

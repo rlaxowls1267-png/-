@@ -879,8 +879,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v73' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v73 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v74' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v74 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1112,8 +1112,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v73' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v73 가 아님")
+        if 'babgap-v74' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v74 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1123,12 +1123,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v73"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v74"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
-        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v73)에서 뽑은 버전 쿼리(?v=v73)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v73";',
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v74)에서 뽑은 버전 쿼리(?v=v74)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v74";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1311,6 +1311,75 @@ def main():
             print(f"\n[v73 보완] 주재료 보강 확인 · 칼로리 covered {_cal73.get('covered')}/{_cal73.get('total')} · 역산불일치 {len(_inc73)} · 0kcal {len(_zero73)}")
         except Exception as e:
             errors["viral"].append(f"v73 보완 검사 실패 {e!r}")
+        # v74: 요리명 규칙 — 요리 이름(name)에 유튜버·셰프·채널명 접두어 금지(채널은 video.channel·카드 부제로만)
+        #      + 우리방식 유튜브 1차 30종 병합(menu_index 10,814 · NEW 30 · 사진 30 · calories 28)
+        try:
+            _PFX74 = (
+                "백종원", "요리왕비룡", "하루한끼", "이연복", "쿡피아", "한세", "서담", "우리의식탁",
+                "메리니즈부엌", "메리니즈", "쿠킹하루", "딸을 위한 레시피", "추추", "밥상차려주는남자",
+                "반디", "오늘식탁", "뚝딱", "삼플식당", "골고루", "쿡톡", "김진순", "소소황", "두리식탁",
+                "엄마의 요리백과", "제이디저트", "마싯군", "썰맨", "KBS", "어남선생", "류수영", "김대석",
+                "김진옥", "성시경", "최현석", "정호영", "안성재", "에드워드 리", "신효섭", "이보은", "박막례",
+                "승우아빠", "고기남자", "육식맨", "자취요리신", "취요남", "임성근", "최강록", "정지선", "나폴리맛피아",
+            )
+
+            def _has_pfx74(nm):
+                s = str(nm or "").strip()
+                for _pf in _PFX74:
+                    if s.startswith(_pf + " ") and s[len(_pf):].strip():
+                        return True
+                    if len(_pf) >= 3 and s.startswith(_pf) and len(s) > len(_pf) and not s[len(_pf):].startswith(("의", "표", "식", "맛")):
+                        return True
+                return False
+
+            _idx74 = json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))
+            _bad74 = [str(r.get("name") or "") for r in _idx74 if _has_pfx74(r.get("name"))]
+            for _ci in range(int(os.environ.get("MENU_PARTS", "11"))):
+                for _d74 in json.load(open(os.path.join(DATA, "menu_%d.json" % _ci), encoding="utf-8")):
+                    if _has_pfx74(_d74.get("name")):
+                        _bad74.append(str(_d74.get("name") or ""))
+            for _v74 in (json.load(open(os.path.join(DATA, "viral.json"), encoding="utf-8")).get("items") or []):
+                if _has_pfx74(_v74.get("name")):
+                    _bad74.append(str(_v74.get("name") or ""))
+            if _bad74:
+                errors["viral"].append(f"v74: 요리명에 유튜버·셰프·채널명 접두어 {len(_bad74)}건 남음: {_bad74[:5]}")
+            if len(_idx74) != 10814:
+                errors["viral"].append(f"v74: menu_index 총 요리가 10,814가 아님({len(_idx74)})")
+            _neednew74 = [
+                "haruhankki-dalgyalmandu-yt", "haruhankki-bansuk-gyeryanjang-yt", "haruhankki-chijeugamja-hotteok-yt",
+                "haruhankki-gilgeori-toast-yt", "haruhankki-sosejiyachae-bokkeum-yt", "haruhankki-samgyeopsal-ssamjang-bokkeumbap-yt",
+                "yoriwangbiryong-hwangtaepo-muchim-yt", "haruhankki-creme-brulee-yt", "haruhankki-toowoomba-ramyeon-yt",
+                "baekjongwon-gochumaneul-chicken-yt", "haruhankki-samgyeopsal-gimchi-bokkeumbap-yt", "yoriwangbiryong-baechujeon-yt",
+                "yoriwangbiryong-kkomak-muchim-yt", "yoriwangbiryong-munamul-yt", "haruhankki-chamchi-gimchi-bokkeumbap-yt",
+                "haruhankki-kkakdugi-bokkeumbap-yt", "yoriwangbiryong-maneuljjong-muchim-yt", "baekjongwon-woorijip-curry-yt",
+                "haruhankki-hashbrown-yt", "haruhankki-yangbaechu-sandwich-yt", "haruhankki-dalgyaljuk-yt",
+                "haruhankki-daepae-samgyeop-bokkeum-yt", "yoriwangbiryong-kkotge-muchim-yt", "haruhankki-dalgona-yt",
+                "haruhankki-paengibeoseotjeon-yt", "yoriwangbiryong-gaji-bokkeum-yt", "haruhankki-ricepaper-gimmari-yt",
+                "yoriwangbiryong-kongnamul-bokkeum-yt", "haruhankki-gyeryan-bokki-yt", "haruhankki-sundubu-ramyeon-yt",
+            ]
+            _new74 = [r for r in _idx74 if r.get("k") in set(_neednew74)]
+            if len(_new74) != 30:
+                errors["viral"].append(f"v74: NEW(1차 30종) 요리가 30종이 아님({len(_new74)})")
+            _k74 = {r.get("k") for r in _idx74}
+            _miss74 = [x for x in _neednew74 if x not in _k74]
+            if _miss74:
+                errors["viral"].append(f"v74: 1차 30종 병합 키 없음 {_miss74}")
+            _ph74 = [r.get("k") for r in _new74 if not os.path.isfile(os.path.join(HERE, str(r.get("image") or "").lstrip("/")))]
+            if _ph74:
+                errors["viral"].append(f"v74: 1차 30종 사진 파일 없음 {_ph74[:5]}")
+            _c74 = json.load(open(os.path.join(DATA, "calories.json"), encoding="utf-8"))
+            if _c74.get("total") != 10814 or _c74.get("covered") != len(_c74.get("dishes") or {}):
+                errors["viral"].append(f"v74: calories.json total/covered 불일치 {_c74.get('total')}/{_c74.get('covered')}")
+            _st74 = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8")).get("items") or []
+            _nm74 = {str(r.get("name")) for r in _idx74}
+            _br74 = [(_s.get("id"), _dn) for _s in _st74 for _dn in (_s.get("dishes") or []) if _dn not in _nm74]
+            if _br74:
+                errors["viral"].append(f"v74: 식재료 뉴스 연관요리 깨진 이름 {len(_br74)}건: {_br74[:5]}")
+            if "function hitCard" in html_v and ("x.video.channel" not in html_v or ".hitch" not in html_v):
+                errors["viral"].append("v74: 검색 결과 카드 채널명 부제(x.video.channel → .hitch) 없음")
+            print(f"\n[v74] 요리명 접두어 0건 확인 · menu_index {len(_idx74)}종 · NEW {len(_new74)}종 · calories {_c74.get('covered')}/{_c74.get('total')}")
+        except Exception as e:
+            errors["viral"].append(f"v74 검사 실패 {e!r}")
         if '@app.get("/api/_version")' not in app_v or 'def api_version' not in app_v:
             errors["viral"].append("v46: app.py 에 /api/_version 라우트 없음")
         if 'no-cache, no-store, must-revalidate' not in app_v:

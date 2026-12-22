@@ -2641,6 +2641,7 @@ def api_seasonal_dishes():
         "image_t": r.get("image_t") or r.get("image") or "",
         "per": r.get("per") or 0, "steps": r.get("steps") or 0,
         "main": bool(main_names & set(r.get("main") or [])),
+        "channel": str((r.get("video") or {}).get("channel") or "").strip(),
     } for r in rows[offset:offset + limit]]
     srcs = [{"org": s.get("org"), "title": s.get("title"), "url": s.get("url")}
             for s in (it.get("src") or []) if s.get("url")]
@@ -2663,11 +2664,17 @@ def stories_data():
 
 
 def _story_index():
-    """요리 이름 → index 행 (이름이 정확히 같은 것만)."""
+    """요리 이름 → index 행 (이름이 정확히 같은 것만).
+
+    v74: 동명 요리(레거시 / 유튜브 영상)가 있으면 영상(video)이 붙은 요리를 먼저 고른다 —
+    식재료 뉴스 연관요리의 '영상이 바로 뜨는 요리' 우선 순서를 이름 정리 후에도 유지한다."""
     if _STORY["by_name"] is None:
         idx = {}
         for r in menu_rows():
-            idx.setdefault(str(r.get("name") or ""), r)
+            nm = str(r.get("name") or "")
+            cur = idx.get(nm)
+            if cur is None or (not cur.get("video") and r.get("video")):
+                idx[nm] = r
         _STORY["by_name"] = idx
     return _STORY["by_name"]
 
@@ -2691,6 +2698,7 @@ def api_stories():
                            "image_t": r.get("image_t") or r.get("image") or "",
                            "per": r.get("per") or 0,
                            "new": bool(r.get("new")),
+                           "channel": str((r.get("video") or {}).get("channel") or "").strip(),
                            "has_video": bool(r.get("video")) and not bool((r.get("video") or {}).get("no_embed"))})
         # v71: 카드 썸네일 — 대표 재료(ings[0])의 제철 실사 사진이 있으면 그것, 없으면 유튜브 썸네일
         ings = it.get("ings") or []
