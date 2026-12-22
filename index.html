@@ -524,6 +524,12 @@
 /* ── 공정위 대가성 문구 ─────────────────────────── */
 .disc{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--paper2);font-size:11px;line-height:1.6;color:#85858d}
 .disc b{color:#6B655F}
+/* v81: 쿠팡 파트너스 대가성 고지 — 모든 화면 문서 최상단(스플래시·헤더·이미지·링크보다 위) 고지 바.
+   쿠팡 파트너스 심사 기준: 제목/첫 부분에 본문과 구별되는 눈에 띄는 색·굵기로, 확정 표현으로 표기 */
+.affbar{width:100%;min-width:0;background:#FFF3EF;border-bottom:1px solid #F2C2B3;color:#B91C1C}
+.affbar p{margin:0;padding:8px 14px 8px;font-size:12.5px;font-weight:700;line-height:1.42;letter-spacing:-.15px;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.affbar .affbar-tag{display:inline-block;margin:0 5px 0 0;padding:1px 6px;border-radius:5px;background:#B91C1C;color:#fff;font-size:10.5px;font-weight:800;line-height:1.35;letter-spacing:.1px;vertical-align:1.5px;white-space:nowrap}
+@media(max-width:360px){.affbar p{font-size:12px;padding:7px 10px;letter-spacing:-.3px}}
 
 /* ── 홈 화면에 담기 ─────────────────────────────── */
 .instwrap{position:relative;margin:16px 0 0}
@@ -1427,6 +1433,8 @@
 </style>
 </head>
 <body>
+<!-- v81: 쿠팡 파트너스 대가성 고지 — 문서 최상단 첫 줄. 스플래시·상단바·로고·사진·'바로장보기' 링크보다 앞에 둔다. -->
+<div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
   <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
@@ -1868,7 +1876,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v80";
+const APP_VER = "babgap-v81";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -4265,11 +4273,11 @@ function babgapImgFail(img){
 }
 
 let SHARING = false;
-/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v80)를 자동으로 붙여 카톡·스레드·메신저가
+/* v70: 공유 주소에 현재 APP_VER 의 버전 쿼리(?v=v81)를 자동으로 붙여 카톡·스레드·메신저가
    같은 주소의 OG 미리보기 캐시를 재사용하지 않고 항상 최신 OG 이미지를 읽게 한다.
    APP_VER 이 babgap-v72·v73·v74… 로 바뀌면 공유 주소도 따로 고치지 않고 자동으로 따라간다. */
 function shareVer(){
-  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v80";
+  const ver = (typeof APP_VER === "string" && APP_VER.match(/v\d+/)) ? APP_VER.match(/v\d+/)[0] : "v81";
   return ver;
 }
 function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }

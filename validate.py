@@ -550,6 +550,42 @@ def main():
             errors["copy"].append("공정위 대가성 문구(쿠팡 파트너스) 없음")
         if html.count("쿠팡 파트너스 활동의 일환으로") < 2:
             errors["copy"].append("공정위 문구가 푸터·구매 안내 두 곳에 있지 않음")
+        # v81: 쿠팡 파트너스 최종 승인 반려 대응 — 대가성 고지 최상단 바
+        #   · 문서 최상단(첫 <img>·<header class="topbar">·<a id="topShop">·바로장보기보다 앞)에 #affBar
+        #   · 권장 확정 문구('이 게시물은 ... 제공받습니다.') 그대로, 조건부 표현('제공받을 수 있'·'소정의 수수료') 금지
+        #   · 본문과 구별되는 눈에 띄는 색(배경 #FFF3EF · 글자 #B91C1C)과 굵은 글씨
+        if 'id="affBar"' not in html:
+            errors["copy"].append("v81: 최상단 대가성 고지 바(#affBar)가 없음")
+        else:
+            _aff_i = html.index('id="affBar"')
+            _i_img = html.find("<img")
+            _i_hdr = html.find("<header")
+            _i_shop = html.find('id="topShop"')
+            _i_body = html.find("<body>")
+            if not (_i_body < _aff_i < _i_img and _aff_i < _i_hdr and _aff_i < _i_shop):
+                errors["copy"].append(
+                    "v81: 최상단 대가성 고지 바(#affBar)가 첫 이미지(<img>)·상단 헤더(<header>)·바로장보기(#topShop)보다 앞에 있지 않음")
+            _aff_end = html.find("</div>", _aff_i)
+            _aff_blk = html[_aff_i:_aff_end + 6 if _aff_end > _aff_i else _aff_i + 600]
+            if "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." not in _aff_blk:
+                errors["copy"].append("v81: 최상단 고지 바(#affBar)에 쿠팡 권장 확정 문구가 그대로 있지 않음")
+            if "제공받을 수 있" in html or "소정의 수수료" in html:
+                errors["copy"].append("v81: 조건부 대가성 표현(제공받을 수 있/소정의 수수료)이 index.html 에 남아 있음")
+            if ".affbar{" not in html or "background:#FFF3EF" not in html or "color:#B91C1C" not in html:
+                errors["copy"].append("v81: 최상단 고지 바 스타일(.affbar · 눈에 띄는 배경 #FFF3EF / 글자 #B91C1C)이 없음")
+            if not re.search(r"\.affbar p\{[^}]*font-size:1[23](?:\.\d+)?px[^}]*font-weight:[78]00", html):
+                errors["copy"].append("v81: 최상단 고지 바 글씨가 본문보다 크거나 굵게(12~13px · 700~800) 지정되지 않음")
+            if "<a " in _aff_blk or "<img" in _aff_blk:
+                errors["copy"].append("v81: 최상단 고지 바 안에 링크·이미지가 섞여 있음")
+        # 푸터·이용약관 쪽 조건부 표현도 전수 금지(파일 전체)
+        for _cond in ("제공받을 수 있", "소정의 수수료", "수수료를 지급받을 수"):
+            for _fn in ("index.html", "app.py"):
+                try:
+                    if _cond in open(os.path.join(HERE, _fn), encoding="utf-8").read():
+                        errors["copy"].append(f"v81: 조건부 대가성 표현 '{_cond}' 이 {_fn} 에 남아 있음")
+                        break
+                except Exception:
+                    pass
         if ">undefined<" in html or "q=undefined" in html:
             errors["copy"].append("index.html 에 undefined 노출")
         # v25 — 매거진 슬라이드·신뢰 푸터·시세 안내문, 그리고 감출 출처 표기가 화면에 없을 것
@@ -879,8 +915,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v80' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v80 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v81' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v81 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1116,8 +1152,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v80' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v80 가 아님")
+        if 'babgap-v81' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v81 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1127,12 +1163,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v80"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v81"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
-        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v80)에서 뽑은 버전 쿼리(?v=v80)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v80";',
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v81)에서 뽑은 버전 쿼리(?v=v81)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v81";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
