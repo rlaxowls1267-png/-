@@ -2702,7 +2702,7 @@ def api_stories():
                 thumb = img_path
         if not thumb and it.get("vid"):
             thumb = "https://i.ytimg.com/vi/%s/mqdefault.jpg" % it.get("vid")
-        out.append({
+        row = {
             "id": it.get("id") or "", "tag": it.get("tag") or "",
             "title": it.get("title") or "", "sum": it.get("sum") or "",
             "body": it.get("body") or [], "tip": it.get("tip") or "",
@@ -2713,7 +2713,12 @@ def api_stories():
             "src": [{"t": s.get("t") or "", "u": s.get("u") or ""}
                     for s in (it.get("src") or []) if s.get("u")],
             "no_embed": bool(it.get("no_embed")),
-        })
+        }
+        # v73: 임베드 불가(no_embed) 편은 응답에서도 영상 흔적(vid·channel·views·dur·src)을 내리지 않는다
+        if row["no_embed"]:
+            for _vf in ("vid", "channel", "views", "dur", "src"):
+                row.pop(_vf, None)
+        out.append(row)
     return jsonify(at=data.get("at"), note=data.get("note") or "",
                    topics=data.get("topics") or [],
                    total=len(out), items=out)

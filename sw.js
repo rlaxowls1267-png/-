@@ -118,7 +118,8 @@
 // v70: 🔗 홈·요리 상세 공유 URL 에 APP_VER 기반 버전 쿼리(?v=v70) 자동 부착 — 카톡·스레드·메신저 OG 미리보기 캐시 우회
 // v71: 🎨 4개 탭 홈 B안 통일 — 탭마다 5장 배너 캐러셀 20종(t1_01~t4_05 ?v=71) + 홈 .v2row 가로형 실사 카드 · 식재료 뉴스 검색 정확 매칭(제목+대표 재료 ings[0]) · 제철 식재료 겨울 37종 싱싱 실사(?v=71) 및 수산물→과일→채소 정렬
 // v72: 🏠 4개 탭 화면 '‹ 홈으로' 필 버튼 복구(상단바 '메리 크리스마스' 자리 · 높이 변화 0) · 활성 탭 재클릭 → 홈 복귀 · 로고 클릭 홈 복귀 유지
-const CACHE = "babgap-v72";
+// v73: 🛠️ 전수 점검 TOP5 보완 — 홈 배너 2·3번 문구(유튜브 표현 제거·1,920원) + 배너 25장 ?v=73 · 주재료 누락 84개 요리 보강(주재료 91종) · 식재료 뉴스 깨진 연관요리 18건 정리 + no_embed 15편 영상 흔적 제거 · 제철 months↔월별 목록 단일소스(110품목) · 칼로리 50kcal 미만·역산 불일치 재계산 + -yt 84편 추가
+const CACHE = "babgap-v73";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

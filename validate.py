@@ -794,24 +794,42 @@ def main():
                 errors["season"].append(f"index.html 에 {need} 없음")
         if '/api/seasonal' not in app_s or 'seasonal_data' not in app_s:
             errors["season"].append("app.py 에 제철 API 없음")
-        # v71: 겨울 제철 37종(12·1·2월) — 싱싱 실사 640×640 · ?v=71 캐시 무효화 · 수산물→과일→채소 정렬
+        # v71: 겨울 제철 — 싱싱 실사 37종(640×640 · ?v=71 캐시 무효화)
+        # v73: months↔월별 목록 단일소스 동기화 후 겨울(12·1·2월) 고유 39종 = v71 실사 37종 + 대파·무 2종(기존 사진)
         _winter = set((smonths.get("12") or []) + (smonths.get("1") or []) + (smonths.get("2") or []))
-        if len(_winter) != 37:
-            errors["season"].append(f"v71: 겨울(12·1·2월) 제철 고유 품목이 37종이 아님({len(_winter)}종)")
-        _bad_q = [n for n in sorted(_winter) if sitems.get(n) and not str(sitems[n].get("img") or "").endswith(".jpg?v=71")]
-        if _bad_q:
-            errors["season"].append(f"v71: 겨울 제철 사진에 ?v=71 캐시 무효화 없음 {len(_bad_q)}종: {_bad_q[:5]}")
+        if len(_winter) != 39:
+            errors["season"].append(f"v73: 겨울(12·1·2월) 제철 고유 품목이 39종이 아님({len(_winter)}종)")
+        _winter_v71 = [n for n in sorted(_winter) if sitems.get(n) and str(sitems[n].get("img") or "").endswith(".jpg?v=71")]
+        _winter_old = sorted(_winter - set(_winter_v71))
+        if len(_winter_v71) != 37 or _winter_old != ["대파", "무"]:
+            errors["season"].append(f"v73: 겨울 ?v=71 실사 37종 + 대파·무 2종 구성이 아님(v71 {len(_winter_v71)}종 · 기타 {_winter_old})")
         try:
             from PIL import Image as _PI
             _ws = []
-            for n in sorted(_winter):
+            for n in _winter_v71:
                 _p = os.path.join(HERE, str(sitems[n].get("img") or "").split("?")[0].lstrip("/"))
                 if not os.path.isfile(_p) or _PI.open(_p).size != (640, 640):
                     _ws.append(n)
+            for n in _winter_old:
+                _p = os.path.join(HERE, str(sitems[n].get("img") or "").split("?")[0].lstrip("/"))
+                if not os.path.isfile(_p):
+                    _ws.append(n)
             if _ws:
-                errors["season"].append(f"v71: 겨울 제철 사진이 640×640 JPG 가 아님 {_ws[:5]}")
+                errors["season"].append(f"v73: 겨울 제철 사진 파일/규격 오류 {_ws[:5]}")
         except Exception as _e:                        # noqa: BLE001
-            errors["season"].append(f"v71: 겨울 제철 사진 검사 실패 {_e!r}")
+            errors["season"].append(f"v73: 겨울 제철 사진 검사 실패 {_e!r}")
+        # v73: months ↔ items[].months 단일 소스 양방향 일치 — 품목 110 · 월 고유 110
+        _mis73 = []
+        for _nm, _it in sitems.items():
+            _ms = set(int(x) for x in (_it.get("months") or []))
+            _lm = set(m for m in range(1, 13) if _nm in (smonths.get(str(m)) or []))
+            if _ms != _lm:
+                _mis73.append(_nm)
+        _uniq73 = set()
+        for _m in range(1, 13):
+            _uniq73 |= set(smonths.get(str(_m)) or [])
+        if len(sitems) != 110 or len(_uniq73) != 110 or _mis73:
+            errors["season"].append(f"v73: 제철 months↔월별 목록 불일치(품목 {len(sitems)} · 월 고유 {len(_uniq73)} · 불일치 {len(_mis73)}건 {_mis73[:5]})")
         if '_SEASON_ORDER = {"수산물": 0, "과일": 1, "채소": 2}' not in app_s:
             errors["season"].append("v71: app.py 제철 정렬 순서(수산물→과일→채소) 없음")
         if 'rows.sort(key=lambda r: _SEASON_ORDER.get(r.get("cat"), 9))' not in app_s:
@@ -861,8 +879,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v72' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v72 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v73' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v73 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1059,9 +1077,9 @@ def main():
         # v71: 4개 서브탭 홈 B안 통일 — 탭마다 5장 배너 캐러셀(총 20장 ?v=71) + 홈 .v2row 가로형 실사 카드
         if html_v.count('class="v2carousel tabcar"') < 4:
             errors["viral"].append(f"v71: 탭 배너 캐러셀이 4개 미만({html_v.count('class=\"v2carousel tabcar\"')}개)")
-        _tb = re.findall(r'/static/banners/(t[1-4]_0[1-5]_[a-z]+\.jpg)\?v=72', html_v)
+        _tb = re.findall(r'/static/banners/(t[1-4]_0[1-5]_[a-z]+\.jpg)\?v=73', html_v)
         if len(set(_tb)) != 20:
-            errors["viral"].append(f"v71: 탭 배너 20종(?v=72) 연결이 20장이 아님({len(set(_tb))}장)")
+            errors["viral"].append(f"v71: 탭 배너 20종(?v=73) 연결이 20장이 아님({len(set(_tb))}장)")
         for _bn in sorted(set(_tb)):
             if not os.path.isfile(os.path.join(HERE, "static", "banners", _bn)):
                 errors["viral"].append(f"v71: 배너 파일 없음 static/banners/{_bn}")
@@ -1094,8 +1112,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v72' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v72 가 아님")
+        if 'babgap-v73' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v73 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1105,12 +1123,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v72"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v73"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
-        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v72)에서 뽑은 버전 쿼리(?v=v72)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v72";',
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v73)에서 뽑은 버전 쿼리(?v=v73)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v73";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1135,10 +1153,10 @@ def main():
                 errors["viral"].append(f"v72: 4개 탭 홈 복귀 UI 요소 없음 — {need72}")
         if '.tophome{' not in html_v or '.tophome[hidden]' in html_v:
             errors["viral"].append("v72: 상단바 '‹ 홈으로' 필 CSS(.tophome) 없음")
-        # v72: 홈 배너 5종 + 탭 배너 20종 = 25장 ?v=72 · eager 로드 · 실패 시 재시도(bannerFail) · '쿠팡'·'밥값 babgap.app' 문구 제거
-        _hb = re.findall(r'/static/banners/(banner_info_[1-5]\.jpg)\?v=72', html_v)
+        # v72: 홈 배너 5종 + 탭 배너 20종 = 25장 ?v=73 · eager 로드 · 실패 시 재시도(bannerFail) · '쿠팡'·'밥값 babgap.app' 문구 제거
+        _hb = re.findall(r'/static/banners/(banner_info_[1-5]\.jpg)\?v=73', html_v)
         if len(set(_hb)) != 5:
-            errors["viral"].append(f"v72: 홈 배너 5종(?v=72) 연결이 5장이 아님({len(set(_hb))}장)")
+            errors["viral"].append(f"v72: 홈 배너 5종(?v=73) 연결이 5장이 아님({len(set(_hb))}장)")
         _bl = [ln for ln in html_v.split("\n") if '/static/banners/' in ln and 'class="v2slide"' in ln]
         if len(_bl) != 25:
             errors["viral"].append(f"v72: 배너 슬라이드 25장이 아님({len(_bl)}장)")
@@ -1192,6 +1210,13 @@ def main():
                     errors["viral"].append(f"v72: 배너 규격이 1600×672 JPG 가 아님 {_bn2} {_im2.size} {_im2.format}")
         except Exception as _e2:
             errors["viral"].append(f"v72: 배너 규격 확인 실패({_e2})")
+        # v73: 홈 배너 2·3번 문구 — 2번 '유튜브' 표현 제거(높은 조회수 화제 레시피 / 100만+ 화제 레시피만 모았습니다), 3번 원가 1,920원(golden-egg-fried-rice 실측)
+        if '유튜브 100만+ 조회수 검증 레시피' in html_v or '황금 계란볶음밥 1,650원' in html_v:
+            errors["viral"].append("v73: 홈 배너 2·3번 옛 문구가 남아 있음")
+        for _need73b in ('alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선"',
+                          'alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal"'):
+            if _need73b not in html_v:
+                errors["viral"].append(f"v73: 홈 배너 alt 문구 없음 — {_need73b}")
         # v49: 식재료 뉴스 6대 주제 확장 — 칩 6개, 유튜브 카드·상세 플레이어, 핵심 방법(points)
         try:
             _st = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
@@ -1227,6 +1252,65 @@ def main():
             print(f"\n[식재료 뉴스] 6대 주제 유튜브 {len(_yt_items)}편 · 기존 {len(_sitems) - len(_yt_items)}편 · 칩 6개 · 영상 플레이어·핵심 방법 확인")
         except Exception as e:
             errors["viral"].append(f"v49 식재료 뉴스 검사 실패 {e!r}")
+        # v73: 식재료 뉴스 — no_embed 15편 영상 흔적 제거(데이터·API 모두) + 깨진 연관요리 0건
+        try:
+            _st73 = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
+            _s73 = _st73.get("items") or []
+            _ne73 = [s for s in _s73 if s.get("no_embed")]
+            if len(_ne73) != 15:
+                errors["viral"].append(f"v73: no_embed 편이 15편이 아님({len(_ne73)}편)")
+            for _s in _ne73:
+                _left = [f for f in ("vid", "channel", "views", "dur", "src") if _s.get(f)]
+                if _left:
+                    errors["viral"].append(f"v73: no_embed {_s.get('id')} 에 영상 흔적 필드가 남음 {_left}")
+            _mnames73 = {str(r.get("name")) for r in json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))}
+            _broken73 = []
+            for _s in _s73:
+                _dd = _s.get("dishes") or []
+                if not _dd:
+                    _broken73.append((_s.get("id"), "연관요리 0개"))
+                for _dn in _dd:
+                    if _dn not in _mnames73:
+                        _broken73.append((_s.get("id"), _dn))
+            if _broken73:
+                errors["viral"].append(f"v73: 식재료 뉴스 연관요리 깨진 이름 {len(_broken73)}건: {_broken73[:5]}")
+            if 'for _vf in ("vid", "channel", "views", "dur", "src"):' not in app_v:
+                errors["viral"].append("v73: app.py /api/stories no_embed 영상 흔적 제거 코드 없음")
+            if 'const storyIsYt = s =>' not in html_v:
+                errors["viral"].append("v73: index.html storyIsYt(no_embed 주제 카드 분류) 없음")
+        except Exception as e:
+            errors["viral"].append(f"v73 식재료 뉴스 검사 실패 {e!r}")
+        # v73: 주재료 보강·김가루 단위 교정·칼로리 재계산
+        try:
+            _byk73 = {}
+            for _ci in range(11):
+                for _d in json.load(open(os.path.join(DATA, f"menu_{_ci}.json"), encoding="utf-8")):
+                    _byk73[_d["k"]] = _d
+            _gg = _byk73.get("ggakdugi") or {}
+            if "무" not in [i.get("n") for i in _gg.get("items") or []] or "무" not in (_gg.get("main") or []):
+                errors["viral"].append("v73: 깍두기 주재료 '무' 보강 없음")
+            _dg = _byk73.get("dalgaejang") or {}
+            if "닭고기" not in [i.get("n") for i in _dg.get("items") or []]:
+                errors["viral"].append("v73: 닭개장 주재료 '닭고기' 보강 없음")
+            _sp = _byk73.get("spicy-pork-ribs") or {}
+            if any(i.get("n") == "불닭소스" and not i.get("price") for i in _sp.get("items") or []):
+                errors["viral"].append("v73: 불닭소스 price None 남음")
+            _giml = [i for _d in _byk73.values() for i in _d.get("items") or [] if i.get("n") == "김가루" and "ml" in str(i.get("use") or "")]
+            if _giml:
+                errors["viral"].append(f"v73: 김가루 ml 단위 오류 {len(_giml)}건 남음")
+            _cal73 = json.load(open(os.path.join(DATA, "calories.json"), encoding="utf-8"))
+            _cd73 = _cal73.get("dishes") or {}
+            _zero73 = [k for k, v in _cd73.items() if v[0] > 0 and v[1] == 0 and v[2] == 0 and v[3] == 0]
+            _inc73 = [k for k, v in _cd73.items() if abs(4 * v[1] + 4 * v[2] + 9 * v[3] - v[0]) > max(80, 0.25 * max(v[0], 1))]
+            if _zero73:
+                errors["viral"].append(f"v73: 칼로리 0·탄단지 0 배지 {len(_zero73)}건: {_zero73[:5]}")
+            if _inc73:
+                errors["viral"].append(f"v73: 칼로리↔탄단지 역산 불일치 {len(_inc73)}건: {_inc73[:5]}")
+            if _cal73.get("covered") != len(_cd73) or _cal73.get("top100_covered") != 100:
+                errors["viral"].append(f"v73: calories.json 메타 covered({_cal73.get('covered')})/top100({_cal73.get('top100_covered')}) 불일치")
+            print(f"\n[v73 보완] 주재료 보강 확인 · 칼로리 covered {_cal73.get('covered')}/{_cal73.get('total')} · 역산불일치 {len(_inc73)} · 0kcal {len(_zero73)}")
+        except Exception as e:
+            errors["viral"].append(f"v73 보완 검사 실패 {e!r}")
         if '@app.get("/api/_version")' not in app_v or 'def api_version' not in app_v:
             errors["viral"].append("v46: app.py 에 /api/_version 라우트 없음")
         if 'no-cache, no-store, must-revalidate' not in app_v:
