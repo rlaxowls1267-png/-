@@ -132,6 +132,11 @@ def _scrub_sources(resp):
                 resp.set_data(body)
     except Exception:
         pass
+    try:
+        if request.path.startswith("/static/dish_imgs/") and resp.status_code == 200:
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    except Exception:
+        pass
     return resp
 
 
