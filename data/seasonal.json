@@ -12,7 +12,7 @@
     11,
     12
    ],
-   "img": "/static/season/시금치.jpg",
+   "img": "/static/season/시금치.jpg?v=71",
    "tip": "잎이 두껍고 진한 녹색에 윤기가 돌며, 뿌리가 붉고 선명한 것을 고르세요.",
    "n_dish": 127,
    "alias": [
@@ -72,7 +72,7 @@
     3,
     4
    ],
-   "img": "/static/season/미나리.jpg",
+   "img": "/static/season/미나리.jpg?v=71",
    "tip": "줄기에 탄력이 있고 잎이 시들지 않았으며, 향이 진한 것을 고르세요.",
    "n_dish": 123,
    "alias": [
@@ -820,7 +820,7 @@
     3,
     12
    ],
-   "img": "/static/season/세발나물.jpg",
+   "img": "/static/season/세발나물.jpg?v=71",
    "tip": "잎이 가늘고 연하며, 줄기가 질기지 않고 짙은 녹색을 띠는 것을 고르세요.",
    "n_dish": 15,
    "alias": [
@@ -1100,7 +1100,7 @@
     11,
     12
    ],
-   "img": "/static/season/연근.jpg",
+   "img": "/static/season/연근.jpg?v=71",
    "tip": "표면이 매끄럽고 흙이 묻은 채 단단하며, 잘랐을 때 구멍이 깨끗한 것을 고르세요.",
    "n_dish": 30,
    "alias": [
@@ -1526,7 +1526,7 @@
     11,
     12
    ],
-   "img": "/static/season/총각무.jpg",
+   "img": "/static/season/총각무.jpg?v=71",
    "tip": "알이 통통하고 매끈하며, 잎이 싱싱하게 붙어 있는 것을 고르세요.",
    "n_dish": 8,
    "alias": [
@@ -1572,7 +1572,7 @@
     11,
     12
    ],
-   "img": "/static/season/콜라비.jpg",
+   "img": "/static/season/콜라비.jpg?v=71",
    "tip": "표면이 매끄럽고 단단하며, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 10,
    "alias": [
@@ -1613,7 +1613,7 @@
     11,
     12
    ],
-   "img": "/static/season/브로콜리.jpg",
+   "img": "/static/season/브로콜리.jpg?v=71",
    "tip": "송이가 단단히 뭉쳐 있고 짙은 녹색이며, 꽃이 피지 않고 줄기가 단단한 것을 고르세요.",
    "n_dish": 146,
    "alias": [
@@ -1666,7 +1666,7 @@
     11,
     12
    ],
-   "img": "/static/season/생강.jpg",
+   "img": "/static/season/생강.jpg?v=71",
    "tip": "알이 굵고 단단하며, 껍질이 매끈하고 싹이 나지 않은 것을 고르세요.",
    "n_dish": 588,
    "alias": [
@@ -1713,7 +1713,7 @@
     11,
     12
    ],
-   "img": "/static/season/콜리플라워.jpg",
+   "img": "/static/season/콜리플라워.jpg?v=71",
    "tip": "송이가 하얗고 단단히 뭉쳐 있으며, 갈색으로 변한 곳이 없는 것을 고르세요.",
    "n_dish": 7,
    "alias": [
@@ -1765,7 +1765,7 @@
     11,
     12
    ],
-   "img": "/static/season/당근.jpg",
+   "img": "/static/season/당근.jpg?v=71",
    "tip": "표면이 매끄럽고 단단하며, 흠집이 적고 색이 진한 것을 고르세요.",
    "n_dish": 1251,
    "alias": [
@@ -1812,7 +1812,7 @@
     11,
     12
    ],
-   "img": "/static/season/고구마.jpg",
+   "img": "/static/season/고구마.jpg?v=71",
    "tip": "표면이 매끄럽고 단단하며, 흠집이나 싹이 나지 않은 것을 고르세요.",
    "n_dish": 172,
    "alias": [
@@ -1860,7 +1860,7 @@
     2,
     3
    ],
-   "img": "/static/season/우엉.jpg",
+   "img": "/static/season/우엉.jpg?v=71",
    "tip": "표면이 매끄럽고 굵기가 고르며, 잘랐을 때 속이 하얗고 단단한 것을 고르세요.",
    "n_dish": 52,
    "alias": [
@@ -1905,7 +1905,7 @@
    "months": [
     1
    ],
-   "img": "/static/season/더덕.jpg",
+   "img": "/static/season/더덕.jpg?v=71",
    "tip": "뿌리가 굵고 단단하며, 껍질에 주름이 적고 향이 진한 것을 고르세요.",
    "n_dish": 12,
    "alias": [
@@ -1938,7 +1938,7 @@
     1,
     10
    ],
-   "img": "/static/season/도라지.jpg",
+   "img": "/static/season/도라지.jpg?v=71",
    "tip": "뿌리가 굵고 단단하며, 껍질에 흠이 적고 잘랐을 때 속이 하얀 것을 고르세요.",
    "n_dish": 21,
    "alias": [
@@ -1978,7 +1978,7 @@
     2,
     3
    ],
-   "img": "/static/season/레드향.jpg",
+   "img": "/static/season/레드향.jpg?v=71",
    "tip": "껍질이 붉게 물들고 윤기가 도는 것, 들었을 때 무겁고 껍질이 단단하게 붙은 것을 고르세요.",
    "n_dish": 3,
    "alias": [
@@ -2025,7 +2025,7 @@
     3,
     12
    ],
-   "img": "/static/season/한라봉.jpg",
+   "img": "/static/season/한라봉.jpg?v=71",
    "tip": "꼭지 쪽이 볼록하게 솟고 껍질에 윤기가 흐르는 것, 같은 크기라면 무거운 것을 고르세요.",
    "n_dish": 8,
    "alias": [
@@ -2080,7 +2080,7 @@
     11,
     12
    ],
-   "img": "/static/season/귤.jpg",
+   "img": "/static/season/귤.jpg?v=71",
    "tip": "껍질이 얇고 단단하게 붙어 있으며 꼭지가 붙어 있는 것, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 15,
    "alias": [
@@ -2146,7 +2146,7 @@
     11,
     12
    ],
-   "img": "/static/season/레몬.jpg",
+   "img": "/static/season/레몬.jpg?v=71",
    "tip": "껍질에 탄력이 있고 알이 고르며, 들었을 때 무거운 것(과즙이 많은 것)을 고르세요.",
    "n_dish": 141,
    "alias": [
@@ -2200,7 +2200,7 @@
     4,
     5
    ],
-   "img": "/static/season/딸기.jpg",
+   "img": "/static/season/딸기.jpg?v=71",
    "tip": "꼭지가 파랗고 씨알이 고르게 박혔으며, 꼭지 쪽까지 붉게 익고 표면에 윤기가 도는 것을 고르세요.",
    "n_dish": 119,
    "alias": [
@@ -2258,7 +2258,7 @@
     2,
     3
    ],
-   "img": "/static/season/봄동.jpg",
+   "img": "/static/season/봄동.jpg?v=71",
    "tip": "잎이 연하고 노란빛이 돌며, 밑동이 단단하고 겉잎이 마르지 않은 것을 고르세요.",
    "n_dish": 18,
    "alias": [
@@ -2303,7 +2303,7 @@
     2,
     3
    ],
-   "img": "/static/season/유채나물.jpg",
+   "img": "/static/season/유채나물.jpg?v=71",
    "tip": "잎이 연하고 줄기가 가느다라며, 꽃대가 올라오지 않은 것을 고르세요.",
    "n_dish": 13,
    "alias": [
@@ -2342,7 +2342,7 @@
    "months": [
     2
    ],
-   "img": "/static/season/고사리.jpg",
+   "img": "/static/season/고사리.jpg?v=71",
    "tip": "줄기가 통통하고 연하며, 갈색 털이 붙어 있고 마르지 않은 것을 고르세요.",
    "n_dish": 37,
    "alias": [
@@ -2375,7 +2375,7 @@
    "months": [
     2
    ],
-   "img": "/static/season/시래기.jpg",
+   "img": "/static/season/시래기.jpg?v=71",
    "tip": "잎이 검푸르고 줄기가 부드러우며, 눅눅하지 않고 마른 향이 좋은 것을 고르세요.",
    "n_dish": 32,
    "alias": [
@@ -2887,7 +2887,7 @@
     11,
     12
    ],
-   "img": "/static/season/키위.jpg",
+   "img": "/static/season/키위.jpg?v=71",
    "tip": "표면의 털이 고르게 나 있고 알이 단단한 것, 흠집이나 물러진 곳이 없는 것을 고르세요.",
    "n_dish": 25,
    "alias": [
@@ -2975,7 +2975,7 @@
     11,
     12
    ],
-   "img": "/static/season/유자.jpg",
+   "img": "/static/season/유자.jpg?v=71",
    "tip": "껍질이 울퉁불퉁하고 알이 단단하며, 들었을 때 무겁고 향이 강한 것을 고르세요.",
    "n_dish": 7,
    "alias": [
@@ -3046,7 +3046,7 @@
    "months": [
     12
    ],
-   "img": "/static/season/석류.jpg",
+   "img": "/static/season/석류.jpg?v=71",
    "tip": "껍질이 팽팽하고 붉은 빛이 진하며, 들었을 때 무겁고 꼭지가 붙어 있는 것을 고르세요.",
    "n_dish": 8,
    "alias": [
@@ -3079,7 +3079,7 @@
     1,
     12
    ],
-   "img": "/static/season/굴.jpg",
+   "img": "/static/season/굴.jpg?v=71",
    "tip": "껍질이 단단히 닫혀 있고 들었을 때 무거운 것, 깬 굴은 살이 통통하고 투명하며 비린내가 없는 것을 고르세요.",
    "n_dish": 111,
    "alias": [
@@ -3119,7 +3119,7 @@
     4,
     12
    ],
-   "img": "/static/season/홍어.jpg",
+   "img": "/static/season/홍어.jpg?v=71",
    "tip": "살이 희고 탄력이 있으며 뼈와 살이 잘 붙어 있는 것, 비린내가 지나치게 강하지 않은 것을 고르세요.",
    "n_dish": 4,
    "alias": [
@@ -3157,7 +3157,7 @@
    "months": [
     12
    ],
-   "img": "/static/season/서대.jpg",
+   "img": "/static/season/서대.jpg?v=71",
    "tip": "눈이 맑고 아가미가 붉으며, 살에 탄력이 있고 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 2,
    "alias": [
@@ -3191,7 +3191,7 @@
     6,
     12
    ],
-   "img": "/static/season/숭어.jpg",
+   "img": "/static/season/숭어.jpg?v=71",
    "tip": "눈이 투명하고 아가미가 선홍색이며, 살에 탄력이 있고 비린내가 적은 것을 고르세요.",
    "n_dish": 1,
    "alias": [
@@ -3229,7 +3229,7 @@
    "months": [
     1
    ],
-   "img": "/static/season/명태.jpg",
+   "img": "/static/season/명태.jpg?v=71",
    "tip": "눈이 맑고 아가미가 붉은 것, 살이 단단하고 배가 부풀지 않은 것을 고르세요.",
    "n_dish": 30,
    "alias": [
@@ -3265,7 +3265,7 @@
    "months": [
     1
    ],
-   "img": "/static/season/도미.jpg",
+   "img": "/static/season/도미.jpg?v=71",
    "tip": "몸빛이 붉고 선명하며 눈이 맑은 것, 살에 탄력이 있고 비린내가 없는 것을 고르세요.",
    "n_dish": 6,
    "alias": [
@@ -3299,7 +3299,7 @@
     2,
     4
    ],
-   "img": "/static/season/가자미.jpg",
+   "img": "/static/season/가자미.jpg?v=71",
    "tip": "눈이 맑고 등 쪽 껍질이 짙은 것, 살에 탄력이 있고 배가 물러지지 않은 것을 고르세요.",
    "n_dish": 20,
    "alias": [
@@ -3339,7 +3339,7 @@
    "months": [
     2
    ],
-   "img": "/static/season/대구.jpg",
+   "img": "/static/season/대구.jpg?v=71",
    "tip": "눈이 맑고 아가미가 붉으며, 살이 단단하고 비린내가 나지 않는 것을 고르세요.",
    "n_dish": 19,
    "alias": [
@@ -3373,7 +3373,7 @@
    "months": [
     2
    ],
-   "img": "/static/season/대게.jpg",
+   "img": "/static/season/대게.jpg?v=71",
    "tip": "다리를 들었을 때 무겁고 단단하며, 배딱지가 단단하고 냄새가 비리지 않은 것을 고르세요.",
    "n_dish": 3,
    "alias": [
@@ -3405,7 +3405,7 @@
    "months": [
     2
    ],
-   "img": "/static/season/백합.jpg",
+   "img": "/static/season/백합.jpg?v=71",
    "tip": "입을 다물고 있고 깨졌을 때 살이 투명하며 비린내가 없는 것, 들었을 때 무거운 것을 고르세요.",
    "n_dish": 8,
    "alias": [
@@ -3437,7 +3437,7 @@
    "months": [
     2
    ],
-   "img": "/static/season/김.jpg",
+   "img": "/static/season/김.jpg?v=71",
    "tip": "구웠을 때 짙은 녹색을 띠고 기름이 고르게 오른 것, 눅눅하지 않고 바삭한 것을 고르세요.",
    "n_dish": 355,
    "alias": [

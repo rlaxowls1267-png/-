@@ -2587,6 +2587,10 @@ def _season_item(name):
     }
 
 
+# v71: 제철 식재료 '전체' 탭 표시 순서 — 수산물 → 과일 → 채소 (같은 분류 안은 원래 월별 순서 유지)
+_SEASON_ORDER = {"수산물": 0, "과일": 1, "채소": 2}
+
+
 @app.get("/api/seasonal")
 def api_seasonal():
     """제철 음식 — 12개월 품목. 이번 달(now)도 함께 준다."""
@@ -2595,8 +2599,9 @@ def api_seasonal():
     items = data.get("items") or {}
     out = []
     for m in range(1, 13):
-        rows = [_season_item(n) for n in (months.get(str(m)) or [])]
-        out.append({"m": m, "items": [r for r in rows if r]})
+        rows = [r for r in (_season_item(n) for n in (months.get(str(m)) or [])) if r]
+        rows.sort(key=lambda r: _SEASON_ORDER.get(r.get("cat"), 9))   # v71: 수산물 → 과일 → 채소
+        out.append({"m": m, "items": rows})
     now_m = datetime.now(KST).month
     return jsonify(at=data.get("at"), note=data.get("note") or "", now=now_m,
                    total=len(items), months=out)
@@ -2672,6 +2677,8 @@ def api_stories():
     """식재료 뉴스 — 34편과 글마다 연결한 우리 요리·재료, 영상 정보."""
     data = stories_data()
     idx = _story_index()
+    sea_items = seasonal_data().get("items") or {}
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     out = []
     for it in (data.get("items") or []):
         dishes, seen = [], set()
@@ -2685,6 +2692,16 @@ def api_stories():
                            "per": r.get("per") or 0,
                            "new": bool(r.get("new")),
                            "has_video": bool(r.get("video")) and not bool((r.get("video") or {}).get("no_embed"))})
+        # v71: 카드 썸네일 — 대표 재료(ings[0])의 제철 실사 사진이 있으면 그것, 없으면 유튜브 썸네일
+        ings = it.get("ings") or []
+        ig0 = ings[0] if ings else ""
+        thumb = ""
+        if ig0 and ig0 in sea_items and sea_items[ig0].get("img"):
+            img_path = str(sea_items[ig0].get("img"))
+            if os.path.isfile(os.path.join(base_dir, img_path.split("?")[0].lstrip("/"))):
+                thumb = img_path
+        if not thumb and it.get("vid"):
+            thumb = "https://i.ytimg.com/vi/%s/mqdefault.jpg" % it.get("vid")
         out.append({
             "id": it.get("id") or "", "tag": it.get("tag") or "",
             "title": it.get("title") or "", "sum": it.get("sum") or "",
@@ -2692,7 +2709,7 @@ def api_stories():
             "points": it.get("points") or [],
             "vid": it.get("vid") or "", "channel": it.get("channel") or "",
             "views": int(it.get("views") or 0), "dur": it.get("dur") or "",
-            "dishes": dishes, "ings": it.get("ings") or [],
+            "dishes": dishes, "ings": it.get("ings") or [], "thumb": thumb,
             "src": [{"t": s.get("t") or "", "u": s.get("u") or ""}
                     for s in (it.get("src") or []) if s.get("u")],
             "no_embed": bool(it.get("no_embed")),

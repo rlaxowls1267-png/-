@@ -779,7 +779,7 @@ def main():
         for nm, it in sitems.items():
             if not it.get("img"):
                 errors["season"].append(f"{nm}: 사진 없음")
-            elif not os.path.exists(os.path.join(HERE, it["img"].lstrip("/"))):
+            elif not os.path.exists(os.path.join(HERE, str(it["img"]).split("?")[0].lstrip("/"))):
                 errors["season"].append(f"{nm}: 사진 파일 없음 {it['img']}")
             if not it.get("n_dish"):
                 errors["season"].append(f"{nm}: 연결된 요리 0개")
@@ -794,7 +794,29 @@ def main():
                 errors["season"].append(f"index.html 에 {need} 없음")
         if '/api/seasonal' not in app_s or 'seasonal_data' not in app_s:
             errors["season"].append("app.py 에 제철 API 없음")
-        print(f"\n[제철] 품목 {len(sitems)}개 · " +
+        # v71: 겨울 제철 37종(12·1·2월) — 싱싱 실사 640×640 · ?v=71 캐시 무효화 · 수산물→과일→채소 정렬
+        _winter = set((smonths.get("12") or []) + (smonths.get("1") or []) + (smonths.get("2") or []))
+        if len(_winter) != 37:
+            errors["season"].append(f"v71: 겨울(12·1·2월) 제철 고유 품목이 37종이 아님({len(_winter)}종)")
+        _bad_q = [n for n in sorted(_winter) if sitems.get(n) and not str(sitems[n].get("img") or "").endswith(".jpg?v=71")]
+        if _bad_q:
+            errors["season"].append(f"v71: 겨울 제철 사진에 ?v=71 캐시 무효화 없음 {len(_bad_q)}종: {_bad_q[:5]}")
+        try:
+            from PIL import Image as _PI
+            _ws = []
+            for n in sorted(_winter):
+                _p = os.path.join(HERE, str(sitems[n].get("img") or "").split("?")[0].lstrip("/"))
+                if not os.path.isfile(_p) or _PI.open(_p).size != (640, 640):
+                    _ws.append(n)
+            if _ws:
+                errors["season"].append(f"v71: 겨울 제철 사진이 640×640 JPG 가 아님 {_ws[:5]}")
+        except Exception as _e:                        # noqa: BLE001
+            errors["season"].append(f"v71: 겨울 제철 사진 검사 실패 {_e!r}")
+        if '_SEASON_ORDER = {"수산물": 0, "과일": 1, "채소": 2}' not in app_s:
+            errors["season"].append("v71: app.py 제철 정렬 순서(수산물→과일→채소) 없음")
+        if 'rows.sort(key=lambda r: _SEASON_ORDER.get(r.get("cat"), 9))' not in app_s:
+            errors["season"].append("v71: api_seasonal 이 수산물→과일→채소로 정렬하지 않음")
+        print(f"\n[제철] 품목 {len(sitems)}개 · "
               " ".join(f"{m}월 {len(smonths.get(str(m)) or [])}" for m in range(1, 13)))
     except FileNotFoundError:
         errors["season"].append("data/seasonal.json 없음")
@@ -807,7 +829,7 @@ def main():
         app_src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
         sw_src_k = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         for need in ('id="viewKit"', 'id="tabKit"', 'id="kitList"', "주방꿀템",
-                     "/static/badges/kit.png", "xmasOn",
+                     "xmasOn",
                      ".snow", "pointer-events:none"):
             if need not in html_k:
                 errors["kit"].append(f"index.html 에 {need} 없음")
@@ -839,8 +861,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v70' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v70 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v71' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v71 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1034,20 +1056,28 @@ def main():
         _hg = html_v.find('id="v2Box"')
         if not (0 <= _hi < _hb < _hs < _hg):
             errors["viral"].append("홈 화면 순서가 간판 → 배너 → 검색 → TOP100 이 아님")
-        # v68: 4개 서브탭 통일 UI (제철·편의점·뉴스·주방 — 집밥 수다방 삭제) — 동일 히어로·칩·카드 셸
-        if html_v.count('class="uhero"') < 4:
-            errors["viral"].append(f"4개 서브탭 통일 히어로(.uhero)가 4개 미만({html_v.count('class=\"uhero\"')}개)")
-        for need in ('class="u-backrow"', 'class="uchips"', 'class="usec"', 'class="ugrid"',
-                     'class="uhero-mark"', 'class="uhero-pill"', 'class="uhero-desc"',
-                     'ucard textonly', '.ucard.textonly',
+        # v71: 4개 서브탭 홈 B안 통일 — 탭마다 5장 배너 캐러셀(총 20장 ?v=71) + 홈 .v2row 가로형 실사 카드
+        if html_v.count('class="v2carousel tabcar"') < 4:
+            errors["viral"].append(f"v71: 탭 배너 캐러셀이 4개 미만({html_v.count('class=\"v2carousel tabcar\"')}개)")
+        _tb = re.findall(r'/static/banners/(t[1-4]_0[1-5]_[a-z]+\.jpg)\?v=71', html_v)
+        if len(set(_tb)) != 20:
+            errors["viral"].append(f"v71: 탭 배너 20종(?v=71) 연결이 20장이 아님({len(set(_tb))}장)")
+        for _bn in sorted(set(_tb)):
+            if not os.path.isfile(os.path.join(HERE, "static", "banners", _bn)):
+                errors["viral"].append(f"v71: 배너 파일 없음 static/banners/{_bn}")
+        if 'class="uhero"' in html_v or 'class="u-backrow"' in html_v:
+            errors["viral"].append("v71: 탭 화면에 제거한 uhero/u-backrow 간판이 남아 있음")
+        for need in ('class="uchips"', 'class="usec"', 'class="v2grid"', 'v2row trow',
+                     'id="carSeason"', 'id="carConv"', 'id="carStory"', 'id="carKit"',
                      'id="seasonChips"', 'id="seasonMonthSel"', 'id="convCats"', 'id="storyChips"',
-                     'id="kitChips"'):
+                     'id="kitChips"', 'function initTabCarousels', 'function tabHead',
+                     'const stHay = s => stNorm([s.title, (s.ings || [""])[0]].join(" "));'):
             if need not in html_v:
-                errors["viral"].append(f"index.html 통일 탭 UI에 {need} 없음")
-        # 식재료 뉴스 탭 카드에는 음식/썸네일 사진을 넣지 않는다(태진님 최종 결정)
+                errors["viral"].append(f"v71: index.html 통일 탭 UI에 {need} 없음")
+        # v71: 식재료 뉴스 카드 — 대표 재료 실사 사진/유튜브 썸네일(.v2row-th · s.thumb) 사용
         _sc = re.search(r'function storyCard\(s, i\)\{(.*?)\n\}', html_v, re.S)
-        if not _sc or 'uthumb' in _sc.group(1) or '<img' in _sc.group(1):
-            errors["viral"].append("식재료 뉴스 카드(storyCard)에 사진이 들어 있음")
+        if not _sc or 'v2row-th' not in _sc.group(1) or 's.thumb' not in _sc.group(1):
+            errors["viral"].append("v71: 식재료 뉴스 카드(storyCard)에 썸네일(.v2row-th · s.thumb)이 없음")
         if 'id="tabViral"' in html_v or '화제영상' in html_v:
             errors["viral"].append("제거한 화제영상 탭/문구가 남아 있음")
         if 'og-image.png?v=68' not in html_v:
@@ -1064,8 +1094,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v70' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v70 가 아님")
+        if 'babgap-v71' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v71 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1075,12 +1105,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v70"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v71"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
-        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v70)에서 뽑은 버전 쿼리(?v=v70)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v70";',
+        # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v71)에서 뽑은 버전 쿼리(?v=v71)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v71";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1121,6 +1151,8 @@ def main():
                     errors["viral"].append(f"v49: index.html 에 식재료 뉴스 요소 {_need} 없음")
             if 'points' not in app_v or '"vid": it.get("vid")' not in app_v:
                 errors["viral"].append("v49: app.py /api/stories 가 points·vid·views 를 내려주지 않음")
+            if '"thumb": thumb' not in app_v or 'i.ytimg.com/vi/%s/mqdefault.jpg' not in app_v:
+                errors["viral"].append("v71: app.py /api/stories 가 카드 썸네일(thumb — 대표 재료 제철 사진/유튜브 썸네일)을 내려주지 않음")
             print(f"\n[식재료 뉴스] 6대 주제 유튜브 {len(_yt_items)}편 · 기존 {len(_sitems) - len(_yt_items)}편 · 칩 6개 · 영상 플레이어·핵심 방법 확인")
         except Exception as e:
             errors["viral"].append(f"v49 식재료 뉴스 검사 실패 {e!r}")
