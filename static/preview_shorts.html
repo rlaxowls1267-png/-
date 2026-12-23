@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F5FAFF">
 <meta name="format-detection" content="telephone=no">
@@ -1842,6 +1842,11 @@ body.in-detail #readProg{display:block}
   #viewDetail .wishbtn.pop,#viewDetail .servstep.bump{animation:none}
   .toby-btn.hop img,.toby-bubble.pop{animation:none}
 }
+
+/* ══ v13: 모바일 앱 더블탭·핀치·검색창 자동 확대 완전 차단 (iPhone Safari + Android Chrome) ══ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{touch-action:manipulation}
+button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubble,.chip,.uchip,.sbtn,.svbtn,.wishbtn,.tp-btn,.tp-clear,.util,.v2dot-b,.toppill,.v2more,.sheet-btn,.v2slide,.signimg{touch-action:manipulation;-ms-touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -3383,6 +3388,23 @@ function footToast(msg){
   drawViral();
   window.addEventListener("hashchange", route);
   route();
+})();
+
+/* ══════════════════ v13: 핀치 줌·더블탭 확대 차단 (iOS Safari + Android Chrome) ══════════════════
+   - 유튜브 iframe·1손가락 세로 스크롤·캐러셀 스와이프·버튼 연타(토비·찜·+/-)는 절대 건드리지 않는다.
+   - 더블탭 확대는 CSS touch-action:manipulation으로만 막고 touchend preventDefault는 하지 않는다. */
+(function(){
+  var doc = document;
+  // 1) iOS Safari 핀치(제스처) 확대 차단 — iframe 내부는 별도 문서라 이 이벤트가 올라오지 않는다
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function(t){
+    doc.addEventListener(t, function(e){
+      if(e.cancelable !== false) e.preventDefault();
+    }, {passive: false});
+  });
+  // 2) 2손가락 touchmove 차단 (iOS Safari 핀치·Android 크롬 핀치) — 1손가락 스크롤은 통과
+  doc.addEventListener("touchmove", function(e){
+    if(e.touches && e.touches.length > 1 && e.cancelable !== false) e.preventDefault();
+  }, {passive: false});
 })();
 
 </script>
