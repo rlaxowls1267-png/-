@@ -3839,3 +3839,11 @@ def web_index():
 @app.get("/index.html")
 def web_index_html():
     return _index_response()
+
+
+@app.get("/preview-shorts")
+def preview_shorts():
+    resp = send_from_directory(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"), "preview_shorts.html")
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
