@@ -1766,7 +1766,7 @@ body.in-detail #readProg{display:block}
 #viewDetail .wishbtn.pop{animation:v6pop .36s cubic-bezier(.3,.7,.4,1)}
 
 /* ⑥ 인분 스테퍼 (− N인분 +) */
-#viewDetail .rserv{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 2px}
+#viewDetail .rserv{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 0}
 #viewDetail .servstep{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid #A9D3FF;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);box-shadow:0 2px 8px rgba(24,108,230,.10)}
 #viewDetail .servstep.bump{animation:v6bump .26s ease-out}
 #viewDetail .servstep .svbtn{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid #BFDCFF;background:#fff;color:#0E5FD6;font-family:inherit;font-size:18px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(24,108,230,.12);transition:transform .12s ease,background .2s ease}
@@ -2156,7 +2156,7 @@ function v7Reset(){
   if(V7_IO){ try{ V7_IO.disconnect(); }catch(e){} V7_IO = null; }
   const v = $("viewDetail");
   if(v) v.querySelectorAll("[data-num]").forEach(function(el){ if(el._raf){ cancelAnimationFrame(el._raf); el._raf = null; } });
-  if(v) v.querySelectorAll("#shockBanner,#kcalCard,#rows,.totals,#seasonWrap,#shopCmp").forEach(function(b){ b._v7gen = (b._v7gen || 0) + 1; });
+  if(v) v.querySelectorAll("#shockBanner,#kcalCard,#rows,#seasonWrap,#shopCmp").forEach(function(b){ b._v7gen = (b._v7gen || 0) + 1; });
 }
 function v7Arm(box){
   if(!box) return;
@@ -2218,7 +2218,7 @@ function setupV7Motion(){
     v.querySelectorAll(".fill[data-pct]").forEach(function(el){ el.style.width = (el.dataset.pct || "0") + "%"; });
     return;
   }
-  const boxes = [$("shockBanner"), $("kcalCard"), $("rows"), v.querySelector(".totals"), $("seasonWrap"), $("shopCmp")].filter(function(b){
+  const boxes = [$("shockBanner"), $("kcalCard"), $("rows"), $("seasonWrap"), $("shopCmp")].filter(function(b){
     return b && b.querySelector("[data-num], .fill[data-pct]");
   });
   if(!boxes.length) return;
@@ -2631,9 +2631,6 @@ function shockHtml(d){
     save = 0; word = "차이 없어요";
     rateHtml = '<em id="shRate" hidden>-</em>';
   }
-  var mx = Math.max(total, delTotal, 1);
-  var labA = n0 === 1 ? "집밥 (한 그릇)" : "집밥 (" + n0 + "인분)";
-  var labB = n0 === 1 ? "배달 메뉴 평균" : "배달 메뉴 평균 (" + n0 + "인분)";
   var sub = n0 === 1 ? ("배달 메뉴 평균 " + won(delMid) + " 대비 한 그릇 기준") : ("배달 메뉴 평균 " + won(delMid) + " × " + n0 + "인분 대비");
   return '<div class="shock" id="shockBanner">' +
     '<div class="kicker">배달 한 번 참으면 일주일 식비가 달라져요</div>' +
@@ -2644,10 +2641,6 @@ function shockHtml(d){
     '</div>' +
     '<div class="gain"><div class="gmain"><b id="shSave"><span class="nv" data-num="' + save + '">' + Number(save).toLocaleString("ko-KR") + '</span><span class="unit">원</span></b><span id="shSaveWord" class="word">' + word + '</span>' + rateHtml + '</div>' +
       '<div class="gsub" id="shSub">' + sub + '</div></div>' +
-    '<div class="bar a"><div class="top"><span id="diyLabel">' + labA + '</span><span id="diyWon" class="val" data-num="' + total + '" data-suf="원">' + won(total) + '</span></div>' +
-      '<div class="track"><div class="fill a" id="diyBar" data-pct="' + Math.round(total / mx * 100) + '" style="width:0%"></div></div></div>' +
-    '<div class="bar b"><div class="top"><span id="delLabel">' + labB + '</span><span id="delWon" class="val" data-num="' + delTotal + '" data-pre="약 " data-suf="원">약 ' + won(delTotal) + '</span></div>' +
-      '<div class="track"><div class="fill b" id="delBar" data-pct="' + Math.round(delTotal / mx * 100) + '" style="width:0%"></div></div></div>' +
   '</div>';
 }
 
@@ -2725,14 +2718,8 @@ function ingHtml(d){
     seasonBtn = '<button class="sbtn" id="moreIng" type="button" hidden></button>';
     seasonWrap = '<div class="seasonwrap" id="seasonWrap" hidden></div>';
   }
-  var serv = Number(d.servings || 1);
-  var totals = '<div class="totals">' +
-    '<div class="total"><span class="lb">재료비</span><span class="num" id="sum" data-num="' + d.total + '" data-suf="원">' + won(d.total) + '</span></div>' +
-    '<div class="total"><span class="lb">한 그릇</span><span class="num" id="per" data-num="' + d.per + '" data-suf="원">' + won(d.per) + '</span></div>' +
-    '</div>';
   return '<div id="rows">' + (rows || (items.length ? '' : '<div class="hit-note">이 요리는 아직 재료 값을 못 구했어요.</div>')) + '</div>' +
-    seasonBtn + seasonWrap + totals +
-    shopCmpHtml(d) +
+    seasonBtn + seasonWrap +
     '<p class="pricebasis" id="priceBasis">실제 쓰는 양 기준 · 양념 포함 · 실제 가격과 다를 수 있어요</p>';
 }
 
@@ -2862,11 +2849,12 @@ function detailHtml(d){
       '<div class="rhead">오늘의 장보기</div>' +
       '<h2 class="rdish" id="dishName">' + esc(d.name) + '</h2>' +
       (desc ? '<p class="dishdesc" id="dishDesc">' + esc(desc) + '</p>' : '') +
-      servStepHtml(d) +
       '<figure class="hero is-loading" id="dishHero"><img id="dishHeroImg" src="' + esc(bustImg(d.img)) + '" alt="' + esc(d.name) + ' AI 생성 사진" loading="eager" decoding="async" onerror="this.closest(\'.hero\').hidden=true"></figure>' +
       '<p class="herocredit" id="dishHeroCredit"><span aria-hidden="true">ⓘ</span> 사진 · AI 생성</p>' +
       '<div class="vidwrap" id="vidWrap">' + shortsHtml(d) + '</div>' +
+      servStepHtml(d) +
       shockHtml(d) +
+      shopCmpHtml(d) +
       nutriHtml(d.nutri) +
       ingHeadHtml(d) +
       ingHtml(d) +
@@ -3006,8 +2994,6 @@ function applyServings(){
   const total = calcTotalAt(d, n);
   const per = (n === base) ? Number(d.per || Math.round(total / n)) : Math.round(total / n);
   DET.total = total; DET.per = per;
-  v7SetNum($("sum"), total, V7_SERV_DUR);
-  v7SetNum($("per"), per, V7_SERV_DUR);
   document.querySelectorAll("#viewDetail .row3[data-cost]").forEach(function(row){
     const c = Number(row.dataset.cost || 0);
     if(row.dataset.priced === "1" && c > 0) v7SetNum(row.querySelector(".won"), Math.round(c * f), V7_SERV_DUR);
@@ -3016,7 +3002,7 @@ function applyServings(){
   });
   syncServUI();
   updateShockUI();
-  shopCmpUpdate();
+  /* v14(#25): #shopCmp 는 1인분(원본 인분 d.servings) 총량 고정 — 스테퍼를 눌러도 갱신하지 않는다 */
   const st = $("servStep");
   if(st && !RM){ st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump"); }
 }
@@ -3043,16 +3029,8 @@ function updateShockUI(){
     if(word) word.textContent = "차이 없어요";
     if(rate) rate.hidden = true;
   }
-  v7SetNum($("diyWon"), total, V7_SERV_DUR);
-  v7SetNum($("delWon"), delTotal, V7_SERV_DUR);
-  const la = $("diyLabel"), lb = $("delLabel"), sub = $("shSub");
-  if(la) la.textContent = n === 1 ? "집밥 (한 그릇)" : "집밥 (" + n + "인분)";
-  if(lb) lb.textContent = n === 1 ? "배달 메뉴 평균" : "배달 메뉴 평균 (" + n + "인분)";
+  const sub = $("shSub");
   if(sub) sub.textContent = n === 1 ? ("배달 메뉴 평균 " + won(delMid) + " 대비 한 그릇 기준") : ("배달 메뉴 평균 " + won(delMid) + " × " + n + "인분 대비");
-  const mx = Math.max(total, delTotal, 1);
-  const da = $("diyBar"), db = $("delBar");
-  if(da){ da.dataset.pct = String(Math.round(total / mx * 100)); if(!da._v7wait) da.style.width = da.dataset.pct + "%"; }
-  if(db){ db.dataset.pct = String(Math.round(delTotal / mx * 100)); if(!db._v7wait) db.style.width = db.dataset.pct + "%"; }
   const duel = document.querySelector("#shockBanner .duel");
   if(duel) duel.classList.toggle("is-long", Math.max(total, delTotal) >= 100000);
   const sb = $("shSave");
@@ -3060,7 +3038,7 @@ function updateShockUI(){
 }
 function shopCmpUpdate(){
   const d = CUR_DISH; if(!d) return;
-  const n = DET.n;
+  const n = DET.base;   /* v14(#25): 인분 스테퍼와 무관하게 원본(1인분 기준) 총량 고정 */
   const c = shopCmpCalc(d, n);
   const box = $("shopCmp");
   if(!c || !box) return;
