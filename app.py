@@ -364,8 +364,23 @@ def apply_live(items):
                 row["cost"] = max(10, cost)
         elif row.get("price"):
             row.setdefault("src", "ref")
+        # v89: '상품 보기' 링크는 쿠팡 파트너스 오픈API 인기 상품(캐시) 우선. 없으면 기존 링크 그대로.
+        _pu = _popular_of(row.get("n"))
+        if _pu:
+            row["url"] = _pu.get("url") or row.get("url")
+            row["pop_prod"] = _pu.get("prod") or ""
+            row["pop_price"] = _pu.get("price")
         out.append(row)
     return out
+
+
+def _popular_of(name):
+    """쿠팡 파트너스 인기 상품 캐시(data/coupang_popular.json) 조회 — 없으면 None."""
+    try:
+        import coupang_popular
+        return coupang_popular.lookup(name)
+    except Exception:
+        return None
 
 
 # ── 없는 요리는 그 자리에서 만든다 (온디맨드) ──────────────────
@@ -2134,6 +2149,24 @@ def infer_ing(d, limit=12):
     return got
 
 
+_SHORTS = {"at": 0.0, "map": None}
+
+
+def shorts_map():
+    """v89: 노출 요리별 유튜브 쇼츠(세로 <180초) — data/shorts.json (전수 라이브 점검 통과분만)."""
+    now = datetime.now(KST).timestamp()
+    if _SHORTS["map"] is not None and now - _SHORTS["at"] < 300:
+        return _SHORTS["map"]
+    data = _read_json("shorts.json") or {}
+    items = data.get("items") if isinstance(data, dict) else {}
+    _SHORTS.update({"map": items if isinstance(items, dict) else {}, "at": now})
+    return _SHORTS["map"]
+
+
+def shorts_of(k):
+    return shorts_map().get(str(k or "")) or None
+
+
 @app.get("/api/dish")
 def api_dish():
     k = (request.args.get("k") or "").strip()
@@ -2166,6 +2199,7 @@ def api_dish():
         "image_t": img_out(d.get("image_t") or _thumb(d.get("image") or "")),
         "image_from": image_from_out(d),
         "video": ({} if _noemb_menu else (d.get("video") or show_of(d))),
+        "shorts": shorts_of(k),
         "no_embed": _noemb_menu,
         "hidden": bool(is_hidden(k)),
         "est": d.get("est", 0),
@@ -2439,11 +2473,12 @@ def api_reuse():
             nm = orig.get(key) or key
             p = book.get(nm) or {}
             q = _q(p.get("prod") or nm)
+            _pu = _popular_of(nm)
             prices.append({
                 "name": nm,
                 "price": p.get("price"),
                 "src": p.get("src") or "coupang",
-                "url": COUPANG_LINK,
+                "url": (_pu.get("url") if _pu else "") or COUPANG_LINK,
                 "search": COUPANG_LINK,
             })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
@@ -3573,7 +3608,8 @@ def api_tools_top():
 
 
 def _tools_out(rows):
-    """도구 목록의 이름 키를 name 과 n 둘 다로 내려 준다(화면이 어느 쪽을 읽어도 되게)."""
+    """도구 목록의 이름 키를 name 과 n 둘 다로 내려 준다(화면이 어느 쪽을 읽어도 되게).
+    v89: 각 도구의 쿠팡 링크(links[].url)와 url 을 파트너스 API 인기 상품(캐시)으로 바꾼다."""
     out = []
     for t in rows or []:
         if not isinstance(t, dict):
@@ -3582,8 +3618,35 @@ def _tools_out(rows):
         row = dict(t)
         row["name"] = name
         row["n"] = name
+        _pu = _popular_of(name)
+        if _pu and _pu.get("url"):
+            row["url"] = _pu["url"]
+            if isinstance(row.get("links"), list):
+                links = []
+                for ln in row["links"]:
+                    ln2 = dict(ln) if isinstance(ln, dict) else ln
+                    if isinstance(ln2, dict) and ln2.get("shop") == "coupang":
+                        ln2["url"] = _pu["url"]
+                    links.append(ln2)
+                row["links"] = links
         out.append(row)
     return out
+
+
+@app.get("/api/popular")
+def api_popular():
+    """v89: 쿠팡 파트너스 API 인기 상품 캐시(정규화 키 → 링크). 주방꿀템·조리도구 단어 링크용."""
+    try:
+        import coupang_popular
+        m = coupang_popular.lookup_map()
+        ca = coupang_popular.load()
+        items = {k: {"u": v.get("url"), "p": v.get("prod"), "pr": v.get("price")} for k, v in m.items()}
+        at = ca.get("at")
+    except Exception:
+        items, at = {}, None
+    resp = jsonify(items=items, at=at)
+    resp.headers["Cache-Control"] = "public, max-age=300"
+    return resp
 
 
 @app.get("/api/tools")

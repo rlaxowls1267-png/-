@@ -159,8 +159,8 @@ def man_theme_check(text):
         m2 = json.loads(text)
     except Exception:                                   # noqa: BLE001
         return True
-    return (str(m2.get("theme_color") or "").upper() != "#FAF8F5"
-            or str(m2.get("background_color") or "").upper() != "#FAF8F5")
+    return (str(m2.get("theme_color") or "").upper() != "#F5FAFF"
+            or str(m2.get("background_color") or "").upper() != "#F5FAFF")
 
 
 def parse_use(use):
@@ -431,8 +431,8 @@ def main():
                 errors["pwa"].append(f"favicon.ico 에 {s}x{s} 없음 (지금 {got})")
     try:
         html_head = open(INDEX, encoding="utf-8").read()
-        for need in ('href="/favicon.ico"', 'href="/icon-192.png"', 'href="/apple-touch-icon.png"',
-                     'property="og:image" content="https://babgap.app/og-image.png?v=68"'):
+        for need in ('href="/favicon.ico?v=89"', 'href="/icon-192.png?v=89"', 'href="/apple-touch-icon.png?v=89"',
+                     'property="og:image" content="https://babgap.app/og-image-sky.jpg?v=89"'):
             if need not in html_head:
                 errors["pwa"].append(f"index.html 에 {need} 없음")
         if 'og:image" content="https://babgap.app/og-image.png"' in html_head:
@@ -518,11 +518,10 @@ def main():
         if "it.image_t" not in html:
             errors["copy"].append("index.html 남은 재료 카드가 it.image_t 사진을 읽지 않음")
         # v28 — 배달비 제거: 배달 값 = 배달 플랫폼 메뉴 판매가의 평균치(추가 요금 없음)
-        for need in ('id="priceBasis"', 'id="priceExtra"', 'id="shSub"',
-                     '실제 쓰는 양 기준 · 양념 포함, 가스·전기 제외',
+        for need in ('id="priceBasis"', 'id="shSub"', 'id="servStep"', 'id="shopCmp"',
+                     '실제 쓰는 양 기준 · 양념 포함 · 실제 가격과 다를 수 있어요',
                      '배달 메뉴 평균 ', ' 대비 한 그릇 기준',
-                     '집밥 (한 그릇)', '배달 메뉴 평균',
-                     '재료·배달 가격은 시세에 따라 변동될 수 있습니다.', 'class="gain"'):
+                     '배달 메뉴 평균', 'class="gain"'):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
         for gone in ('id="shBasis"', 'id="v2"', 'id="v3"', 'class="verdict"', 'id="note"',
@@ -571,7 +570,7 @@ def main():
                 errors["copy"].append("v81: 최상단 고지 바(#affBar)에 쿠팡 권장 확정 문구가 그대로 있지 않음")
             if "제공받을 수 있" in html or "소정의 수수료" in html:
                 errors["copy"].append("v81: 조건부 대가성 표현(제공받을 수 있/소정의 수수료)이 index.html 에 남아 있음")
-            if ".affbar{" not in html or "background:#FFF3EF" not in html or "color:#B91C1C" not in html:
+            if ".affbar{" not in html or "background:#EEF6FF" not in html or "color:#0B4FC4" not in html:
                 errors["copy"].append("v81: 최상단 고지 바 스타일(.affbar · 눈에 띄는 배경 #FFF3EF / 글자 #B91C1C)이 없음")
             if not re.search(r"\.affbar p\{[^}]*font-size:1[23](?:\.\d+)?px[^}]*font-weight:[78]00", html):
                 errors["copy"].append("v81: 최상단 고지 바 글씨가 본문보다 크거나 굵게(12~13px · 700~800) 지정되지 않음")
@@ -590,7 +589,7 @@ def main():
             errors["copy"].append("index.html 에 undefined 노출")
         # v25 — 매거진 슬라이드·신뢰 푸터·시세 안내문, 그리고 감출 출처 표기가 화면에 없을 것
         for need in ('id="footTrust"',
-                     "집밥 원가", "All Rights Reserved", "1~2인분 기준 참고가", 'id="priceNote"',
+                     "집밥 원가", "All Rights Reserved", "1~2인분 기준 참고가",
                      'data-doc="basis"', 'data-doc="privacy"', 'id="docSheet"'):
             if need not in html:
                 errors["copy"].append(f"index.html 에 {need} 없음")
@@ -924,7 +923,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v88' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1020,7 +1019,7 @@ def main():
                     'data-ck="cut"', 'data-ck="reuse"', 'class="lk ', 'class="sb-btn"', 'class="sb"', 'class="toolmark"',
                     'class="cut ', 'class="buy"')
         _cp_anchors = [t for t in re.findall(r"<a\b[^>]*>", html_k) if any(x in t for x in _cp_mark)]
-        _bad_cp = [t for t in _cp_anchors if ('target="_blank"' not in t or 'rel="noopener"' not in t)]
+        _bad_cp = [t for t in _cp_anchors if ('target="_blank"' not in t or 'noopener' not in t)]
         if _bad_cp:
             errors["kit"].append(f"쿠팡 링크 {len(_bad_cp)}곳에 target=_blank rel=noopener 가 없음: {_bad_cp[0][:140]}")
         if not _cp_anchors:
@@ -1038,11 +1037,10 @@ def main():
         if "k.m === 12 && k.d <= 25" not in html_k:
             errors["kit"].append("크리스마스 테마 자동 복귀 조건(12/25 이하) 없음")
         # v33: 웜피치 브랜드 통일 — 팔레트·A1 로고 자리·상세 비교/재료/장보기 CTA·안심 문구
-        for need in ('--paper:#FAF8F5', '--peach:#FFF4EE', '--glow:#FFE9DD', '--accent:#FF5830',
-                     '--ink:#23201E', '--accent2:#0B7652', '--acc-dk:#E2421C',
+        for need in ('--paper:#F5FAFF', '--peach:#EAF4FF', '--glow:#D2E7FF', '--accent:#0E5FD6',
+                     '--ink:#16233A', '--accent2:#1273D6', '--acc-dk:#0B4FC4',
                      'class="toplogo"', 'id="topInstall"', 'id="quickChips"', 'class="assure"',
-                     'class="inghead"', 'id="moreIng"', 'id="shopBanner"', 'class="shopbanner"',
-                     '이 레시피가 도움이 됐다면', '쿠팡에서 바로 장보기',
+                     'class="inghead"', 'id="moreIng"', 'id="shopCmp"',
                      'class="reusehead"', '남은 재료로 내일 한 끼'):
             if need not in html_k:
                 errors["kit"].append(f"index.html 에 v33 웜피치 요소 {need} 없음")
@@ -1113,7 +1111,7 @@ def main():
         for need in ('id="v2Hero"', 'id="v2Grid"', 'id="v2More"',
                      'id="searchForm"', 'id="tpPanel"', 'id="tpScrim"', 'id="tpRanks"',
                      "실시간 검색 순위", 'role="listbox"', "api/viral", "api/trending",
-                     'class="tp-search"', 'id="tpSearchWrap"', 'id="shopBanner"', 'data-ck="shop"'):
+                     'class="tp-search"', 'id="tpSearchWrap"', 'data-ck="shop"'):
             if need not in html_v:
                 errors["viral"].append(f"index.html 에 {need} 없음")
         # v42 최종: 홈 = 간판 → 황금레시피 배너 → 검색창 → TOP100 (홈 첫 화면 순서)
@@ -1147,7 +1145,7 @@ def main():
             errors["viral"].append("v71: 식재료 뉴스 카드(storyCard)에 썸네일(.v2row-th · s.thumb)이 없음")
         if 'id="tabViral"' in html_v or '화제영상' in html_v:
             errors["viral"].append("제거한 화제영상 탭/문구가 남아 있음")
-        if 'og-image.png?v=68' not in html_v:
+        if 'og-image-sky.jpg?v=89' not in html_v:
             errors["viral"].append("og:image 캐시 무효화(?v=68) 없음")
         if '유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span>' not in html_v:
             errors["viral"].append("섹션 제목 '유튜브 황금레시피 TOP100' 없음")
@@ -1161,7 +1159,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v88' not in sw_v:
+        if 'babgap-v89' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1172,12 +1170,12 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v88"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
         # v70: 공유 버튼 주소 OG 캐시 자동 버전화 — APP_VER(v88)에서 뽑은 버전 쿼리(?v=v88)를 홈·요리 상세 공유 URL 에 자동으로 붙인다
-        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v88";',
+        for need70 in ('const ver = (typeof APP_VER === "string" && APP_VER.match(/v\\d+/)) ? APP_VER.match(/v\\d+/)[0] : "v89";',
                        'function shareHomeUrl(){ return "https://babgap.app/?v=" + shareVer(); }',
                        'function shareDishUrl(k){ return "https://babgap.app/?dish=" + encodeURIComponent(String(k || "")) + "&v=" + shareVer(); }',
                        'const SITE_URL = shareHomeUrl();',
@@ -1203,10 +1201,10 @@ def main():
         if '.tophome{' not in html_v or '.tophome[hidden]' in html_v:
             errors["viral"].append("v72: 상단바 '‹ 홈으로' 필 CSS(.tophome) 없음")
         # v72: 홈 배너 5종 + 탭 배너 20종 = 25장 ?v=73 · eager 로드 · 실패 시 재시도(bannerFail) · '쿠팡'·'밥값 babgap.app' 문구 제거
-        _hb = re.findall(r'/static/banners/(banner_info_[1-5]\.jpg)\?v=(?:73|76)', html_v)
+        _hb = re.findall(r'/static/banners/sky/(banner_info_[1-5]\.jpg)\?v=89', html_v)
         if len(set(_hb)) != 5:
             errors["viral"].append(f"v72: 홈 배너 5종(?v=73/76) 연결이 5장이 아님({len(set(_hb))}장)")
-        if '/static/banners/banner_info_2.jpg?v=76' not in html_v:
+        if '/static/banners/sky/banner_info_2.jpg?v=89' not in html_v:
             errors["viral"].append("v76: 홈 배너 2번(요리 1,753개로 수정)이 ?v=76 으로 캐시 갱신되지 않음")
         _bl = [ln for ln in html_v.split("\n") if '/static/banners/' in ln and 'class="v2slide"' in ln]
         if len(_bl) != 25:
@@ -1433,7 +1431,7 @@ def main():
             errors["viral"].append(f"v74 검사 실패 {e!r}")
         # v75: 재료 익숙한 단위 병기 — 확신 표(밀도·개당 g) 기반 '주표기 · 보조' 힌트
         try:
-            for _s75 in ("MH_G_SPOON", "MH_PIECE", "MH_TOKEN", "MH_PRE_FAM", "function mhMeasure", "function useTxt", 'id="measureNote"', 'class="mh"'):
+            for _s75 in ("MH_G_SPOON", "MH_PIECE", "MH_TOKEN", "MH_PRE_FAM", "function mhMeasure", "function useTxt", 'class="mh"'):
                 if _s75 not in html_v:
                     errors["viral"].append(f"v75: 익숙한 단위 병기 요소 없음 — {_s75}")
             if "spoonOf(" in html_v:

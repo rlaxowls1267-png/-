@@ -1,0 +1,439 @@
+# -*- coding: utf-8 -*-
+"""쿠팡 파트너스 오픈API '인기 상품' 링크 캐시 + 순환 갱신 (2026-12-24, v89).
+
+왜 캐시인가
+    상품검색 API(`/products/search`)는 호출 한도가 있고(공식 50회/분), 초과하면 일정 기간
+    차단될 수 있다. 그래서 요청마다 부르지 않고 키워드별 결과를 `data/coupang_popular.json`
+    에 쌓아 두고, 앱(app.py)은 캐시만 읽는다. 캐시에 없는 키워드는 기존 링크로 안전하게
+    내려가고(fallback), 순환 갱신이 한도 안에서 채워 나간다.
+
+키
+    금고 이름: COUPANG_PARTNERS_ACCESS_KEY / COUPANG_PARTNERS_SECRET_KEY
+    (예비 이름 COUPANG_ACCESS_KEY / COUPANG_SECRET_KEY 도 받는다.)
+    값은 환경변수에서만 읽고 로그·파일·응답에 남기지 않는다.
+
+명령
+    python3 coupang_popular.py --status            # 커버리지·대기열·한도 현황
+    python3 coupang_popular.py --run [--max N]     # 한도 안에서 대기열 계산 (기본 간격 2.0초)
+    python3 coupang_popular.py --run --interval 2.0 --max 140
+"""
+import argparse
+import fcntl
+import hashlib
+import hmac
+import json
+import os
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+CACHE = os.path.join(DATA, "coupang_popular.json")
+LOCK = os.path.join(DATA, ".coupang_popular.lock")
+
+HOST = "https://api-gateway.coupang.com"
+SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
+KST = timezone(timedelta(hours=9))
+
+# 한도 보수치 — 공식 문서(상품검색 50회/분)의 60% 이하로만 부른다.
+MAX_PER_MIN = 30
+DEFAULT_INTERVAL = 2.0
+
+
+def enabled():
+    return bool((os.environ.get("COUPANG_PARTNERS_ACCESS_KEY") and os.environ.get("COUPANG_PARTNERS_SECRET_KEY"))
+                or (os.environ.get("COUPANG_ACCESS_KEY") and os.environ.get("COUPANG_SECRET_KEY")))
+
+
+def _keys():
+    a = os.environ.get("COUPANG_PARTNERS_ACCESS_KEY") or os.environ.get("COUPANG_ACCESS_KEY") or ""
+    s = os.environ.get("COUPANG_PARTNERS_SECRET_KEY") or os.environ.get("COUPANG_SECRET_KEY") or ""
+    return a, s
+
+
+def _auth(method, path, query):
+    access, secret = _keys()
+    dt = datetime.now(timezone.utc).strftime("%y%m%dT%H%M%SZ")
+    msg = dt + method + path + query
+    sig = hmac.new(secret.encode("utf-8"), msg.encode("utf-8"), hashlib.sha256).hexdigest()
+    return "CEA algorithm=HmacSHA256, access-key=%s, signed-date=%s, signature=%s" % (access, dt, sig)
+
+
+class RateLimited(Exception):
+    pass
+
+
+def search(keyword, limit=10, timeout=12):
+    """상품검색 1회. 실패(429 등)는 예외. 결과는 [{prod, price, url, id, rocket, img, rank}]."""
+    q = urllib.parse.urlencode({"keyword": keyword, "limit": int(limit)})
+    req = urllib.request.Request(HOST + SEARCH_PATH + "?" + q, method="GET")
+    req.add_header("Authorization", _auth("GET", SEARCH_PATH, q))
+    req.add_header("Content-Type", "application/json;charset=UTF-8")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = json.loads(r.read().decode("utf-8", "ignore"))
+    except urllib.error.HTTPError as e:
+        if e.code in (429, 403):
+            raise RateLimited("HTTP %s" % e.code)
+        raise
+    if str(body.get("rCode")) not in ("0", "None"):
+        msg = str(body.get("rMessage") or "")
+        if "limit" in msg.lower() or "한도" in msg or "rate" in msg.lower():
+            raise RateLimited(msg[:80])
+        raise RuntimeError("rCode=%s %s" % (body.get("rCode"), msg[:80]))
+    items = ((body.get("data") or {}).get("productData")) or []
+    out = []
+    for i, it in enumerate(items):
+        try:
+            price = int(it.get("productPrice") or 0)
+        except Exception:
+            price = 0
+        out.append({
+            "prod": it.get("productName") or "",
+            "price": price,
+            "url": it.get("productUrl") or "",
+            "id": it.get("productId"),
+            "rocket": bool(it.get("isRocket")),
+            "img": it.get("productImage") or "",
+            "rank": int(it.get("rank") or (i + 1)),
+            "cat": it.get("categoryName") or "",
+        })
+    return out
+
+
+# ── 키워드 정리 ─────────────────────────────────────────────────────
+def _norm(s):
+    return "".join(str(s or "").split()).replace("(", "").replace(")", "").lower()
+
+
+def _tokens(s):
+    s = unicodedata.normalize("NFKC", str(s or ""))
+    for ch in "()[]/,·":
+        s = s.replace(ch, " ")
+    return [t for t in s.split() if t]
+
+
+def tool_query(name):
+    """도구 이름 → 쿠팡 검색어. 괄호 설명은 떼고 규격(cm·L)만 남긴다."""
+    n = str(name or "").strip()
+    if not n:
+        return ""
+    if "(" in n:
+        base = n.split("(")[0].strip()
+        inner = n.split("(", 1)[1].rstrip(")").strip()
+        # '식칼(긴 슬라이스 나이프)' → 식칼 / '그릴팬(사각)' → 사각 그릴팬 / '체(고운망)' → 고운망 체
+        if base in ("그릴팬", "체"):
+            return inner + " " + base
+        if inner and any(ch.isdigit() for ch in inner):
+            return base + " " + inner
+        return base
+    return n
+
+
+def pick_product(query, products):
+    """인기 상품 고르기 — API 는 판매량·인기순(rank)으로 준다. 이름이 키워드와 맞는 1순위."""
+    if not products:
+        return None
+    qn = _norm(query)
+    toks = [t for t in _tokens(query) if len(t) >= 2 and not t.isdigit()]
+    best = None
+    for p in products:
+        url = p.get("url") or ""
+        if not url.startswith("http"):
+            continue
+        pn = _norm(p.get("prod"))
+        hit = bool(qn and qn in pn)
+        if not hit and toks:
+            hit = all(_norm(t) in pn for t in toks)
+        if not hit and toks:
+            hit = any(_norm(t) in pn for t in toks if len(t) >= 2)
+        score = (0 if hit else 1, p.get("rank") or 99)
+        if best is None or score < best[0]:
+            best = (score, p)
+    if best is None:
+        return None
+    p = best[1]
+    return {"q": query, "prod": p["prod"], "price": p["price"], "url": p["url"], "id": p.get("id"),
+            "rocket": p.get("rocket"), "img": p.get("img"), "rank": p.get("rank"),
+            "checked": datetime.now(KST).strftime("%Y-%m-%d"), "src": "coupang-partners-api"}
+
+
+# ── 캐시 ────────────────────────────────────────────────────────────
+def load():
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:
+        d = {}
+    d.setdefault("version", 1)
+    d.setdefault("items", {})
+    d.setdefault("failed", {})
+    d.setdefault("calls", [])
+    d.setdefault("cooldown_until", 0)
+    return d
+
+
+def save(d):
+    os.makedirs(DATA, exist_ok=True)
+    tmp = CACHE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, CACHE)
+
+
+# ── 대기열: 노출 1,752종 재료 100% + 조리도구 전체 ────────────────────────
+_UNIVERSE = {"at": 0.0, "list": None}
+
+
+def _read(name):
+    try:
+        with open(os.path.join(DATA, name), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def kept_keys():
+    vis = _read("visibility.json") or {}
+    hidden = set(vis.get("hidden") or [])
+    idx = _read("menu_index.json") or []
+    return [r for r in idx if r.get("k") and r["k"] not in hidden]
+
+
+def _kit_queries():
+    """주방 필수템(KIT) 22종 검색어 — index.html 상수와 같은 목록."""
+    return [
+        "야채 다지기", "야채 탈수기", "실리콘 에어프라이어 용기", "오일 스프레이", "주방 가위",
+        "계란 타이머", "만능 채칼", "전동 마늘 다지기", "냄비 기름튐 방지 덮개", "실리콘 냉동 큐브 트레이",
+        "전자레인지 계란찜기", "국자 거치대 스탠딩", "자석 계량 스푼 세트", "실리콘 냄비 거름망",
+        "원터치 병따개", "두부 물기 제거 프레스", "가스레인지 열확산판", "계란 흰자 분리기",
+        "냉장고 회전 트레이", "접이식 실리콘 컵 계량", "계란 슬라이서 커터", "디지털 주방 저울",
+    ]
+
+
+def universe():
+    """[{q, kind, count, names}] — 도구 먼저, 그다음 재료(많이 쓰인 순)."""
+    if _UNIVERSE["list"] is not None and time.time() - _UNIVERSE["at"] < 600:
+        return _UNIVERSE["list"]
+    rows = kept_keys()
+    ings = Counter()
+    for r in rows:
+        for n in (r.get("ing") or []):
+            if str(n).strip():
+                ings[str(n).strip()] += 1
+    tools = Counter()
+    tmap = {x.get("k"): (x.get("tools") or []) for x in (_read("tools.json") or []) if isinstance(x, dict)}
+    for r in rows:
+        for t in tmap.get(r.get("k"), []):
+            nm = str(t.get("name") or "").strip()
+            if nm:
+                tools[nm] += 1
+    for x in (_read("tools_top.json") or []):
+        nm = str(x.get("name") or "").strip()
+        if nm:
+            tools[nm] += 0
+    dt = _read("dish_tools.json") or {}
+    for r in rows:
+        for t in (dt.get(r.get("k")) or []):
+            nm = str(t.get("n") or t.get("name") or "").strip()
+            if nm:
+                tools[nm] += 0
+
+    out, seen = [], set()
+    # 1) 도구: 도구 목록 → 도구사전 → 주방 필수템
+    for nm, c in sorted(tools.items(), key=lambda kv: (-kv[1], kv[0])):
+        q = tool_query(nm)
+        if q and _norm(q) not in seen:
+            seen.add(_norm(q))
+            out.append({"q": q, "kind": "tool", "names": [nm], "count": c})
+    for q in _kit_queries():
+        if _norm(q) not in seen:
+            seen.add(_norm(q))
+            out.append({"q": q, "kind": "kit", "names": [q], "count": 0})
+    # 2) 재료: 많이 쓰인 순
+    for nm, c in sorted(ings.items(), key=lambda kv: (-kv[1], kv[0])):
+        if _norm(nm) not in seen:
+            seen.add(_norm(nm))
+            out.append({"q": nm, "kind": "ing", "names": [nm], "count": c})
+    _UNIVERSE.update({"list": out, "at": time.time()})
+    return out
+
+
+def pending(data=None):
+    d = data or load()
+    have = {_norm(k) for k in (d.get("items") or {})}
+    failed = d.get("failed") or {}
+    out = []
+    for u in universe():
+        if _norm(u["q"]) in have:
+            continue
+        f = failed.get(u["q"])
+        # 실패는 7일 뒤 다시 시도
+        if f and (time.time() - float(f.get("ts") or 0)) < 7 * 86400:
+            continue
+        out.append(u)
+    return out
+
+
+# ── 한도 (파일 잠금 + 슬라이딩 창) ───────────────────────────────────
+def _minute_calls(calls, now):
+    return len([c for c in calls if now - c < 60])
+
+
+def _recent_calls(calls, now):
+    return [c for c in calls if now - c < 3600]
+
+
+def run(max_calls=120, interval=DEFAULT_INTERVAL, verbose=True):
+    """대기열을 한도 안에서 채운다. 반환: {'ok':n,'skipped':n,'rate_limited':bool}"""
+    if not enabled():
+        return {"ok": 0, "skipped": 0, "rate_limited": False, "reason": "no key"}
+    lockf = open(LOCK, "w")
+    try:
+        fcntl.flock(lockf, fcntl.LOCK_EX)
+    except Exception:
+        pass
+    ok = skipped = 0
+    limited = False
+    try:
+        for _ in range(int(max_calls)):
+            d = load()
+            now = time.time()
+            if d.get("cooldown_until", 0) > now:
+                limited = True
+                break
+            d["calls"] = _recent_calls(d.get("calls") or [], now)
+            if _minute_calls(d["calls"], now) >= MAX_PER_MIN:
+                time.sleep(max(1.0, 60.5 - (now - min(d["calls"])) if d["calls"] else 1.0))
+                now = time.time()
+                d["calls"] = _recent_calls(d.get("calls") or [], now)
+                if _minute_calls(d["calls"], now) >= MAX_PER_MIN:
+                    break
+            qs = pending(d)
+            if not qs:
+                break
+            u = qs[0]
+            q = u["q"]
+            if d["calls"]:
+                wait = interval - (now - d["calls"][-1])
+                if wait > 0:
+                    time.sleep(wait)
+            try:
+                prods = search(q)
+                picked = pick_product(q, prods)
+                now2 = time.time()
+                d.setdefault("calls", []).append(now2)
+                if picked:
+                    d["items"][q] = picked
+                    d.get("failed", {}).pop(q, None)
+                    ok += 1
+                    if verbose:
+                        print("[OK] %s → %s (%s원)" % (q, str(picked.get("prod"))[:44], picked.get("price")))
+                else:
+                    d.setdefault("failed", {})[q] = {"reason": "empty", "ts": now2}
+                    skipped += 1
+                    if verbose:
+                        print("[empty] %s" % q)
+            except RateLimited as e:
+                now2 = time.time()
+                # 한도 신호 → 지금 당장 멈추고 1시간 뒤부터 재개
+                d["cooldown_until"] = now2 + 3600
+                d["rate_limited_at"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
+                d["rate_limited_msg"] = str(e)[:120]
+                save(d)
+                limited = True
+                print("[RATE LIMIT] %s — 중단하고 1시간 대기" % str(e)[:60])
+                break
+            except Exception as e:  # 네트워크·기타 오류: 이 항목만 실패로 기록하고 계속
+                now2 = time.time()
+                d.setdefault("failed", {})[q] = {"reason": repr(e)[:120], "ts": now2}
+                d.setdefault("calls", []).append(now2)
+                skipped += 1
+                if verbose:
+                    print("[ERR] %s %r" % (q, e))
+            d["at"] = datetime.now(KST).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+            save(d)
+    finally:
+        try:
+            fcntl.flock(lockf, fcntl.LOCK_UN)
+        except Exception:
+            pass
+        lockf.close()
+    return {"ok": ok, "skipped": skipped, "rate_limited": limited}
+
+
+# ── 앱이 읽는 조회 ────────────────────────────────────────────────────
+_LOOK = {"at": 0.0, "map": None}
+
+
+def lookup_map():
+    """정규화 이름 → 상품. 60초 캐시."""
+    if _LOOK["map"] is not None and time.time() - _LOOK["at"] < 60:
+        return _LOOK["map"]
+    d = load()
+    m = {}
+    for q, it in (d.get("items") or {}).items():
+        if isinstance(it, dict) and it.get("url"):
+            m[_norm(q)] = it
+    _LOOK.update({"map": m, "at": time.time()})
+    return m
+
+
+def lookup(name):
+    """이름(재료명·도구명·검색어) → {'url','prod','price',...} 또는 None."""
+    m = lookup_map()
+    if not m:
+        return None
+    n = str(name or "").strip()
+    if not n:
+        return None
+    for k in (n, tool_query(n)):
+        got = m.get(_norm(k))
+        if got:
+            return got
+    return None
+
+
+def refresh_lookup():
+    _LOOK["map"] = None
+
+
+def status():
+    d = load()
+    un = universe()
+    have = {_norm(k) for k in (d.get("items") or {})}
+    ing = [u for u in un if u["kind"] == "ing"]
+    tool = [u for u in un if u["kind"] in ("tool", "kit")]
+    ing_ok = sum(1 for u in ing if _norm(u["q"]) in have)
+    tool_ok = sum(1 for u in tool if _norm(u["q"]) in have)
+    now = time.time()
+    calls = _recent_calls(d.get("calls") or [], now)
+    return {
+        "total_queries": len(un), "ing_total": len(ing), "ing_linked": ing_ok,
+        "tool_total": len(tool), "tool_linked": tool_ok,
+        "total_linked": len(have), "pending": len(pending(d)),
+        "failed": len(d.get("failed") or {}),
+        "calls_last_hour": len(calls), "cooldown_until": d.get("cooldown_until", 0),
+        "at": d.get("at"),
+    }
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--run", action="store_true")
+    ap.add_argument("--max", type=int, default=120)
+    ap.add_argument("--interval", type=float, default=DEFAULT_INTERVAL)
+    a = ap.parse_args()
+    if a.status:
+        print(json.dumps(status(), ensure_ascii=False, indent=1))
+    if a.run:
+        r = run(max_calls=a.max, interval=a.interval)
+        print(json.dumps(r, ensure_ascii=False))
+        print(json.dumps(status(), ensure_ascii=False))

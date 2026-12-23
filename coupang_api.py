@@ -32,13 +32,20 @@ OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품
 CALLS_PER_HOUR = int(os.environ.get("COUPANG_CALLS_PER_HOUR", "8"))
 
 
+def _env_keys():
+    """v89: 금고 이름 COUPANG_PARTNERS_* 우선, 예전 이름도 받는다."""
+    a = os.environ.get("COUPANG_PARTNERS_ACCESS_KEY") or os.environ.get("COUPANG_ACCESS_KEY") or ""
+    s = os.environ.get("COUPANG_PARTNERS_SECRET_KEY") or os.environ.get("COUPANG_SECRET_KEY") or ""
+    return a, s
+
+
 def enabled():
-    return bool(os.environ.get("COUPANG_ACCESS_KEY") and os.environ.get("COUPANG_SECRET_KEY"))
+    a, s = _env_keys()
+    return bool(a and s)
 
 
 def _authorization(method, path, query):
-    access = os.environ["COUPANG_ACCESS_KEY"]
-    secret = os.environ["COUPANG_SECRET_KEY"]
+    access, secret = _env_keys()
     dt = datetime.now(timezone.utc).strftime("%y%m%dT%H%M%SZ")
     message = dt + method + path + query
     sig = hmac.new(secret.encode("utf-8"), message.encode("utf-8"), hashlib.sha256).hexdigest()
@@ -56,6 +63,22 @@ def _call(method, path, query="", body=None, timeout=10):
         return json.loads(r.read().decode("utf-8", "ignore"))
 
 
+def _out_of_stock(it):
+    """검색 결과 한 건이 품절·판매중지인지.
+
+    오픈API 응답에 재고 표시가 있는 경우에만 판단하고, 없으면 False(모름)로 둔다.
+    앱은 모름을 품절로 표시하지 않는다.
+    """
+    for k in ("isOutOfStock", "outOfStock", "isSoldOut", "soldOut", "isOutOfStockItem"):
+        v = it.get(k)
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, str):
+            return v.strip().lower() in ("true", "y", "1", "soldout", "sold_out", "out_of_stock")
+    st = str(it.get("productStatus") or it.get("status") or "").strip().upper()
+    return st in ("SOLD_OUT", "SOLDOUT", "OUT_OF_STOCK", "DISCONTINUED")
+
+
 def search(keyword, limit=10):
     """상품 검색 → [{prod, price, url, ...}] (실패하면 예외)."""
     q = urllib.parse.urlencode({"keyword": keyword, "limit": min(10, int(limit))})
@@ -69,6 +92,7 @@ def search(keyword, limit=10):
             "url": it.get("productUrl") or "",
             "id": it.get("productId"),
             "rocket": bool(it.get("isRocket")),
+            "out_of_stock": _out_of_stock(it),
         })
     return res
 
@@ -96,28 +120,36 @@ def save(data):
 
 
 def pick(name, products):
-    """상품명이 재료와 맞고 규격이 파싱되는 것 중 소분(결제 금액 작은 것) 우선."""
-    import re
+    """상품명이 재료와 맞고 규격이 파싱되는 것 중 소분(결제 금액 작은 것) 우선.
+
+    규격 해석과 단가 정규화는 `price_rotator.normalize_pack` 한 곳에서 한다
+    (g·kg·ml·L 뿐 아니라 개·구·입 단위도 같은 기준으로 — 달걀 30구, 우유 1L 등).
+    """
+    try:
+        from price_rotator import normalize_pack
+    except Exception:                                # noqa: BLE001 — 순환 임포트 등
+        normalize_pack = None
     best = None
     for p in products:
-        if name not in p["prod"] or not p["price"]:
+        if p.get("out_of_stock"):
             continue
-        m = re.findall(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|L)\b", p["prod"])
-        if not m:
+        prod = p.get("prod") or ""
+        if name not in prod or not p.get("price"):
             continue
-        grams = 0.0
-        for num, unit in m:
-            grams += float(num) * {"kg": 1000, "g": 1, "ml": 1, "L": 1000}[unit]
-        if not (5 <= grams <= 40000):
+        pack = normalize_pack(name, prod, p["price"]) if normalize_pack else None
+        if not pack or not pack.get("unit_price"):
             continue
-        score = (p["price"], grams)
+        score = (p["price"], pack.get("pack_g") or 0)
         if best is None or score < best[0]:
-            best = (score, p, grams)
+            best = (score, p, pack)
     if not best:
         return None
-    _, p, grams = best
-    return {"n": name, "pack": "%d%s" % (round(grams), "g"), "pack_g": int(round(grams)),
+    _, p, pack = best
+    return {"n": name, "pack": pack["pack"], "pack_g": pack.get("pack_g"),
+            "pack_n": pack.get("pack_n"), "unit": pack.get("unit"),
             "price": p["price"], "prod": p["prod"],
+            "id": p.get("id"), "out_of_stock": False,
+            "unit_price": pack["unit_price"],
             "url": OFFICIAL_LINK,
             "checked": time.strftime("%m. %d.", time.localtime()),
             "src": "coupang-api", "via": "쿠팡파트너스 오픈API"}

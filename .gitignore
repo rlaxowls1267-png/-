@@ -12,3 +12,9 @@ data/analytics_pending.json
 data/analytics_pending.json.tmp
 data/validate_split_report.json
 data/price_fail.json
+# 가격 순환 갱신 상태·오픈API 캐시 — 서버가 만들고 갱신하는 런타임 파일(저장소에 올리지 않는다)
+data/price_rotation.json
+data/price_rotation.json.tmp
+data/price_rotation.json.lock
+data/coupang_prices.json
+data/coupang_prices.json.tmp
