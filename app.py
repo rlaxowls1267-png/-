@@ -3816,6 +3816,32 @@ def web_og_image():
     return resp
 
 
+# v89.2: index.html 이 가리키는 하늘색 OG 이미지·64px 파비콘 라우트 누락(404) 복구
+@app.get("/og-image-sky.jpg")
+def web_og_image_sky():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "og-image-sky.jpg",
+                               mimetype="image/jpeg")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
+
+
+@app.get("/og-image.jpg")
+def web_og_image_jpg():
+    # 옛 캐시 링크도 하늘색 OG 로 보이게 같은 이미지로 응답
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "og-image-sky.jpg",
+                               mimetype="image/jpeg")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
+
+
+@app.get("/favicon-64.png")
+def web_favicon64():
+    resp = send_from_directory(os.path.dirname(os.path.abspath(__file__)), "favicon-64.png",
+                               mimetype="image/png")
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
+
+
 # ── 검색 등록: robots.txt · sitemap.xml ─────────────────────────
 # 홈과 요리 주소(?dish=키)를 검색로봇이 그대로 읽게 두고, 내부 API만 제외한다.
 SITE_URL = "https://babgap.app"

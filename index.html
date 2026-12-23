@@ -1484,8 +1484,9 @@
 .svname{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;color:#16233A;letter-spacing:-.3px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .svorig{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:800;color:#0B4FC4;background:#D2E7FF;border:1px solid #C7E0FF;border-radius:999px;padding:5px 10px;text-decoration:none;letter-spacing:-.2px;white-space:nowrap}
 .svtitle{margin-top:7px;font-size:12.5px;font-weight:600;color:#3A4B61;line-height:1.45;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
-.svmeta{margin-top:5px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:#5E7289;letter-spacing:-.1px;overflow-wrap:anywhere}
-.svurl{color:#5E7289;font-weight:700;text-decoration:underline dotted;text-underline-offset:2px}
+.svmeta{margin-top:5px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:#5E7289;letter-spacing:-.1px;line-height:1.6;overflow-wrap:normal}
+.svurl{color:#5E7289;font-weight:700;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all}
+.svmeta .svtok{white-space:nowrap}
 
 /* 라이브 #viewDetail 구조 (recipes-web/index.html 스타일 이식 · 390 모바일 기준) */
 #viewDetail{
@@ -2330,7 +2331,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89";
+const APP_VER = "babgap-v89.1";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2950,7 +2951,7 @@ function renderConv(d){
     const r = document.createElement("div");
     r.className = "crow";
     r.innerHTML = '<span class="nm2">' + escHtml(it.n) + '</span>' +
-      '<span class="qty">' + escHtml(it.use || "") + '</span>' + linkBtns(it) +
+      '<span class="qty">' + escHtml(prettyUse(it.use || "")) + '</span>' + linkBtns(it) +
       (it.memo ? '<span class="memo">' + escHtml(it.memo) + '</span>' : '');
     box.appendChild(r);
   });
@@ -4099,8 +4100,31 @@ function mhFindSpoonG(name){
   if(name.endsWith("기름") || name.endsWith("오일")) return 14;
   return 0;
 }
+function prettyUse(u){
+  /* v89.2: 중첩 괄호 정리 — 20g(2스푼(선택)) → 20g(2스푼 · 선택) */
+  let s = String(u || "").trim();
+  for(let g = 0; g < 8; g++){
+    let depth = 0, start = -1, end = -1;
+    for(let i = 0; i < s.length; i++){
+      const ch = s[i];
+      if(ch === "("){
+        depth++;
+        if(depth === 2 && start < 0) start = i;
+      } else if(ch === ")"){
+        if(depth === 2 && start >= 0){ end = i; break; }
+        depth--;
+      }
+    }
+    if(start < 0 || end < 0) break;
+    const inner = s.slice(start + 1, end).trim();
+    const before = s.slice(0, start).replace(/\s+$/, "");
+    const after = s.slice(end + 1);
+    s = (before + " · " + inner + after).replace(/\s+/g, " ");
+  }
+  return s.replace(/\(\s+/g, "(").replace(/\s+\)/g, ")");
+}
 function mhCleanMain(n, use){
-  const u = String(use || "").trim();
+  const u = prettyUse(String(use || "").trim());
   n = String(n || "").trim();
   if(!n || !u) return u;
   const nu = n.replace(/\s+/g, "");
@@ -4489,7 +4513,7 @@ function shortsHtml(d){
         '<a class="svname" href="' + url + '" target="_blank" rel="noopener">' + esc(d.channel) + '</a>' +
         '<a class="svorig" href="' + url + '" target="_blank" rel="noopener">원본 영상 보기 <span aria-hidden="true">↗</span></a></div>' +
       '<div class="svtitle">' + esc(d.title) + '</div>' +
-      '<div class="svmeta"><a class="svurl" href="' + url + '" target="_blank" rel="noopener">youtube.com/shorts/' + esc(d.sid) + '</a> · 조회 ' + d.views.toLocaleString("ko-KR") + '회 · 길이 ' + dur(d.dur) + '</div>' +
+      '<div class="svmeta"><a class="svurl" href="' + url + '" target="_blank" rel="noopener">youtube.com/shorts/' + esc(d.sid) + '</a><span class="svtok"> · 조회 ' + d.views.toLocaleString("ko-KR") + '회</span><span class="svtok"> · 길이 ' + dur(d.dur) + '</span></div>' +
     '</div>' +
   '</section>';
 }
@@ -4939,7 +4963,7 @@ function renderData(d){
     let html = '<div class="reusehead"><b>남은 재료로 내일 한 끼</b><span>' + escHtml(_shTxt + _addTxt) + '</span></div><div class="reuse">';
     list.forEach(it=>{
       const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
-        escHtml(e.name) + (e.use ? ' <small>' + escHtml(e.use) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
+        escHtml(e.name) + (e.use ? ' <small>' + escHtml(prettyUse(e.use)) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
       const sh = (it.shared_names || []).join(" · ");
       const img = bustImg(it.image_t || it.image || "");
       html += '<div class="reuse-item" data-k="' + escAttr(it.k) + '">' +
