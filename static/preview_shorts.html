@@ -1789,10 +1789,30 @@ body.in-detail #readProg{display:block}
 #viewDetail #shockBanner .duel.is-long .side b{font-size:14px;letter-spacing:-.5px}
 #viewDetail #shockBanner .gmain b.is-long{font-size:21px;letter-spacing:-.9px}
 
+  /* ══ v11: 4D 토비 배너 마스코트 — 4탭 아래·배너 위 스테이지 (투명 WebP) ══ */
+  .toby-stage{position:relative;height:110px;margin:8px 0 0;z-index:2}
+  #viewHome .toby-stage + .v2carousel{margin-top:0}
+  .toby-btn{position:absolute;left:12px;bottom:-11px;width:96px;padding:0;border:0;background:none;cursor:pointer;display:block;z-index:3;-webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none}
+  .toby-btn picture{display:block}
+  .toby-btn img{display:block;width:100%;height:auto;pointer-events:none;transform-origin:50% 90%;filter:drop-shadow(0 5px 7px rgba(22,60,120,.18))}
+  .toby-btn:focus-visible{outline:2px solid #1A6FE0;outline-offset:4px;border-radius:16px}
+  .toby-bubble{position:absolute;left:120px;top:16px;max-width:calc(100% - 124px);background:#fff;border:1.5px solid #7FB9FF;color:#0B4FC4;border-radius:16px 16px 16px 4px;box-shadow:0 6px 16px rgba(14,95,214,.16);padding:8px 13px 7px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.24;text-align:left;cursor:pointer;word-break:keep-all;-webkit-tap-highlight-color:transparent;display:block}
+  .toby-bubble .tb-main{display:block}
+  .toby-bubble .tb-sub{display:block;margin-top:2px;font-size:10px;font-weight:600;color:#5B6B82;letter-spacing:-.2px}
+  .toby-bubble::before{content:"";position:absolute;left:-7.5px;bottom:9px;width:0;height:0;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;border-right:8px solid #7FB9FF}
+  .toby-bubble::after{content:"";position:absolute;left:-5px;bottom:10px;width:0;height:0;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;border-right:6.5px solid #fff}
+  .toby-bubble:focus-visible{outline:2px solid #1A6FE0;outline-offset:3px}
+  @keyframes tobyHop{0%{transform:translateY(0) scale(1)}20%{transform:translateY(-9px) scale(1.05,.95)}45%{transform:translateY(0) scale(.97,1.04)}66%{transform:translateY(-3px) scale(1.015,.985)}100%{transform:translateY(0) scale(1)}}
+  @keyframes tobyBubblePop{0%{transform:scale(1)}38%{transform:scale(1.065) rotate(-1.2deg)}100%{transform:scale(1) rotate(0)}}
+  .toby-btn.hop img{animation:tobyHop .62s cubic-bezier(.3,.7,.35,1)}
+  .toby-bubble.pop{animation:tobyBubblePop .42s ease;transform-origin:0% 100%}
+  @media(max-width:380px){.toby-bubble{left:112px;max-width:calc(100% - 116px);font-size:12px;padding:7px 11px 6px}}
+
 @media (prefers-reduced-motion: reduce){
   #v2Grid .tile.is-loading::before,#viewDetail .hero.is-loading::before{animation:none}
   #v2Grid .tile,#v2Grid .tile img,#viewDetail .hero img,#viewDetail #shockBanner .fill,#readProg i,.uchip,.util,.tp-btn,.toppill,.v2more,#viewDetail .servstep .svbtn{transition:none}
   #viewDetail .wishbtn.pop,#viewDetail .servstep.bump{animation:none}
+  .toby-btn.hop img,.toby-bubble.pop{animation:none}
 }
 </style>
 </head>
@@ -1828,6 +1848,19 @@ body.in-detail #readProg{display:block}
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
     </div>
     <div class="tpHome" id="tpHome">
+      <!-- v11: 4D 토비 배너 마스코트 — 4탭 바로 아래·배너 위 / 발끝이 배너 상단 테두리에 걸치게 -->
+      <div class="toby-stage" id="tobyStage">
+        <button class="toby-btn" id="tobyBtn" type="button" aria-label="토비와 인사하기 — 누르면 인사말이 바뀌어요">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/static/mascot/toby_4d_still.webp?v=11">
+            <img id="tobyImg" src="/static/mascot/toby_4d_peek.webp?v=11" width="250" height="316" alt="움직이는 4D 마스코트 토비" loading="eager" decoding="async">
+          </picture>
+        </button>
+        <button class="toby-bubble" id="tobyBubble" type="button" aria-label="토비 인사말 — 눌러서 다음 인사 보기">
+          <span class="tb-main" id="tobyMsg" aria-live="polite">오늘은 뭐 먹을려고 왔어?</span>
+          <span class="tb-sub">검색하거나 밑에서 골라봐요</span>
+        </button>
+      </div>
       <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
         <div class="v2slides" id="v2Slides">
           <div class="v2slide" data-go="0"><img src="/static/banners/sky/banner_info_1.jpg?v=79" alt="한 달 식비 비교 — 배달 150만 원에서 집밥 30만 원으로" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
@@ -3143,6 +3176,26 @@ function footToast(msg){
     }catch(e){ if(e && e.name === "AbortError") return; }
     footToast("주소: " + data.url);
   };
+})();
+
+/* ══════════════════ v11: 4D 토비 마스코트 — 탭하면 폴짝 바운스 + 랜덤 인사 ══════════════════ */
+(function(){
+  const btn = $("tobyBtn"), bub = $("tobyBubble"), msg = $("tobyMsg");
+  if(!btn || !bub) return;
+  const MSGS = ["오늘은 뭐 먹을려고 왔어?", "배달보다 집밥이 훨씬 싸!", "재료 검색해 봐, 금방 찾아줄게!"];
+  let last = 0;
+  function greet(){
+    if(msg && MSGS.length > 1){
+      let i = last;
+      while(i === last) i = Math.floor(Math.random() * MSGS.length);
+      last = i;
+      msg.textContent = MSGS[i];
+    }
+    btn.classList.remove("hop"); void btn.offsetWidth; btn.classList.add("hop");
+    bub.classList.remove("pop"); void bub.offsetWidth; bub.classList.add("pop");
+  }
+  btn.addEventListener("click", greet);
+  bub.addEventListener("click", greet);
 })();
 
 /* ══════════════════ 상단 탭 4개(제철·편의점·뉴스·주방) — 체험 페이지에서는 안내만 ══════════════════ */
