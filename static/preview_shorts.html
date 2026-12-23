@@ -1573,7 +1573,6 @@
 #viewDetail .meta .prod{flex:1 1 100%;min-width:0;word-break:keep-all;line-height:1.4;font-size:11px;color:var(--mute)}
 #viewDetail .meta .prod a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--line)}
 #viewDetail .row .meta .buy{display:inline-flex;align-items:center;gap:2px;margin-left:auto;font-size:9.8px;font-weight:800;color:#B84A22;background:#FFF3EF;border:1px solid #FFD8CB;border-radius:999px;padding:3px 7px;text-decoration:none;white-space:nowrap;letter-spacing:-.2px}
-#viewDetail .row .meta .buy .ad{color:#B91C1C;font-weight:900}
 #viewDetail .receipt .row{padding:12px 0;border-bottom:1px solid #F4EEE9;align-items:start}
 #viewDetail .receipt .row3{grid-template-columns:50px 1fr auto;gap:2px 11px;align-items:start}
 #viewDetail .receipt .row3 .ith{margin-top:2px;width:50px;height:50px;border-radius:13px;border:0;background:#FBF7F4}
@@ -2256,7 +2255,7 @@ function ingRowHtml(it){
     ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener sponsored nofollow">' + esc(prodTxt) + '</a>'
     : esc(prodTxt);
   var buy = it.url
-    ? '<a class="buy" href="' + esc(it.url) + '" target="_blank" rel="sponsored nofollow"><span class="ad">[광고·제휴]</span> 상품 보기 ↗</a>'
+    ? '<a class="buy" href="' + esc(it.url) + '" target="_blank" rel="sponsored nofollow">상품 보기 ↗</a>'
     : "";
   return '<div class="row row3">' + thumb +
     '<div class="nm">' + esc(it.n) + '<small>' + esc(it.use || "") + (it.mh ? '<span class="mh"> · ' + esc(it.mh) + '</span>' : '') + '</small>' + (it.est ? '<em>어림값</em>' : '') + '</div>' +
@@ -2389,14 +2388,13 @@ function showsHtml(d){
 
 function detailHtml(d){
   var desc = d.desc_detail || d.desc || "";
-  var serv = Number(d.servings || 1);
-  var asof = d.asof ? ' (' + esc(d.asof) + ')' : '';
+  var serv = Number(d.servings || 2);
   return '<div class="backrow"><button class="backbtn" id="backBtn" type="button">← 목록으로</button></div>' +
     '<section class="receipt" id="receipt">' +
       '<div class="rhead">오늘의 장보기</div>' +
       '<h2 class="rdish" id="dishName">' + esc(d.name) + '</h2>' +
       (desc ? '<p class="dishdesc" id="dishDesc">' + esc(desc) + '</p>' : '') +
-      '<div class="rserv" id="servRow"><span id="serv">' + serv + '인분 기준</span><span class="rsdot" aria-hidden="true"> · </span><span class="refs" id="refLine">확인일 기준 참고가' + asof + '</span></div>' +
+      '<div class="rserv" id="servRow"><span id="serv">' + serv + '인분 기준</span></div>' +
       '<figure class="hero" id="dishHero"><img id="dishHeroImg" src="' + esc(bustImg(d.img)) + '" alt="' + esc(d.name) + ' AI 생성 사진" loading="eager" decoding="async" onerror="this.closest(\'.hero\').hidden=true"></figure>' +
       '<p class="herocredit" id="dishHeroCredit"><span aria-hidden="true">ⓘ</span> 사진 · AI 생성</p>' +
       '<div class="vidwrap" id="vidWrap">' + shortsHtml(d) + '</div>' +
