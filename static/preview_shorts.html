@@ -1827,11 +1827,11 @@ body.in-detail #readProg{display:block}
     <div class="tpHome" id="tpHome">
       <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
         <div class="v2slides" id="v2Slides">
-          <div class="v2slide" data-go="0"><img src="/static/banners/banner_info_1.jpg?v=73" alt="한 달 식비 비교 — 배달 150만 원에서 집밥 30만 원으로" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="1"><img src="/static/banners/banner_info_2.jpg?v=76" alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="2"><img src="/static/banners/banner_info_3.jpg?v=73" alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="3"><img src="/static/banners/banner_info_4.jpg?v=73" alt="냉장고 파먹기 — 남은 재료로 다음 한 끼" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="4"><img src="/static/banners/banner_info_5.jpg?v=73" alt="홈 화면에 추가 3초 — 최신 가격 데이터 반영" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="0"><img src="/static/banners/sky/banner_info_1.jpg?v=79" alt="한 달 식비 비교 — 배달 150만 원에서 집밥 30만 원으로" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="1"><img src="/static/banners/sky/banner_info_2.jpg?v=79" alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="2"><img src="/static/banners/sky/banner_info_3.jpg?v=79" alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="3"><img src="/static/banners/sky/banner_info_4.jpg?v=79" alt="냉장고 파먹기 — 남은 재료로 다음 한 끼" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="4"><img src="/static/banners/sky/banner_info_5.jpg?v=79" alt="홈 화면에 추가 3초 — 최신 가격 데이터 반영" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
         </div>
         <div class="v2dots" id="v2Dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
       </section>
@@ -2079,7 +2079,7 @@ function rollTo(el, to, dur){
   };
   el._raf = requestAnimationFrame(step);
 }
-/* ══ v7: 스크롤 진입 시 모션 시작 — 섹션별로 0으로 대기하다 35% 이상 보이면 한 번만 굴러가기·차오르기 ══ */
+/* ══ v9: 스크롤 진입 모션 매번 재발동 — 0으로 대기 → 35% 이상 보이면 굴러가기·차오르기 → 완전 이탈(ratio 0) 시 0으로 리셋 후 다시 대기 ══ */
 const V7_DUR = 1050;       // 열림/스크롤 진입 시 숫자 굴러가기 (약 1.0~1.1초)
 const V7_SERV_DUR = 600;   // 인분 스테퍼 클릭 시
 let V7_IO = null;
@@ -2087,21 +2087,34 @@ function v7Reset(){
   if(V7_IO){ try{ V7_IO.disconnect(); }catch(e){} V7_IO = null; }
   const v = $("viewDetail");
   if(v) v.querySelectorAll("[data-num]").forEach(function(el){ if(el._raf){ cancelAnimationFrame(el._raf); el._raf = null; } });
+  if(v) v.querySelectorAll("#shockBanner,#kcalCard,#rows,.totals,#seasonWrap,#shopCmp").forEach(function(b){ b._v7gen = (b._v7gen || 0) + 1; });
 }
 function v7Arm(box){
   if(!box) return;
   box._v7wait = true;
-  box.querySelectorAll("[data-num]").forEach(function(el){ el._v7wait = true; el._num = 0; setNumText(el, 0); });
-  box.querySelectorAll(".fill[data-pct]").forEach(function(el){ el._v7wait = true; el.style.width = "0%"; });
+  box._v7gen = (box._v7gen || 0) + 1;
+  box.querySelectorAll("[data-num]").forEach(function(el){
+    if(el._raf){ cancelAnimationFrame(el._raf); el._raf = null; }
+    el._v7wait = true; el._num = 0; setNumText(el, 0);
+  });
+  box.querySelectorAll(".fill[data-pct]").forEach(function(el){
+    el._v7wait = true;
+    el.style.transition = "none";
+    el.style.width = "0%";
+    void el.offsetWidth;
+    el.style.transition = "";
+  });
 }
 function v7Reveal(box){
   if(!box || !box._v7wait) return;
   box._v7wait = false;
+  box._v7gen = (box._v7gen || 0) + 1;
   if(RM){
     box.querySelectorAll("[data-num]").forEach(function(el){ el._v7wait = false; const to = Math.round(Number(el.dataset.num) || 0); el._num = to; setNumText(el, to); });
-    box.querySelectorAll(".fill[data-pct]").forEach(function(el){ el._v7wait = false; el.style.width = (el.dataset.pct || "0") + "%"; });
+    box.querySelectorAll(".fill[data-pct]").forEach(function(el){ el._v7wait = false; el.style.transition = ""; el.style.width = (el.dataset.pct || "0") + "%"; });
     return;
   }
+  const gen = box._v7gen;
   box.querySelectorAll("[data-num]").forEach(function(el){
     const to = Math.round(Number(el.dataset.num) || 0);
     el._v7wait = false;
@@ -2110,7 +2123,7 @@ function v7Reveal(box){
   });
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
-      if(!box.isConnected) return;
+      if(!box.isConnected || box._v7wait || box._v7gen !== gen) return;
       box.querySelectorAll(".fill[data-pct]").forEach(function(el){
         el._v7wait = false;
         void el.offsetWidth;
@@ -2145,12 +2158,15 @@ function setupV7Motion(){
   boxes.forEach(v7Arm);
   V7_IO = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
+      const box = en.target;
       if(en.isIntersecting && en.intersectionRatio >= 0.35){
-        V7_IO.unobserve(en.target);
-        v7Reveal(en.target);
+        v7Reveal(box);
+      } else if(!en.isIntersecting || en.intersectionRatio === 0){
+        /* 완전 이탈 → 0 상태로 리셋하고 대기 (재진입 시 다시 발동) */
+        if(!box._v7wait) v7Arm(box);
       }
     });
-  }, { threshold: [0.35] });
+  }, { threshold: [0, 0.35] });
   boxes.forEach(function(b){ V7_IO.observe(b); });
 }
 let DET = { n: 1, base: 1, total: 0, per: 0 };
@@ -2949,7 +2965,7 @@ function showDetail(d){
     mi.onclick = function(){
       const open = sw.hidden;
       sw.hidden = !open;
-      if(open && sw._v7wait) v7Reveal(sw);
+      if(open){ if(!sw._v7wait) v7Arm(sw); v7Reveal(sw); }
       mi.className = open ? "sbtn open" : "sbtn";
       const seas = (d.items || []).filter(function(it){ return it.season; }).length;
       mi.innerHTML = '<span class="sico" aria-hidden="true">🧂</span><span class="stxt">양념·조미료 ' + seas + '가지 ' + (open ? "접기" : "펼쳐보기") + '</span><span class="schev">' + (open ? "▴" : "▾") + '</span>';
