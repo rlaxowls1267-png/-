@@ -1817,23 +1817,29 @@ body.in-detail #readProg{display:block}
 #viewDetail #shockBanner .duel.is-long .side b{font-size:14px;letter-spacing:-.5px}
 #viewDetail #shockBanner .gmain b.is-long{font-size:21px;letter-spacing:-.9px}
 
-  /* ══ v16: 밥충이 돌진 클로즈업 4D 배너 마스코트 — 4탭 아래·배너 위 스테이지 (투명 WebP + 마지막 프레임 PNG) ══ */
+  /* ══ v17: 밥충이 24fps 돌진 클로즈업 4D 배너 마스코트 — 4탭 아래·배너 위 스테이지 (하늘 합성 H.264 24fps + 상하 페이드 + 🔊 소리 버튼) ══ */
   .toby-stage{position:relative;margin:2px 0 0;z-index:2;display:flex;flex-direction:column}
   #viewHome .toby-stage + .v2carousel{margin-top:6px}
-  .toby-btn{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none}
-  .toby-btn picture{display:block}
-  .toby-btn img{display:block;width:100%;height:auto;aspect-ratio:16/9;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 8px,#000 calc(100% - 10px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 8px,#000 calc(100% - 10px),rgba(0,0,0,0) 100%)}
+  .toby-btn{position:relative;display:block;width:100%;padding:0;border:0;background:#F7FBFF;cursor:pointer;-webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none}
+  .toby-video,.toby-still{display:block;width:100%;height:auto;aspect-ratio:16/9;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;background:#F7FBFF}
+  .toby-video[hidden],.toby-still[hidden]{display:none}
+  .toby-fade{position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+  .toby-fade.top{top:0;height:10px;background:linear-gradient(180deg,#F7FBFF 0%,rgba(247,251,255,0) 100%)}
+  .toby-fade.bot{bottom:0;height:12px;background:linear-gradient(0deg,#F7FBFF 0%,rgba(247,251,255,0) 100%)}
   .toby-btn:focus-visible{outline:2px solid #1A6FE0;outline-offset:4px;border-radius:16px}
-  .toby-bubble{position:relative;align-self:flex-end;margin:5px 0 0;max-width:100%;background:#fff;border:1.5px solid #7FB9FF;color:#0B4FC4;border-radius:18px 18px 18px 6px;box-shadow:0 6px 16px rgba(14,95,214,.16);padding:7px 13px 6px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.24;text-align:left;cursor:pointer;word-break:keep-all;-webkit-tap-highlight-color:transparent;display:block;opacity:0;visibility:hidden;pointer-events:none}
+  .toby-sound{position:absolute;top:7px;right:6px;z-index:3;display:inline-flex;align-items:center;justify-content:center;height:25px;padding:0 10px 0 8px;border:1.5px solid #7FB9FF;border-radius:999px;background:rgba(255,255,255,.92);color:#0B4FC4;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(14,95,214,.16)}
+  .toby-sound:active{background:#EAF4FF}
+  .toby-sound:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
+  .toby-bubble{position:relative;align-self:flex-end;margin:5px 0 0;max-width:min(290px,78%);background:#fff;border:1.5px solid #7FB9FF;color:#0B4FC4;border-radius:18px 18px 18px 6px;box-shadow:0 6px 16px rgba(14,95,214,.16);padding:8px 13px 7px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.26;text-align:left;cursor:pointer;word-break:keep-all;-webkit-tap-highlight-color:transparent;display:block;opacity:0;visibility:hidden;pointer-events:none}
   .toby-bubble.on{opacity:1;visibility:visible;pointer-events:auto}
   .toby-bubble .tb-main{display:block}
-  .toby-bubble .tb-sub{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:#5B6B82;letter-spacing:-.2px;line-height:1.25}
-  .toby-bubble::before{content:"";position:absolute;left:24px;top:-8.5px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8.5px solid #7FB9FF}
-  .toby-bubble::after{content:"";position:absolute;left:26px;top:-6px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6.5px solid #fff}
+  .toby-bubble .tb-sub{display:block;margin-top:2px;font-size:11px;font-weight:600;color:#5B6B82;letter-spacing:-.2px;line-height:1.34}
+  .toby-bubble::before{content:"";position:absolute;left:88px;top:-8.5px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:8.5px solid #7FB9FF}
+  .toby-bubble::after{content:"";position:absolute;left:90px;top:-6px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6.5px solid #fff}
   .toby-bubble:focus-visible{outline:2px solid #1A6FE0;outline-offset:3px}
   @keyframes chamBubblePop{0%{opacity:0;transform:scale(.55) translateY(10px)}55%{opacity:1;transform:scale(1.06) translateY(0)}100%{opacity:1;transform:scale(1) translateY(0)}}
   .toby-bubble.pop{animation:chamBubblePop .46s cubic-bezier(.3,.8,.4,1) both;transform-origin:100% 8px}
-  @media(max-width:380px){.toby-bubble{font-size:12.5px;padding:7px 12px 6px}}
+  @media(max-width:380px){.toby-bubble{font-size:12.5px;padding:7px 12px 6px;max-width:min(270px,80%)}}
 
 @media (prefers-reduced-motion: reduce){
   #v2Grid .tile.is-loading::before,#viewDetail .hero.is-loading::before{animation:none}
@@ -1845,7 +1851,7 @@ body.in-detail #readProg{display:block}
 /* ══ v13: 모바일 앱 더블탭·핀치·검색창 자동 확대 완전 차단 (iPhone Safari + Android Chrome) ══ */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 body{touch-action:manipulation}
-button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubble,.chip,.uchip,.sbtn,.svbtn,.wishbtn,.tp-btn,.tp-clear,.util,.v2dot-b,.toppill,.v2more,.sheet-btn,.v2slide,.signimg{touch-action:manipulation;-ms-touch-action:manipulation}
+button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubble,.toby-sound,.chip,.uchip,.sbtn,.svbtn,.wishbtn,.tp-btn,.tp-clear,.util,.v2dot-b,.toppill,.v2more,.sheet-btn,.v2slide,.signimg{touch-action:manipulation;-ms-touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -1880,17 +1886,20 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
     </div>
     <div class="tpHome" id="tpHome">
-      <!-- v16: 밥충이 돌진 클로즈업 4D 배너 마스코트 — 4탭 바로 아래·배너 위 / 도착 클로즈업 + 방문자 수 연동 말풍선 -->
+      <!-- v17: 밥충이 24fps 돌진 클로즈업 4D 마스코트 — 4탭 바로 아래·배너 위 / 하늘 합성 24fps MP4 + 상하 페이드 + 도사님 목소리·바람 소리 -->
       <div class="toby-stage" id="tobyStage">
-        <button class="toby-btn" id="tobyBtn" type="button" aria-label="밥충이를 누르면 한 번 더 돌진해요">
-          <picture>
-            <source media="(prefers-reduced-motion: reduce)" srcset="/static/mascot/babchungi_zoom_end.png?v=16">
-            <img id="tobyImg" src="/static/mascot/babchungi_zoom.webp?v=16" width="640" height="360" alt="미역 눈썹과 명란젓 입술의 밥충이 — 멀리서 돌진해 화면 가득 클로즈업으로 다가오는 4D 애니메이션" loading="eager" decoding="async">
-          </picture>
+        <button class="toby-btn" id="tobyBtn" type="button" aria-label="밥충이를 누르면 도사님 목소리와 함께 한 번 더 돌진해요">
+          <video class="toby-video" id="tobyVideo" width="960" height="540" muted autoplay playsinline preload="auto" poster="/static/mascot/babchungi_rush_poster.jpg?v=17" disablepictureinpicture disableremoteplayback aria-label="미역 눈썹과 명란젓 입술의 밥충이 — 멀리서 돌진해 화면 가득 클로즈업으로 다가오는 24fps 4D 영상">
+            <source src="/static/mascot/babchungi_rush.mp4?v=17" type="video/mp4">
+          </video>
+          <img class="toby-still" id="tobyImg" src="/static/mascot/babchungi_zoom_end.png?v=16" width="960" height="540" alt="미역 눈썹과 명란젓 입술의 밥충이 — 화면 가득 클로즈업" hidden>
+          <span class="toby-fade top" aria-hidden="true"></span>
+          <span class="toby-fade bot" aria-hidden="true"></span>
         </button>
-        <button class="toby-bubble" id="tobyBubble" type="button" aria-label="밥충이 인사말 — 눌러서 다음 인사 보기">
-          <span class="tb-main" id="tobyMsg" aria-live="polite">어서와, 오늘의 손님이군!</span>
-          <span class="tb-sub">검색하거나 밑에서 골라봐요</span>
+        <button class="toby-sound" id="tobySound" type="button" aria-pressed="false" aria-label="밥충이 소리 켜기">🔊 소리 켜기</button>
+        <button class="toby-bubble" id="tobyBubble" type="button" aria-label="밥충이 인사말 — 눌러서 다시 듣기">
+          <span class="tb-main" id="tobyMsg" aria-live="polite">오늘의 방문자로군!</span>
+          <span class="tb-sub" id="tobySub">레시피를 알려줄테니 메뉴부터 고르고 장을 보고 오거라</span>
         </button>
       </div>
       <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
@@ -3277,40 +3286,87 @@ function footToast(msg){
   };
 })();
 
-/* ══════════════════ v16: 밥충이 돌진 클로즈업 4D 마스코트 — 방문자 수 연동 말풍선 ══════════════════ */
+/* ══════════════════ v17: 밥충이 24fps 돌진 클로즈업 4D 마스코트 — 도사님 목소리·바람 소리 + 방문자 수 연동 말풍선 ══════════════════ */
 (function(){
-  const btn = $("tobyBtn"), bub = $("tobyBubble"), msg = $("tobyMsg"), img = $("tobyImg");
-  if(!btn || !bub || !msg || !img) return;
-  const WEBP = "/static/mascot/babchungi_zoom.webp?v=16";
-  const END  = "/static/mascot/babchungi_zoom_end.png?v=16";
-  const DUR = 6050;    // 60프레임 × 100ms = 6.0s → 마지막 프레임 정지 PNG로 전환
-  const POP_AT = 3900; // 도착 클로즈업(3.8~4.2s) 타이밍에 말풍선 뿅
+  const btn = $("tobyBtn"), bub = $("tobyBubble"), msg = $("tobyMsg"), sub = $("tobySub"),
+        vid = $("tobyVideo"), still = $("tobyImg"), snd = $("tobySound");
+  if(!btn || !bub || !msg || !vid || !snd) return;
+  const ARRIVE = 3.125;   // 소스 f92 = 도착 클로즈업 타임스탬프 — 여기서 말풍선 뿅 + 도사님 목소리 시작
+  const VOICES = [
+    {src:"/static/mascot/babchungi_sage_exact.mp3?v=17",
+     main:function(n){ return n > 0 ? (n + "번째 방문자로군!") : "오늘의 방문자로군!"; },
+     sub:"레시피를 알려줄테니 메뉴부터 고르고 장을 보고 오거라"},
+    {src:"/static/mascot/babchungi_greet.mp3?v=17",
+     main:function(){ return "어서와! 밥값 하러 왔는가?"; },
+     sub:"배달 시키면 미역으로 혼난다!"},
+    {src:"/static/mascot/babchungi_line2.mp3?v=17",
+     main:function(){ return "허허, 오늘도 알뜰하게 집밥 한 그릇 어떠냐?"; },
+     sub:"오늘도 배달 대신 집밥으로 아껴 보자꾸나"}
+  ];
+  // 세 MP3 모두 앞에 3.125s 무음이 붙어 있다 → 탭 제스처 안에서 즉시 play() 해도 도착과 동시에 도사님 목소리가 시작된다(아이폰 Safari 제약 회피).
+  // 바람 소리 MP3는 2.60s 뒤(돌진 줌 시작)부터 소리가 난다.
+  const audios = VOICES.map(function(v){ const a = new Audio(); a.preload = "auto"; a.src = v.src; return a; });
+  const whoosh = new Audio("/static/mascot/babchungi_rush_whoosh.mp3?v=17"); whoosh.preload = "auto";
   const rm = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)")) || {matches:false};
-  let visiting = 0, step = 0, play = 0, tPop = 0, tEnd = 0, pending = false;
+  let visiting = 0, cycle = 0, curCycle = 0, soundOn = false, gen = 0, raf = 0, tPop = 0;
 
-  function line(){
-    const who = visiting > 0 ? ("어서와, " + visiting + "번째 손님이군!") : "어서와, 오늘의 손님이군!";
-    const k = step % 3;
-    return k === 0 ? who : (k === 1 ? "배달 시키면 미역으로 혼난다~!" : "재료 검색해 봐, 금방 찾아줄게!");
+  function lineText(c){
+    const v = VOICES[c % 3];
+    return {main: v.main(visiting), sub: v.sub};
+  }
+  function showText(c){
+    const t = lineText(c);
+    msg.textContent = t.main;
+    if(sub) sub.textContent = t.sub;
   }
   function hideBubble(){ bub.classList.remove("on", "pop"); }
-  function popBubble(){
-    msg.textContent = line();
+  function popBubble(c){
+    showText(c);
     bub.classList.remove("pop"); bub.classList.add("on"); void bub.offsetWidth; bub.classList.add("pop");
   }
-  function clearTimers(){ clearTimeout(tPop); clearTimeout(tEnd); }
-  function arm(){   // WebP 로드(재생 시작) 시점부터 타이머 무장
-    clearTimers();
-    tPop = setTimeout(popBubble, POP_AT);
-    tEnd = setTimeout(function(){ img.src = END; }, DUR);
+  function label(){
+    snd.textContent = soundOn ? "🔇 소리 끄기" : "🔊 소리 켜기";
+    snd.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    snd.setAttribute("aria-label", soundOn ? "밥충이 소리 끄기" : "밥충이 소리 켜기");
   }
-  img.addEventListener("load", function(){ if(pending){ pending = false; arm(); } });
-  function dash(){
-    step += 1;
-    if(rm.matches){ msg.textContent = line(); bub.classList.add("on"); return; }
-    clearTimers(); hideBubble();
-    play += 1; pending = true;
-    img.src = WEBP + "&r=" + play;   // 새 URL → 프레임 0부터 처음부터 재재생
+  function stopAudio(){
+    audios.forEach(function(a){ try{ a.pause(); a.currentTime = 0; }catch(e){} });
+    try{ whoosh.pause(); whoosh.currentTime = 0; }catch(e){}
+  }
+  function playAudio(c){
+    stopAudio();
+    const a = audios[c % 3];
+    try{ a.currentTime = 0; }catch(e){}
+    const p1 = a.play(); if(p1 && p1.catch) p1.catch(function(){});
+    try{ whoosh.currentTime = 0; }catch(e){}
+    const p2 = whoosh.play(); if(p2 && p2.catch) p2.catch(function(){});
+  }
+  function stopWatch(){ gen += 1; cancelAnimationFrame(raf); clearTimeout(tPop); raf = 0; tPop = 0; }
+  function watch(c){
+    stopWatch();
+    const my = gen; let done = false;
+    function fin(){ done = true; stopWatch(); }
+    function check(){
+      if(done || my !== gen) return;
+      if(bub.classList.contains("on")){ fin(); return; }
+      if(vid.currentTime >= ARRIVE){ popBubble(c); fin(); }
+    }
+    (function tick(){ check(); if(!done && my === gen && !vid.paused && !vid.ended) raf = requestAnimationFrame(tick); })();
+    tPop = setTimeout(function(){ if(my === gen && !bub.classList.contains("on")){ popBubble(c); fin(); } }, ARRIVE * 1000 + 600);
+  }
+  function replay(withSound){
+    curCycle = cycle;
+    cycle = (cycle + 1) % 3;
+    hideBubble();
+    stopWatch();
+    if(withSound) soundOn = true;
+    label();
+    if(rm.matches){ popBubble(curCycle); if(soundOn) playAudio(curCycle); else stopAudio(); return; }
+    try{ vid.pause(); }catch(e){}
+    try{ vid.currentTime = 0; }catch(e){}
+    const p = vid.play(); if(p && p.catch) p.catch(function(){});
+    if(soundOn) playAudio(curCycle); else stopAudio();
+    watch(curCycle);
   }
   // 오늘 실제 방문자 수: /api/_insights?days=1 → totals.uv_today (또는 today.uv)
   fetch("/api/_insights?days=1", {cache:"no-store"})
@@ -3321,15 +3377,30 @@ function footToast(msg){
       const n = Math.round(Number(v));
       if(isFinite(n) && n > 0){
         visiting = n;
-        if(bub.classList.contains("on") && step % 3 === 0) msg.textContent = line();
+        if(curCycle === 0) showText(0);
       }
     })
     .catch(function(){});
-  if(rm.matches){ msg.textContent = line(); bub.classList.add("on"); }
-  else if(img.complete) arm();
-  else pending = true;   // img load 이벤트에서 arm()
-  btn.addEventListener("click", dash);
-  bub.addEventListener("click", dash);
+
+  if(rm.matches){
+    try{ vid.pause(); }catch(e){}
+    vid.hidden = true;
+    if(still) still.hidden = false;
+    popBubble(0);
+  } else {
+    vid.muted = true;
+    try{ vid.currentTime = 0; }catch(e){}
+    const pr = vid.play(); if(pr && pr.catch) pr.catch(function(){});
+    watch(0);
+  }
+  label();
+  btn.addEventListener("click", function(){ replay(true); });
+  bub.addEventListener("click", function(){ replay(true); });
+  snd.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(soundOn){ soundOn = false; stopAudio(); label(); return; }
+    replay(true);
+  });
 })();
 
 /* ══════════════════ 상단 탭 4개(제철·편의점·뉴스·주방) — 체험 페이지에서는 안내만 ══════════════════ */
