@@ -4212,9 +4212,18 @@ let POPULAR = {};
       POPULAR = (o && o.items) || {};
       const kl = $("kitList");
       if(kl && kl.dataset.done){ kl.dataset.done = ""; drawKit(); }
+      refreshToolLinks();
     }).catch(() => {});
   }catch(e){}
 })();
+function refreshToolLinks(){
+  try{
+    document.querySelectorAll("a.toolmark[data-tool]").forEach(function(a){
+      const u = popUrl(a.dataset.tool);
+      if(u) a.href = u;
+    });
+  }catch(e){}
+}
 function popUrl(name){
   try{
     const n = String(name || "").replace(/\s+/g, "").replace(/[()]/g, "").toLowerCase();
@@ -4222,6 +4231,12 @@ function popUrl(name){
     if(POPULAR[n] && POPULAR[n].u) return POPULAR[n].u;
     for(const k in POPULAR){
       if(k.indexOf(n) === 0 && POPULAR[k] && POPULAR[k].u) return POPULAR[k].u;
+    }
+    const _al = {"팬":"프라이팬","후라이팬":"프라이팬","볶음팬":"프라이팬","블렌더":"믹서","믹서기":"믹서"};
+    if(_al[n]){
+      const a = String(_al[n]).replace(/\s+/g, "").toLowerCase();
+      if(POPULAR[a] && POPULAR[a].u) return POPULAR[a].u;
+      for(const k in POPULAR){ if(k.indexOf(a) === 0 && POPULAR[k] && POPULAR[k].u) return POPULAR[k].u; }
     }
   }catch(e){}
   return "";
@@ -4903,6 +4918,7 @@ function renderData(d){
   } else if(d.steps_hold){
     sb.innerHTML = '<div class="rsec">조리 순서</div><p class="stepshold">조리 순서는 우리 문장으로 다시 준비하고 있어요.</p>';
   } else sb.innerHTML = "";
+  refreshToolLinks();
   const rb = $("reuseBox");
   rb.innerHTML = "";
   fetch("api/reuse?k=" + encodeURIComponent(d.k || "")).then(r=>r.json()).then(x=>{
