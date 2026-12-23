@@ -2331,7 +2331,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.3";
+const APP_VER = "babgap-v89.4";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -5597,10 +5597,17 @@ window.addEventListener("pageshow", (e) => {
 function isCoupangA(a){
   return !!a && String(a.getAttribute("href") || "").indexOf("coupang.com") !== -1;
 }
+/* v89.4: 외부 링크 rel — 쿠팡 제휴 링크의 sponsored·nofollow 를 'noopener' 로 덮어쓰지 않게 토큰을 합친다 */
+function extRel(a){
+  const want = isCoupangA(a) ? ["noopener", "sponsored", "nofollow"] : ["noopener"];
+  const cur = String(a.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+  want.forEach(t => { if(cur.indexOf(t) < 0) cur.push(t); });
+  return cur.join(" ");
+}
 function extLinks(){
   document.querySelectorAll('a[href^="http"]').forEach(a=>{
     if(a.getAttribute("target") !== "_blank") a.target = "_blank";
-    a.rel = "noopener";
+    a.rel = extRel(a);
   });
 }
 document.addEventListener("click", e=>{
@@ -5612,7 +5619,7 @@ document.addEventListener("click", e=>{
     location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(a.href);
     return;
   }
-  if(!a.target){ a.target = "_blank"; a.rel = "noopener"; }
+  if(!a.target){ a.target = "_blank"; a.rel = extRel(a); }
 }, true);
 new MutationObserver(extLinks).observe(document.documentElement, {childList:true, subtree:true});
 extLinks();

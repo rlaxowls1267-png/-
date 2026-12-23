@@ -365,9 +365,25 @@ def apply_live(items):
         elif row.get("price"):
             row.setdefault("src", "ref")
         # v89: '상품 보기' 링크는 쿠팡 파트너스 오픈API 인기 상품(캐시) 우선. 없으면 기존 링크 그대로.
+        # v89.4: 링크뿐 아니라 상품명·가격·사진·규격까지 같은 상품으로 맞춘다.
+        #   (기존에는 url 만 인기 상품으로 바뀌어 사진·상품명·가격은 옛 상품이 남아 있었다)
+        #   cost(한 그릇 원가)는 기존 단위가 기준 그대로 둔다 — per 가 널뛰지 않게.
         _pu = _popular_of(row.get("n"))
-        if _pu:
-            row["url"] = _pu.get("url") or row.get("url")
+        if _pu and _pu.get("url"):
+            row["url"] = _pu["url"]
+            if _pu.get("prod"):
+                row["prod"] = _pu["prod"]
+            if _pu.get("price"):
+                row["price"] = _pu["price"]
+            if _pu.get("img"):
+                row["img"] = _pu["img"]
+            _sp = _pop_spec(_pu.get("prod"))
+            if _sp:
+                row["pack"] = _spec_text(_sp[0], _sp[1])
+                row["pack_g"] = int(round(_sp[0]))
+            if row.get("img"):
+                row["cands"] = [{"img": row["img"], "url": row["url"], "prod": row.get("prod") or "",
+                                 "price": row.get("price"), "pack": row.get("pack") or ""}]
             row["pop_prod"] = _pu.get("prod") or ""
             row["pop_price"] = _pu.get("price")
         out.append(row)
@@ -381,6 +397,65 @@ def _popular_of(name):
         return coupang_popular.lookup(name)
     except Exception:
         return None
+
+
+# v89.4: 인기 상품 이름에서 팩 규격(g·ml)을 읽어 표시 규격(pack)을 그 상품에 맞춘다.
+_POP_QTY = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)", re.I)
+
+
+def _pop_grams(v, u):
+    return float(v) * (1000.0 if u.lower() in ("kg", "l") else 1.0)
+
+
+def _pop_spec_one(s):
+    """상품명 한 덩어리 → (총량, 'g'|'ml') 또는 None. '500g * 4팩' → (2000, 'g')."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\s*[*x×]\s*(\d+)", s, re.I)
+    if m:
+        kind = "ml" if m.group(2).lower() in ("ml", "l") else "g"
+        return _pop_grams(m.group(1), m.group(2)) * int(m.group(3)), kind
+    found = _POP_QTY.findall(s)
+    if not found:
+        return None
+    vals = [_pop_grams(a, b) for a, b in found]
+    if len(set(vals)) != 1:          # 용량이 여러 개 적혀 있으면(벌크 옵션 등) 믿지 않는다
+        return None
+    w = vals[0]
+    kind = "ml" if found[0][1].lower() in ("ml", "l") else "g"
+    cnts = re.findall(r"(\d+)\s*(개입|개|팩|봉|박스|병|캔|통|묶음|세트|입)", s)
+    if cnts:
+        n = int(cnts[-1][0])
+        if n > 1:
+            w *= n
+    return w, kind
+
+
+def _pop_spec(prod):
+    """인기 상품명 → (총량, 'g'|'ml') 예: '... 3kg(소), 1박스' → (3000, 'g'). 못 읽으면 None."""
+    s = str(prod or "")
+    if "+" in s:
+        parts = [p for p in s.split("+") if _POP_QTY.search(p)]
+        if len(parts) > 1:
+            tot = 0.0
+            kind = None
+            for p in parts:
+                sp = _pop_spec_one(p)
+                if not sp:
+                    return None
+                tot += sp[0]
+                kind = sp[1]
+            return tot, (kind or "g")
+    return _pop_spec_one(s)
+
+
+def _spec_text(amount, kind):
+    """(3000,'g')→'3kg', (1680,'ml')→'1680ml'."""
+    if kind == "ml":
+        if amount >= 1000 and amount % 100 == 0:
+            return "%gL" % (amount / 1000.0)
+        return "%gml" % amount
+    if amount >= 1000:
+        return "%gkg" % (amount / 1000.0)
+    return "%gg" % amount
 
 
 # ── 없는 요리는 그 자리에서 만든다 (온디맨드) ──────────────────
