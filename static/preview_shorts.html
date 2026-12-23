@@ -1738,8 +1738,8 @@ body.in-detail #readProg{display:block}
 .util,.tp-btn,.toppill,.v2more{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .12s ease}
 .util:active,.tp-btn:active,.toppill:active{transform:scale(.96)}
 
-/* ② 막대 차오르기 (0.55s) */
-#viewDetail #shockBanner .fill{transition:width .55s cubic-bezier(.22,.61,.36,1)}
+/* ② 막대 차오르기 (v7: 1.0s + 0.15s 지연) */
+#viewDetail #shockBanner .fill{transition:width 1.0s cubic-bezier(.22,.61,.36,1) .15s}
 
 /* ③ 시머(스켈레톤) + 로드 후 fade-in */
 #v2Grid .tile img{opacity:0;transition:opacity .38s ease}
@@ -2076,18 +2076,79 @@ function rollTo(el, to, dur){
   };
   el._raf = requestAnimationFrame(step);
 }
-function armNumbers(root){
-  const list = Array.prototype.slice.call(root.querySelectorAll("[data-num]"));
-  list.forEach(function(el){ el._num = 0; setNumText(el, 0); });
-  return list;
+/* ══ v7: 스크롤 진입 시 모션 시작 — 섹션별로 0으로 대기하다 35% 이상 보이면 한 번만 굴러가기·차오르기 ══ */
+const V7_DUR = 1050;       // 열림/스크롤 진입 시 숫자 굴러가기 (약 1.0~1.1초)
+const V7_SERV_DUR = 600;   // 인분 스테퍼 클릭 시
+let V7_IO = null;
+function v7Reset(){
+  if(V7_IO){ try{ V7_IO.disconnect(); }catch(e){} V7_IO = null; }
+  const v = $("viewDetail");
+  if(v) v.querySelectorAll("[data-num]").forEach(function(el){ if(el._raf){ cancelAnimationFrame(el._raf); el._raf = null; } });
 }
-function rollAll(list, dur){
-  if(RM){ list.forEach(function(el){ rollTo(el, +el.dataset.num); }); return; }
+function v7Arm(box){
+  if(!box) return;
+  box._v7wait = true;
+  box.querySelectorAll("[data-num]").forEach(function(el){ el._v7wait = true; el._num = 0; setNumText(el, 0); });
+  box.querySelectorAll(".fill[data-pct]").forEach(function(el){ el._v7wait = true; el.style.width = "0%"; });
+}
+function v7Reveal(box){
+  if(!box || !box._v7wait) return;
+  box._v7wait = false;
+  if(RM){
+    box.querySelectorAll("[data-num]").forEach(function(el){ el._v7wait = false; const to = Math.round(Number(el.dataset.num) || 0); el._num = to; setNumText(el, to); });
+    box.querySelectorAll(".fill[data-pct]").forEach(function(el){ el._v7wait = false; el.style.width = (el.dataset.pct || "0") + "%"; });
+    return;
+  }
+  box.querySelectorAll("[data-num]").forEach(function(el){
+    const to = Math.round(Number(el.dataset.num) || 0);
+    el._v7wait = false;
+    el._num = 0; setNumText(el, 0);
+    rollTo(el, to, V7_DUR);
+  });
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
-      list.forEach(function(el){ if(el.isConnected) rollTo(el, +el.dataset.num, dur || 520); });
+      if(!box.isConnected) return;
+      box.querySelectorAll(".fill[data-pct]").forEach(function(el){
+        el._v7wait = false;
+        void el.offsetWidth;
+        el.style.width = (el.dataset.pct || "0") + "%";
+      });
     });
   });
+}
+function v7SetNum(el, to, dur){
+  if(!el) return;
+  to = Math.round(Number(to) || 0);
+  if(el._v7wait){ el.dataset.num = String(to); el._num = 0; setNumText(el, 0); return; }
+  rollTo(el, to, dur || V7_SERV_DUR);
+}
+function setupV7Motion(){
+  v7Reset();
+  const v = $("viewDetail");
+  if(!v) return;
+  if(RM){
+    v.querySelectorAll(".fill[data-pct]").forEach(function(el){ el.style.width = (el.dataset.pct || "0") + "%"; });
+    return;
+  }
+  const boxes = [$("shockBanner"), $("kcalCard"), $("rows"), v.querySelector(".totals"), $("seasonWrap"), $("shopCmp")].filter(function(b){
+    return b && b.querySelector("[data-num], .fill[data-pct]");
+  });
+  if(!boxes.length) return;
+  if(typeof IntersectionObserver !== "function"){
+    boxes.forEach(v7Arm);
+    boxes.forEach(v7Reveal);
+    return;
+  }
+  boxes.forEach(v7Arm);
+  V7_IO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && en.intersectionRatio >= 0.35){
+        V7_IO.unobserve(en.target);
+        v7Reveal(en.target);
+      }
+    });
+  }, { threshold: [0.35] });
+  boxes.forEach(function(b){ V7_IO.observe(b); });
 }
 let DET = { n: 1, base: 1, total: 0, per: 0 };
 function calcTotalAt(d, n){
@@ -2702,6 +2763,7 @@ let VIEW = "home", CUR_DISH = null, lastScroll = 0;
 function showHome(){
   VIEW = "home";
   document.body.classList.remove("in-detail");
+  v7Reset();
   const vd = $("viewDetail");
   if(vd){ vd.hidden = true; vd.innerHTML = ""; }
   const vh = $("viewHome");
@@ -2765,11 +2827,11 @@ function applyServings(){
   const total = calcTotalAt(d, n);
   const per = (n === base) ? Number(d.per || Math.round(total / n)) : Math.round(total / n);
   DET.total = total; DET.per = per;
-  rollTo($("sum"), total, 480);
-  rollTo($("per"), per, 480);
+  v7SetNum($("sum"), total, V7_SERV_DUR);
+  v7SetNum($("per"), per, V7_SERV_DUR);
   document.querySelectorAll("#viewDetail .row3[data-cost]").forEach(function(row){
     const c = Number(row.dataset.cost || 0);
-    if(row.dataset.priced === "1" && c > 0) rollTo(row.querySelector(".won"), Math.round(c * f), 480);
+    if(row.dataset.priced === "1" && c > 0) v7SetNum(row.querySelector(".won"), Math.round(c * f), V7_SERV_DUR);
     const ux = row.querySelector(".usex");
     if(ux){ if(f !== 1){ ux.hidden = false; ux.textContent = "×" + (Math.round(f * 100) / 100); } else { ux.hidden = true; ux.textContent = ""; } }
   });
@@ -2785,33 +2847,33 @@ function updateShockUI(){
   const delMid = delivMidOf(d); if(!delMid) return;
   const delTotal = delMid * n;
   const gap = delTotal - total;
-  rollTo($("shDel"), delTotal, 480);
-  rollTo($("shDiy"), total, 480);
+  v7SetNum($("shDel"), delTotal, V7_SERV_DUR);
+  v7SetNum($("shDiy"), total, V7_SERV_DUR);
   const word = $("shSaveWord"), rate = $("shRate");
   const nv = document.querySelector("#shSave .nv");
   if(gap > 0){
-    rollTo(nv, gap, 480);
+    v7SetNum(nv, gap, V7_SERV_DUR);
     if(word) word.textContent = "아껴요";
-    if(rate){ rate.hidden = false; rate.dataset.suf = "% 절약"; rollTo(rate, Math.round(gap / delTotal * 100), 480); }
+    if(rate){ rate.hidden = false; rate.dataset.suf = "% 절약"; v7SetNum(rate, Math.round(gap / delTotal * 100), V7_SERV_DUR); }
   } else if(gap < 0){
-    rollTo(nv, -gap, 480);
+    v7SetNum(nv, -gap, V7_SERV_DUR);
     if(word) word.textContent = "배달이 더 싸요";
     if(rate) rate.hidden = true;
   } else {
-    rollTo(nv, 0, 480);
+    v7SetNum(nv, 0, V7_SERV_DUR);
     if(word) word.textContent = "차이 없어요";
     if(rate) rate.hidden = true;
   }
-  rollTo($("diyWon"), total, 480);
-  rollTo($("delWon"), delTotal, 480);
+  v7SetNum($("diyWon"), total, V7_SERV_DUR);
+  v7SetNum($("delWon"), delTotal, V7_SERV_DUR);
   const la = $("diyLabel"), lb = $("delLabel"), sub = $("shSub");
   if(la) la.textContent = n === 1 ? "집밥 (한 그릇)" : "집밥 (" + n + "인분)";
   if(lb) lb.textContent = n === 1 ? "배달 메뉴 평균" : "배달 메뉴 평균 (" + n + "인분)";
   if(sub) sub.textContent = n === 1 ? ("배달 메뉴 평균 " + won(delMid) + " 대비 한 그릇 기준") : ("배달 메뉴 평균 " + won(delMid) + " × " + n + "인분 대비");
   const mx = Math.max(total, delTotal, 1);
   const da = $("diyBar"), db = $("delBar");
-  if(da){ da.dataset.pct = String(Math.round(total / mx * 100)); da.style.width = da.dataset.pct + "%"; }
-  if(db){ db.dataset.pct = String(Math.round(delTotal / mx * 100)); db.style.width = db.dataset.pct + "%"; }
+  if(da){ da.dataset.pct = String(Math.round(total / mx * 100)); if(!da._v7wait) da.style.width = da.dataset.pct + "%"; }
+  if(db){ db.dataset.pct = String(Math.round(delTotal / mx * 100)); if(!db._v7wait) db.style.width = db.dataset.pct + "%"; }
   const duel = document.querySelector("#shockBanner .duel");
   if(duel) duel.classList.toggle("is-long", Math.max(total, delTotal) >= 100000);
   const sb = $("shSave");
@@ -2823,29 +2885,25 @@ function shopCmpUpdate(){
   const c = shopCmpCalc(d, n);
   const main = $("scMain");
   if(!c || !main) return;
+  const box = $("shopCmp");
+  const wait = !!(box && box._v7wait);
   if(c.delivCnt >= 1 && c.maxBowls >= 1){
     if(main.dataset.branch !== "ok"){
       main.dataset.branch = "ok";
       main.innerHTML = '이 장보기로 배달 <b class="sc-del" id="scDel" data-suf="개">0개</b> 값이면, 집밥은 <b class="sc-diy" id="scDiy" data-suf="그릇">0그릇</b>';
       const a = $("scDel"), b = $("scDiy"); if(a) a._num = 0; if(b) b._num = 0;
     }
-    rollTo($("scDel"), c.delivCnt, 480);
-    rollTo($("scDiy"), c.maxBowls, 480);
+    if(wait){ [$("scDel"), $("scDiy")].forEach(function(el){ if(el) el._v7wait = true; }); }
+    v7SetNum($("scDel"), c.delivCnt, V7_SERV_DUR);
+    v7SetNum($("scDiy"), c.maxBowls, V7_SERV_DUR);
   } else {
     main.dataset.branch = "edge";
     main.innerHTML = shopCmpEdgeHtml(c, n);
-    main.querySelectorAll("[data-num]").forEach(function(el){ el._num = 0; setNumText(el, 0); rollTo(el, +el.dataset.num, 480); });
+    main.querySelectorAll("[data-num]").forEach(function(el){ el._num = 0; setNumText(el, 0); if(wait){ el._v7wait = true; } else { rollTo(el, +el.dataset.num, V7_SERV_DUR); } });
   }
 }
 function setupV6Detail(d){
-  const v = $("viewDetail");
-  const nums = armNumbers(v);
-  rollAll(nums, 520);
-  requestAnimationFrame(function(){
-    requestAnimationFrame(function(){
-      ["diyBar", "delBar"].forEach(function(id){ const el = $(id); if(el) el.style.width = (el.dataset.pct || "0") + "%"; });
-    });
-  });
+  setupV7Motion();
   const hi = $("dishHeroImg"), hf = $("dishHero");
   if(hi && hf){
     const done = function(){ hf.classList.remove("is-loading"); hf.classList.add("is-ready"); };
@@ -2869,6 +2927,7 @@ function setupV6Detail(d){
 
 function showDetail(d){
   if(VIEW === "home") lastScroll = window.scrollY || 0;
+  v7Reset();
   VIEW = "detail";
   CUR_DISH = d;
   const baseServ = Number(d.servings || 1);
@@ -2887,6 +2946,7 @@ function showDetail(d){
     mi.onclick = function(){
       const open = sw.hidden;
       sw.hidden = !open;
+      if(open && sw._v7wait) v7Reveal(sw);
       mi.className = open ? "sbtn open" : "sbtn";
       const seas = (d.items || []).filter(function(it){ return it.season; }).length;
       mi.innerHTML = '<span class="sico" aria-hidden="true">🧂</span><span class="stxt">양념·조미료 ' + seas + '가지 ' + (open ? "접기" : "펼쳐보기") + '</span><span class="schev">' + (open ? "▴" : "▾") + '</span>';
