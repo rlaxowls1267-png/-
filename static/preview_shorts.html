@@ -1417,14 +1417,17 @@
 /* 그리드 위 1줄 안내 (체험 페이지 전용) */
 .ainote{margin:0 0 8px;padding:5px 4px;border-radius:9px;background:#fff;border:1px solid #DCE8F7;font-size:9.5px;font-weight:700;color:#4E6178;text-align:center;letter-spacing:-.35px;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* #v2Grid: 라이브 .v2row 목록 자리에 v8 3열 그리드 타일 */
-#v2Grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:100%}
-#v2Grid .tile{position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:128/167.4;border-radius:5px;overflow:hidden;background:#DCE9F8;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+/* #v2Grid: 라이브 .v2row 목록 자리에 3열 그리드 타일 · v10 하늘색 카드 프레임(3안 하늘 버튼/카드 결) */
+#v2Grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+#v2Grid .tile{position:relative;display:block;width:100%;padding:3px;border:1.5px solid #B7D8FF;border-radius:14px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);box-shadow:0 3px 10px rgba(24,108,230,.12), inset 0 1px 0 rgba(255,255,255,.95);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+#v2Grid .tile .ph{position:relative;display:block;width:100%;aspect-ratio:128/167.4;border-radius:10px;overflow:hidden;background:#DCE9F8}
 #v2Grid .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #v2Grid .tile .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.16) 33%,rgba(0,0,0,0) 52%)}
 #v2Grid .tile .txt{position:absolute;top:8px;left:1px;right:1px;display:flex;justify-content:center;text-align:center;pointer-events:none}
-#v2Grid .tile .nm{display:block;font-family:'Jalnan','Jua','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:var(--fs,16.5px);line-height:1.14;color:#fff;letter-spacing:-.6px;transform:skewX(-7deg);-webkit-text-stroke:calc(var(--fs,16.5px) * .25) #16233A;paint-order:stroke fill;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#v2Grid .tile .nm{display:block;flex:0 0 auto;font-family:'Jalnan','Jua','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:var(--fs,16.5px);line-height:1.14;color:#fff;letter-spacing:-.6px;transform:skewX(-7deg);-webkit-text-stroke:calc(var(--fs,16.5px) * .25) #16233A;paint-order:stroke fill;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 #v2Grid .tile .nm span{display:block;white-space:nowrap}
+#v2Grid .tile:active{transform:scale(.97);border-color:#7FB9FF;box-shadow:0 1px 4px rgba(24,108,230,.14), inset 0 1px 0 rgba(255,255,255,.95)}
+#v2Grid .tile:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
 
 /* 빈 결과 안내 */
 .v2empty{margin:18px 4px 4px;padding:20px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center;font-size:12.5px;font-weight:700;color:#4E6178;line-height:1.6}
@@ -1750,7 +1753,7 @@ body.in-detail #readProg{display:block}
 #v2Grid .tile .shade,#v2Grid .tile .txt{transition:opacity .3s ease}
 #v2Grid .tile.is-loading .shade,#v2Grid .tile.is-loading .txt{opacity:0}
 #v2Grid .tile.is-loading::before,#viewDetail .hero.is-loading::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#F3F9FF 0%,#F3F9FF 30%,#DCEEFF 50%,#F3F9FF 70%,#F3F9FF 100%);background-size:220% 100%;animation:v6shimmer 1.25s linear infinite}
-#v2Grid .tile.is-loading::before{z-index:1}
+#v2Grid .tile.is-loading::before{z-index:1;inset:3px;border-radius:10px}
 #viewDetail .hero.is-loading::before{z-index:2}
 #viewDetail .hero img{opacity:0;transition:opacity .38s ease}
 #viewDetail .hero.is-ready img{opacity:1}
@@ -1788,7 +1791,7 @@ body.in-detail #readProg{display:block}
 
 @media (prefers-reduced-motion: reduce){
   #v2Grid .tile.is-loading::before,#viewDetail .hero.is-loading::before{animation:none}
-  #v2Grid .tile img,#viewDetail .hero img,#viewDetail #shockBanner .fill,#readProg i,.uchip,.util,.tp-btn,.toppill,.v2more,#viewDetail .servstep .svbtn{transition:none}
+  #v2Grid .tile,#v2Grid .tile img,#viewDetail .hero img,#viewDetail #shockBanner .fill,#readProg i,.uchip,.util,.tp-btn,.toppill,.v2more,#viewDetail .servstep .svbtn{transition:none}
   #viewDetail .wishbtn.pop,#viewDetail .servstep.bump{animation:none}
 }
 </style>
@@ -1926,7 +1929,7 @@ body.in-detail #readProg{display:block}
 /* ══════════════════════════════════════════════════════════════════════
    preview-shorts v3 · 2026-12-23
    - 홈 화면: recipes-web/index.html #viewHome 구조·CSS 그대로 (배너·검색·칩·푸터·모달 포함)
-   - 바뀐 부분: #v2Grid 내부만 v8 3열 그리드 타일 (10종 샘플)
+   - 바뀐 부분: #v2Grid 내부만 3열 그리드 타일 (10종 샘플) · v10 하늘색 카드 프레임
    - 상세 화면: 직전 v2 렌더러 그대로
    ══════════════════════════════════════════════════════════════════════ */
 
@@ -2393,11 +2396,11 @@ function tileCard(d){
   art.setAttribute("data-k", d.k);
   art.setAttribute("aria-label", d.name + " 레시피 보기");
   const one = d.lines.length === 1;
-  const fs = one ? "20px" : "16.5px";
+  const fs = one ? 20 : 16.5;
   const nm = d.lines.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join("");
-  art.innerHTML = '<img src="' + esc(d.thumb) + '" alt="' + esc(d.name) + ' AI 생성 사진" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\';this.closest(\'.tile\').classList.add(\'is-ready\');this.closest(\'.tile\').classList.remove(\'is-loading\')">' +
+  art.innerHTML = '<span class="ph"><img src="' + esc(d.thumb) + '" alt="' + esc(d.name) + ' AI 생성 사진" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\';this.closest(\'.tile\').classList.add(\'is-ready\');this.closest(\'.tile\').classList.remove(\'is-loading\')">' +
     '<span class="shade" aria-hidden="true"></span>' +
-    '<span class="txt"><span class="nm" style="--fs:' + fs + '">' + nm + '</span></span>';
+    '<span class="txt"><span class="nm" data-fs="' + fs + '" style="--fs:' + fs + 'px">' + nm + '</span></span></span>';
   const im = art.querySelector("img");
   if(im){
     const ready = function(){ art.classList.add("is-ready"); art.classList.remove("is-loading"); };
@@ -2407,6 +2410,25 @@ function tileCard(d){
   art.onclick = () => openDish(d);
   return art;
 }
+
+/* v10: 하늘색 프레임 안쪽 사진 폭에 맞춰 Jalnan 글자를 자동 축소(넘침 방지) */
+function fitTileText(){
+  document.querySelectorAll("#v2Grid .tile .nm").forEach(function(nm){
+    const base = parseFloat(nm.dataset.fs || "16.5");
+    nm.style.setProperty("--fs", base + "px");
+    const box = nm.parentElement;
+    const avail = box ? box.clientWidth : 0;
+    if(!avail) return;
+    let widest = 0;
+    nm.querySelectorAll("span").forEach(function(s){ const w = s.getBoundingClientRect().width; if(w > widest) widest = w; });
+    if(widest > 0 && widest > avail - 8){
+      const fs = Math.max(11, base * (avail - 8) / widest);
+      nm.style.setProperty("--fs", fs.toFixed(2) + "px");
+    }
+  });
+}
+window.addEventListener("resize", fitTileText);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitTileText);
 
 function drawViral(){
   const grid = $("v2Grid");
@@ -2419,6 +2441,7 @@ function drawViral(){
   });
   grid.innerHTML = "";
   list.forEach(d => grid.appendChild(tileCard(d)));
+  fitTileText();
   const emp = $("v2Empty");
   if(emp){
     emp.hidden = list.length > 0;
@@ -2790,7 +2813,7 @@ function showHome(){
   const _cb = $("v2Chips");
   if(_cb) _cb.classList.toggle("scroll", _cb.scrollWidth > _cb.clientWidth + 2);
   document.title = "밥값 쇼츠 체험 · 10종 맛보기";
-  requestAnimationFrame(function(){ window.scrollTo(0, lastScroll); });
+  requestAnimationFrame(function(){ fitTileText(); window.scrollTo(0, lastScroll); });
 }
 
 
