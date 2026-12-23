@@ -1785,6 +1785,34 @@ body.in-detail #readProg{display:block}
 #viewDetail .shopcmp .sc-diy{color:#0E5FD6}
 #viewDetail .shopcmp .sc-sub{color:#4A6B93}
 
+/* ══ v12: #shopCmp — 배달 VS 집밥 밥그릇 로고 드롭 비교 스테이지 ══ */
+#viewDetail .shopcmp .sc-stage{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:stretch;gap:5px;margin-top:8px}
+#viewDetail .shopcmp .sc-stage[hidden]{display:none}
+#viewDetail .shopcmp .sc-col{position:relative;min-width:0;border-radius:12px;padding:7px 6px 7px;display:flex;flex-direction:column;gap:5px}
+#viewDetail .shopcmp .sc-col-del{background:#F5F8FC;border:1px solid #DCE6F2}
+#viewDetail .shopcmp .sc-col-diy{background:#EDF5FF;border:1px solid #B7D8FF}
+#viewDetail .shopcmp .sc-collb{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:0 1px}
+#viewDetail .shopcmp .sc-tag{font-size:11px;font-weight:900;letter-spacing:-.3px;line-height:1}
+#viewDetail .shopcmp .sc-tag-del{color:#5B6B82}
+#viewDetail .shopcmp .sc-tag-diy{color:#0B4FC4}
+#viewDetail .shopcmp .sc-cnt{font-family:var(--mono);font-size:17px;font-weight:900;letter-spacing:-.6px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#viewDetail .shopcmp .sc-cnt-del{color:#4E5F78}
+#viewDetail .shopcmp .sc-cnt-diy{color:#0E5FD6}
+#viewDetail .shopcmp .sc-vs{align-self:center;justify-self:center;width:24px;height:24px;border-radius:50%;background:#EAF4FF;border:1px solid #B7D8FF;color:#0E5FD6;font-family:var(--mono);font-size:9.5px;font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(14,95,214,.14)}
+#viewDetail .shopcmp .sc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px 2px;justify-items:center;align-items:center}
+#viewDetail .shopcmp .sc-bowl{display:block;width:100%;max-width:26px;aspect-ratio:1/1;opacity:0;transform:translateY(-28px) scale(.7);will-change:transform,opacity}
+#viewDetail .shopcmp .sc-bowl img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#viewDetail .shopcmp .sc-grid-del .sc-bowl img{filter:grayscale(1) opacity(.58)}
+#viewDetail .shopcmp .sc-grid.is-drop .sc-bowl{animation:v12BowlDrop .48s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--base,0ms) + var(--i,0) * var(--stagger,70ms))}
+@keyframes v12BowlDrop{0%{opacity:0;transform:translateY(-28px) scale(.7)}55%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+#viewDetail .shopcmp .sc-more{position:absolute;right:4px;bottom:4px;padding:2px 6px;border-radius:999px;background:#0E5FD6;color:#fff;font-family:var(--mono);font-size:10px;font-weight:900;letter-spacing:-.3px;line-height:1.2;box-shadow:0 2px 6px rgba(14,95,214,.35),0 0 0 1.5px #EDF5FF}
+#viewDetail .shopcmp .sc-more[hidden]{display:none}
+#viewDetail .shopcmp .sc-edge{margin-top:7px}
+@media (prefers-reduced-motion: reduce){
+  #viewDetail .shopcmp .sc-bowl{opacity:1;transform:none}
+  #viewDetail .shopcmp .sc-grid.is-drop .sc-bowl{animation:none}
+}
+
 /* 인분을 크게 올렸을 때 큰 금액이 비교 칩을 넘치지 않게 */
 #viewDetail #shockBanner .duel.is-long .side b{font-size:14px;letter-spacing:-.5px}
 #viewDetail #shockBanner .gmain b.is-long{font-size:21px;letter-spacing:-.9px}
@@ -2129,6 +2157,7 @@ function v7Arm(box){
   if(!box) return;
   box._v7wait = true;
   box._v7gen = (box._v7gen || 0) + 1;
+  if(box.id === "shopCmp") scArmGrids(box);   /* v12: 밥그릇 아이콘 대기(투명) — 진입 시 처음부터 드롭 */
   box.querySelectorAll("[data-num]").forEach(function(el){
     if(el._raf){ cancelAnimationFrame(el._raf); el._raf = null; }
     el._v7wait = true; el._num = 0; setNumText(el, 0);
@@ -2148,6 +2177,7 @@ function v7Reveal(box){
   if(RM){
     box.querySelectorAll("[data-num]").forEach(function(el){ el._v7wait = false; const to = Math.round(Number(el.dataset.num) || 0); el._num = to; setNumText(el, to); });
     box.querySelectorAll(".fill[data-pct]").forEach(function(el){ el._v7wait = false; el.style.transition = ""; el.style.width = (el.dataset.pct || "0") + "%"; });
+    if(box.id === "shopCmp") scDropGrids(box);
     return;
   }
   const gen = box._v7gen;
@@ -2157,6 +2187,7 @@ function v7Reveal(box){
     el._num = 0; setNumText(el, 0);
     rollTo(el, to, V7_DUR);
   });
+  if(box.id === "shopCmp") scDropGrids(box);   /* v12: 배달 4그릇 → 집밥 10그릇 와르르 드롭(진입마다 재발동) */
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
       if(!box.isConnected || box._v7wait || box._v7gen !== gen) return;
@@ -2213,6 +2244,13 @@ function calcTotalAt(d, n){
   if(!sum) sum = Math.round(Number(d.total || 0) * f);
   return sum;
 }
+/* 장보기 총액 기준 비교 수치 — v12(20번 계산 오류 임시 보정):
+   기존 maxBowls = 가장 먼저 떨어지는 재료 1개 기준(minUnits×base÷n). 팩 단위로 사면 남는 재료가 많은 요리
+   (원팬토스트: 식빵 3.64그릇)에서 배달 개수보다 적게 나와 '집밥이 더 비싸 보이는' 오류가 있었다.
+   → minBowls < delivCnt 이거나 0이면(원팬토스트 3<4·마약토스트 0·닭가슴살스테이크 0)
+     장보기 총액 ÷ (한 그릇 재료비 d.per × n) = 총액 환산 그릇 수로 보정.
+   결과(기본 인분): 계란볶음밥 4 vs 10 유지 · 원팬토스트 4 vs 10 · 접는스팸김밥 6 vs 10 · 김치찌개 3 vs 4
+                   모시조개탕 3 vs 4 · 누드김밥 4 vs 7 · 엽기떡볶이 7 vs 15 · 닭가슴살스테이크(배달 0→엣지) · 마약토스트 4 vs 2 · 브로콜리새우볶음 2 vs 4 */
 function shopCmpCalc(d, n){
   const items = d.items || [], base = Number(d.servings || 1);
   let packTotal = 0, minUnits = Infinity;
@@ -2223,18 +2261,26 @@ function shopCmpCalc(d, n){
   });
   const delMid = delivMidOf(d);
   if(!packTotal || !isFinite(minUnits) || !delMid) return null;
+  const perServ = Number(d.per || 0) || Math.round(Number(d.total || 0) / base);
   const maxTotalServ = minUnits * base;
+  const delivCnt = Math.max(0, Math.floor(packTotal / (delMid * n)));
+  const minBowls = Math.max(0, Math.floor(maxTotalServ / n + 0.05));
+  const totalBowls = perServ > 0 ? Math.floor(packTotal / (perServ * n)) : 0;
+  const useTotal = (minBowls < Math.max(delivCnt, 1)) && (totalBowls >= 1);
+  const maxBowls = useTotal ? totalBowls : minBowls;
   return {
-    packTotal: packTotal, delMid: delMid, maxTotalServ: maxTotalServ,
-    maxBowls: Math.max(0, Math.floor(maxTotalServ / n + 0.05)),
-    delivCnt: Math.max(0, Math.floor(packTotal / (delMid * n)))
+    packTotal: packTotal, delMid: delMid, maxTotalServ: maxTotalServ, perServ: perServ,
+    maxBowls: maxBowls,
+    delivCnt: delivCnt, useTotal: useTotal,
+    /* '최대 약 N인분' = 그릇 수 × 선택 인분 (예: 15그릇 × 2인분 = 30인분) — 본문 숫자와 항상 일치 */
+    servMax: maxBowls > 0 ? maxBowls * n : (useTotal ? Math.floor(packTotal / perServ + 0.05) : Math.floor(maxTotalServ + 0.05))
   };
 }
 function shopCmpEdgeHtml(c, n){
   if(c.maxBowls < 1){
-    return '이 장보기로는 ' + n + '인분 <b class="sc-diy" id="scDiy" data-num="1" data-suf="그릇">1그릇</b>도 안 돼요 · 최대 약 ' + Math.floor(c.maxTotalServ + 0.05) + '인분';
+    return '이 장보기로는 ' + n + '인분 <b class="sc-diy sc-edge-num" data-num="1" data-suf="그릇">1그릇</b>도 안 돼요 · 최대 약 ' + c.servMax + '인분';
   }
-  return '배달 <b class="sc-del" id="scDel" data-num="1" data-suf="개">1개</b>(' + won(c.delMid * n) + ') 값보다 장보기가 싸요 · 집밥은 <b class="sc-diy" id="scDiy" data-num="' + c.maxBowls + '" data-suf="그릇">' + c.maxBowls + '그릇</b>';
+  return '배달 <b class="sc-del sc-edge-num" data-num="1" data-suf="개">1개</b>(' + won(c.delMid * n) + ') 값보다 장보기가 싸요 · 집밥은 <b class="sc-diy sc-edge-num" data-num="' + c.maxBowls + '" data-suf="그릇">' + c.maxBowls + '그릇</b>';
 }
 function updateReadProg(){
   const f = $("readProgFill"); if(!f) return;
@@ -2685,22 +2731,75 @@ function ingHtml(d){
     '<p class="pricebasis" id="priceBasis">실제 쓰는 양 기준 · 양념 포함 · 실제 가격과 다를 수 있어요</p>';
 }
 
-/* 장보기 총액 기준 — 배달 N개 vs 집밥 N그릇 (선택 인분 n 기준) */
+/* ══ v12: #shopCmp — 배달 VS 집밥 밥그릇 로고 드롭 비교 (배달 열 = 회색, 집밥 열 = 하늘색) ══ */
+var SC_MAX = 20;   /* 아이콘 최대 20그릇 (5열 × 4줄) — 초과분은 오른쪽 아래 '+N그릇' 배지 */
+var SC_COL = 5;    /* 한 줄 5그릇 */
+function scBowlImgHtml(){
+  return '<img src="/static/mascot/bowl_sky.png?v=12" alt="" width="128" height="128" loading="lazy" decoding="async" draggable="false">';
+}
+/* 그릇 아이콘 그리드 — 맨 아래 줄부터 좌→우로 채워 위로 쌓이게(DOM 순서 = 착지 순서) */
+function scBowlGridHtml(count){
+  var c = Math.max(0, Math.min(SC_MAX, count | 0));
+  if(!c) return "";
+  var rows = Math.ceil(c / SC_COL), out = "", i = 0;
+  for(var r = 0; r < rows; r++){
+    var gridRow = rows - r;                 /* r = 0(맨 아래 줄) → grid-row: rows */
+    for(var col = 1; col <= SC_COL; col++){
+      if(r * SC_COL + (col - 1) >= c) break;
+      out += '<span class="sc-bowl" style="grid-row:' + gridRow + ';grid-column:' + col + ';--i:' + i + '">' + scBowlImgHtml() + '</span>';
+      i++;
+    }
+  }
+  return out;
+}
+function scArmGrids(box){
+  if(!box) return;
+  box.querySelectorAll(".sc-grid").forEach(function(g){ g.classList.remove("is-drop"); });
+}
+function scDropGrids(box){
+  if(!box) return;
+  box.querySelectorAll(".sc-grid").forEach(function(g){
+    g.classList.remove("is-drop");
+    void g.offsetWidth;                     /* 애니메이션 재시작(스크롤 재진입·인분 변경) */
+    if(g.children.length) g.classList.add("is-drop");
+  });
+}
+function scRenderBowls(box, delivCnt, maxBowls, drop){
+  var gd = box.querySelector("#scGridDel"), gy = box.querySelector("#scGridDiy");
+  var more = box.querySelector("#scMore");
+  if(gd) gd.innerHTML = scBowlGridHtml(delivCnt);
+  if(gy) gy.innerHTML = scBowlGridHtml(maxBowls);
+  if(more){
+    var over = Math.max(0, maxBowls - SC_MAX);
+    more.hidden = over <= 0;
+    more.textContent = over > 0 ? ("+" + over + "그릇") : "";
+  }
+  if(drop) scDropGrids(box); else scArmGrids(box);
+}
+function shopCmpSubHtml(c){
+  return '최대 약 ' + c.servMax + '인분 · 배달 메뉴 평균 약 ' + won(c.delMid) + ' 기준';
+}
 function shopCmpHtml(d){
   var base = Number(d.servings || 1);
   var c = shopCmpCalc(d, base);
   if(!c) return "";
   var ok = c.delivCnt >= 1 && c.maxBowls >= 1;
-  var mainHtml;
-  if(ok){
-    mainHtml = '이 장보기로 배달 <b class="sc-del" id="scDel" data-num="' + c.delivCnt + '" data-suf="개">' + c.delivCnt + '개</b> 값이면, 집밥은 <b class="sc-diy" id="scDiy" data-num="' + c.maxBowls + '" data-suf="그릇">' + c.maxBowls + '그릇</b>';
-  } else {
-    mainHtml = shopCmpEdgeHtml(c, base);
-  }
   return '<div class="shopcmp" id="shopCmp" aria-label="장보기 총액 기준 배달·집밥 비교">' +
     '<div class="sc-head"><span>이 장보기 다 사면</span><b id="scTotal" data-num="' + c.packTotal + '" data-suf="원">' + won(c.packTotal) + '</b></div>' +
-    '<p class="sc-main" id="scMain" data-branch="' + (ok ? "ok" : "edge") + '">' + mainHtml + '</p>' +
-    '<p class="sc-sub" id="scSub">최대 약 ' + Math.floor(c.maxTotalServ + 0.05) + '인분 · 배달 메뉴 평균 약 ' + won(c.delMid) + ' 기준</p>' +
+    '<div class="sc-stage" id="scStage"' + (ok ? '' : ' hidden') + '>' +
+      '<div class="sc-col sc-col-del">' +
+        '<div class="sc-collb"><span class="sc-tag sc-tag-del">배달</span><b class="sc-cnt sc-cnt-del" id="scDel" data-num="' + c.delivCnt + '" data-suf="그릇">' + c.delivCnt + '그릇</b></div>' +
+        '<div class="sc-grid sc-grid-del" id="scGridDel" style="--stagger:90ms;--base:0ms" aria-hidden="true">' + scBowlGridHtml(c.delivCnt) + '</div>' +
+      '</div>' +
+      '<div class="sc-vs" aria-hidden="true">VS</div>' +
+      '<div class="sc-col sc-col-diy">' +
+        '<div class="sc-collb"><span class="sc-tag sc-tag-diy">집밥</span><b class="sc-cnt sc-cnt-diy" id="scDiy" data-num="' + c.maxBowls + '" data-suf="그릇">' + c.maxBowls + '그릇</b></div>' +
+        '<div class="sc-grid sc-grid-diy" id="scGridDiy" style="--stagger:65ms;--base:220ms" aria-hidden="true">' + scBowlGridHtml(c.maxBowls) + '</div>' +
+        '<span class="sc-more" id="scMore"' + (c.maxBowls > SC_MAX ? '' : ' hidden') + '>' + (c.maxBowls > SC_MAX ? '+' + (c.maxBowls - SC_MAX) + '그릇' : '') + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<p class="sc-main sc-edge" id="scEdge"' + (ok ? ' hidden' : '') + '>' + (ok ? '' : shopCmpEdgeHtml(c, base)) + '</p>' +
+    '<p class="sc-sub" id="scSub">' + shopCmpSubHtml(c) + '</p>' +
   '</div>';
 }
 
@@ -2958,23 +3057,41 @@ function shopCmpUpdate(){
   const d = CUR_DISH; if(!d) return;
   const n = DET.n;
   const c = shopCmpCalc(d, n);
-  const main = $("scMain");
-  if(!c || !main) return;
   const box = $("shopCmp");
-  const wait = !!(box && box._v7wait);
-  if(c.delivCnt >= 1 && c.maxBowls >= 1){
-    if(main.dataset.branch !== "ok"){
-      main.dataset.branch = "ok";
-      main.innerHTML = '이 장보기로 배달 <b class="sc-del" id="scDel" data-suf="개">0개</b> 값이면, 집밥은 <b class="sc-diy" id="scDiy" data-suf="그릇">0그릇</b>';
-      const a = $("scDel"), b = $("scDiy"); if(a) a._num = 0; if(b) b._num = 0;
+  if(!c || !box) return;
+  const wait = !!box._v7wait;
+  const stage = $("scStage"), edge = $("scEdge"), sub = $("scSub");
+  const ok = c.delivCnt >= 1 && c.maxBowls >= 1;
+  if(sub) sub.innerHTML = shopCmpSubHtml(c);
+  if(ok){
+    if(stage) stage.hidden = false;
+    if(edge){ edge.hidden = true; edge.innerHTML = ""; }
+    const a = $("scDel"), b = $("scDiy");
+    const changed = (box._scDel !== c.delivCnt) || (box._scDiy !== c.maxBowls) || (box._scBranch !== "ok");
+    box._scDel = c.delivCnt; box._scDiy = c.maxBowls; box._scBranch = "ok";
+    if(a) a.dataset.num = String(c.delivCnt);
+    if(b) b.dataset.num = String(c.maxBowls);
+    if(wait){
+      if(a){ a._v7wait = true; a._num = 0; setNumText(a, 0); }
+      if(b){ b._v7wait = true; b._num = 0; setNumText(b, 0); }
+      if(changed) scRenderBowls(box, c.delivCnt, c.maxBowls, false);
+    } else {
+      v7SetNum(a, c.delivCnt, V7_SERV_DUR);
+      v7SetNum(b, c.maxBowls, V7_SERV_DUR);
+      if(changed) scRenderBowls(box, c.delivCnt, c.maxBowls, true);
     }
-    if(wait){ [$("scDel"), $("scDiy")].forEach(function(el){ if(el) el._v7wait = true; }); }
-    v7SetNum($("scDel"), c.delivCnt, V7_SERV_DUR);
-    v7SetNum($("scDiy"), c.maxBowls, V7_SERV_DUR);
   } else {
-    main.dataset.branch = "edge";
-    main.innerHTML = shopCmpEdgeHtml(c, n);
-    main.querySelectorAll("[data-num]").forEach(function(el){ el._num = 0; setNumText(el, 0); if(wait){ el._v7wait = true; } else { rollTo(el, +el.dataset.num, V7_SERV_DUR); } });
+    if(stage) stage.hidden = true;
+    box._scDel = 0; box._scDiy = 0; box._scBranch = "edge";
+    if(edge){
+      edge.hidden = false;
+      edge.innerHTML = shopCmpEdgeHtml(c, n);
+      edge.querySelectorAll("[data-num]").forEach(function(el){
+        el._num = 0;
+        if(wait){ el._v7wait = true; setNumText(el, 0); }
+        else { setNumText(el, 0); rollTo(el, +el.dataset.num, V7_SERV_DUR); }
+      });
+    }
   }
 }
 function setupV6Detail(d){
