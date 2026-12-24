@@ -3,6 +3,7 @@ import collections
 import copy
 import hashlib
 import json
+import math
 import os
 import re
 import threading
@@ -31,6 +32,15 @@ except Exception:                      # 배포본에 규칙 파일이 없어도
 HIDE_SRC = "\ub9cc\uac1c\uc758\ub808\uc2dc\ud53c"
 HIDE_HOST = "10000recipe.com"
 VERIFY_LABEL = "밥값 레시피 검증"
+
+
+def r10(v):
+    """10원 단위 half-up 반올림 — 화면 JS Math.round(v/10)*10 과 같은 결과.
+    (Python round 는 2.5→2 짝수 반올림이라 서버·화면 1인분 값이 10원씩 달라지던 것 통일, 2026-12-24)"""
+    try:
+        return int(math.floor(float(v) / 10.0 + 0.5)) * 10
+    except Exception:
+        return 0
 
 
 def _hidden_ref(r):
@@ -236,7 +246,7 @@ def _per_serving(d):
     serv = d.get("servings") or 2
     if not total or not serv:
         return 0
-    return int(round(total / float(serv) / 10.0) * 10)
+    return r10(total / float(serv))
 
 
 def _row_of(d):
@@ -388,14 +398,12 @@ def apply_live(items):
             if g:
                 # 2026-12-16: 1팩 가격으로 자르던 상한을 풀었다(감자 1kg을 500g 값으로
                 # 계산해 5,290원으로 보이던 오류). 쓴 만큼 값을 매긴다.
-                cost = int(round(price * g / pg / 10.0) * 10)
-                row["cost"] = max(10, cost)
+                row["cost"] = max(10, r10(price * g / pg))
         elif row.get("price"):
             row.setdefault("src", "ref")
         # v89: '상품 보기' 링크는 쿠팡 파트너스 오픈API 인기 상품(캐시) 우선. 없으면 기존 링크 그대로.
         # v89.4: 링크뿐 아니라 상품명·가격·사진·규격까지 같은 상품으로 맞춘다.
-        #   (기존에는 url 만 인기 상품으로 바뀌어 사진·상품명·가격은 옛 상품이 남아 있었다)
-        #   cost(한 그릇 원가)는 기존 단위가 기준 그대로 둔다 — per 가 널뛰지 않게.
+        # v89.14 (2026-12-24): 가격·규격을 갈아끼운 뒤에는 아래에서 cost 를 같은 기준으로 다시 계산한다.
         _pu = _popular_of(row.get("n"))
         if _pu and _pu.get("url") and _pop_hit(row.get("n"), _pu.get("prod")):
             row["url"] = _pu["url"]
@@ -417,10 +425,33 @@ def apply_live(items):
                                  "price": row.get("price"), "pack": row.get("pack") or ""}]
             row["pop_prod"] = _pu.get("prod") or ""
             row["pop_price"] = _pu.get("price")
+        # v89.14 (2026-12-24): 표시 팩가·규격이 바뀐 뒤 원가를 같은 가격 기준으로 다시 계산한다.
+        #   · 원가 = 표시 팩가 × 사용량 ÷ 규격  (이전에는 인기상품 적용 뒤에도 옛 live 가격의 cost 가 남아
+        #     1,749종에서 1인분 값과 장보기 총액이 서로 다른 가격 기준으로 계산됐다)
+        #   · 한 팩으로 모자라는 항목(gu > pack_g)은 ceil(gu/pack_g)팩 기준으로 규격·가격을 함께 키운다
+        #     → 원가 > 팩가(COST_GT_PRICE) 0건 · 규격 부족으로 1팩 가격만 내는 오류 제거
+        #   · 참고 단가(src=ref)만 있는 재료도 같은 기준으로 맞춘다 (예: 아롱사태 750g을 500g 팩가으로 계산하던 것)
+        if row.get("price") and row.get("pack_g"):
+            try:
+                _g = float(row.get("gu") or 0)
+                _pg = float(row.get("pack_g") or 0)
+            except Exception:
+                _g = _pg = 0.0
+            if _g > 0 and _pg > 0 and row.get("price"):
+                _packs = max(1, int(math.ceil(_g / _pg - 1e-9)))
+                if _packs > 1:
+                    row["price"] = int(row["price"]) * _packs
+                    row["pack_g"] = int(round(_pg * _packs))
+                    _lbl = str(row.get("pack") or _spec_text(_pg, "g"))
+                    if not re.search(r"[×xX]\s*\d+\s*$", _lbl):
+                        row["pack"] = "%s×%d" % (_lbl, _packs)
+                    row["packs"] = _packs
+                    _pg = float(row["pack_g"])
+                row["cost"] = max(10, r10(float(row["price"]) * _g / _pg))
         # v89.8: 튀김용 식용유는 한 병을 다 먹는 게 아니라 흡수분만 쓴다(흡수율 20% 기준)
         #   예: 고추마늘치킨·꿔바로우의 '식용유 1.8L(튀김용)' 7,960원 → 1,590원
         if str(row.get("n") or "") == "식용유" and float(row.get("gu") or 0) >= 500 and row.get("cost") is not None:
-            row["cost"] = max(10, int(round(int(row["cost"]) * 0.2 / 10.0) * 10))
+            row["cost"] = max(10, r10(int(row["cost"]) * 0.2))
         out.append(row)
     return out
 
@@ -443,6 +474,18 @@ def _pop_hit(name, prod):
         if not qn or not pn:
             return False
         return qn in pn
+
+
+def _pop_ok(name, prod, kind=None):
+    """v89.14 (2026-12-24): 인기 상품이 그 재료·도구의 가정용 상품인지 —
+    kw_hit + 전수감사 기준(규격 미표기·카테고리 상한·금지어·도구 규격 불일치)을 함께 통과해야 한다."""
+    try:
+        import coupang_popular as _cp
+        if not _cp.kw_hit(name, prod):
+            return False
+        return not _cp.household_issues(name, prod, 1, kind=kind, rocket=True)
+    except Exception:
+        return _pop_hit(name, prod)
 
 
 def _popular_of(name):
@@ -1612,10 +1655,10 @@ def item_cost(it):
     except Exception:
         _g = _pg = 0.0
     if price and _g > 0 and _pg > 0:
-        return max(10, int(round(price * _g / _pg / 10.0) * 10))
+        return max(10, r10(price * _g / _pg))
     u, p = _num(it.get("use")), _num(it.get("pack"))
     if u and p and u[1] == p[1] and p[0] > 0 and price:
-        return int(round(price * u[0] / p[0] / 10.0) * 10)
+        return r10(price * u[0] / p[0])
     return price
 
 
@@ -1776,7 +1819,7 @@ def dish_summary(d):
         "servings": serv,
         "has_items": bool(items),
         "total": total,
-        "per": int(round(total / serv / 10.0) * 10) if total else 0,
+        "per": r10(total / serv) if total else 0,
         "steps": len(d.get("steps") or []),
         "tools": len(d.get("tools") or []),
         "ref": ("" if HIDE_SRC in str((d.get("ref") or [{}])[0].get("s") or "") else ((d.get("ref") or [{}])[0].get("s") if d.get("ref") else "")),
@@ -2372,13 +2415,13 @@ def api_viral():
             items = apply_live(d.get("items") or [])
             total = sum(item_cost(i) for i in items)
             serv = d.get("servings") or 2
-            per = int(round(total / float(serv) / 10.0) * 10) if total else 0
+            per = r10(total / float(serv)) if total else 0
             deliv = d.get("deliv") or deliv_of(d.get("name"), d.get("idtype"), d.get("cuisine") or "")
             row.setdefault("channel", (d.get("video") or {}).get("channel") or ((d.get("ref") or [{}])[0].get("ch") or ""))
             row.setdefault("views", (d.get("video") or {}).get("views") or 0)
             row.setdefault("video_url", (d.get("video") or {}).get("url") or ((d.get("ref") or [{}])[0].get("u") or ""))
             row.setdefault("thumb", d.get("image") or d.get("image_t") or "")
-        mid = int(round((deliv[0] + deliv[1]) / 2.0 / 10.0) * 10) if deliv and deliv[1] else 0
+        mid = r10((deliv[0] + deliv[1]) / 2.0) if deliv and deliv[1] else 0
         gap = max(0, mid - per) if mid and per else 0
         row["thumb"] = img_out(row.get("thumb") or "")
         row["desc"] = desc_of(row.get("k"))
@@ -2510,7 +2553,7 @@ def _ing_items(d):
                 v, u = use
                 gg = v * 1000 if u in ("kg", "L") else v
                 if u in ("g", "kg", "ml", "L"):
-                    row["cost"] = int(round(p["price"] * min(gg, pack_g) / pack_g / 10) * 10)
+                    row["cost"] = r10(p["price"] * min(gg, pack_g) / pack_g)
                     row["ratio"] = round(min(gg, pack_g) / pack_g, 3)
         out.append(row)
     return out
@@ -2795,24 +2838,26 @@ def api_convenience():
 
 def _conv_pop_hit(name, prod):
     """v89.7: 쿠팡 인기 상품이 그 품목의 상품인지 확인.
-    인기 상품 API 는 해당 키워드 상품이 없을 때도 무관한 인기 상품(예: '불닭발' → 화장지)을
-    돌려주는 경우가 있어, 품목 이름·2글자 이상 토큰·2글자 조각이 상품명에 겹치는 것만 쓴다."""
-    import unicodedata
+    v89.14 (2026-12-24): 2글자 조각 부분 일치(`qn[i:i+2] in pn`) 규칙 제거 → 재료와 같은
+    coupang_popular.kw_hit 기준(금지어·동의어·토큰 일치)으로 통일."""
+    try:
+        import coupang_popular
+        return coupang_popular.kw_hit(name, prod)
+    except Exception:
+        import unicodedata
 
-    def _plain(s):
-        s = unicodedata.normalize("NFKC", str(s or ""))
-        for ch in "()[]/,·":
-            s = s.replace(ch, " ")
-        return s
-    qn = "".join(_plain(name).split()).lower()
-    pn = "".join(_plain(prod).split()).lower()
-    if not qn or not pn:
-        return False
-    if qn in pn:
-        return True
-    if any(t.lower() in pn for t in _plain(name).split() if len(t) >= 2 and not t.isdigit()):
-        return True
-    return any(qn[i:i + 2] in pn for i in range(len(qn) - 1))
+        def _plain(s):
+            s = unicodedata.normalize("NFKC", str(s or ""))
+            for ch in "()[]/,·":
+                s = s.replace(ch, " ")
+            return s
+        qn = "".join(_plain(name).split()).lower()
+        pn = "".join(_plain(prod).split()).lower()
+        if not qn or not pn:
+            return False
+        if qn in pn:
+            return True
+        return any(t.lower() in pn for t in _plain(name).split() if len(t) >= 2 and not t.isdigit())
 
 
 def _conv_items_out(items):
@@ -3812,7 +3857,9 @@ def api_tools_top():
 
 def _tools_out(rows):
     """도구 목록의 이름 키를 name 과 n 둘 다로 내려 준다(화면이 어느 쪽을 읽어도 되게).
-    v89: 각 도구의 쿠팡 링크(links[].url)와 url 을 파트너스 API 인기 상품(캐시)으로 바꾼다."""
+    v89: 각 도구의 쿠팡 링크(links[].url)와 url 을 파트너스 API 인기 상품(캐시)으로 바꾼다.
+    v89.14 (2026-12-24): _pop_hit 검증 없이 붙이던 오매칭(거품기→세안용 버블메이커, 시루→미니시루떡,
+    밀대→물밀대, 야채 다지기→슬라이서, 실리콘 냄비 거름망→튀는기름 덮개 등)을 차단."""
     out = []
     for t in rows or []:
         if not isinstance(t, dict):
@@ -3822,7 +3869,7 @@ def _tools_out(rows):
         row["name"] = name
         row["n"] = name
         _pu = _popular_of(name)
-        if _pu and _pu.get("url"):
+        if _pu and _pu.get("url") and _pop_ok(name, _pu.get("prod"), kind="tool"):
             row["url"] = _pu["url"]
             if isinstance(row.get("links"), list):
                 links = []
@@ -3838,12 +3885,26 @@ def _tools_out(rows):
 
 @app.get("/api/popular")
 def api_popular():
-    """v89: 쿠팡 파트너스 API 인기 상품 캐시(정규화 키 → 링크). 주방꿀템·조리도구 단어 링크용."""
+    """v89: 쿠팡 파트너스 API 인기 상품 캐시(정규화 키 → 링크). 주방꿀템·조리도구 단어 링크용.
+    v89.14 (2026-12-24): 검증(_pop_hit + 도구 규격·금지어)을 통과한 항목만 내려 준다."""
+    items, at = {}, None
     try:
-        import coupang_popular
-        m = coupang_popular.lookup_map()
-        ca = coupang_popular.load()
-        items = {k: {"u": v.get("url"), "p": v.get("prod"), "pr": v.get("price")} for k, v in m.items()}
+        import coupang_popular as _cp
+        m = _cp.lookup_map()
+        ca = _cp.load()
+        for k, v in m.items():
+            q = v.get("q") or k
+            prod = v.get("prod") or ""
+            try:
+                ok = bool(prod) and _cp.kw_hit(q, prod)
+                if ok and _cp._is_tool(q, ""):
+                    ok = not _cp.household_issues(q, prod, 1, kind="tool", rocket=True)
+                if ok:
+                    ok = not any(w in prod.lower() for w in _cp.TOOL_WRONG)
+            except Exception:
+                ok = False
+            if ok:
+                items[k] = {"u": v.get("url"), "p": prod, "pr": v.get("price")}
         at = ca.get("at")
     except Exception:
         items, at = {}, None

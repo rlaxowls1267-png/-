@@ -60,6 +60,10 @@ def parse_use(use):
 def main():
     import price_rules as _PR
     try:
+        import app as _app            # 2026-12-24: index.per 검사는 상세 화면과 같은 apply_live 기준
+    except Exception:
+        _app = None
+    try:
         _cat = json.load(open(os.path.join(DATA, "ing_cat.json"), encoding="utf-8"))
     except Exception:                                 # noqa: BLE001
         _cat = {}
@@ -158,6 +162,14 @@ def main():
             tot = sum(int(i.get("cost") or 0) for i in items)
             serv = d.get("servings") or 2
             want_per = int(round(tot / float(serv) / 10.0) * 10) if tot else 0
+            # 2026-12-24: index.per 는 목록이 아니라 상세(apply_live 반영, half-up) 1인분 값과 같아야 한다
+            if _app is not None:
+                try:
+                    _li = _app.apply_live(items)
+                    _tot_live = sum(int(_app.item_cost(i) or 0) for i in _li)
+                    want_per = _app.r10(_tot_live / float(serv)) if _tot_live else 0
+                except Exception:
+                    pass
             row = next((r for r in index if r.get("k") == d.get("k")), None)
             if row is not None and want_per != (row.get("per") or 0):
                 errs["per"].append("%s: index %s vs 요리 %s" % (name, row.get("per"), want_per))

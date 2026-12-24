@@ -1944,7 +1944,7 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.13" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.14" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1988,7 +1988,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=89.13&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=89.14&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -2004,7 +2004,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.13" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.14" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
@@ -2024,7 +2024,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.13" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.14" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -2367,7 +2367,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.13";
+const APP_VER = "babgap-v89.14";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -4612,7 +4612,7 @@ function shopCmpCalc(d, n){
   const delivCnt = Math.max(0, Math.floor(packTotal / (delMid * n)));
   const minBowls = Math.max(0, Math.floor(maxTotalServ / n + 0.05));
   const totalBowls = perServ > 0 ? Math.floor(packTotal / (perServ * n)) : 0;
-  const useTotal = (minBowls < Math.max(delivCnt, 1)) && (totalBowls >= 1);
+  const useTotal = (minBowls <= Math.max(delivCnt, 1)) && (totalBowls >= 1);   /* 2026-12-24: < → <= (동률일 때 총액 환산이 현실적) */
   const maxBowls = useTotal ? totalBowls : minBowls;
   return {
     packTotal: packTotal, delMid: delMid, maxTotalServ: maxTotalServ, perServ: perServ,
@@ -4696,7 +4696,7 @@ function shopCmpSubHtml(c){
 }
 function shopCmpHtml(d){
   var base = Number(d.servings || 1);
-  var c = shopCmpCalc(d, base);
+  var c = shopCmpCalc(d, 1);          /* 2026-12-24: 1그릇 = 1인분 고정 (base=서빙 수로 나누면 그릇 수가 ½~1/20로 축소되던 버그) */
   if(!c) return "";
   var ok = c.delivCnt >= 1 && c.maxBowls >= 1;
   return '<div class="shopcmp" id="shopCmp" aria-label="장보기 총액 기준 배달·집밥 비교">' +
@@ -4800,7 +4800,7 @@ function updateShockUI(){
 }
 function shopCmpUpdate(){
   const d = CUR_DISH; if(!d) return;
-  const n = DET.base;   /* v14(#25): 인분 스테퍼와 무관하게 원본(1인분 기준) 총량 고정 */
+  const n = 1;          /* 2026-12-24: 1그릇 = 1인분 (인분 스테퍼와 무관하게 고정) */
   const c = shopCmpCalc(d, n);
   const box = $("shopCmp");
   if(!c || !box) return;
@@ -5654,7 +5654,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=89.13&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=89.14&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -6215,8 +6215,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.13"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.13"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.14"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.14"); }
 }
 
 function xmasShow(id){
@@ -6230,8 +6230,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.13"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.13"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.14"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.14"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -6270,7 +6270,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.13"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.14"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){
