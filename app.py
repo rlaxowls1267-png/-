@@ -2391,7 +2391,8 @@ def api_viral():
         if _cal:
             row["kcal"] = _cal[0]
         out.append(row)
-    out.sort(key=lambda r: -(int(r.get("views") or 0)))
+    # v89.12: 홈 TOP100 은 viral.json 큐레이션 순서(한식 메인 우선, rank 1..100) 그대로 내려준다
+    out.sort(key=lambda r: int(r.get("rank") or 0))
     for i, r in enumerate(out):
         r["rank"] = r.get("rank") or (i + 1)
     return jsonify(updated=data.get("updated") or "", note=data.get("note") or "", items=out)
