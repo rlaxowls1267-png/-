@@ -2848,7 +2848,7 @@
   },
   {
    "k": "dosirak_bokkeumbap",
-   "name": "CU 도시락 볶음밥",
+   "name": "편의점 도시락 볶음밥",
    "cat": "밥·덮밥·도시락",
    "src": "유튜브",
    "ref": [
@@ -2910,7 +2910,7 @@
    "image_t": "/static/dish_imgs/thumbs/dosirak_bokkeumbap.jpg",
    "image_from": {
     "site": "AI 생성",
-    "title": "CU 도시락 볶음밥 (AI 생성 사진)",
+    "title": "편의점 도시락 볶음밥 (AI 생성 사진)",
     "url": "/static/dish_imgs/dosirak_bokkeumbap.jpg",
     "license": "AI 생성(앱 자체 제작)"
    }
@@ -5876,7 +5876,7 @@
     "재운 오이물은 체로 거른 뒤 소스 재료와 합쳐 마장면소스를 만든다.",
     "불린 쌀국수는 끓는 물에서 익혀 참기름을 입히고 소스와 오이를 얹는다."
    ],
-   "tip": "이경규가 CU에 선보인 그 맛이다. 오이물을 내는 1시간이 핵심이다.",
+   "tip": "편의점에서 선보인 그 맛이다. 오이물을 내는 1시간이 핵심이다.",
    "videos": [
     {
      "title": "Peanut butter noodles...? I gave it a try. Making Taiwanese sesame noodles | YAMMoo",

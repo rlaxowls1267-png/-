@@ -25,7 +25,7 @@
 <meta name="google-site-verification" content="MSZwP9CkhFR-D5JCnVX5oJNXrEu_eM0mL_L4qyQKwec" />
 <meta property="og:title" content="밥값 — 배달보다 집밥, 한 끼 얼마 아낄까?">
 <meta property="og:description" content="요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
-<meta property="og:image" content="https://babgap.app/og-image-sky.jpg?v=89.6">
+<meta property="og:image" content="https://babgap.app/og-image-sky.jpg?v=89.7">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="밥값 — 배달보다 집밥, 한 끼 얼마 아낄까?">
 <meta name="twitter:description" content="요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
-<meta name="twitter:image" content="https://babgap.app/og-image-sky.jpg?v=89.6">
+<meta name="twitter:image" content="https://babgap.app/og-image-sky.jpg?v=89.7">
 <style>
   /* 간판 로고(둥근 3D 서체)와 어울리는 둥근 한글 서체 — 부제 전용 (확정 시안: 카페24 써라운드 + 나눔스퀘어라운드) */
   @font-face{font-family:"Cafe24Ssurround";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
@@ -1460,6 +1460,25 @@
 #v2Grid .tile:active{transform:scale(.97);border-color:#7FB9FF;box-shadow:0 1px 4px rgba(24,108,230,.14), inset 0 1px 0 rgba(255,255,255,.95)}
 #v2Grid .tile:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
 
+/* v89.7: 편의점 레시피 3열 그리드 — 홈 #v2Grid .tile(v8) 규칙 그대로 (#v2Grid → #convHits) + 하단 칩 */
+#convHits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:0;align-items:start}
+#convHits .tile{position:relative;display:block;width:100%;padding:3px;border:1.5px solid #B7D8FF;border-radius:14px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);box-shadow:0 3px 10px rgba(24,108,230,.12), inset 0 1px 0 rgba(255,255,255,.95);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+#convHits .tile .ph{position:relative;display:block;width:100%;aspect-ratio:128/167.4;border-radius:10px;overflow:hidden;background:#DCE9F8}
+#convHits .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#convHits .tile .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.15) 34%,rgba(0,0,0,0) 52%)}
+#convHits .tile .bshade{position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:linear-gradient(0deg,rgba(4,18,40,.58) 0%,rgba(4,18,40,0) 100%)}
+#convHits .tile .txt{position:absolute;top:8px;left:1px;right:1px;display:flex;justify-content:center;text-align:center;pointer-events:none}
+#convHits .tile .nm{display:block;flex:0 0 auto;font-family:'Jalnan','Jua','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:var(--fs,16.5px);line-height:1.14;color:#fff;letter-spacing:-.6px;transform:skewX(-7deg);-webkit-text-stroke:calc(var(--fs,16.5px) * .25) #16233A;paint-order:stroke fill;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#convHits .tile .nm span{display:block;white-space:nowrap}
+#convHits .tile:active{transform:scale(.97);border-color:#7FB9FF;box-shadow:0 1px 4px rgba(24,108,230,.14), inset 0 1px 0 rgba(255,255,255,.95)}
+#convHits .tile:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
+#convHits .cchips{position:absolute;left:5px;right:5px;bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:3px;pointer-events:none}
+#convHits .cchip{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap}
+#convHits .cchip.price{background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+#convHits .cchip.ing{background:rgba(255,255,255,.95);color:#16233A}
+#convHits .cchip.step{background:rgba(255,255,255,.95);color:#0B4FC4}
+.convgridnote{margin:0 0 8px;white-space:normal;overflow:visible;text-overflow:clip}
+
 /* 빈 결과 안내 */
 .v2empty{margin:18px 4px 4px;padding:20px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center;font-size:12.5px;font-weight:700;color:#4E6178;line-height:1.6}
 
@@ -1487,6 +1506,20 @@
 .svmeta{margin-top:5px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:#5E7289;letter-spacing:-.1px;line-height:1.6;overflow-wrap:normal}
 .svurl{color:#5E7289;font-weight:700;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all}
 .svmeta .svtok{white-space:nowrap}
+
+/* v89.7: 편의점 상세 영상 — TOP100 쇼츠 카드(.svcard)를 가로 영상(16:9)으로 + 나머지 텍스트 행 */
+.svframe.svland{max-width:100%;aspect-ratio:16/9}
+#cdVideos .svcard{margin-top:0}
+#cdVideos .svmeta .svurl{white-space:nowrap;word-break:normal}
+#cdVideos .ytrow{margin:8px 0 0;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+#cdVideos .ytrow .yt-title{display:block;font-size:12px;font-weight:800;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+#cdVideos .ytrow .yt-meta{margin-top:3px;font-size:10.5px;color:var(--sub);font-weight:600}
+#cdVideos .ytrow .ytlink{display:inline-flex;align-items:center;height:26px;margin-top:7px;padding:0 10px;border-radius:999px;border:1px solid #B7D8FF;background:#F2F8FF;color:#0B4FC4;font-size:10.5px;font-weight:800;text-decoration:none}
+#cdVideos .ytsecnote{margin:6px 2px 0;font-size:10px;color:var(--sub);font-weight:600;line-height:1.5}
+#cdPriceNote{margin:6px 0 10px;font-size:11.5px;line-height:1.55;color:#0B4FC4;font-weight:700;background:#EEF6FF;border:1px solid #CFE4FF;border-radius:11px;padding:8px 11px;letter-spacing:-.2px;word-break:keep-all}
+/* v89.7: 편의점 품목 단일 '상품 보기 ↗' 버튼 — 요리 상세(#viewDetail .row .meta .buy)와 같은 알약 */
+#viewConvDetail .crow .buy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.2;color:#0B4FC4;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);text-align:center;border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 6px rgba(30,120,230,.12), inset 0 1px 0 rgba(255,255,255,.70);text-shadow:none;transition:none}
+#viewConvDetail .crow .buy:active{transform:translateY(1px);filter:brightness(.98);box-shadow:0 0 1px rgba(20,90,200,.16), 0 1px 3px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.18)}
 
 /* 라이브 #viewDetail 구조 (recipes-web/index.html 스타일 이식 · 390 모바일 기준) */
 #viewDetail{
@@ -2124,14 +2157,16 @@ window.logoFail = function(img){
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
     <form class="usearch" id="convForm" role="search" autocomplete="off">
-      <input id="cq" type="search" inputmode="search" placeholder="편의점 조합 검색 (예: 짜파구리)" aria-label="편의점 꿀조합 검색">
+      <input id="cq" type="search" inputmode="search" placeholder="편의점 조합 검색 · 짜파구리" aria-label="편의점 꿀조합 검색">
       <button type="submit">검색</button>
     </form>
     <div class="usec" id="convSec"><b id="convSecTitle">편의점 꿀조합 79가지</b><span class="v2when" id="convSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
     <div class="uchips" id="convCats"></div>
     <p class="hit-note" id="convNote" hidden></p>
+    <p class="ainote convgridnote" id="convGridNote">📸 사진은 AI 생성 이미지(1종 CC0) · 가격·재고는 매장과 시점에 따라 달라요</p>
     <div class="v2grid" id="convHits"></div>
     <p class="none" id="convNone" hidden></p>
+    <p class="v2note" id="convGridFoot">가격은 2026년 12월 확인 기준 참고가로 매장·시점에 따라 달라질 수 있어요 · 일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다</p>
     <div id="convVideos"></div>
   </section>
 
@@ -2151,6 +2186,7 @@ window.logoFail = function(img){
         <a class="herosrc" id="convHeroSrc" target="_blank" rel="noopener"></a>
       </figure>
       <p class="convshop" id="cdShopNote" hidden></p>
+      <p id="cdPriceNote">가격·재고는 매장과 시점에 따라 달라요 · 표시 가격은 2026년 12월 확인 기준 참고가예요</p>
       <hr class="dash">
       <div class="rsec">편의점에서 사는 것</div>
       <div id="cdItems"></div>
@@ -2332,7 +2368,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.6";
+const APP_VER = "babgap-v89.7";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2791,6 +2827,49 @@ function convYtCards(list, limit, dishImg){
   }).join("");
 }
 
+/* v89.7: 편의점 상세 관련 영상 — TOP100 쇼츠 카드(shortsHtml)와 같은 유튜브 공식 플레이어 카드.
+   1순위(조회수 최고)만 플레이어 카드, 나머지는 제목·채널·날짜·조회수 텍스트 카드(이미지 없음).
+   자체 사진 위에 ▶·조회수를 덮어씌우던 가짜 썸네일(convYtCards)은 상세에서 쓰지 않는다. */
+function convDetailVideosHtml(d){
+  const vids = (d.videos || []).slice().sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+  if(!vids.length) return "";
+  const ytIco = "<svg viewBox=\"0 0 24 17\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"24\" height=\"17\" rx=\"4.5\" fill=\"#FF0000\"/><path d=\"M9.6 4.9 L9.6 12.1 L16.2 8.5 Z\" fill=\"#fff\"/></svg>";
+  const top = vids[0];
+  const sid = convYtId(top.url);
+  const canEmbed = !!sid && !CONV_NOEMBED[sid];
+  const rows = canEmbed ? vids.slice(1) : vids;
+  const viewsNum = v => (Number(v.views) || 0).toLocaleString("ko-KR");
+  let html = "";
+  if(canEmbed){
+    const url = "https://www.youtube.com/watch?v=" + sid;
+    const embed = "https://www.youtube.com/embed/" + sid + "?playsinline=1&rel=0";
+    html += '<section class="svcard" id="convVidCard" aria-label="유튜브 관련 영상">' +
+      '<div class="svtop"><span class="svtag"><span class="svico">' + ytIco + '</span>가장 인기 있는 관련 영상</span>' +
+        '<span class="svdur">' + escHtml(top.kind || "유튜브") + '</span></div>' +
+      '<div class="svframe svland"><iframe src="' + embed + '" title="' + escAttr((top.title || d.name || "") + " 유튜브 영상") + '" ' +
+        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<div class="svcredit">' +
+        '<div class="svchan"><span class="svavatar" aria-hidden="true">' + escHtml(String(top.channel || "?").slice(0, 1)) + '</span>' +
+          '<a class="svname" href="' + escAttr(url) + '" target="_blank" rel="noopener">' + escHtml(top.channel || "유튜브") + '</a>' +
+          '<a class="svorig" href="' + escAttr(url) + '" target="_blank" rel="noopener">원본 영상 보기 <span aria-hidden="true">↗</span></a></div>' +
+        '<div class="svtitle">' + escHtml(top.title || "") + '</div>' +
+        '<div class="svmeta"><a class="svurl" href="' + escAttr(url) + '" target="_blank" rel="noopener">youtube.com/watch?v=' + escHtml(sid) + '</a> ' +
+          '<span class="svtok">· 조회 ' + viewsNum(top) + '회</span>' +
+          (top.pub ? ' <span class="svtok">· ' + escHtml(top.pub) + '</span>' : '') + '</div>' +
+      '</div></section>';
+  } else {
+    html += '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div>';
+  }
+  rows.forEach(v => {
+    const meta = [v.channel, v.kind, v.pub].filter(Boolean).map(escHtml).join(" · ");
+    html += '<div class="ytrow"><b class="yt-title">' + escHtml(v.title || "") + '</b>' +
+      '<div class="yt-meta">' + meta + ' · 조회 ' + viewsNum(v) + '회</div>' +
+      '<a class="ytlink" href="' + escAttr(v.url || "#") + '" target="_blank" rel="noopener">유튜브에서 보기 <span aria-hidden="true">↗</span></a></div>';
+  });
+  html += '<p class="ytsecnote">영상은 유튜브 공식 플레이어로 재생돼요 · 조회수는 2026년 12월 수집 기준이에요</p>';
+  return html;
+}
+
 function markChipScroll(){
   document.querySelectorAll(".uchips").forEach(el => {
     if(el.scrollWidth > el.clientWidth + 1) el.classList.add("scroll");
@@ -2812,36 +2891,89 @@ function drawConvCats(){
   markChipScroll();
 }
 
-/* v71: 편의점 카드 — 홈 .v2row 가로형(82px 실사 썸네일 + 배지 + 제목·요약 + 수치 칩) */
-function convCard(x){
-  const b = document.createElement("div");
-  b.className = "v2row trow";
-  b.setAttribute("role", "button"); b.tabIndex = 0;
+/* v89.7: 편의점 3열 그리드 타일 — 홈 v8 viralCard·#v2Grid .tile 과 같은 구조(사진 + Jalnan 제목 + 하단 칩) */
+const CONV_PRICE = {
+  markjeongsik: {text: "10,900원", src: "shop_note: 2026년 CU 표시가 10,900원(3자 정리)"},
+  markjeongsik_wonjo: {text: "약 5,700원", src: "shop_note: 편의점 구입비용 합계는 약 5,700원"},
+  dosirak_bokkeumbap: {text: "약 4,000원", src: "shop_note: 이 도시락은 약 4,000원"},
+  gamdongran: {text: "약 1,600원", src: "shop_note: 편의점에서는 2개 1,600원쯤"},
+  buldak_cheese_risotto: {text: "4,600원", src: "ref 영상 제목: 방마카세 — 4,600원 불닭 치즈 리조또"},
+  chapagetti_egg_fried_rice: {text: "3,780원", src: "ref 영상 제목: 방마카세 — 3,780원 짜파게티 범벅 반숙란 볶음밥"},
+  shinramyun_toowoomba: {text: "3,150원", src: "ref 영상 제목: 방마카세 — 3,150원 신라면 투움바 파스타"},
+  kongguksu_omakase: {text: "3,300원", src: "ref 영상 제목: 방마카세 — 3,300원 콩국수 오마카세"},
+};
+/* CC0 사진 1종(콩국수 오마카세) — 목록 API 에는 image_from 이 없어 key 로 표시 */
+const CONV_CC0 = {kongguksu_omakase: 1};
+/* 유튜브 임베드 불가(2026-12-24 oEmbed 403 확인) — 1순위 영상이 이 ID 면 플레이어 없이 텍스트 행만 */
+const CONV_NOEMBED = {vzEJ_kcU11w: 1};
+/* 제목 2줄 분할 (홈 v8 tileLines 와 같은 방식 · 92종 검수값) */
+const CONV_LINES = {"markjeongsik": ["마크정식"], "montecristo": ["몬테크리스토", "샌드위치"], "corncheese_buldak": ["콘치즈", "불닭볶음면"], "corn_cheese": ["콘치즈"], "chicken_kimchi_bap": ["치킨김치", "볶음밥"], "gimbap_jeon": ["김밥전"], "budae_ramen": ["부대찌개", "라면"], "buldakgeti": ["불닭게티"], "carbonara_jjambbong": ["까르보짬뽕"], "ingagayo_sandwich": ["인기가요", "샌드위치"], "buldak_cream_pasta": ["불닭크림", "파스타"], "melon_latte": ["메론뚱바", "라떼"], "samgak_hwasan": ["삼각김밥", "화산볶음밥"], "spam_mayo": ["스팸마요", "덮밥"], "ganjang_egg_bap": ["간장계란밥"], "towel_cake": ["수건", "케이크"], "chamchimayo_deopbap": ["참치마요", "덮밥"], "chamchimayo_chicken": ["참치마요", "치킨덮밥"], "dojima_roll": ["도지마롤"], "chamchimayo_samgak": ["참치마요", "삼각김밥", "(주먹밥)"], "lychee_cider_jelly": ["리치맛 사이다", "젤리"], "kkokkobap": ["꼬꼬밥"], "markjeongsik_wonjo": ["마크정식", "(원조 표방)"], "potato_ramen_pizza": ["감자라면", "피자"], "digestive_choco": ["다이제", "초콜릿"], "oji_cheese_fry": ["오지치즈", "후라이"], "ramyeonppang": ["라면땅"], "microwave_dalgona": ["전자레인지", "달고나"], "microwave_rose_tteokbokki": ["전자레인지", "로제떡볶이"], "cheese_deop_bread": ["치즈덮빵"], "microwave_street_toast": ["전자레인지", "길거리토스트"], "cheese_sundae": ["치즈", "순대"], "sarigomtang_mandu": ["만두", "사리곰탕면"], "tuna_cheese_cracker": ["참치치즈", "크래커"], "kimchi_eomuk_gukbap": ["김치어묵", "국밥"], "oyakodon": ["오야꼬동"], "buche_de_noel": ["부쉬드노엘"], "hongruijen": ["홍루이젠", "샌드위치 재현"], "kimchi_udon": ["김치우동", "(생생우동", "+김치사발면)"], "cream_pie_tiramisu": ["생크림파이", "티라미수"], "ogamja_cheese_fry": ["오감자", "오지치즈후라이"], "chamchi_kimchi_bokkeum": ["편의점표", "참치김치볶음"], "gochu_chamchi_bap": ["고추참치", "볶음밥"], "jjajang_rabokki": ["짜장라볶이"], "omori_budae": ["오모리", "김치찌개 부대찌개"], "egg_meatball": ["달걀", "미트볼"], "chashu_dinamen": ["차슈딘나멘"], "udon_idak": ["우동이닭"], "kaguri": ["카구리"], "chinese_hoppang": ["중화풍", "호빵"], "dosirak_bokkeumbap": ["편의점 도시락", "볶음밥"], "kangdaniel": ["강다니엘", "정식"], "hotbar_egg_pizza": ["핫바", "계란피자"], "honey_burger": ["꿀떡버거"], "buldak_egg_bap": ["불닭", "달걀밥"], "majangmyeon": ["마장면"], "gamdongran": ["감동란"], "samgak_risotto": ["삼각김밥", "크림리조또"], "jjapaguri": ["짜파구리"], "jjambbong_eomuk": ["짬뽕", "어묵탕"], "strawberry_soda": ["딸기우유", "소다"], "egg_sandwich": ["편의점", "에그샌드위치", "(성시경)"], "chamchimayo_buldak": ["참치마요", "+불닭볶음면"], "better_samgak": ["편의점보다", "맛있는 삼각김밥"], "milkys_power": ["밀키파워"], "drink_mix": ["편의점음료", "꿀조합 모음"], "jeyuk_bapburger": ["제육밥버거"], "sarigomtang_sundae": ["사리곰탕", "순대국밥"], "ramen_gangjeong": ["라면강정"], "sarigomtang_tonkotsu": ["사리곰탕", "돈코츠라멘"], "nacho_cheese": ["나초콘치즈"], "chip_canape": ["감자칩", "카나페"], "honey_hotteok_sandwich": ["꿀호떡", "샌드위치"], "egg_tuna_corn_jeon": ["달걀참치", "콘전"], "anbutter_hoppang": ["앙버터호빵"], "rose_cream_chicken": ["로제크림", "치킨"], "gimbap_meatball": ["김밥", "미트볼피자"], "ssanghwa_chicken_juk": ["쌍화탕", "닭죽"], "cola_sawa": ["콜라사와"], "buldak_chimyeon": ["불닭치면"], "eolpabak": ["얼파박"], "hoppang_gratin": ["호빵그라탕"], "chapagetti_egg_fried_rice": ["짜파게티 범벅", "반숙란 볶음밥"], "wangttukkeong_rabokki": ["왕뚜껑", "국물라볶이"], "buldak_cheese_risotto": ["불닭 치즈", "리조또"], "tofu_tiramisu": ["연두부", "티라미수"], "buldak_curry_tteok": ["불닭카레", "떡볶이"], "kongguksu_omakase": ["콩국수", "오마카세"], "yakionigiri_ochazuke": ["야키오니기리", "오차즈케"], "cup_ramen_carbonara": ["컵라면", "까르보나라"], "shinramyun_toowoomba": ["신라면", "투움바 파스타"], "toffeenut_latte": ["토피넛", "라떼"]};
+function convSplitLines(name){
+  const s = String(name || "").trim();
+  if(s.length <= 4) return [s];
+  const toks = s.split(" ");
+  if(toks.length === 1){
+    const h = Math.ceil(s.length / 2);
+    return [s.slice(0, h), s.slice(h)];
+  }
+  let best = null;
+  for(let k = 1; k < toks.length; k++){
+    const a = toks.slice(0, k).join(" "), b = toks.slice(k).join(" ");
+    const sc = Math.max(a.length, b.length);
+    if(best === null || sc < best[0]) best = [sc, [a, b]];
+  }
+  return best ? best[1] : [s];
+}
+function convTile(x){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "tile is-ready";
+  b.setAttribute("data-k", x.k);
   b.setAttribute("aria-label", (x.name || "") + " 조합 보기");
+  const lines_ = CONV_LINES[x.k] || convSplitLines(x.name);
+  const one = lines_.length === 1;
+  const base = one ? (lines_[0].length <= 5 ? 20 : 16.5) : 16.5;
   const img = bustImg(x.image_t || x.image || "");
-  const views = Number((x.video || {}).views) || 0;
-  const items = (x.items || []).map(i => i.n).filter(Boolean);
-  const tail = items.slice(0, 2).join(" · ") + (items.length > 2 ? " 외" : "");
-  const nItems = x.n_items || items.length, nSteps = x.n_steps || 0;
+  const cc0 = !!CONV_CC0[x.k];
+  const pr = CONV_PRICE[x.k] || null;
+  const nItems = x.n_items || (x.items || []).length, nSteps = x.n_steps || 0;
+  const nm = lines_.map(t => "<span>" + escHtml(t) + "</span>").join("");
   b.innerHTML =
-    '<div class="v2row-th">' +
-      (img ? '<img loading="lazy" alt="" src="' + escAttr(img) + '" onerror="this.style.visibility=\'hidden\'">' : '') +
-    '</div>' +
-    '<div class="v2row-body">' +
-      '<div class="v2row-top">' +
-        (x.cat ? '<span class="tbadge">' + escHtml(x.cat) + '</span>' : '') +
-        (views ? '<span class="tviews">▶ ' + escHtml(fmtViews(views)) + '</span>' : '') +
-      '</div>' +
-      '<b class="v2row-name">' + escHtml(x.name) + '</b>' +
-      '<p class="v2row-meta">재료 ' + nItems + '가지 · ' + nSteps + '단계' + (tail ? '<br>' + escHtml(tail) : '') + '</p>' +
-      '<div class="v2row-price"><span class="tmain">재료 ' + nItems + '가지</span>' +
-        '<span class="tsave">' + nSteps + '단계</span><span class="tcta">조합 보기 ›</span></div>' +
-    '</div>';
+    '<span class="ph">' +
+      (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr((x.name || "") + (cc0 ? " CC0 사진" : " AI 생성 사진")) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' : '') +
+      '<span class="shade" aria-hidden="true"></span>' +
+      '<span class="bshade" aria-hidden="true"></span>' +
+      '<span class="txt"><span class="nm" data-fs="' + base + '" style="--fs:' + base + 'px">' + nm + '</span></span>' +
+      '<span class="cchips">' +
+        (pr
+          ? '<span class="cchip price" title="' + escAttr(pr.src) + '">' + escHtml(pr.text) + '</span>'
+          : '<span class="cchip ing">재료 ' + nItems + '</span>') +
+        '<span class="cchip step">' + nSteps + '단계</span>' +
+      '</span>' +
+    '</span>';
   const go = () => openConvDish(x.k);
   b.onclick = go;
   b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
   return b;
 }
+/* 시안과 같은 자동 축소(최소 9px · 홈 fitTileText 와 같은 방식) */
+function fitConvText(){
+  document.querySelectorAll("#convHits .tile .nm").forEach(function(nm){
+    const base = parseFloat(nm.dataset.fs || "16.5");
+    nm.style.setProperty("--fs", base + "px");
+    const bx = nm.parentElement;
+    const avail = bx ? bx.clientWidth : 0;
+    if(!avail) return;
+    let widest = 0;
+    nm.querySelectorAll("span").forEach(function(sp){ const w = sp.getBoundingClientRect().width; if(w > widest) widest = w; });
+    if(widest > 0 && widest > avail - 6){
+      const fs = Math.max(9, base * (avail - 6) / widest);
+      nm.style.setProperty("--fs", fs.toFixed(2) + "px");
+    }
+  });
+}
+window.addEventListener("resize", fitConvText);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitConvText);
 
 function drawConv(d){
   CONV.cats = (d && d.cats) || [];
@@ -2854,8 +2986,9 @@ function drawConv(d){
   drawConvCats();
   const box = $("convHits");
   box.innerHTML = "";
-  list.forEach(x => box.appendChild(convCard(x)));
+  list.forEach(x => box.appendChild(convTile(x)));
   box.hidden = !list.length;
+  fitConvText();
   const st = $("convSecTitle");
   if(st){
     if(CONV.q) tabHead(st, "‘" + CONV.q + "’ 조합", CONV.total + "개");
@@ -2911,10 +3044,11 @@ function goConv(){
   loadConv();
 }
 
-function linkBtns(it){
-  return '<div class="links">' +
-    '<a class="lk low" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.l || "#") + '" target="_blank" rel="noopener">최저가상품</a>' +
-    '<a class="lk pop" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(it.p || "#") + '" target="_blank" rel="noopener">판매많은상품</a></div>';
+/* v89.7: 편의점 품목 쿠팡 링크 — 요리 상세와 같은 단일 '상품 보기 ↗' 버튼.
+   링크는 쿠팡 파트너스 인기 상품(서버가 _popular_of 로 같은 상품으로 맞춘 it.url · 없으면 공식 링크 it.l). */
+function convBuyLink(it){
+  const href = it.url || it.l || CP_LINK;
+  return '<a class="buy" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(href) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>';
 }
 
 function renderConv(d){
@@ -2952,7 +3086,7 @@ function renderConv(d){
     const r = document.createElement("div");
     r.className = "crow";
     r.innerHTML = '<span class="nm2">' + escHtml(it.n) + '</span>' +
-      '<span class="qty">' + escHtml(prettyUse(it.use || "")) + '</span>' + linkBtns(it) +
+      '<span class="qty">' + escHtml(prettyUse(it.use || "")) + '</span>' + convBuyLink(it) +
       (it.memo ? '<span class="memo">' + escHtml(it.memo) + '</span>' : '');
     box.appendChild(r);
   });
@@ -2961,10 +3095,7 @@ function renderConv(d){
   $("cdTip").innerHTML = d.tip
     ? '<div class="tip-card"><span class="tip-badge" aria-hidden="true">💡</span><div class="tip-body"><b>꿀팁</b><span>' + escHtml(d.tip) + '</span></div></div>'
     : "";
-  const vids = (d.videos || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0));
-  $("cdVideos").innerHTML = vids.length
-    ? '<div class="rsec rsec-yt"><span class="yt-mark" aria-hidden="true">▶</span>가장 인기 있는 관련 영상</div><div class="shows-list cdvideo">' + convYtCards(vids, 4, d.image_t || d.image || "") + '</div>'
-    : "";
+  $("cdVideos").innerHTML = convDetailVideosHtml(d);
 }
 
 function openConvDish(k){

@@ -432,7 +432,7 @@ def main():
     try:
         html_head = open(INDEX, encoding="utf-8").read()
         for need in ('href="/favicon.ico?v=89"', 'href="/icon-192.png?v=89"', 'href="/apple-touch-icon.png?v=89"',
-                     'property="og:image" content="https://babgap.app/og-image-sky.jpg?v=89.6"'):
+                     'property="og:image" content="https://babgap.app/og-image-sky.jpg?v=89.7"'):
             if need not in html_head:
                 errors["pwa"].append(f"index.html 에 {need} 없음")
         if 'og:image" content="https://babgap.app/og-image.png"' in html_head:
@@ -777,9 +777,18 @@ def main():
             errors["conv"].append("일반 검색이 편의점 메뉴를 만들지 않는 가드(mode=conv) 없음")
         html2 = open(INDEX, encoding="utf-8").read()
         for need in ('id="viewConv"', 'id="viewConvDetail"', 'id="tabConv"',
-                     "편의점 꿀조합", "api/convenience", 'id="convHits"', "최저가상품", "판매많은상품"):
+                     "편의점 꿀조합", "api/convenience", 'id="convHits"',
+                     "function convBuyLink(it)", ">상품 보기 ↗</a>"):
             if need not in html2:
                 errors["conv"].append(f"index.html 에 {need} 없음")
+        # v89.7: 편의점 품목은 요리 상세와 같은 단일 '상품 보기 ↗' 링크(쿠팡 파트너스 인기 상품) — 2버튼(linkBtns) 제거
+        if "function linkBtns(it)" in html2:
+            errors["conv"].append("v89.7: 편의점 품목 2버튼 링크(linkBtns)가 남아 있음 — 단일 '상품 보기 ↗' 여야 함")
+        _cb = re.search(r"function convBuyLink\(it\)\{(.*?)\n\}", html2, re.S)
+        if not _cb or "noopener sponsored nofollow" not in _cb.group(1) or "it.url || it.l" not in _cb.group(1):
+            errors["conv"].append("v89.7: convBuyLink 에 인기 상품 url·후보 공식 링크(l)·rel sponsored nofollow 없음")
+        if "_conv_items_out" not in app_src or '_popular_of(it.get("n"))' not in app_src:
+            errors["conv"].append("v89.7: app.py 편의점 품목 인기 상품(_popular_of) 1:1 동기화 코드 없음")
         if 'id="convEntry"' in html2 or "편의점 재료로 3분" in html2:
             errors["conv"].append("홈 화면에 지운 편의점 카드(convEntry)가 남아 있음")
         sw_src = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
@@ -923,7 +932,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.6' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.7' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1145,7 +1154,7 @@ def main():
             errors["viral"].append("v71: 식재료 뉴스 카드(storyCard)에 썸네일(.v2row-th · s.thumb)이 없음")
         if 'id="tabViral"' in html_v or '화제영상' in html_v:
             errors["viral"].append("제거한 화제영상 탭/문구가 남아 있음")
-        if 'og-image-sky.jpg?v=89.6' not in html_v:
+        if 'og-image-sky.jpg?v=89.7' not in html_v:
             errors["viral"].append("og:image 캐시 무효화(?v=68) 없음")
         if '유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span>' not in html_v:
             errors["viral"].append("섹션 제목 '유튜브 황금레시피 TOP100' 없음")
@@ -1159,7 +1168,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.6' not in sw_v:
+        if 'babgap-v89.7' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1170,7 +1179,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.6"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.7"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")

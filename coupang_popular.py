@@ -229,8 +229,20 @@ def _kit_queries():
     ]
 
 
+def _conv_queries():
+    """v89.7: 편의점 꿀조합(data/convenience.json) 품목 이름 — 많이 쓰인 순."""
+    conv = _read("convenience.json") or {}
+    cnt = Counter()
+    for d in (conv.get("dishes") or []):
+        for it in (d.get("items") or []):
+            nm = str(it.get("n") or "").strip()
+            if nm:
+                cnt[nm] += 1
+    return cnt
+
+
 def universe():
-    """[{q, kind, count, names}] — 도구 먼저, 그다음 재료(많이 쓰인 순)."""
+    """[{q, kind, count, names}] — 도구 먼저, 그다음 재료(많이 쓰인 순), 마지막에 편의점 고유 품목."""
     if _UNIVERSE["list"] is not None and time.time() - _UNIVERSE["at"] < 600:
         return _UNIVERSE["list"]
     rows = kept_keys()
@@ -275,6 +287,13 @@ def universe():
         if _norm(nm) not in seen:
             seen.add(_norm(nm))
             out.append({"q": nm, "kind": "ing", "names": [nm], "count": c})
+    # 3) v89.7: 편의점 꿀조합 고유 품목 — 일반 재료와 겹치지 않는 이름만 (이미 캐시에 있으면 pending 에서 빠진다)
+    for nm, c in sorted(_conv_queries().items(), key=lambda kv: (-kv[1], kv[0])):
+        if is_water_free(nm):
+            continue
+        if _norm(nm) not in seen:
+            seen.add(_norm(nm))
+            out.append({"q": nm, "kind": "conv", "names": [nm], "count": c})
     _UNIVERSE.update({"list": out, "at": time.time()})
     return out
 
@@ -430,13 +449,16 @@ def status():
     have = {_norm(k) for k in (d.get("items") or {})}
     ing = [u for u in un if u["kind"] == "ing"]
     tool = [u for u in un if u["kind"] in ("tool", "kit")]
+    conv = [u for u in un if u["kind"] == "conv"]
     ing_ok = sum(1 for u in ing if _norm(u["q"]) in have)
     tool_ok = sum(1 for u in tool if _norm(u["q"]) in have)
+    conv_ok = sum(1 for u in conv if _norm(u["q"]) in have)
     now = time.time()
     calls = _recent_calls(d.get("calls") or [], now)
     return {
         "total_queries": len(un), "ing_total": len(ing), "ing_linked": ing_ok,
         "tool_total": len(tool), "tool_linked": tool_ok,
+        "conv_total": len(conv), "conv_linked": conv_ok,
         "total_linked": len(have), "pending": len(pending(d)),
         "failed": len(d.get("failed") or {}),
         "calls_last_hour": len(calls), "cooldown_until": d.get("cooldown_until", 0),

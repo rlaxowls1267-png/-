@@ -2750,15 +2750,64 @@ def api_convenience():
                    at=data.get("at"), cat=cat, q=(request.args.get("q") or "").strip())
 
 
+def _conv_pop_hit(name, prod):
+    """v89.7: 쿠팡 인기 상품이 그 품목의 상품인지 확인.
+    인기 상품 API 는 해당 키워드 상품이 없을 때도 무관한 인기 상품(예: '불닭발' → 화장지)을
+    돌려주는 경우가 있어, 품목 이름·2글자 이상 토큰·2글자 조각이 상품명에 겹치는 것만 쓴다."""
+    import unicodedata
+
+    def _plain(s):
+        s = unicodedata.normalize("NFKC", str(s or ""))
+        for ch in "()[]/,·":
+            s = s.replace(ch, " ")
+        return s
+    qn = "".join(_plain(name).split()).lower()
+    pn = "".join(_plain(prod).split()).lower()
+    if not qn or not pn:
+        return False
+    if qn in pn:
+        return True
+    if any(t.lower() in pn for t in _plain(name).split() if len(t) >= 2 and not t.isdigit()):
+        return True
+    return any(qn[i:i + 2] in pn for i in range(len(qn) - 1))
+
+
+def _conv_items_out(items):
+    """v89.7: 편의점 품목 → 쿠팡 파트너스 인기 상품 캐시 1:1 매칭(단일 '상품 보기 ↗' 링크).
+    요리 재료 경로(_popular_of)와 같은 방식으로 url·prod·price·img 를 같은 상품으로 맞춘다.
+    캐시에 없거나 캐시 상품이 그 품목과 무관하면 기존 공식 링크(l)로 안전하게 대체한다."""
+    out = []
+    for it in (items or []):
+        if not isinstance(it, dict):
+            continue
+        row = dict(it)
+        _pu = _popular_of(it.get("n"))
+        if _pu and _pu.get("url") and _conv_pop_hit(it.get("n"), _pu.get("prod")):
+            row["url"] = _pu.get("url")
+            if _pu.get("prod"):
+                row["prod"] = _pu.get("prod")
+            if _pu.get("price"):
+                row["price"] = _pu.get("price")
+            if _pu.get("img"):
+                row["img"] = _pu.get("img")
+            row["pop"] = True
+        else:
+            row["url"] = it.get("l") or COUPANG_LINK
+            row["pop"] = False
+        out.append(row)
+    return out
+
+
 @app.get("/api/convenience/dish")
 def api_convenience_dish():
-    """편의점 꿀조합 상세 — 품목별 쿠팡 링크(최저가상품·판매많은상품)·조리순서·꿀팁·유튜브."""
+    """편의점 꿀조합 상세 — 품목별 쿠팡 인기 상품 링크(단일 '상품 보기 ↗')·조리순서·꿀팁·유튜브."""
     d = convenience_by_k(request.args.get("k"))
     if not d:
         return jsonify(dish=None), 404
     out = dict(d)
     out["ref"] = refs_out(d.get("ref"))
     out["image_from"] = image_from_out(d)
+    out["items"] = _conv_items_out(d.get("items") or [])
     return jsonify(dish=out, price_asof=price_asof())
 
 
