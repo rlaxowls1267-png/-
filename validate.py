@@ -194,7 +194,7 @@ def main():
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
-                              "seasoning_steps", "water", "household", "qty_std", "match"]}
+                              "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -932,7 +932,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.10' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.11' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -966,7 +966,7 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.webp?v=69' not in html_k or 'babgap-sign-xmas.webp?v=69' not in html_k:
+        if 'babgap-sign.webp?v=89.11' not in html_k or 'babgap-sign-xmas.webp?v=89.11' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 v69 webp 캐시 버스터 없음")
         # v69: 투명 로고(RGBA WebP) 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(간판 숨김·배너 캐러셀 바로)
         if 'mix-blend-mode:multiply' in html_k:
@@ -1038,7 +1038,7 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'logo.src = "/babgap-sign.webp?v=69";' not in html_k and 'logo.src = "/babgap-sign.png?v=69";' not in html_k:
+        if 'logo.src = "/babgap-sign.webp?v=89.11";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.11";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
@@ -1177,7 +1177,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.10' not in sw_v:
+        if 'babgap-v89.11' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1188,7 +1188,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.10"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.11"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1848,6 +1848,82 @@ def main():
         print(f"\n[재료↔상품 v89.10] 노출 재료 {len(_all27)}종 · 불일치 {len(_bad27)}건 · live_prices 불일치 {_lbad27}건")
     except Exception as e:                             # noqa: BLE001
         errors["match"].append(f"재료↔상품 일치 가드 실패 {e!r}")
+
+
+    # 28) v89.10: 원형 썸네일 + 아래 이름 타일 가드 (태진님 12-24 13:22 최종 승인 시안)
+    #   - 홈 #v2Grid · 편의점 #convHits 3열 타일: 84px 원형(.ph, border-radius:50%, #B7D8FF 2px 링) + 사진 밖 아래 이름(Cafe24Ssurround #16325C)
+    #   - 사진 위 어두운 덮개(.shade/.bshade) 없음 · 두 그리드 외 .tile 사용처 없음
+    try:
+        _tc_need = [
+            "#v2Grid .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;padding:8px 4px 9px;border:1.5px solid #D3E6FF;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#F4FAFF 100%)",
+            "#v2Grid .tile .ph{position:relative;display:block;width:84px;height:84px;aspect-ratio:auto;flex:0 0 auto;border-radius:50%;margin:0 auto;background:#E6F1FF;overflow:hidden;box-shadow:0 0 0 2px #B7D8FF, 0 4px 10px rgba(24,108,230,.15)}",
+            "#v2Grid .tile .shade{display:none}",
+            "#v2Grid .tile .txt{position:static;display:block;width:100%;margin-top:8px;padding:0;text-align:center;pointer-events:none}",
+            "#v2Grid .tile .nm{display:block;width:100%;font-family:'Cafe24Ssurround','Apple SD Gothic Neo',sans-serif;font-weight:700;font-size:var(--fs,14px);line-height:1.22;color:#16325C;letter-spacing:-.35px;transform:none;-webkit-text-stroke:0;paint-order:normal;filter:none;text-shadow:none;text-align:center}",
+            "#v2Grid .tile .nm span{display:block;white-space:nowrap;width:max-content;margin:0 auto}",
+            "#convHits .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;padding:8px 4px 9px;border:1.5px solid #D3E6FF;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#F4FAFF 100%)",
+            "#convHits .tile .ph{position:relative;display:block;width:84px;height:84px;aspect-ratio:auto;flex:0 0 auto;border-radius:50%;margin:0 auto;background:#E6F1FF;overflow:hidden;box-shadow:0 0 0 2px #B7D8FF, 0 4px 10px rgba(24,108,230,.15)}",
+            "#convHits .tile .shade,#convHits .tile .bshade{display:none}",
+            "#convHits .tile .nm{display:block;width:100%;font-family:'Cafe24Ssurround','Apple SD Gothic Neo',sans-serif;font-weight:700;font-size:var(--fs,14px);line-height:1.22;color:#16325C;letter-spacing:-.35px;transform:none;-webkit-text-stroke:0;paint-order:normal;filter:none;text-shadow:none;text-align:center}",
+            "#convHits .cchips{position:static;display:flex;justify-content:center;align-items:center;gap:3px;max-width:100%;margin-top:auto;padding-top:4px;pointer-events:none}",
+        ]
+        for _n in _tc_need:
+            if _n not in html_v:
+                errors["tile_circle"].append(f"v89.10 원형 타일 CSS 없음: {_n[:80]}…")
+        _vc = re.search(r"function viralCard\(it\)\{(.*?)\n\}", html_v, re.S)
+        _cc = re.search(r"function convTile\(x\)\{(.*?)\n\}", html_v, re.S)
+        if not _vc:
+            errors["tile_circle"].append("viralCard 함수를 찾지 못함")
+        else:
+            _vs = _vc.group(1)
+            if "const fs = lines.length === 1 ? 15 : 14;" not in _vs:
+                errors["tile_circle"].append("viralCard 이름 기본 크기가 1줄 15·2줄 14가 아님")
+            if "class=\"shade\"" in _vs or "class=\"bshade\"" in _vs:
+                errors["tile_circle"].append("viralCard 에 사진 위 어두운 덮개(.shade)가 남아 있음")
+            if "'<span class=\"txt\"><span class=\"nm\" data-fs=\"' + fs" not in _vs or "</span>'+\n    " + "'<span class=\"txt\">" not in _vs:
+                pass
+            _p_end = _vs.find("</span>' +")
+            _t_st = _vs.find("'<span class=\"txt\">")
+            if not (0 < _p_end < _t_st):
+                errors["tile_circle"].append("viralCard: 이름(.txt)이 사진(.ph) 밖 아래 줄로 분리되지 않음")
+        if not _cc:
+            errors["tile_circle"].append("convTile 함수를 찾지 못함")
+        else:
+            _cs = _cc.group(1)
+            if "const base = one ? 15 : 14;" not in _cs:
+                errors["tile_circle"].append("convTile 이름 기본 크기가 1줄 15·2줄 14가 아님")
+            if "class=\"shade\"" in _cs or "class=\"bshade\"" in _cs:
+                errors["tile_circle"].append("convTile 에 사진 위 어두운 덮개(.shade/.bshade)가 남아 있음")
+            _p_end = _cs.find("\n    '</span>' +")
+            _t_st = _cs.find("'<span class=\"txt\">")
+            _c_st = _cs.find("'<span class=\"cchips\">")
+            if not (0 < _p_end < _t_st < _c_st):
+                errors["tile_circle"].append("convTile: 이름(.txt)·칩(.cchips)이 사진(.ph) 밖 아래로 분리되지 않음")
+        if html_v.count('className = "tile ') != 2:
+            errors["tile_circle"].append(f"v89.10: .tile 을 쓰는 카드가 viralCard·convTile 2곳이 아님({html_v.count('className = \"tile ')}곳)")
+        if "seasonHits .tile" in html_v or "querySelectorAll(\".tile\")" in html_v:
+            errors["tile_circle"].append("v89.10: 확인되지 않은 다른 .tile 그리드 사용처가 있음")
+        print(f"\n[원형 타일 v89.10] 홈 #v2Grid·편의점 #convHits 원형(84px)+아래 이름(Cafe24Ssurround #16325C) CSS·구조 검사")
+    except Exception as e:                             # noqa: BLE001
+        errors["tile_circle"].append(f"원형 타일 가드 실패 {e!r}")
+
+
+    # 29) v89.10: 홈 밥충이 영상 1.5배속 가드 (태진님 12-24 13:24 지시)
+    try:
+        _bc_need = [
+            'const v = $("bcVideo");',
+            'const RATE = 1.5;',
+            'try{ v.defaultPlaybackRate = RATE; v.playbackRate = RATE; }catch(e){}',
+            '["loadedmetadata", "play"].forEach(ev => v.addEventListener(ev, apply));',
+        ]
+        for _n in _bc_need:
+            if _n not in html_v:
+                errors["bc_rate"].append(f"v89.10 밥충이 1.5배속 코드 없음: {_n}")
+        if 'id="bcVideo"' not in html_v or 'muted autoplay loop playsinline' not in html_v:
+            errors["bc_rate"].append("v89.10 #bcVideo 의 muted autoplay loop playsinline 속성이 바뀜")
+        print("\n[밥충이 1.5배속 v89.10] #bcVideo defaultPlaybackRate/playbackRate 1.5 + loadedmetadata·play 재적용 검사")
+    except Exception as e:                             # noqa: BLE001
+        errors["bc_rate"].append(f"밥충이 1.5배속 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

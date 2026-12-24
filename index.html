@@ -1448,35 +1448,34 @@
 /* 그리드 위 1줄 안내 (체험 페이지 전용) */
 .ainote{margin:0 0 8px;padding:5px 4px;border-radius:9px;background:#fff;border:1px solid #DCE8F7;font-size:9.5px;font-weight:700;color:#4E6178;text-align:center;letter-spacing:-.35px;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* #v2Grid: 라이브 .v2row 목록 자리에 3열 그리드 타일 · v10 하늘색 카드 프레임(3안 하늘 버튼/카드 결) */
-#v2Grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
-#v2Grid .tile{position:relative;display:block;width:100%;padding:3px;border:1.5px solid #B7D8FF;border-radius:14px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);box-shadow:0 3px 10px rgba(24,108,230,.12), inset 0 1px 0 rgba(255,255,255,.95);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
-#v2Grid .tile .ph{position:relative;display:block;width:100%;aspect-ratio:128/167.4;border-radius:10px;overflow:hidden;background:#DCE9F8}
+/* v89.10: #v2Grid 3열 타일 — 원형 사진(84px·#B7D8FF 링) + 사진 아래 이름(Cafe24Ssurround #16325C) · 태진님 12-24 13:22 최종 승인 시안 */
+#v2Grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;align-items:stretch}
+#v2Grid .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;padding:8px 4px 9px;border:1.5px solid #D3E6FF;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#F4FAFF 100%);box-shadow:0 3px 10px rgba(24,108,230,.10), inset 0 1px 0 rgba(255,255,255,.95);text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+#v2Grid .tile .ph{position:relative;display:block;width:84px;height:84px;aspect-ratio:auto;flex:0 0 auto;border-radius:50%;margin:0 auto;background:#E6F1FF;overflow:hidden;box-shadow:0 0 0 2px #B7D8FF, 0 4px 10px rgba(24,108,230,.15)}
 #v2Grid .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#v2Grid .tile .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.16) 33%,rgba(0,0,0,0) 52%)}
-#v2Grid .tile .txt{position:absolute;top:8px;left:1px;right:1px;display:flex;justify-content:center;text-align:center;pointer-events:none}
-#v2Grid .tile .nm{display:block;flex:0 0 auto;font-family:'Jalnan','Jua','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:var(--fs,16.5px);line-height:1.14;color:#fff;letter-spacing:-.6px;transform:skewX(-7deg);-webkit-text-stroke:calc(var(--fs,16.5px) * .25) #16233A;paint-order:stroke fill;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-#v2Grid .tile .nm span{display:block;white-space:nowrap}
+#v2Grid .tile .shade{display:none}
+#v2Grid .tile .txt{position:static;display:block;width:100%;margin-top:8px;padding:0;text-align:center;pointer-events:none}
+#v2Grid .tile .nm{display:block;width:100%;font-family:'Cafe24Ssurround','Apple SD Gothic Neo',sans-serif;font-weight:700;font-size:var(--fs,14px);line-height:1.22;color:#16325C;letter-spacing:-.35px;transform:none;-webkit-text-stroke:0;paint-order:normal;filter:none;text-shadow:none;text-align:center}
+#v2Grid .tile .nm span{display:block;white-space:nowrap;width:max-content;margin:0 auto}
 #v2Grid .tile:active{transform:scale(.97);border-color:#7FB9FF;box-shadow:0 1px 4px rgba(24,108,230,.14), inset 0 1px 0 rgba(255,255,255,.95)}
 #v2Grid .tile:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
 
-/* v89.7: 편의점 레시피 3열 그리드 — 홈 #v2Grid .tile(v8) 규칙 그대로 (#v2Grid → #convHits) + 하단 칩 */
-#convHits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:0;align-items:start}
-#convHits .tile{position:relative;display:block;width:100%;padding:3px;border:1.5px solid #B7D8FF;border-radius:14px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);box-shadow:0 3px 10px rgba(24,108,230,.12), inset 0 1px 0 rgba(255,255,255,.95);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
-#convHits .tile .ph{position:relative;display:block;width:100%;aspect-ratio:128/167.4;border-radius:10px;overflow:hidden;background:#DCE9F8}
+/* v89.7: 편의점 레시피 3열 그리드 — v89.10 원형 사진(84px·#B7D8FF 링) + 아래 이름(Cafe24Ssurround) + 아래 칩 */
+#convHits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:0;align-items:stretch}
+#convHits .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;padding:8px 4px 9px;border:1.5px solid #D3E6FF;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#F4FAFF 100%);box-shadow:0 3px 10px rgba(24,108,230,.10), inset 0 1px 0 rgba(255,255,255,.95);text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+#convHits .tile .ph{position:relative;display:block;width:84px;height:84px;aspect-ratio:auto;flex:0 0 auto;border-radius:50%;margin:0 auto;background:#E6F1FF;overflow:hidden;box-shadow:0 0 0 2px #B7D8FF, 0 4px 10px rgba(24,108,230,.15)}
 #convHits .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#convHits .tile .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.15) 34%,rgba(0,0,0,0) 52%)}
-#convHits .tile .bshade{position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:linear-gradient(0deg,rgba(4,18,40,.58) 0%,rgba(4,18,40,0) 100%)}
-#convHits .tile .txt{position:absolute;top:8px;left:1px;right:1px;display:flex;justify-content:center;text-align:center;pointer-events:none}
-#convHits .tile .nm{display:block;flex:0 0 auto;font-family:'Jalnan','Jua','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:var(--fs,16.5px);line-height:1.14;color:#fff;letter-spacing:-.6px;transform:skewX(-7deg);-webkit-text-stroke:calc(var(--fs,16.5px) * .25) #16233A;paint-order:stroke fill;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-#convHits .tile .nm span{display:block;white-space:nowrap}
+#convHits .tile .shade,#convHits .tile .bshade{display:none}
+#convHits .tile .txt{position:static;display:block;width:100%;margin-top:8px;padding:0;text-align:center;pointer-events:none}
+#convHits .tile .nm{display:block;width:100%;font-family:'Cafe24Ssurround','Apple SD Gothic Neo',sans-serif;font-weight:700;font-size:var(--fs,14px);line-height:1.22;color:#16325C;letter-spacing:-.35px;transform:none;-webkit-text-stroke:0;paint-order:normal;filter:none;text-shadow:none;text-align:center}
+#convHits .tile .nm span{display:block;white-space:nowrap;width:max-content;margin:0 auto}
 #convHits .tile:active{transform:scale(.97);border-color:#7FB9FF;box-shadow:0 1px 4px rgba(24,108,230,.14), inset 0 1px 0 rgba(255,255,255,.95)}
 #convHits .tile:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
-#convHits .cchips{position:absolute;left:5px;right:5px;bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:3px;pointer-events:none}
-#convHits .cchip{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap}
-#convHits .cchip.price{background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
-#convHits .cchip.ing{background:rgba(255,255,255,.95);color:#16233A}
-#convHits .cchip.step{background:rgba(255,255,255,.95);color:#0B4FC4}
+#convHits .cchips{position:static;display:flex;justify-content:center;align-items:center;gap:3px;max-width:100%;margin-top:auto;padding-top:4px;pointer-events:none}
+#convHits .cchip{display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;flex:0 0 auto}
+#convHits .cchip.price{background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+#convHits .cchip.ing{background:#FFFFFF;color:#16233A;border:1px solid #D3E6FF}
+#convHits .cchip.step{background:#FFFFFF;color:#0B4FC4;border:1px solid #D3E6FF}
 .convgridnote{margin:0 0 8px;white-space:normal;overflow:visible;text-overflow:clip}
 
 /* 빈 결과 안내 */
@@ -1820,7 +1819,7 @@ body.in-detail #readProg{display:block}
 #v2Grid .tile .shade,#v2Grid .tile .txt{transition:opacity .3s ease}
 #v2Grid .tile.is-loading .shade,#v2Grid .tile.is-loading .txt{opacity:0}
 #v2Grid .tile.is-loading::before,#viewDetail .hero.is-loading::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#F3F9FF 0%,#F3F9FF 30%,#DCEEFF 50%,#F3F9FF 70%,#F3F9FF 100%);background-size:220% 100%;animation:v6shimmer 1.25s linear infinite}
-#v2Grid .tile.is-loading::before{z-index:1;inset:3px;border-radius:10px}
+#v2Grid .tile.is-loading::before{z-index:1;inset:5px;border-radius:14px}
 #viewDetail .hero.is-loading::before{z-index:2}
 #viewDetail .hero img{opacity:0;transition:opacity .38s ease}
 #viewDetail .hero.is-ready img{opacity:1}
@@ -1945,7 +1944,7 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.11" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1989,7 +1988,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=69&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=89.11&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -2005,7 +2004,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.11" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
@@ -2025,7 +2024,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=69" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.11" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -2368,7 +2367,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.10";
+const APP_VER = "babgap-v89.11";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2638,7 +2637,7 @@ function tileLines(name){
   const mid = Math.ceil(t.length / 2);
   return [t.slice(0, mid), t.slice(mid)];
 }
-/* v89: 3열 그리드 음식 타일 — 하늘 테두리(#B7D8FF)·흰→#EAF4FF 그라디언트·Jalnan 기울임 */
+/* v89.10: 3열 그리드 음식 타일 — 원형 사진(84px) + 사진 아래 이름(Cafe24Ssurround #16325C) · .shade(사진 위 어두운 덮개) 제거 */
 function viralCard(it){
   const art = document.createElement("button");
   art.type = "button";
@@ -2646,11 +2645,10 @@ function viralCard(it){
   art.setAttribute("data-k", it.k);
   art.setAttribute("aria-label", (it.name || "") + " 레시피 보기");
   const lines = tileLines(it.name);
-  const fs = lines.length === 1 ? 20 : 16.5;
+  const fs = lines.length === 1 ? 15 : 14;
   const nm = lines.map(x => '<span>' + escHtml(x) + '</span>').join("");
-  art.innerHTML = '<span class="ph"><img src="' + escAttr(bustImg(it.thumb || "")) + '" alt="' + escAttr((it.name || "") + " AI 생성 사진") + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\';this.closest(\'.tile\').classList.add(\'is-ready\');this.closest(\'.tile\').classList.remove(\'is-loading\')">' +
-    '<span class="shade" aria-hidden="true"></span>' +
-    '<span class="txt"><span class="nm" data-fs="' + fs + '" style="--fs:' + fs + 'px">' + nm + '</span></span></span>';
+  art.innerHTML = '<span class="ph"><img src="' + escAttr(bustImg(it.thumb || "")) + '" alt="' + escAttr((it.name || "") + " AI 생성 사진") + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\';this.closest(\'.tile\').classList.add(\'is-ready\');this.closest(\'.tile\').classList.remove(\'is-loading\')"></span>' +
+    '<span class="txt"><span class="nm" data-fs="' + fs + '" style="--fs:' + fs + 'px">' + nm + '</span></span>';
   const im = art.querySelector("img");
   if(im){
     const ready = function(){ art.classList.add("is-ready"); art.classList.remove("is-loading"); };
@@ -2661,10 +2659,10 @@ function viralCard(it){
   art.onclick = go;
   return art;
 }
-/* v10: 하늘색 프레임 안쪽 사진 폭에 맞춰 Jalnan 글자를 자동 축소(넘침 방지) */
+/* v10: 타일 안쪽 글자 폭에 맞춰 이름 글자를 자동 축소(넘침 방지) — v89.10 기준 크기 2줄 14px·1줄 15px */
 function fitTileText(){
   document.querySelectorAll("#v2Grid .tile .nm").forEach(function(nm){
-    const base = parseFloat(nm.dataset.fs || "16.5");
+    const base = parseFloat(nm.dataset.fs || "14");
     nm.style.setProperty("--fs", base + "px");
     const box = nm.parentElement;
     const avail = box ? box.clientWidth : 0;
@@ -2932,7 +2930,7 @@ function convTile(x){
   b.setAttribute("aria-label", (x.name || "") + " 조합 보기");
   const lines_ = CONV_LINES[x.k] || convSplitLines(x.name);
   const one = lines_.length === 1;
-  const base = one ? (lines_[0].length <= 5 ? 20 : 16.5) : 16.5;
+  const base = one ? 15 : 14;
   const img = bustImg(x.image_t || x.image || "");
   const cc0 = !!CONV_CC0[x.k];
   const pr = CONV_PRICE[x.k] || null;
@@ -2941,25 +2939,23 @@ function convTile(x){
   b.innerHTML =
     '<span class="ph">' +
       (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr((x.name || "") + (cc0 ? " CC0 사진" : " AI 생성 사진")) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' : '') +
-      '<span class="shade" aria-hidden="true"></span>' +
-      '<span class="bshade" aria-hidden="true"></span>' +
-      '<span class="txt"><span class="nm" data-fs="' + base + '" style="--fs:' + base + 'px">' + nm + '</span></span>' +
-      '<span class="cchips">' +
-        (pr
-          ? '<span class="cchip price" title="' + escAttr(pr.src) + '">' + escHtml(pr.text) + '</span>'
-          : '<span class="cchip ing">재료 ' + nItems + '</span>') +
-        '<span class="cchip step">' + nSteps + '단계</span>' +
-      '</span>' +
+    '</span>' +
+    '<span class="txt"><span class="nm" data-fs="' + base + '" style="--fs:' + base + 'px">' + nm + '</span></span>' +
+    '<span class="cchips">' +
+      (pr
+        ? '<span class="cchip price" title="' + escAttr(pr.src) + '">' + escHtml(pr.text) + '</span>'
+        : '<span class="cchip ing">재료 ' + nItems + '</span>') +
+      '<span class="cchip step">' + nSteps + '단계</span>' +
     '</span>';
   const go = () => openConvDish(x.k);
   b.onclick = go;
   b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
   return b;
 }
-/* 시안과 같은 자동 축소(최소 9px · 홈 fitTileText 와 같은 방식) */
+/* 시안과 같은 자동 축소(최소 9px · 홈 fitTileText 와 같은 방식) — v89.10 기준 크기 2줄 14px·1줄 15px */
 function fitConvText(){
   document.querySelectorAll("#convHits .tile .nm").forEach(function(nm){
-    const base = parseFloat(nm.dataset.fs || "16.5");
+    const base = parseFloat(nm.dataset.fs || "14");
     nm.style.setProperty("--fs", base + "px");
     const bx = nm.parentElement;
     const avail = bx ? bx.clientWidth : 0;
@@ -5658,7 +5654,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=69&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=89.11&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -5968,8 +5964,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=69"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=69"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.11"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.11"); }
 }
 
 function xmasShow(id){
@@ -5983,8 +5979,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=69"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=69"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.11"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.11"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -6023,7 +6019,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=69"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.11"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){
@@ -6044,6 +6040,15 @@ setInterval(() => {                 // 날짜가 바뀌어 12/26 0시를 넘기�
   const on = document.documentElement.classList.contains("xmas");
   if(on !== xmasOn()) xmasApply();
 }, 600000);
+/* v89.10: 홈 밥충이 영상 1.5배속 (태진님 12-24 13:24 지시 — 영상 재인코딩 없이 화질 그대로, 18.4초 → 약 12.3초) */
+(function(){
+  const v = $("bcVideo");
+  if(!v) return;
+  const RATE = 1.5;
+  const apply = () => { try{ v.playbackRate = RATE; }catch(e){} };
+  try{ v.defaultPlaybackRate = RATE; v.playbackRate = RATE; }catch(e){}
+  ["loadedmetadata", "play"].forEach(ev => v.addEventListener(ev, apply));
+})();
 setView("home");
 /* 공유 링크(?dish=요리키)로 들어오면 그 요리 상세를 바로 연다 */
 (function(){
