@@ -2368,7 +2368,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.8";
+const APP_VER = "babgap-v89.9";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -4946,9 +4946,11 @@ function renderData(d){
     r.innerHTML =
       thumb +
       '<div class="nm">' + escHtml(it.n) + '<small>' + useTxt(it) + '<span class="usex" hidden></span>' + (it.est ? '<em>어림값</em>' : '') + '</small></div>' +
-      '<div class="won"' + (hasCost ? ' data-num="' + Number(it.cost) + '" data-suf="원"' : '') + '>' + (isFreeIng(it.n) ? "" : (it.price ? won(c) : "-")) + '</div>' +
+      '<div class="won"' + (hasCost ? ' data-suf="원"' : '') + '>' + (isFreeIng(it.n) ? "" : (it.price ? won(c) : "-")) + '</div>' +
       '<div class="meta"><span class="prod">' + prodHtml + '</span>' + buy + cutBox(it.prod || it.n) + '</div>';
     rows.appendChild(r);
+    /* v89.9: 재료 줄 금액은 스크롤 대기(0원) 없이 바로 실제 금액으로 표시 — 인분 변경 시 이 값에서 굴러간다 */
+    const _w = r.querySelector(".won"); if(_w && hasCost) _w._num = Number(it.cost);
   });
   if(!(d.items || []).length){
     if((d.ing || []).length) rows.insertAdjacentHTML("afterbegin", '<div class="hit-note">재료마다 최저가·잘 팔리는 상품 링크를 답니다. 값은 아직 못 구했어요.</div>');

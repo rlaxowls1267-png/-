@@ -194,7 +194,7 @@ def main():
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
-                              "seasoning_steps", "water", "household"]}
+                              "seasoning_steps", "water", "household", "qty_std"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -932,7 +932,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.8' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.9' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1168,7 +1168,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.8' not in sw_v:
+        if 'babgap-v89.9' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1179,7 +1179,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.8"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.9"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1711,6 +1711,75 @@ def main():
         print(f"\n[가정용 소분 v89.8] 인기상품 {len(_cp26.get('items') or {})}종 · 금지어 {_bad26}건 · 요리 재료 상품명 금지어 {_bad26_items}건")
     except Exception as e:                             # noqa: BLE001
         errors["household"].append(f"가정용 소분 가드 실패 {e!r}")
+
+    # 27) v89.9: 비표준 수량 0건 가드 — 노출 요리 items[].use 수량 규칙(태진님 12-24 지시)
+    #   · g/ml   : 정수만(10g 미만은 0.5 허용) · 10~49g은 5g 단위 · 50g 이상은 50g 단위
+    #   · kg/L   : g 환산값이 50 단위
+    #   · 숟가락·개·장… : 정수 또는 0.5, 분수는 1/2·1/4·3/4만
+    #   · 0원 재료(물·육수·국물)와 상품가 없는 항목은 제외
+    try:
+        _qsh = json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}
+        _qex = set((_qsh.get("items") or {}).keys())
+        _qfree = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "끓는물", "뜨거운물",
+                  "따뜻한물", "미지근한물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물"}
+
+        def _qskip(nm):
+            _n = "".join(str(nm or "").split())
+            return (not _n) or _n in _qfree or _n.endswith("육수") or _n.endswith("국물")
+
+        def _qbad(use, nm):
+            _m = UNIT_RE.search(str(use or ""))
+            if not _m:
+                return "수량 없음"
+            _raw = _m.group(1).replace(" ", "")
+            _u = _m.group(2)
+            if "/" in _raw:
+                if _raw not in ("1/2", "1/4", "3/4"):
+                    return f"애매 분수 {_raw}{_u}"
+                return None
+            try:
+                _v = float(_raw)
+            except Exception:                          # noqa: BLE001
+                return f"수량 파싱 {use!r}"
+            if _u in ("g", "ml"):
+                if _v < 10:
+                    return None if abs(_v * 2 - round(_v * 2)) < 1e-9 else f"10g 미만 소수 {use!r}"
+                if _v != int(_v):
+                    return f"소수 {use!r}"
+                _i = int(_v)
+                if _i < 50 and _i % 5:
+                    return f"5g 단위 아님 {use!r}"
+                if _i >= 50 and _i % 50:
+                    return f"50g 단위 아님 {use!r}"
+                return None
+            if _u in ("kg", "L"):
+                _g = _v * 1000
+                return None if int(round(_g)) % 50 == 0 else f"50g 단위 아님 {use!r}"
+            if _v != int(_v) and abs(_v * 2 - round(_v * 2)) > 1e-9:
+                return f"소수 {use!r}"
+            return None
+
+        _qbad_n = 0
+        _qchecked = 0
+        for _c in range(int(os.environ.get("MENU_PARTS", "11"))):
+            _p = os.path.join(DATA, "menu_%d.json" % _c)
+            if not os.path.exists(_p):
+                continue
+            for _d in json.load(open(_p, encoding="utf-8")):
+                if _d.get("k") not in _qex:
+                    continue
+                for _it in (_d.get("items") or []):
+                    if _qskip(_it.get("n")) or not _it.get("price"):
+                        continue
+                    _qchecked += 1
+                    _why = _qbad(_it.get("use"), _it.get("n"))
+                    if _why:
+                        _qbad_n += 1
+                        if _qbad_n <= 15:
+                            errors["qty_std"].append(f"{_d.get('name')}({_d.get('k')})/{_it.get('n')}: {_it.get('use')!r} — {_why}")
+        print(f"\n[비표준 수량 v89.9] 노출 재료 {_qchecked}건 검사 · 비표준 {_qbad_n}건")
+    except Exception as e:                             # noqa: BLE001
+        errors["qty_std"].append(f"비표준 수량 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
