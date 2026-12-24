@@ -161,6 +161,19 @@ def is_water_free(name):
     n = re.sub(r"\s+", "", str(name or ""))
     return bool(n) and n in WATER_FREE
 
+# ── v89.8: 국물·육수·김치국물도 재료 목록·장보기 합계에서 아예 뺀다 (태진님 12-24 지시) ──
+SOUP_FREE = ("국물", "김치국물", "육수", "코인육수", "육수코인", "육수팩", "다시마육수", "다시마육수팩",
+             "멸치육수", "멸치육수팩", "사골육수", "닭육수", "곰탕육수", "냉면육수", "채소육수", "동치미육수",
+             "가쓰오육수", "표고불린물")
+
+
+def is_soup_free(name):
+    """국물·육수류 — 0원이 아니라 항목 자체를 재료 목록에서 뺀다."""
+    n = re.sub(r"\s+", "", str(name or ""))
+    if not n:
+        return False
+    return n in SOUP_FREE or n.endswith("육수") or n.endswith("국물")
+
 # ---- 요리·재료 데이터셋 (recipes/data/) ----
 _DCACHE = {"at": 0.0, "menu": None, "ing": None}
 
@@ -354,16 +367,8 @@ def apply_live(items):
     out = []
     for it in items or []:
         row = dict(it)
-        if is_water_free(row.get("n")):
-            # v89.5: 물은 오늘 가격·인기 상품(생수팩) 매칭을 하지 않고 재료비를 0원으로 고정한다
-            row["cost"] = 0
-            row["price"] = None
-            row["pack"] = None
-            row["pack_g"] = None
-            row["prod"] = None
-            row["src"] = None
-            row.pop("unit_price", None)
-            out.append(row)
+        if is_water_free(row.get("n")) or is_soup_free(row.get("n")):
+            # v89.5 물 0원 고정 · v89.8 물·국물·육수는 재료 목록·장보기 합계에서 아예 뺀다(태진님 지시)
             continue
         v = live.get(row.get("n"))
         if v and v.get("price") and v.get("pack_g"):
@@ -392,7 +397,7 @@ def apply_live(items):
         #   (기존에는 url 만 인기 상품으로 바뀌어 사진·상품명·가격은 옛 상품이 남아 있었다)
         #   cost(한 그릇 원가)는 기존 단위가 기준 그대로 둔다 — per 가 널뛰지 않게.
         _pu = _popular_of(row.get("n"))
-        if _pu and _pu.get("url"):
+        if _pu and _pu.get("url") and _pop_hit(row.get("n"), _pu.get("prod")):
             row["url"] = _pu["url"]
             if _pu.get("prod"):
                 row["prod"] = _pu["prod"]
@@ -409,8 +414,35 @@ def apply_live(items):
                                  "price": row.get("price"), "pack": row.get("pack") or ""}]
             row["pop_prod"] = _pu.get("prod") or ""
             row["pop_price"] = _pu.get("price")
+        # v89.8: 튀김용 식용유는 한 병을 다 먹는 게 아니라 흡수분만 쓴다(흡수율 20% 기준)
+        #   예: 고추마늘치킨·꿔바로우의 '식용유 1.8L(튀김용)' 7,960원 → 1,590원
+        if str(row.get("n") or "") == "식용유" and float(row.get("gu") or 0) >= 500 and row.get("cost") is not None:
+            row["cost"] = max(10, int(round(int(row["cost"]) * 0.2 / 10.0) * 10))
         out.append(row)
     return out
+
+
+def _pop_hit(name, prod):
+    """v89.8: 인기 상품이 그 재료의 상품인지. API 가 키워드 상품이 없을 때 돌려주는 무관 상품을 막는다."""
+    import unicodedata
+
+    def _plain(s):
+        s = unicodedata.normalize("NFKC", str(s or ""))
+        for ch in "()[]/,·":
+            s = s.replace(ch, " ")
+        return s
+    qn = "".join(_plain(name).split()).lower()
+    pn = "".join(_plain(prod).split()).lower()
+    if not qn or not pn:
+        return False
+    if qn in pn:
+        return True
+    toks = [t.lower() for t in _plain(name).split() if len(t) >= 2 and not t.isdigit()]
+    if toks and all(t in pn for t in toks):
+        return True
+    if len(toks) == 1 and toks[0] in pn:
+        return True
+    return any(qn[i:i + 2] in pn for i in range(len(qn) - 1))
 
 
 def _popular_of(name):
@@ -1566,12 +1598,20 @@ def calorie_of(k):
 
 
 def item_cost(it):
-    if is_water_free(it.get("n")):       # v89.5: 순수 물은 금액에 넣지 않는다(영구 규칙)
+    if is_water_free(it.get("n")) or is_soup_free(it.get("n")):   # v89.5 물 · v89.8 국물·육수
         return 0
     if it.get("cost") is not None:
         return it["cost"]
-    u, p = _num(it.get("use")), _num(it.get("pack"))
     price = it.get("price") or 0
+    # v89.8: cost 가 비어 있으면 쓰는 양(gu) × 상품가 / 규격(pack_g) 으로 계산한다
+    #   (예전에는 '노두유 3g'·'사천고추 5g' 이 통가격 6,900·20,510원으로 잡혔다)
+    try:
+        _g, _pg = float(it.get("gu") or 0), float(it.get("pack_g") or 0)
+    except Exception:
+        _g = _pg = 0.0
+    if price and _g > 0 and _pg > 0:
+        return max(10, int(round(price * _g / _pg / 10.0) * 10))
+    u, p = _num(it.get("use")), _num(it.get("pack"))
     if u and p and u[1] == p[1] and p[0] > 0 and price:
         return int(round(price * u[0] / p[0] / 10.0) * 10)
     return price

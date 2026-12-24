@@ -194,7 +194,7 @@ def main():
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
-                              "seasoning_steps", "water"]}
+                              "seasoning_steps", "water", "household"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -932,7 +932,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.7' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.8' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1168,7 +1168,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.7' not in sw_v:
+        if 'babgap-v89.8' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1179,7 +1179,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.7"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.8"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1675,6 +1675,42 @@ def main():
         print(f"\n[물값 0원 v89.5] 순수 물 항목 {_w_items}건 검사 · cost>0 {_w_bad}건(노출 {_w_vis_bad}) · 인기상품·가격표 물류 키 검사")
     except Exception as e:                             # noqa: BLE001
         errors["water"].append(f"물값 0원 검사 실패 {e!r}")
+
+    # 26) v89.8: 쿠팡 인기상품 '가정용 소분' 가드 — 업소용·대용량·선물세트·박스 금지어 0건
+    #   (태진님 "업소용 대용량 박스 선물세트 이걸 누가사냐" · "무조건 소량")
+    try:
+        _cp26 = json.load(open(os.path.join(DATA, "coupang_popular.json"), encoding="utf-8")) or {}
+        _ban26 = ("업소용", "식당용", "식자재", "급식", "대용량", "선물세트", "선물용", "명절", "특판",
+                  "공압식", "포대", "벌크", "도매", "영업용", "상업용", "카페용", "분식집", "고명용", "1600개", "박스")
+        _bad26 = 0
+        for _q, _v in (_cp26.get("items") or {}).items():
+            if not isinstance(_v, dict):
+                continue
+            _prod = str(_v.get("prod") or "")
+            _low = _prod.lower().replace("1박스", "1개")
+            for _w in _ban26:
+                if _w.lower() in _low or _w in str(_q).replace("1박스", "1개"):
+                    _bad26 += 1
+                    errors["household"].append(f"인기상품 금지어 '{_w}' — {_q}: {_prod[:60]}")
+                    break
+        # 노출 요리 재료(상품명)에도 금지어가 남아 있지 않은지 전수 검사
+        _bad26_items = 0
+        for _c in range(int(os.environ.get("MENU_PARTS", "11"))):
+            _p26 = os.path.join(DATA, "menu_%d.json" % _c)
+            if not os.path.exists(_p26):
+                continue
+            for _d in json.load(open(_p26, encoding="utf-8")):
+                for _it in (_d.get("items") or []):
+                    _low = str(_it.get("prod") or "").lower().replace("1박스", "1개")
+                    for _w in _ban26:
+                        if _w.lower() in _low:
+                            _bad26_items += 1
+                            if _bad26_items <= 12:
+                                errors["household"].append(f"{_d.get('name')}({_d.get('k')})/{_it.get('n')}: '{_w}' {str(_it.get('prod'))[:50]}")
+                            break
+        print(f"\n[가정용 소분 v89.8] 인기상품 {len(_cp26.get('items') or {})}종 · 금지어 {_bad26}건 · 요리 재료 상품명 금지어 {_bad26_items}건")
+    except Exception as e:                             # noqa: BLE001
+        errors["household"].append(f"가정용 소분 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

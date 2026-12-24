@@ -23,6 +23,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -123,6 +124,123 @@ def is_water_free(name):
     n = "".join(str(name or "").split())
     return bool(n) and n in WATER_FREE
 
+# ── v89.8: 국물·육수·김치국물도 재료 목록·장보기 합계에서 뺀다 (태진님 "당연히 안 파는 거") ──
+SOUP_FREE = {"국물", "김치국물", "육수", "코인육수", "육수코인", "육수팩", "다시마육수", "다시마육수팩",
+             "멸치육수", "멸치육수팩", "사골육수", "닭육수", "곰탕육수", "냉면육수", "채소육수", "동치미육수",
+             "가쓰오육수", "표고불린물"}
+
+
+def is_soup_free(name):
+    n = "".join(str(name or "").split())
+    if not n:
+        return False
+    return n in SOUP_FREE or n.endswith("육수") or n.endswith("국물")
+
+# ── v89.8: 가정용 소분 필터 (태진님 "업소용 대용량 박스 선물세트 이걸 누가사냐" · "무조건 소량") ──
+#   금지어가 상품명에 있으면 무조건 탈락 · 일반 재료 ≤25,000원 & ≤2.5kg/L · 고가 신선식품 ≤35,000원 & ≤1.5kg
+BAN_WORDS = ("업소용", "식당용", "식자재", "급식", "대용량", "선물세트", "선물용", "명절", "특판",
+             "공압식", "포대", "벌크", "도매", "영업용", "상업용", "카페용", "분식집", "고명용", "1600개",
+             "box", "박스", "모종", "씨앗", "종자", "묘목", "파종")
+PREMIUM_FRESH = ("소고기", "한우", "육우", "소갈비", "갈비", "등갈비", "오겹살", "삼겹살", "목살", "한돈",
+                 "킹크랩", "대게", "홍게", "송이", "전복", "연어", "장어", "꽃게", "오리", "닭발", "족발",
+                 "아롱사태", "양갈비", "소꼬리", "도가니", "백합", "대하", "왕새우", "은갈치", "갈치",
+                 "고등어", "삼치", "조기", "참돔", "농어", "우럭", "광어", "숭어", "낙지", "문어", "주꾸미",
+                 "해삼", "가리비", "전어", "꽁치", "명태", "동태", "코다리", "북어", "황태", "굴비", "민어")
+TOOL_KW = ("도구", "파운드틀", "틀", "프라이팬", "그릴팬", "팬", "냄비", "식칼", "주방칼", "국자", "거름망",
+           "계량 스푼", "계량스푼", "주방 저울", "주방저울", "타이머", "다지기", "스프레이", "트레이",
+           "병따개", "확산판", "분리기", "슬라이서", "스탠딩", "덮개", "용기", "거치대", "탈수기", "프레스",
+           "가위", "채칼", "계량컵", "식기", "그릇", "접시", "밀대", "튀김망", "뚝배기", "김치통", "석쇠", "솔")
+APPLIANCE_KW = ("에어프라이어", "전자레인지", "오븐", "밥솥", "믹서기", "믹서", "블렌더", "커피머신", "에스프레소")
+_HQTY = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)", re.I)
+_HTIMES = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\s*[*x×]\s*(\d+)", re.I)
+_HCNT = re.compile(r"(\d+)\s*(개입|개|팩|봉|박스|병|캔|통|묶음|세트|입)")
+
+
+def product_grams(prod):
+    """상품명 → 총량(g/ml). '500g*4팩' → 2000, '1.8L' → 1800. 못 읽으면 None."""
+    s = str(prod or "")
+    m = _HTIMES.search(s)
+    if m:
+        return float(m.group(1)) * (1000.0 if m.group(2).lower() in ("kg", "l") else 1.0) * int(m.group(3))
+    found = _HQTY.findall(s)
+    if not found:
+        return None
+    w = max(float(a) * (1000.0 if b.lower() in ("kg", "l") else 1.0) for a, b in found)
+    cnts = [c for c in _HCNT.findall(s) if int(c[0]) > 1]
+    if cnts and not re.search(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)", s[cnts[-1] and 0:]) is None:
+        pass
+    if cnts:
+        w *= int(cnts[-1][0])
+    return w
+
+
+def _is_tool(query, prod):
+    q = str(query or "")
+    if any(k in q for k in APPLIANCE_KW):
+        return True
+    return any(k in q for k in TOOL_KW)
+
+
+def _is_premium_fresh(query, prod):
+    hay = "%s %s" % (query or "", prod or "")
+    return any(k in hay for k in PREMIUM_FRESH)
+
+
+def is_household_ok(query, prod, price):
+    """가정용 소분 상품인지. 금지어·과가격·대용량이면 False."""
+    name = str(prod or "")
+    low = name.lower().replace("1박스", "1개")   # '1박스, 1kg' 같은 가정용 표기는 허용
+    for w in BAN_WORDS:
+        if w.lower() in low:
+            return False
+    qlow = str(query or "").lower().replace("1박스", "1개")
+    if query and any(w.lower() in qlow for w in BAN_WORDS):
+        return False
+    price = int(price or 0)
+    if price <= 0:
+        return False
+    g = product_grams(name)
+    if _is_tool(query, name):
+        if any(k in str(query or "") for k in APPLIANCE_KW):
+            return price <= 300000
+        return price <= 60000          # 냄비·김치통은 용량(L)이 커도 가정용 도구다
+    if _is_premium_fresh(query, name):
+        return price <= 35000 and (g is None or g <= 1500)
+    return price <= 25000 and (g is None or g <= 2500)
+
+
+def _alt_queries(q):
+    """가정용 소분 재검색용 키워드 — '김치 1kg' · '밀떡 500g' · '소포장'."""
+    if _is_tool(q, ""):
+        return [q + " 가정용", q + " 소형"]
+    out = []
+    for suf in (" 1kg", " 500g", " 소포장", " 가정용"):
+        if not str(q).endswith(suf.strip()):
+            out.append(str(q) + suf)
+    return out
+
+
+def kw_hit(name, prod):
+    """인기 상품이 그 재료·품목의 상품인지(무관 상품 배제)."""
+    s = unicodedata.normalize("NFKC", str(name or ""))
+    for ch in "()[]/,·":
+        s = s.replace(ch, " ")
+    p = unicodedata.normalize("NFKC", str(prod or ""))
+    for ch in "()[]/,·":
+        p = p.replace(ch, " ")
+    qn = "".join(s.split()).lower()
+    pn = "".join(p.split()).lower()
+    if not qn or not pn:
+        return False
+    if qn in pn:
+        return True
+    toks = [t.lower() for t in s.split() if len(t) >= 2 and not t.isdigit()]
+    if toks and all(t in pn for t in toks):
+        return True
+    if len(toks) == 1 and toks[0] in pn:
+        return True
+    return any(qn[i:i + 2] in pn for i in range(len(qn) - 1))
+
 
 def _tokens(s):
     s = unicodedata.normalize("NFKC", str(s or ""))
@@ -149,7 +267,8 @@ def tool_query(name):
 
 
 def pick_product(query, products):
-    """인기 상품 고르기 — API 는 판매량·인기순(rank)으로 준다. 이름이 키워드와 맞는 1순위."""
+    """인기 상품 고르기 — v89.8: 가정용 필터를 통과하고 이름이 키워드와 맞는 상품만.
+    API 는 판매량·인기순(rank)으로 준다. 통과 상품이 없으면 None(호출부가 소분 키워드로 재검색)."""
     if not products:
         return None
     qn = _norm(query)
@@ -159,13 +278,17 @@ def pick_product(query, products):
         url = p.get("url") or ""
         if not url.startswith("http"):
             continue
+        if not is_household_ok(query, p.get("prod"), p.get("price")):
+            continue
+        if not kw_hit(query, p.get("prod")):
+            continue
         pn = _norm(p.get("prod"))
         hit = bool(qn and qn in pn)
         if not hit and toks:
             hit = all(_norm(t) in pn for t in toks)
-        if not hit and toks:
-            hit = any(_norm(t) in pn for t in toks if len(t) >= 2)
-        score = (0 if hit else 1, p.get("rank") or 99)
+        g = product_grams(p.get("prod"))
+        small = 0 if (g is not None and g <= 1500) else (1 if g is not None else 2)
+        score = (0 if hit else 1, small, p.get("rank") or 99)
         if best is None or score < best[0]:
             best = (score, p)
     if best is None:
@@ -289,7 +412,7 @@ def universe():
             out.append({"q": nm, "kind": "ing", "names": [nm], "count": c})
     # 3) v89.7: 편의점 꿀조합 고유 품목 — 일반 재료와 겹치지 않는 이름만 (이미 캐시에 있으면 pending 에서 빠진다)
     for nm, c in sorted(_conv_queries().items(), key=lambda kv: (-kv[1], kv[0])):
-        if is_water_free(nm):
+        if is_water_free(nm) or is_soup_free(nm):
             continue
         if _norm(nm) not in seen:
             seen.add(_norm(nm))
@@ -304,7 +427,7 @@ def pending(data=None):
     failed = d.get("failed") or {}
     out = []
     for u in universe():
-        if is_water_free(u.get("q")):
+        if is_water_free(u.get("q")) or is_soup_free(u.get("q")):
             continue
         if _norm(u["q"]) in have:
             continue
@@ -366,6 +489,19 @@ def run(max_calls=120, interval=DEFAULT_INTERVAL, verbose=True):
                 picked = pick_product(q, prods)
                 now2 = time.time()
                 d.setdefault("calls", []).append(now2)
+                # v89.8: 통과 상품이 없으면 '김치 1kg'·'밀떡 500g' 같은 가정용 소분 키워드로 한 번 더 찾는다
+                if not picked:
+                    for aq in _alt_queries(q)[:2]:
+                        if _minute_calls(d.get("calls") or [], time.time()) >= MAX_PER_MIN:
+                            break
+                        wait = interval - (time.time() - (d["calls"][-1] if d.get("calls") else 0))
+                        if wait > 0:
+                            time.sleep(wait)
+                        aprods = search(aq)
+                        d.setdefault("calls", []).append(time.time())
+                        picked = pick_product(q, aprods)
+                        if picked:
+                            break
                 if picked:
                     d["items"][q] = picked
                     d.get("failed", {}).pop(q, None)
@@ -416,7 +552,7 @@ def lookup_map():
     d = load()
     m = {}
     for q, it in (d.get("items") or {}).items():
-        if is_water_free(q):               # v89.5: 예전에 저장된 물·생수·얼음·쌀뜨물 키는 조회에서도 뺀다
+        if is_water_free(q) or is_soup_free(q):   # v89.5 물 · v89.8 국물·육수 키는 조회에서도 뺀다
             continue
         if isinstance(it, dict) and it.get("url"):
             m[_norm(q)] = it
@@ -430,7 +566,7 @@ def lookup(name):
     if not m:
         return None
     n = str(name or "").strip()
-    if not n or is_water_free(n):
+    if not n or is_water_free(n) or is_soup_free(n):
         return None
     for k in (n, tool_query(n)):
         got = m.get(_norm(k))
