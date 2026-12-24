@@ -2924,15 +2924,22 @@ def api_stories():
                            "new": bool(r.get("new")),
                            "channel": str((r.get("video") or {}).get("channel") or "").strip(),
                            "has_video": bool(r.get("video")) and not bool((r.get("video") or {}).get("no_embed"))})
-        # v71: 카드 썸네일 — 대표 재료(ings[0])의 제철 실사 사진이 있으면 그것, 없으면 유튜브 썸네일
+        # v89.7: 카드 썸네일 — 기사 전용 AI 실사(/static/news/<story_id>.jpg) → 대표 재료 제철 사진
+        #       → (제목이 같은 주제인 허용 3편만) 연관 요리 폴백. 오매칭 dish 폴백은 제거.
+        sid = str(it.get("id") or "")
+        thumb = ""
+        if sid:
+            np = f"/static/news/{sid}.jpg"
+            if os.path.isfile(os.path.join(base_dir, np.lstrip("/"))):
+                thumb = np
         ings = it.get("ings") or []
         ig0 = ings[0] if ings else ""
-        thumb = ""
-        if ig0 and ig0 in sea_items and sea_items[ig0].get("img"):
+        if not thumb and ig0 and ig0 in sea_items and sea_items[ig0].get("img"):
             img_path = str(sea_items[ig0].get("img"))
             if os.path.isfile(os.path.join(base_dir, img_path.split("?")[0].lstrip("/"))):
                 thumb = img_path
-        if not thumb and dishes:
+        if not thumb and dishes and sid in (
+                "frozen-bread-toast-kit", "chicken-bokkeumtang-odor", "dongtaetang-odor"):
             thumb = img_out(dishes[0].get("image_t") or "")
         thumb = img_out(thumb)
         row = {
