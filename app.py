@@ -149,6 +149,18 @@ KST = timezone(timedelta(hours=9))
 LPTAG = "AF0945470"
 COUPANG_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 쿠팡파트너스 공식 추적 링크(모든 상품 클릭 링크의 단일 주소)
 
+# ── v89.5: 물값 0원 원칙 — 순수 물은 금액에 포함하지 않는다 (2026-12-24 태진님 지시) ──
+# 물·생수·얼음처럼 돈을 들이지 않고 쓰는 재료. 육수·설탕물·소금물·녹말물·김치국물 같은
+# 조리용 혼합물은 넣지 않는다. 쌀뜨물·표고불린물은 예전부터 0원이던 조리 부산물이라 함께 0원 유지.
+WATER_FREE = ("물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "뜨거운물",
+              "따뜻한물", "미지근한물", "끓는물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물")
+
+
+def is_water_free(name):
+    """순수 물(0원 고정 재료)인지 — 공백을 뺀 이름이 WATER_FREE 에 있으면 True."""
+    n = re.sub(r"\s+", "", str(name or ""))
+    return bool(n) and n in WATER_FREE
+
 # ---- 요리·재료 데이터셋 (recipes/data/) ----
 _DCACHE = {"at": 0.0, "menu": None, "ing": None}
 
@@ -342,6 +354,17 @@ def apply_live(items):
     out = []
     for it in items or []:
         row = dict(it)
+        if is_water_free(row.get("n")):
+            # v89.5: 물은 오늘 가격·인기 상품(생수팩) 매칭을 하지 않고 재료비를 0원으로 고정한다
+            row["cost"] = 0
+            row["price"] = None
+            row["pack"] = None
+            row["pack_g"] = None
+            row["prod"] = None
+            row["src"] = None
+            row.pop("unit_price", None)
+            out.append(row)
+            continue
         v = live.get(row.get("n"))
         if v and v.get("price") and v.get("pack_g"):
             g = row.get("gu") or 0
@@ -1543,6 +1566,8 @@ def calorie_of(k):
 
 
 def item_cost(it):
+    if is_water_free(it.get("n")):       # v89.5: 순수 물은 금액에 넣지 않는다(영구 규칙)
+        return 0
     if it.get("cost") is not None:
         return it["cost"]
     u, p = _num(it.get("use")), _num(it.get("pack"))
@@ -2422,6 +2447,10 @@ def _ing_items(d):
             "keep": g.get("keep", ""),
             "sub": g.get("sub", []),
         }
+        if is_water_free(nm):               # v89.5: 물은 단가표를 보지 않고 0원 고정
+            row["cost"] = 0
+            out.append(row)
+            continue
         p = book.get(nm) or book.get(str(nm).strip())
         if p:
             row.update({

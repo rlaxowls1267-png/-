@@ -35,6 +35,14 @@ LPTAG = "AF0945470"
 OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
 # 물·얼음은 파는 상품이 아니어서 사진을 붙이지 않는다
 NO_PHOTO = {"물", "얼음", "끓는물", "뜨거운물", "찬물"}
+# v89.5: 물값 0원 원칙 — 가격 갱신 목록에서 빠지는 순수 물·얼음 (app.py WATER_FREE 와 같은 목록)
+WATER_FREE = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "끓는물", "뜨거운물",
+              "따뜻한물", "미지근한물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물"}
+
+
+def is_water_free(name):
+    n = "".join(str(name or "").split())
+    return bool(n) and n in WATER_FREE
 # 사람이 직접 확인해 '사진을 붙이면 안 되는' 재료 (data/photo_deny.json)
 DENY = {}
 
@@ -385,7 +393,7 @@ def pick_small(name, cards, target):
 
 def names_from_menu():
     m = json.load(open(MENU, encoding="utf-8"))
-    names = sorted({i["n"] for d in m for i in (d.get("items") or [])})
+    names = sorted({i["n"] for d in m for i in (d.get("items") or []) if not is_water_free(i.get("n"))})
     return names
 
 

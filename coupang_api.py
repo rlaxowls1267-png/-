@@ -163,7 +163,11 @@ def refresh(names):
     now = time.time()
     calls = [c for c in data.get("calls", []) if now - c < 3600]
     ok, fail = 0, []
+    _wf = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "끓는물", "뜨거운물",
+           "따뜻한물", "미지근한물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물"}   # v89.5 물값 0원
     for n in names:
+        if "".join(str(n or "").split()) in _wf:
+            continue
         if len(calls) >= CALLS_PER_HOUR:
             fail.append((n, "시간당 호출 한도"))
             break

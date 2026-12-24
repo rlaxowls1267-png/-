@@ -194,7 +194,7 @@ def main():
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
-                              "seasoning_steps"]}
+                              "seasoning_steps", "water"]}
     for _g in ings:
         if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -923,7 +923,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.4' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.5' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1159,7 +1159,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.4' not in sw_v:
+        if 'babgap-v89.5' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1170,7 +1170,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.4"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.5"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1603,6 +1603,69 @@ def main():
         print(f"\n[양념누락 v51] FAIL 대상(TOP100·-yt) {_seas_fail}건 · 레거시 WARN {_seas_warn}요리(빌드 통과) · 레거시 누락 상위 {_seas_wocc.most_common(8)}")
     except Exception as e:                             # noqa: BLE001
         errors["seasoning_steps"].append(f"양념 누락 검사 실패 {e!r}")
+
+    # 25) v89.5: 물값 0원 원칙 — 노출 요리(숨김 포함 전수)의 순수 물 항목 cost > 0 이면 FAIL.
+    #   물·생수·얼음 등은 금액에 포함하지 않는다(2026-12-24 태진님 지시). 쌀뜨물·표고불린물은 예전부터 0원 유지.
+    #   육수·설탕물·소금물·녹말물·김치국물 같은 조리용 혼합물은 대상이 아니다.
+    try:
+        _WF = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "끓는물", "뜨거운물",
+               "따뜻한물", "미지근한물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물"}
+
+        def _is_wf(name):
+            _n = "".join(str(name or "").split())
+            return bool(_n) and _n in _WF
+
+        try:
+            _hidden25 = set((json.load(open(os.path.join(DATA, "visibility.json"), encoding="utf-8")) or {}).get("hidden") or [])
+        except Exception:                              # noqa: BLE001
+            _hidden25 = set()
+        _w_sources = []
+        for _c in range(int(os.environ.get("MENU_PARTS", "11"))):
+            _p = os.path.join(DATA, "menu_%d.json" % _c)
+            if os.path.exists(_p):
+                _w_sources.append(("menu_%d.json" % _c, json.load(open(_p, encoding="utf-8"))))
+        _w_sources.append(("menu.json", menu))
+        _w_seen = set()
+        _w_items = 0
+        _w_bad = 0
+        _w_vis_bad = 0
+        for _fn, _rows in _w_sources:
+            for _d in _rows:
+                _k = _d.get("k")
+                if _k in _w_seen:
+                    continue
+                _w_seen.add(_k)
+                for _it in (_d.get("items") or []):
+                    if not _is_wf(_it.get("n")):
+                        continue
+                    _w_items += 1
+                    _cst = _it.get("cost")
+                    if _cst is not None and int(_cst or 0) > 0:
+                        _w_bad += 1
+                        _vis25 = _k not in _hidden25
+                        if _vis25:
+                            _w_vis_bad += 1
+                        errors["water"].append(f"{'[노출]' if _vis25 else '[숨김]'} {_d.get('name')}({_k})/{_it.get('n')}: cost {_cst}")
+        # 인기 상품 캐시·가격표에 물류 키가 들어오면(런타임에 다시 합계에 끼는 원인) FAIL
+        try:
+            _cp25 = json.load(open(os.path.join(DATA, "coupang_popular.json"), encoding="utf-8")) or {}
+            for _q in (_cp25.get("items") or {}):
+                if _is_wf(_q):
+                    errors["water"].append(f"coupang_popular.json 에 물류 키 '{_q}' — 인기 상품 매칭 대상이면 안 된다")
+        except Exception as e:                         # noqa: BLE001
+            errors["water"].append(f"coupang_popular.json 읽기 실패 {e!r}")
+        try:
+            for _pn in ("live_prices.json", "prices.json"):
+                _pd = json.load(open(os.path.join(DATA, _pn), encoding="utf-8")) or {}
+                _pi = _pd.get("items") if isinstance(_pd.get("items"), dict) else _pd
+                for _q, _v in (_pi or {}).items():
+                    if _is_wf(_q) and isinstance(_v, dict) and (_v.get("price") or 0) > 0:
+                        errors["water"].append(f"{_pn} 에 물류 키 '{_q}' 가격 {_v.get('price')}")
+        except Exception as e:                         # noqa: BLE001
+            errors["water"].append(f"물류 가격표 읽기 실패 {e!r}")
+        print(f"\n[물값 0원 v89.5] 순수 물 항목 {_w_items}건 검사 · cost>0 {_w_bad}건(노출 {_w_vis_bad}) · 인기상품·가격표 물류 키 검사")
+    except Exception as e:                             # noqa: BLE001
+        errors["water"].append(f"물값 0원 검사 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

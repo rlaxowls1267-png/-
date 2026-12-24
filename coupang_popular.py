@@ -112,6 +112,18 @@ def _norm(s):
     return "".join(str(s or "").split()).replace("(", "").replace(")", "").lower()
 
 
+# ── v89.5: 물값 0원 원칙 — 순수 물·얼음은 인기 상품을 붙이지 않는다 ─────────────
+# (2026-12-24) '물'이 생수 24L 6,900원에 매칭돼 요리 합계에 끼던 버그의 재발 방지.
+# app.py WATER_FREE 와 같은 목록을 둔다(공백 제거 후 비교). 육수·김치국물 같은 조리용 혼합물은 넣지 않는다.
+WATER_FREE = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "뜨거운물", "따뜻한물",
+              "미지근한물", "끓는물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물"}
+
+
+def is_water_free(name):
+    n = "".join(str(name or "").split())
+    return bool(n) and n in WATER_FREE
+
+
 def _tokens(s):
     s = unicodedata.normalize("NFKC", str(s or ""))
     for ch in "()[]/,·":
@@ -258,6 +270,8 @@ def universe():
             out.append({"q": q, "kind": "kit", "names": [q], "count": 0})
     # 2) 재료: 많이 쓰인 순
     for nm, c in sorted(ings.items(), key=lambda kv: (-kv[1], kv[0])):
+        if is_water_free(nm):              # v89.5: 물·얼음은 가격 갱신·인기 상품 대상이 아니다
+            continue
         if _norm(nm) not in seen:
             seen.add(_norm(nm))
             out.append({"q": nm, "kind": "ing", "names": [nm], "count": c})
@@ -271,6 +285,8 @@ def pending(data=None):
     failed = d.get("failed") or {}
     out = []
     for u in universe():
+        if is_water_free(u.get("q")):
+            continue
         if _norm(u["q"]) in have:
             continue
         f = failed.get(u["q"])
@@ -320,6 +336,8 @@ def run(max_calls=120, interval=DEFAULT_INTERVAL, verbose=True):
                 break
             u = qs[0]
             q = u["q"]
+            if is_water_free(q):
+                continue
             if d["calls"]:
                 wait = interval - (now - d["calls"][-1])
                 if wait > 0:
@@ -379,6 +397,8 @@ def lookup_map():
     d = load()
     m = {}
     for q, it in (d.get("items") or {}).items():
+        if is_water_free(q):               # v89.5: 예전에 저장된 물·생수·얼음·쌀뜨물 키는 조회에서도 뺀다
+            continue
         if isinstance(it, dict) and it.get("url"):
             m[_norm(q)] = it
     _LOOK.update({"map": m, "at": time.time()})
@@ -391,7 +411,7 @@ def lookup(name):
     if not m:
         return None
     n = str(name or "").strip()
-    if not n:
+    if not n or is_water_free(n):
         return None
     for k in (n, tool_query(n)):
         got = m.get(_norm(k))

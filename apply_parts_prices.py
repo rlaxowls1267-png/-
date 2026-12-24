@@ -33,6 +33,15 @@ BOOK = os.path.join(DATA, "prices.json")
 INDEX = os.path.join(DATA, "menu_index.json")
 PARTS = int(os.environ.get("MENU_PARTS", "11"))
 
+# v89.5: 물값 0원 원칙 — 순수 물·얼음은 단가표·오늘 가격을 붙이지 않고 항상 0원 (app.py WATER_FREE 와 같은 목록)
+WATER_FREE = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "끓는물", "뜨거운물",
+              "따뜻한물", "미지근한물", "식힌물", "얼음물", "얼음", "쌀뜨물", "표고불린물"}
+
+
+def is_water_free(name):
+    n = "".join(str(name or "").split())
+    return bool(n) and n in WATER_FREE
+
 
 def search_url(name):
     return OFFICIAL_LINK
@@ -90,6 +99,11 @@ def main():
             for it in d.get("items") or []:
                 stat["items"] += 1
                 n = it.get("n")
+                if is_water_free(n):                     # v89.5: 물은 가격을 보지 않고 0원 고정
+                    if it.get("cost") != 0:
+                        it["cost"] = 0
+                        stat["cost"] += 1
+                    continue
                 v = live.get(n) or {}
                 if not (v.get("price") and v.get("pack_g")):
                     v = book.get(n) or {}
