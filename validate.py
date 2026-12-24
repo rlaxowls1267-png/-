@@ -1077,8 +1077,17 @@ def main():
             if len(vitems) < 6:
                 errors["viral"].append(f"viral.json 1차 항목 {len(vitems)}개(6개 이상이어야 함)")
             views = [int(x.get("views") or 0) for x in vitems]
-            if views != sorted(views, reverse=True):
-                errors["viral"].append("viral.json 이 조회수 내림차순이 아님")
+            # v90: 매일 9종 로테이션(rotate_viral.py) — 1~9위는 그날 새 진입(entered 날짜가 같은 블록),
+            #   기존 항목은 9칸씩 밀려 유지되므로 entered 가 같은 이웃 블록 안에서만 조회수 내림차순을 검사한다.
+            if [int(x.get("rank") or 0) for x in vitems] != list(range(1, len(vitems) + 1)):
+                errors["viral"].append("viral.json rank 가 1..100 연속이 아님")
+            if len({x.get("k") for x in vitems}) != len(vitems):
+                errors["viral"].append("viral.json 에 같은 k 중복")
+            for _vi in range(len(vitems) - 1):
+                _va, _vb = vitems[_vi], vitems[_vi + 1]
+                if _va.get("entered") == _vb.get("entered") and views[_vi] < views[_vi + 1]:
+                    errors["viral"].append(f"viral.json 같은 entered({_va.get('entered')}) 블록 안 조회수 내림차순 아님: {_va.get('k')} → {_vb.get('k')}")
+                    break
             idx_v = {r.get("k"): r for r in json.load(open(INDEX_JSON, encoding="utf-8"))}
             chunks_v = {}
             for x in vitems:
@@ -1401,8 +1410,9 @@ def main():
                     _bad74.append(str(_v74.get("name") or ""))
             if _bad74:
                 errors["viral"].append(f"v74: 요리명에 유튜버·셰프·채널명 접두어 {len(_bad74)}건 남음: {_bad74[:5]}")
-            if len(_idx74) != 10814:
-                errors["viral"].append(f"v74: menu_index 총 요리가 10,814가 아님({len(_idx74)})")
+            if len(_idx74) < 10814:
+                # v90: 매일 9종 로테이션으로 요리가 늘어난다(10,814 미만이면 깨진 것)
+                errors["viral"].append(f"v74: menu_index 총 요리가 10,814 미만({len(_idx74)})")
             _neednew74 = [
                 "haruhankki-dalgyalmandu-yt", "haruhankki-bansuk-gyeryanjang-yt", "haruhankki-chijeugamja-hotteok-yt",
                 "haruhankki-gilgeori-toast-yt", "haruhankki-sosejiyachae-bokkeum-yt", "haruhankki-samgyeopsal-ssamjang-bokkeumbap-yt",
@@ -1426,8 +1436,9 @@ def main():
             if _ph74:
                 errors["viral"].append(f"v74: 1차 30종 사진 파일 없음 {_ph74[:5]}")
             _c74 = json.load(open(os.path.join(DATA, "calories.json"), encoding="utf-8"))
-            if _c74.get("total") != 10814 or _c74.get("covered") != len(_c74.get("dishes") or {}):
-                errors["viral"].append(f"v74: calories.json total/covered 불일치 {_c74.get('total')}/{_c74.get('covered')}")
+            if _c74.get("total") != len(_idx74) or _c74.get("covered") != len(_c74.get("dishes") or {}):
+                # v90: total 은 menu_index 개수와 같아야 한다(로테이션으로 매일 9종 증가)
+                errors["viral"].append(f"v74: calories.json total/covered 불일치 total {_c74.get('total')} · menu_index {len(_idx74)} · covered {_c74.get('covered')}/{len(_c74.get('dishes') or {})}")
             _st74 = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8")).get("items") or []
             _nm74 = {str(r.get("name")) for r in _idx74}
             _br74 = [(_s.get("id"), _dn) for _s in _st74 for _dn in (_s.get("dishes") or []) if _dn not in _nm74]
@@ -1500,8 +1511,9 @@ def main():
                 ccount[c] = ccount.get(c, 0) + 1
                 goto += 1
             want = {"한식": 64, "분식": 13, "양식": 10, "중식": 7, "디저트·간식": 6}
-            if ccount != want:
-                errors["viral"].append(f"v45: 카테고리 분포가 다름 {ccount}")
+            # v90: 매일 9종 로테이션으로 카테고리 분포가 매일 바뀐다 — 허용 밖 cat 금지 + 5개 카테고리 모두 1개 이상
+            if set(ccount) - set(want) or any(ccount.get(c, 0) < 1 for c in want):
+                errors["viral"].append(f"v45: 카테고리 분포 이상 {ccount}")
             for need in ('id="v2Chips"', 'V2_CATS', 'function drawViralChips', 'VIRAL.cat', 'it.cat || "한식"', 'class="uchips scroll" id="v2Chips"'):
                 if need not in html_v:
                     errors["viral"].append(f"v45: index.html 에 카테고리 칩 요소 {need} 없음")
