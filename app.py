@@ -406,7 +406,10 @@ def apply_live(items):
             if _pu.get("img"):
                 row["img"] = _pu["img"]
             _sp = _pop_spec(_pu.get("prod"))
-            if _sp:
+            if _pu.get("pack_g"):          # v89.10: 캐시에 적어 둔 규격을 우선(골뱅이 600g 세트 등)
+                row["pack"] = _pu.get("pack") or _spec_text(float(_pu["pack_g"]), "g")
+                row["pack_g"] = int(round(float(_pu["pack_g"])))
+            elif _sp:
                 row["pack"] = _spec_text(_sp[0], _sp[1])
                 row["pack_g"] = int(round(_sp[0]))
             if row.get("img"):
@@ -423,26 +426,23 @@ def apply_live(items):
 
 
 def _pop_hit(name, prod):
-    """v89.8: 인기 상품이 그 재료의 상품인지. API 가 키워드 상품이 없을 때 돌려주는 무관 상품을 막는다."""
-    import unicodedata
+    """v89.10: 인기 상품이 그 재료의 상품인지 — coupang_popular.kw_hit 한 곳에서 판정한다(금지어·동의어 포함)."""
+    try:
+        import coupang_popular
+        return coupang_popular.kw_hit(name, prod)
+    except Exception:
+        import unicodedata
 
-    def _plain(s):
-        s = unicodedata.normalize("NFKC", str(s or ""))
-        for ch in "()[]/,·":
-            s = s.replace(ch, " ")
-        return s
-    qn = "".join(_plain(name).split()).lower()
-    pn = "".join(_plain(prod).split()).lower()
-    if not qn or not pn:
-        return False
-    if qn in pn:
-        return True
-    toks = [t.lower() for t in _plain(name).split() if len(t) >= 2 and not t.isdigit()]
-    if toks and all(t in pn for t in toks):
-        return True
-    if len(toks) == 1 and toks[0] in pn:
-        return True
-    return any(qn[i:i + 2] in pn for i in range(len(qn) - 1))
+        def _plain(s):
+            s = unicodedata.normalize("NFKC", str(s or ""))
+            for ch in "()[]/,·":
+                s = s.replace(ch, " ")
+            return s
+        qn = "".join(_plain(name).split()).lower()
+        pn = "".join(_plain(prod).split()).lower()
+        if not qn or not pn:
+            return False
+        return qn in pn
 
 
 def _popular_of(name):
@@ -487,6 +487,8 @@ def _pop_spec_one(s):
 def _pop_spec(prod):
     """인기 상품명 → (총량, 'g'|'ml') 예: '... 3kg(소), 1박스' → (3000, 'g'). 못 읽으면 None."""
     s = str(prod or "")
+    # v89.10: '중+대' 같은 크기 표기를 묶음 '+' 로 오인해 1kg 을 2kg 으로 읽던 버그 수정
+    s = re.sub(r"(?<=[가-힣])\+(?=[가-힣])", " ", s)
     if "+" in s:
         parts = [p for p in s.split("+") if _POP_QTY.search(p)]
         if len(parts) > 1:
