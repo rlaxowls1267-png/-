@@ -1944,7 +1944,7 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.12" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.13" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1988,7 +1988,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=89.12&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=89.13&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -2004,7 +2004,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.12" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.13" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
@@ -2024,7 +2024,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.12" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.13" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -2210,8 +2210,8 @@ window.logoFail = function(img){
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
-    <div class="usec" id="kitSec"><b id="kitSecTitle">주방 필수템 22가지</b><span class="v2when" id="kitSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 번호순</span></div>
-    <div class="uchips" id="kitChips"><span class="uchip on">전체 <b>22</b></span></div>
+    <div class="usec" id="kitSec"><b id="kitSecTitle">주방 필수템 99가지</b><span class="v2when" id="kitSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 번호순</span></div>
+    <div class="uchips scroll" id="kitChips" role="group" aria-label="주방 필수템 카테고리 필터"><button class="uchip on" type="button" data-cat="전체" aria-pressed="true">전체 <b>99</b></button></div>
     <div class="v2grid" id="kitList"></div>
     <p class="unote" id="kitNote">가격·재고는 쿠팡에서 확인해 주세요. 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
@@ -2367,7 +2367,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.12";
+const APP_VER = "babgap-v89.13";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -5654,7 +5654,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=89.12&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=89.13&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -5821,93 +5821,324 @@ document.addEventListener("click", e=>{
 /* ---------- 주방꿀템 (시간·손품을 줄여 주는 도구만) ---------- */
 const KIT = [
   {k:"chopper", img:"/static/kit/chopper.jpg", name:"야채 다지기 (초퍼)", alt:"손잡이를 당겨 양파를 다지는 수동 초퍼",
-   q:"야채 다지기", tag:"다지기 10분 → 1분",
+   q:"야채 다지기", cat:"prep", tag:"다지기 10분 → 1분",
    why:"양파 반 개, 당근 40g을 칼로 다지면 눈물나고 손목이 아파요. 손잡이를 당기면 굵기가 고른 다짐이 몇 번에 끝나고, 다진 게 통에 그대로 담겨서 도마도 덜 지지분해져요.",
    dishes:[["동그랑땡","donggeurangddaeng"],["감자전","gamjajeon"],["김치전","gimchijeon"]]},
   {k:"spinner", img:"/static/kit/spinner.jpg", name:"야채 탈수기 (샐러드 스피너)", alt:"손으로 눌러 돌리는 야채 탈수기에 감자를 담은 모습",
-   q:"야채 탈수기", tag:"물기 짜기 5분 → 10초",
+   q:"야채 탈수기", cat:"prep", tag:"물기 짜기 5분 → 10초",
    why:"씻은 채소를 손으로 짜면 무침이 물러지고, 튀김·구이에서는 기름이 튀어요. 돌리기만 하면 물기가 확 빠져 아삭함이 남고, 키친타월로 하나하나 닦는 수고도 없어요.",
    dishes:[["봄동겉절이","bomdonggeotjeoli"],["오이무침","oimuchim"],["무생채","musaengchae"]]},
   {k:"airfryer", img:"/static/kit/airfryer-tray.jpg", name:"실리콘 에어프라이어 용기", alt:"실리콘 용기에 담아 구운 고기와 채소",
-   q:"실리콘 에어프라이어 용기", tag:"설거지 0 → 용기 하나",
+   q:"실리콘 에어프라이어 용기", cat:"cook", tag:"설거지 0 → 용기 하나",
    why:"종이호일은 살 때마다 돈이고, 없으면 기름이 바구니로 다 흘러요. 실리콘 용기 하나면 기름은 빠지고 바삭함은 남고, 설거지는 용기만 씻으면 끝나요. 전자레인지·오븐에도 그대로 들어가요.",
    dishes:[["수퍼크리스피삼겹살","supeokeuriseupisamgyeopsal"],["트러플감자튀김","teureopeulgamjatwigim"],["아스파라거스구이","aseuparageoseugui"]]},
   {k:"oil", img:"/static/kit/oil-spray.jpg", name:"오일 스프레이", alt:"팬 위에 기름을 고르게 뿌리는 오일 스프레이",
-   q:"오일 스프레이", tag:"기름 1큰술 → 3분의 1",
+   q:"오일 스프레이", cat:"season", tag:"기름 1큰술 → 3분의 1",
    why:"팬에 기름을 둘러 버리면 한 번에 1큰술(약 120kcal)이 들어가요. 스프레이는 같은 면적에 얇게 붙어서 기름을 아끼고, 고기·에어프라이어 요리의 겉만 살짝 코팅할 때 따로 병을 기울일 필요도 없어요.",
    dishes:[["삼겹살구이","samgyeopsalgui"],["소불고기","sobulgogi"],["떡갈비","ddeokgalbi"]]},
   {k:"shears", img:"/static/kit/shears.jpg", name:"다목적 주방 가위", alt:"도마 위에서 새우와 허브를 자르는 주방 가위",
-   q:"주방 가위", tag:"도마+칼 → 가위 하나",
+   q:"주방 가위", cat:"prep", tag:"도마+칼 → 가위 하나",
    why:"닭·갈비처럼 뼈 있는 재료, 파·김처럼 긴 재료는 도마에 올리기 전에 가위가 더 빨라요. 도마와 칼을 하나 덜 꺼내면 설거지도 그만큼 줄어요.",
    dishes:[["닭볶음탕","dalbokeumtang"],["갈비찜","galbijjim"],["닭갈비","dalgalbi"]]},
   {k:"egg", img:"/static/kit/egg-timer.jpg", name:"계란 타이머", alt:"계란 모양 반숙·완숙 타이머",
-   q:"계란 타이머", tag:"반숙·완숙 실패 0",
+   q:"계란 타이머", cat:"cook", tag:"반숙·완숙 실패 0",
    why:"계란은 1분 차이로 반숙과 완숙이 갈리는데, 핸드폰 타이머는 깜빡하기 쉬워요. 계란 모양 타이머는 끓는 물에 계란과 같이 넣으면 색이 변해서, 지금이 반숙인지 완숙인지 눈으로 바로 보여요.",
    dishes:[["반숙달걀주먹밥","bansukdalgyaljumeokbap"],["계란장조림","gyeranjangjorim"],["감자샐러드","gamjasaelreodeu"]]},
   {k:"slicer", img:"/static/kit/slicer.jpg", name:"만능 채칼 (슬라이서)", alt:"손으로 밀어 오이를 채 써는 채칼",
-   q:"만능 채칼", tag:"채썰기 10분 → 1분",
+   q:"만능 채칼", cat:"prep", tag:"채썰기 10분 → 1분",
    why:"무·당근·오이를 채 썰면 칼질에 10분, 두께도 들쭉날쭉해 간이 고르지 않아요. 채칼은 한 번에 같은 두께로 밀려서 무침·잡채·김장이 훨씬 빨라지고, 손가락 벨 일도 적어요.",
    dishes:[["잡채","japchae"],["무생채","musaengchae"],["김장김치","gimjanggimchi"]]},
   {k:"electric-chopper", img:"/static/kit/electric-chopper.jpg", name:"전동 마늘·양념 다지기", alt:"전원 버튼을 누르면 마늘과 양파가 곱게 다져지는 소형 전동 다지기", cr:{a:"Air fans", l:"CC BY-SA 4.0", lu:"https://creativecommons.org/licenses/by-sa/4.0/", u:"https://commons.wikimedia.org/wiki/File:Tritatutto_Moulinex_Illico.jpg"},
-   q:"전동 마늘 다지기", tag:"양념 다지기 5분 → 10초",
+   q:"전동 마늘 다지기", cat:"prep", tag:"양념 다지기 5분 → 10초",
    why:"마늘·양파·생강을 칼로 다지면 눈물 나고 손목이 아파요. 버튼 한 번이면 굵기가 고른 다짐이 10초 만에 통에 담겨서, 칼질과 도마 설거지까지 줄어요.",
    dishes:[["소불고기","sobulgogi"],["떡갈비","ddeokgalbi"],["제육볶음","jeyuk"]]},
   {k:"splatter-guard", img:"/static/kit/splatter-guard.jpg", name:"기름튐·넘침 방지 냄비 덮개", alt:"프라이팬 위에 씌워 기름 튐을 막는 구멍 뚫린 금속 덮개",
-   q:"냄비 기름튐 방지 덮개", tag:"기름튐·넘침 0",
+   q:"냄비 기름튐 방지 덮개", cat:"cook", tag:"기름튐·넘침 0",
    why:"삼겹살·튀김을 구우면 기름이 튀어 가스레인지가 온통 지저분해지고, 국을 끓이면 넘쳐 불이 꺼져요. 덮개를 씌워 두면 기름은 막고 김은 빠져서 레인지를 닦을 일이 줄어요.",
    dishes:[["삼겹살구이","samgyeopsalgui"],["김치전","gimchijeon"],["감자전","gamjajeon"]]},
   {k:"freezer-tray", img:"/static/kit/freezer-tray.jpg", name:"냉동 소분 실리콘 큐브 트레이", alt:"칸이 나뉜 실리콘 큐브 트레이 두 개", cr:{a:"Gmhofmann", l:"CC BY-SA 3.0", lu:"https://creativecommons.org/licenses/by-sa/3.0/", u:"https://commons.wikimedia.org/wiki/File:Eiswuerfelform-silikon.jpg"},
-   q:"실리콘 냉동 큐브 트레이", tag:"소분·해동 1분",
+   q:"실리콘 냉동 큐브 트레이", cat:"store", tag:"소분·해동 1분",
    why:"다진 마늘·육수를 비닐봉지에 넣어 얼리면 꺼내기도 부서지고 해동도 오래 걸려요. 칸에 나눠 얼려 두면 한 끼씩 똑 떼어 냄비에 넣으면 끝나고, 실리콘 트레이는 휘어서 쉽게 비워져요.",
    dishes:[["떡국","ddeokguk"],["떡만둣국","tteokmandutguk"],["부대찌개","budaejjigae"]]},
   {k:"egg-steamer", img:"/static/kit/egg-steamer.jpg", name:"전자레인지 2단 계란찜기", alt:"전자레인지 안에 넣는 닭 모양 2단 달걀 찜기", cr:{a:"User:Fornax", l:"CC BY-SA 3.0", lu:"https://creativecommons.org/licenses/by-sa/3.0/", u:"https://commons.wikimedia.org/wiki/File:Eierkocher_Huhn_Mikrowelle.jpg"},
-   q:"전자레인지 계란찜기", tag:"계란찜 15분 → 3분",
+   q:"전자레인지 계란찜기", cat:"cook", tag:"계란찜 15분 → 3분",
    why:"계란찜을 냄비에 찌면 15분 넘게 불 앞에 서 있어야 해요. 전자레인지에 2단으로 넣으면 3분 만에 부드러운 계란찜이 완성되고, 밥솥이나 냄비 자리도 차지하지 않아요.",
    dishes:[["계란찜","gyeranjjim"],["달걀찜","dalgyaljjim"],["반숙계란찜","bansukgyeranjjim"]]},
   {k:"standing-ladle", img:"/static/kit/standing-ladle.jpg", name:"스탠딩 국자·주걱 (거치대)", alt:"냄비 옆에 걸어 국자를 세워 두는 스테인리스 거치대", cr:{a:"Patricia Harold", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Vertical_Spoon_Rest.jpg"},
-   q:"국자 거치대 스탠딩", tag:"주걱 놓을 곳 1개",
+   q:"국자 거치대 스탠딩", cat:"cook", tag:"주걱 놓을 곳 1개",
    why:"국을 끓이다 국자를 내려놓을 곳이 없어 뚜껑이나 도마에 올리면 국물이 묻어요. 냄비에 걸어 세워 두면 국물은 냄비로 돌아가고 조리대는 깨끗하게 유지돼요.",
    dishes:[["미역국","miyeokguk"],["된장찌개","dwenjang"],["만둣국","mandutguk"]]},
   {k:"magnetic-spoons", img:"/static/kit/magnetic-spoons.jpg", name:"자석 계량스푼 세트", alt:"한데 모아 꽂아 둔 계량스푼 한 벌",
-   q:"자석 계량 스푼 세트", tag:"계량스푼 분실 0",
+   q:"자석 계량 스푼 세트", cat:"store", tag:"계량스푼 분실 0",
    why:"계량스푼 5개가 서랍에서 따로 놀아 1작은술·1큰술을 찾느라 한참 헤매요. 자석으로 붙어 한 덩어리로 보관되고, 가운데를 잡으면 필요한 하나만 쏙 떨어져요.",
    dishes:[["떡볶이","tteokbokki"],["계란장조림","gyeranjangjorim"],["멸치볶음","myeolchibokeum"]]},
   {k:"silicone-strainer", img:"/static/kit/silicone-strainer.jpg", name:"실리콘 만능 거름망 (스파게티 건지기)", alt:"인덕션 위에 올려 둔 실리콘 구멍 거름망",
-   q:"실리콘 냄비 거름망", tag:"건지기 3분 → 10초",
+   q:"실리콘 냄비 거름망", cat:"cook", tag:"건지기 3분 → 10초",
    why:"국수를 건질 때 채에 여러 번 나눠 담으면 뜨거운 김에 얼굴이 닿고 설거지도 늘어요. 냄비에 끼워 물만 따르면 면·채소가 한 번에 남아서 바로 비비거나 접시에 담기 쉬워요.",
    dishes:[["비빔국수","bibimguksu"],["잔치국수","janchiguksu"],["알리오올리오","alrioolrio"]]},
   {k:"can-opener", img:"/static/kit/can-opener.jpg", name:"원터치 병따개·캔 오프너", alt:"손잡이를 쥐고 돌리면 뚜껑이 열리는 금속 캔 오프너",
-   q:"원터치 병따개", tag:"병뚜껑 30초 → 1초",
+   q:"원터치 병따개", cat:"prep", tag:"병뚜껑 30초 → 1초",
    why:"힘센 손이 아니면 병뚜껑이 잘 안 열리고, 캔 따개는 어디 뒀는지 잊어버려요. 한 손으로 누르기만 하면 뚜껑이 한 번에 열려서 손목 힘을 쓰지 않아요.",
    dishes:[["참치김치찌개","chamchigimchijjigae"],["참치마요덮밥","chamchimayodeopbap"],["콘치즈","konchijeu"]]},
   {k:"tofu-press", img:"/static/kit/tofu-press.jpg", name:"두부·채소 물기 짜는 프레스", alt:"손잡이를 눌러 물기를 짜는 스테인리스 프레스",
-   q:"두부 물기 제거 프레스", tag:"두부 물기 20분 → 3분",
+   q:"두부 물기 제거 프레스", cat:"prep", tag:"두부 물기 20분 → 3분",
    why:"두부를 키친타월로 싸서 눌러 두면 20분을 기다려야 하고, 물이 덜 빠지면 부침개가 질어져요. 프레스에 끼워 돌리기만 하면 3분 만에 물기가 빠져 부침·조림이 더 바삭해져요.",
    dishes:[["두부부침","dububuchim"],["두부조림","dubujorim"],["두반장두부조림","dubanjangdubujorim"]]},
   {k:"heat-diffuser", img:"/static/kit/heat-diffuser.jpg", name:"가스레인지 불꽃 보호 디퓨저", alt:"가스레인지 버너 위에 올린 원형 열 확산 디퓨저", cr:{a:"Andy / Andrew Fogg from near Cambridge, UK", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Heat_diffuser_for_a_gas_cooker_(332131168).jpg"},
-   q:"가스레인지 열확산판", tag:"작은 냄비 눌어붙음 0",
+   q:"가스레인지 열확산판", cat:"cook", tag:"작은 냄비 눌어붙음 0",
    why:"작은 냄비를 가스 불 위에 올리면 불꽃이 옆으로 삐져나와 손잡이가 뜨겁고 가스가 새요. 불 위에 디퓨저를 깔면 열이 고르게 퍼져 작은 냄비도 눌어붙지 않고 가스도 아껴요.",
    dishes:[["순두부찌개","sundubujjigae"],["고추장찌개","gochujangjjigae"],["계란국","gyeranguk"]]},
   {k:"egg-separator", img:"/static/kit/egg-separator.jpg", name:"계란 흰자 분리기", alt:"볼 위에 걸쳐 계란 노른자를 가운데 담은 분리기", cr:{a:"Joel Kramer", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Egg_separator_(5545241770).jpg"},
-   q:"계란 흰자 분리기", tag:"노른자 분리 30초 → 3초",
+   q:"계란 흰자 분리기", cat:"prep", tag:"노른자 분리 30초 → 3초",
    why:"계란 껍질을 오가며 노른자를 분리하면 껍질이 들어가고 노른자가 터져 버려요. 분리기에 계란을 깨면 노른자는 가운데 남고 흰자는 아래로 빠져 3초 만에 끝나요.",
    dishes:[["마카롱","makarong"],["아몬드머랭쿠키","amondeumeoraengkuki"],["돈가스","dongaseu"]]},
   {k:"turntable", img:"/static/kit/turntable.jpg", name:"냉장고·찬장 회전 트레이", alt:"찬장 모서리 안에 설치된 회전 선반",
-   q:"냉장고 회전 트레이", tag:"안쪽 양념 꺼내기 30초 → 3초",
+   q:"냉장고 회전 트레이", cat:"store", tag:"안쪽 양념 꺼내기 30초 → 3초",
    why:"냉장고·찬장 안쪽 양념병은 앞의 것들을 다 꺼내야 손이 닿아요. 받침대를 돌리면 뒤에 있는 된장·고추장·오일까지 3초 만에 꺼낼 수 있어요.",
    dishes:[["비빔밥","bibimbap"],["부대찌개","budaejjigae"],["떡볶이","tteokbokki"]]},
   {k:"foldable-cup", img:"/static/kit/foldable-cup.jpg", name:"접이식 실리콘 계량컵", alt:"눈금이 표시된 접이식 실리콘 컵", cr:{a:"Tatsuo Yamashita", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Collapsible_Folding_Silicone_Cup_in_Japan.jpg"},
-   q:"접이식 실리콘 컵 계량", tag:"계량컵 부피 4분의 1로",
+   q:"접이식 실리콘 컵 계량", cat:"store", tag:"계량컵 부피 4분의 1로",
    why:"계량컵은 부피가 커서 서랍에 넣기도, 여러 개 쌓기도 애매해요. 접으면 납작해져 한 칸에 여러 개가 들어가고, 실리콘이라 벽에 반죽이 덜 붙어 설거지도 쉬워요.",
    dishes:[["핫케이크","hatkeikeu"],["팬케이크","paenkeikeu"],["스콘","seukon"]]},
   {k:"egg-slicer", img:"/static/kit/egg-slicer.jpg", name:"계란 슬라이서", alt:"삶은 계란을 올리고 철사로 눌러 써는 계란 슬라이서", cr:{a:"Tool Dude8mm", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Eierschneider_Kitchen_Budget_Tool_Edited_2020_(49927777257).jpg"},
-   q:"계란 슬라이서 커터", tag:"계란 썰기 2분 → 3초",
+   q:"계란 슬라이서 커터", cat:"prep", tag:"계란 썰기 2분 → 3초",
    why:"삶은 계란을 칼로 썰면 노른자가 부서져 도마가 지저분해지고 모양도 반듯하지 않아요. 계란을 올리고 한 번 누르면 같은 두께로 한 번에 잘려 김밥·샐러드가 예뻐져요.",
    dishes:[["김밥","gimbap"],["감자샐러드","gamjasaelreodeu"],["에그샌드위치","egeusaendeuwichi"]]},
   {k:"kitchen-scale", img:"/static/kit/kitchen-scale.jpg", name:"디지털 주방 저울", alt:"스테인리스 계량판이 달린 디지털 주방 저울", cr:{a:"Frank O'Grady", l:"CC BY 4.0", lu:"https://creativecommons.org/licenses/by/4.0/", u:"https://commons.wikimedia.org/wiki/File:OXO_Food_Scale_(54816588739).jpg"},
-   q:"디지털 주방 저울", tag:"0.1g 계량으로 베이킹 실패 0",
+   q:"디지털 주방 저울", cat:"store", tag:"0.1g 계량으로 베이킹 실패 0",
    why:"베이킹 재료를 컵·스푼으로만 재면 밀가루 한 컵이 바뀔 때마다 무게가 달라 실패해요. 저울에 그릇을 올려 0으로 맞추면 한 그릇에 차례로 담아 재서 설거지도 하나, 맛도 매번 똑같아요.",
-   dishes:[["초코쿠키","chokokuki"],["파운드케이크","paundeukeikeu"],["마들렌","madeulren"]]}
+   dishes:[["초코쿠키","chokokuki"],["파운드케이크","paundeukeikeu"],["마들렌","madeulren"]]},
+  {k:"frozen-rice-container", img:"/static/kit/frozen-rice-container.jpg", name:"냉동밥 보관 용기 (유리·스팀홀)", alt:"스팀홀이 있는 뚜껑을 덮은 유리 냉동밥 용기 두 개에 밥을 담은 모습",
+   q:"냉동밥 용기", cat:"store", tag:"밥 1공기씩 소분 → 전자레인지 2분",
+   why:"밥을 한 번에 지어 플라스틱 통에 얼리면 데울 때 질척이고 냄새도 배요. 유리와 실리콘 뚜껑에 스팀홀이 있으면 뚜껑을 안 열고 2~3분 돌려도 밥이 촉촉하고, 1인분씩 나눠 꺼내기 쉬워요."},
+  {k:"cabbage-slicer", img:"/static/kit/cabbage-slicer.jpg", name:"양배추 채칼 (와이드 슬라이서)", alt:"넓은 칼날이 달린 흰색 양배추 채칼",
+   q:"양배추 채칼", cat:"prep", tag:"양배추 채썰기 5분 → 1분",
+   why:"양배추 한 통을 칼로 채 썰면 5분 넘게 걸리고 굵기도 들쭉날쭉해요. 넓은 날로 밀기만 하면 같은 굵기의 가는 채가 1분 만에 나와 샐러드·돈가스 곁들임·겉절이 준비가 빨라져요."},
+  {k:"electric-grinder", img:"/static/kit/electric-grinder.jpg", name:"전동 소금·후추 그라인더", alt:"스테인리스 전동 소금·후추 그라인더 두 개",
+   q:"전동 소금 후추 그라인더", cat:"season", tag:"통후추 갈기 30초 → 버튼 3초",
+   why:"수동 그라인더는 양손을 써야 해서 고기 뒤집다 소금 칠 때 번거로워요. 버튼 하나만 누르면 굵기가 일정한 후추·소금이 바로 떨어져 스테이크·구이 마무리가 쉬워요."},
+  {k:"silicone-steam-container", img:"/static/kit/silicone-steam-container.jpg", name:"실리콘 스팀홀 용기 (350ml)", alt:"스팀홀 뚜껑이 달린 350ml 실리콘 용기 두 개",
+   q:"실리콘 스팀홀 용기", cat:"store", tag:"밥·반찬 데우기 랩·뚜껑 열기 0",
+   why:"밥 데울 때마다 랩을 씌우고 벗기면 전자레인지 안이 튀고 랩도 아까워요. 스팀홀만 열고 그대로 돌리면 김이 빠져 밥이 촉촉하고, 떨어뜨려도 깨지지 않아요."},
+  {k:"vacuum-sealer", img:"/static/kit/vacuum-sealer.jpg", name:"무선 진공포장기", alt:"진공 밀봉한 비닐과 함께 놓인 무선 진공포장기",
+   q:"무선 진공포장기", cat:"store", tag:"고기 한 근 소분 냉동 10분 → 3분",
+   why:"고기를 한 번에 사서 비닐봉지에 넣어 얼리면 해동할 때 물이 생기고 냉동 냄새가 배요. 무선 진공포장기로 한 끼씩 눌러 밀봉하면 얇게 펴져 냉동실 공간도 절약되고 해동도 빨라요."},
+  {k:"drain-strainer", img:"/static/kit/drain-strainer.jpg", name:"스텐304 배수구 거름망 (덮개 세트)", alt:"스테인리스304 싱크대 배수구 거름망",
+   q:"싱크대 배수구 거름망", cat:"clean", tag:"배수구 음식물 걸러 냄새 차단",
+   why:"일회용 배수구망은 자주 갈아야 하고 냄새가 올라와요. 스텐 거름망에 덮개를 끼우면 음식물이 걸러지고 냄새·벌레를 막으며, 통째로 꺼내 씻으면 돼요."},
+  {k:"sponge-holder", img:"/static/kit/sponge-holder.jpg", name:"수세미 거치대 (스텐 물빠짐)", alt:"수세미를 올려 둔 스테인리스 수세미 거치대",
+   q:"수세미 거치대", cat:"clean", tag:"수세미 물고임·냄새 0",
+   why:"수세미를 싱크대 바닥에 그냥 두면 물이 안 빠져 냄새가 나요. 스텐 거치대에 걸어 물이 아래로 흐르게 하면 수세미가 빨리 마르고 싱크대가 깔끔해요."},
+  {k:"auto-oil-bottle", img:"/static/kit/auto-oil-bottle.jpg", name:"자동개폐 오일병", alt:"자동개폐 뚜껑이 달린 유리 오일병 두 개",
+   q:"자동개폐 오일병", cat:"season", tag:"기름 붓고 뚜껑 닫기 한 손으로",
+   why:"기름병 뚜껑은 기름이 묻어 미끄럽고, 요리하다 급하면 열어 둔 채로 넘어져요. 기울이면 뚜껑이 저절로 열리고 세우면 닫혀서 한 손으로 기름·간장을 붓고 병 입구가 안 지저분해요."},
+  {k:"fridge-magnet-shelf", img:"/static/kit/fridge-magnet-shelf.jpg", name:"냉장고 자석 선반", alt:"냉장고 옆면에 붙인 자석 선반",
+   q:"냉장고 자석 선반", cat:"store", tag:"냉장고 옆면에 수납 한 칸 추가",
+   why:"냉장고 옆면은 늘 빈 벽인데 키친타월·랩·양념병이 서랍에서 넘쳐요. 자석 선반을 붙이면 타공 없이 3kg까지 올려 둘 수 있어 주방 수납이 한 칸 늘어요."},
+  {k:"nitrile-gloves", img:"/static/kit/nitrile-gloves.jpg", name:"니트릴 위생장갑 (식품용)", alt:"나란히 놓인 검정 니트릴 위생장갑 한 켤레",
+   q:"니트릴 장갑", cat:"clean", tag:"김치·양념 버무리기 손 냄새 0",
+   why:"맨손으로 김치 양념·고기를 버무리면 손에 냄새가 배고, 고무장갑은 크고 두꺼워요. 얇고 단단한 식품용 니트릴 장갑은 손에 붙어 작업이 빨라지고 여러 번 씻어 쓸 수 있어요."},
+  {k:"knife-sharpener", img:"/static/kit/knife-sharpener.jpg", name:"전동 칼갈이 (칼·가위 갈이)", alt:"스테인리스 전동 칼갈이",
+   q:"전동 칼갈이", cat:"cook", tag:"무딘 칼 10초에 되살리기",
+   why:"집 칼은 한 달만 쓰면 무뎌져 토마토 껍질도 밀리지 않아요. 전동 칼갈이에 칼을 한 번 넣었다 빼면 10초 만에 날이 서고, 주방 가위까지 같이 갈 수 있어요."},
+  {k:"food-waste-bin", img:"/static/kit/food-waste-bin.jpg", name:"음식물 쓰레기통 (스텐 밀폐 2~3L)", alt:"뚜껑이 닫힌 스테인리스 음식물 쓰레기통",
+   q:"음식물 쓰레기통", cat:"clean", tag:"여름에도 냄새·벌레 차단",
+   why:"채소 껍질·생선 뼈를 비닐봉지에 담아 싱크대 옆에 두면 금방 냄새가 나요. 스텐 밀폐 통은 냄새가 배지 않고 뚜껑을 닫아 두면 벌레가 못 들어요."},
+  {k:"lid-stand", img:"/static/kit/lid-stand.jpg", name:"냄비 뚜껑·도마 거치대", alt:"뚜껑과 도마를 세워 꽂은 거치대",
+   q:"냄비 뚜껑 거치대", cat:"clean", tag:"서랍 뚜껑 찾기 0, 세워서 보관",
+   why:"서랍에 뚜껑을 쌓아 두면 맞는 뚜껑 찾느라 다 꺼내야 하고 서로 긁혀요. 길이 조절되는 거치대에 세워 꽂으면 필요한 것만 쏙 빼고, 도마·접시도 같이 꽂아요."},
+  {k:"egg-tray", img:"/static/kit/egg-tray.jpg", name:"슬라이딩 계란 보관함 (16구·30구)", alt:"계란이 담긴 슬라이딩 계란 보관함",
+   q:"계란 보관함", cat:"store", tag:"계란 깨짐·유통기한 정리",
+   why:"계란을 종이 상자째 두면 냉장고 칸을 다 차지하고 앞의 계란이 뒤로 밀려 깨져요. 슬라이딩 트레이는 한 줄씩 당겨 꺼내고 위에 날짜를 적을 수 있어 오래된 계란부터 써요."},
+  {k:"airfryer-liner", img:"/static/kit/airfryer-liner.jpg", name:"에어프라이어 종이호일 (유산지 컵)", alt:"에어프라이어용 종이호일 컵",
+   q:"에어프라이어 종이호일", cat:"cook", tag:"에어프라이어 바구니 설거지 0",
+   why:"에어프라이어는 기름이 바구니에 고여 매번 뜨거운 물에 불려야 해요. 가장자리가 올라온 유산지 컵을 깔면 기름은 아래로 빠지고, 요리가 끝나면 컵만 버리면 돼요."},
+  {k:"rolled-omelet-pan", img:"/static/kit/rolled-omelet-pan.jpg", name:"계란말이팬 (사각 미니)", alt:"사각 계란말이팬과 실리콘 뒤집개",
+   q:"계란말이팬", cat:"cook", tag:"계란말이 부수기 0",
+   why:"둥근 프라이팬으로 계란말이를 밀면 모양이 반듯하지 않고 자주 찢어져요. 모서리가 각진 사각 팬에 전용 뒤집개로 밀면 한 번에 돌돌 말려 도시락 반찬이 3분 만에 완성돼요."},
+  {k:"sealing-clip", img:"/static/kit/sealing-clip.jpg", name:"밀봉 클립 (9입)", alt:"봉지에 끼운 밀봉 클립",
+   q:"밀봉 클립", cat:"store", tag:"봉지 입구 집게로 밀봉",
+   why:"열린 과자·커피·쌀가루 봉지는 집게가 없으면 자꾸 눅눅해져요. 클립으로 접어서 집어 두면 빨래집게처럼 쉽게 열고 닫고, 여러 번 다시 써요."},
+  {k:"spoon-seasoning-jar", img:"/static/kit/spoon-seasoning-jar.jpg", name:"스푼 일체형 양념통 (길이조절 스푼)", alt:"숟가락이 달린 뚜껑의 양념통 세 개",
+   q:"스푼 양념통", cat:"season", tag:"양념 숟가락 찾기 0",
+   why:"고추장·된장을 덜 때마다 숟가락을 찾고 어디 뒀는지 헤매요. 뚜껑에 숟가락이 달린 양념통은 열면 숟가락이 같이 올라와 바로 덜 수 있고, 숟가락 길이도 조절돼요."},
+  {k:"silicone-trivet", img:"/static/kit/silicone-trivet.jpg", name:"실리콘 냄비받침", alt:"냄비를 올려 둔 실리콘 냄비받침",
+   q:"실리콘 냄비받침", cat:"cook", tag:"냄비·뚜껑 받칠 곳 1개",
+   why:"끓는 냄비를 식탁에 그냥 내려놓으면 자국이 나고, 뚜껑을 어디 둘지도 애매해요. 실리콘 냄비받침은 미끄러지지 않고 열을 막아 주며, 뚜껑·국자 받침이나 병뚜껑 열 때도 써요."},
+  {k:"sliding-shelf", img:"/static/kit/sliding-shelf.jpg", name:"슬라이딩 선반 (하부장 확장)", alt:"하부장에서 앞으로 당겨진 슬라이딩 선반",
+   q:"슬라이딩 선반", cat:"clean", tag:"깊은 수납장 뒤까지 한 번에",
+   why:"싱크대 하부장은 깊어서 안쪽 물건은 꺼내려면 앞의 것을 다 빼야 해요. 슬라이딩 선반을 넣으면 통째로 당겨져 뒤에 있는 것까지 한눈에 보이고 꺼내기 쉬워요."},
+  {k:"egg-cooker", img:"/static/kit/egg-cooker.jpg", name:"전기 에그쿠커 (반숙·완숙)", alt:"삶은 계란과 계량컵이 함께 놓인 전기 에그쿠커",
+   q:"에그쿠커", cat:"cook", tag:"반숙·완숙 1분 차이 실패 0",
+   why:"냄비에 계란을 삶으면 물이 끓는 시간부터 달라 반숙·완숙이 매번 다르게 돼요. 에그쿠커는 물 양과 시간이 정해져 있어 버튼만 누르면 같은 반숙이 나오고, 한 번에 여러 개를 삶아요."},
+  {k:"glass-seasoning-set", img:"/static/kit/glass-seasoning-set.jpg", name:"밀폐 유리 양념통 세트 (라벨 포함)", alt:"우드·화이트 뚜껑의 밀폐 유리 양념통 세트",
+   q:"유리 양념통 세트", cat:"season", tag:"양념병 8개 한 세트로 정리",
+   why:"양념을 원래 봉지·병째 두면 서랍이 지저분하고 뭐가 뭔지 헷갈려요. 유리 양념통에 소분하고 라벨을 붙이면 내용물이 보이고, 뚜껑 밀폐로 굳지 않아요."},
+  {k:"rice-bin", img:"/static/kit/rice-bin.jpg", name:"쌀통 (10kg 밀폐)", alt:"계량컵을 올려 둔 밀폐 쌀통",
+   q:"쌀통", cat:"store", tag:"쌀 벌레·습기 차단, 계량컵 포함",
+   why:"쌀 20kg 한 포대를 뜯어 두면 여름에 벌레가 생기고 쏟을 때 흩어져요. 밀폐 쌀통에 계량컵과 함께 담으면 한 번에 필요한 만큼만 덜고 습기·냄새를 막아요."},
+  {k:"spice-rack", img:"/static/kit/spice-rack.jpg", name:"양념통 선반 (2단 정리대)", alt:"양념통을 올린 2단 스테인리스 양념통 선반",
+   q:"양념통 선반", cat:"season", tag:"조리대 위 양념 세로로 정리",
+   why:"조리대에 양념병을 줄 세우면 자리를 많이 차지하고 요리하다 넘어뜨리기 쉬워요. 2단 선반에 올리면 같은 폭으로 두 배를 수납하고, 병이 떨어질 위험도 줄어요."},
+  {k:"sink-rack", img:"/static/kit/sink-rack.jpg", name:"싱크랙 (싱크대 보조 선반)", alt:"싱크대 위에 걸친 스테인리스 싱크랙",
+   q:"싱크랙", cat:"clean", tag:"싱크대 위 평면 한 칸 추가",
+   why:"싱크대 위는 씻은 채소를 잠깐 올릴 곳이 없어 조리대까지 물이 번져요. 싱크대 위에 걸치는 보조 선반은 채소·과일을 씻은 채로 올려 물을 빼고, 도마·수세미를 걸어 둘 수 있어요."},
+  {k:"dish-drying-rack", img:"/static/kit/dish-drying-rack.jpg", name:"식기건조대 (싱크대 걸이·접이식)", alt:"그릇을 올린 식기건조대",
+   q:"식기건조대", cat:"clean", tag:"설거지 그릇 받침·정리 한 번에",
+   why:"설거지한 그릇을 수건 위에 쌓으면 잘 안 마르고 옮기다 깨져요. 싱크대에 걸치거나 접이식으로 펼치는 건조대는 자리를 덜 차지하고, 물이 바로 싱크대로 빠져요."},
+  {k:"vacuum-container", img:"/static/kit/vacuum-container.jpg", name:"진공 밀폐용기 (유리·펌프)", alt:"수동 진공펌프와 함께 놓인 유리 진공 밀폐용기",
+   q:"진공 밀폐용기", cat:"store", tag:"반찬 신선도 2배, 꺼내 먹기 편함",
+   why:"매일 꺼내 먹는 반찬은 봉투 포장보다 용기가 편해요. 뚜껑에 펌프로 공기를 빼 둔 유리 용기는 국물·반찬 냄새가 섞이지 않고 신선도가 오래가요."},
+  {k:"veggie-keeper", img:"/static/kit/veggie-keeper.jpg", name:"채소 신선보관 용기 (파통·채반형)", alt:"채반에 대파와 상추를 담은 채소 보관용기",
+   q:"채소 보관용기", cat:"store", tag:"대파·상추 시들기 3일 → 1주일",
+   why:"대파·상추·부추를 봉지째 넣으면 물이 생겨 잎이 금방 무르고 냉장고 냄새가 배요. 채반이 있는 긴 용기에 넣으면 물기가 아래로 빠져 잎이 시들지 않아요."},
+  {k:"stainless-bat", img:"/static/kit/stainless-bat.jpg", name:"스테인리스 바트 (소분·냉동)", alt:"뚜껑이 있는 스테인리스 바트",
+   q:"스텐 바트", cat:"store", tag:"고기·채소 냉동 소분·해동 한 번에",
+   why:"고기를 한 번에 사서 키친타월에 싸면 물도 안 빠지고 모양도 안 잡혀요. 스텐 바트에 납작하게 펴서 얼리면 한 끼씩 떼기 쉽고, 채소 손질 전 담아 두는 그릇으로도 써요."},
+  {k:"mini-blender", img:"/static/kit/mini-blender.jpg", name:"무선 미니 블렌더 (핸드블렌더)", alt:"스무디가 담긴 무선 미니 블렌더",
+   q:"미니 블렌더", cat:"cook", tag:"스무디·양념 갈기 1인분 30초",
+   why:"큰 믹서기는 꺼내서 씻기가 일이라 아침 스무디엔 잘 안 쓰게 돼요. 무선 미니 블렌더는 컵에 재료를 넣고 버튼만 누르면 30초 만에 갈리고, 컵만 헹구면 돼요."},
+  {k:"electric-kettle", img:"/static/kit/electric-kettle.jpg", name:"무선 전기포트 (1.5~1.8L)", alt:"흰색 무선 전기포트",
+   q:"전기포트", cat:"cook", tag:"물 끓이기 5분 → 2분",
+   why:"냄비에 물을 끓이면 시간도 오래 걸리고 가스도 켜 둬야 해요. 전기포트는 2분이면 끓고 자동으로 꺼져서 라면·커피·데치기 물을 바로 쓸 수 있어요."},
+  {k:"knife-board-stand", img:"/static/kit/knife-board-stand.jpg", name:"칼·도마 건조대", alt:"칼과 도마를 세워 꽂은 스테인리스 거치대",
+   q:"칼도마 거치대", cat:"clean", tag:"도마·칼 물기 빼고 위생적으로",
+   why:"쓴 도마를 세워 두면 뒤집혀 넘어지고 칼은 서랍에서 날을 긁혀요. 칼·도마 거치대에 세워 말리면 물기가 곧게 빠지고, 칼을 아무 데나 두지 않아 안전해요."},
+  {k:"frypan-rack", img:"/static/kit/frypan-rack.jpg", name:"프라이팬 정리대 (세워 꽂기)", alt:"프라이팬을 세워 꽂은 정리대",
+   q:"프라이팬 정리대", cat:"clean", tag:"팬 꺼낼 때 위에 것 안 치우기",
+   why:"프라이팬을 겹쳐 쌓으면 아래 팬을 꺼낼 때 위에 것을 다 들어야 하고 코팅이 긁혀요. 세워 꽂는 정리대에 팬을 칸칸이 끼우면 필요한 팬만 뽑고 코팅도 보호돼요."},
+  {k:"square-oil-bottle", img:"/static/kit/square-oil-bottle.jpg", name:"사각 유리 오일병 (간장·참기름)", alt:"스텐 주입구가 달린 사각 유리 오일병",
+   q:"사각 오일병", cat:"season", tag:"병 사이 틈 없이 밀착 수납",
+   why:"둥근 병은 서로 부딪혀 자리를 많이 차지하고 냉장고 문 칸에 딱 안 맞아요. 사각 오일병은 옆면이 평평해 나란히 붙여 수납할 수 있고, 입구가 넓어 세척도 쉬워요."},
+  {k:"silicone-steamer", img:"/static/kit/silicone-steamer.jpg", name:"실리콘 찜기 (전자레인지·에어프라이어 겸용)", alt:"만두를 담은 실리콘 찜기",
+   q:"실리콘 찜기", cat:"cook", tag:"계란찜·만두·생선구이 한 그릇으로",
+   why:"전자레인지·에어프라이어로 계란찜·냉동만두·생선구이를 하면 용기마다 바꿔야 해요. 물을 부어 김이 오르는 실리콘 찜기 하나면 냄비 없이 한 그릇으로 찜·구이가 되고, 열탕·식세기 세척도 돼요."},
+  {k:"egg-pan", img:"/static/kit/egg-pan.jpg", name:"에그팬 (2구·4구)", alt:"계란프라이 4개가 익고 있는 4구 에그팬",
+   q:"에그팬", cat:"cook", tag:"계란프라이 4개 한 번에",
+   why:"아침에 계란프라이를 하나씩 부치면 팬을 두 번 세 번 달궈야 해요. 홈이 파인 에그팬에 계란을 한 개씩 깨면 4개가 같은 모양·같은 익힘으로 한 번에 나와요."},
+  {k:"digital-timer", img:"/static/kit/digital-timer.jpg", name:"자석 디지털 주방 타이머", alt:"화면이 꺼진 자석 디지털 주방 타이머",
+   q:"주방 타이머", cat:"cook", tag:"라면·파스타 시간 놓침 0",
+   why:"핸드폰 타이머는 알림이 늦거나 다른 화면에 묻혀 시간을 놓치기 쉬워요. 자석 타이머를 후드·냉장고에 붙여 두고 버튼만 누르면 파스타 면 삶기·뚝배기 조리 시간을 바로 볼 수 있어요."},
+  {k:"sink-splash-guard", img:"/static/kit/sink-splash-guard.jpg", name:"싱크대 물막이 (실리콘)", alt:"싱크대 뒤에 세운 실리콘 물막이",
+   q:"싱크대 물막이", cat:"clean", tag:"설거지할 때 옷·바닥 안 젖음",
+   why:"설거지할 때마다 팔과 바닥이 젖어 발을 닦게 돼요. 싱크대 뒤·옆에 붙이는 물막이는 튀는 물을 막아 주고, 접어서 보관할 수 있어요."},
+  {k:"garlic-slicer", img:"/static/kit/garlic-slicer.jpg", name:"마늘 슬라이서 (편 썰기)", alt:"마늘과 함께 놓인 마늘 슬라이서",
+   q:"마늘 슬라이서", cat:"prep", tag:"마늘 편 썰기 3분 → 10초",
+   why:"감바스·알리오올리오·마늘칩에 마늘을 얇게 편 썰기 하려면 칼질에 3분, 손도 베기 쉬워요. 마늘을 올리고 꾹 누르기만 하면 같은 두께의 마늘 편이 10초 만에 쏟아져요."},
+  {k:"peeler", img:"/static/kit/peeler.jpg", name:"채소 필러 (Y자 감자칼)", alt:"감자·당근과 함께 놓인 Y자 채소 필러",
+   q:"감자 필러", cat:"prep", tag:"껍질 벗기기 2분 → 20초",
+   why:"감자·당근·오이 껍질을 칼로 벗기면 살이 많이 깎이고 손이 미끄러워요. Y자 필러는 껍질만 얇게 밀려 나가고, 한 손에 채소를 쥔 채 20초면 끝나요."},
+  {k:"cooking-tweezers", img:"/static/kit/cooking-tweezers.jpg", name:"조리용 핀셋 (20~30cm)", alt:"비스듬히 놓인 스테인리스 조리용 핀셋",
+   q:"요리 핀셋", cat:"prep", tag:"얇은 나물·고명 집기 30초 → 3초",
+   why:"고명·베이컨·얇은 나물은 집게로 집으면 미끄러지고 젓가락으로는 손이 뜨거워요. 끝에 미세한 홈이 있는 핀셋으로 집으면 재료가 안 미끄러지고, 튀김 건지기나 플레이팅에도 그대로 써요."},
+  {k:"fish-bone-tweezer", img:"/static/kit/fish-bone-tweezer.jpg", name:"생선 가시 제거기 (가시 핀셋)", alt:"비스듬히 놓인 생선 가시 제거 핀셋",
+   q:"생선 가시 제거기", cat:"prep", tag:"고등어 가시 발라내기 2분 → 30초",
+   why:"고등어·조기 살에 남은 잔가시는 젓가락으로는 잘 안 잡혀요. 끝이 뾰족한 집게로 가시를 뽑아내면 생선구이·조림을 아이와 어르신도 편하게 먹을 수 있어요."},
+  {k:"strawberry-huller", img:"/static/kit/strawberry-huller.jpg", name:"딸기·토마토 꼭지 제거기", alt:"딸기와 함께 놓인 딸기 꼭지 제거기",
+   q:"딸기 꼭지 제거기", cat:"prep", tag:"딸기 꼭지 20개 손질 3분 → 30초",
+   why:"딸기 꼭지를 칼로 도려내면 과육이 많이 깎여 나가고 손이 아파요. 꼭지에 대고 누르면 씨방만 쏙 빠져 잼·딸기라떼·샐러드 준비가 깔끔해져요."},
+  {k:"veggie-corer", img:"/static/kit/veggie-corer.jpg", name:"야채 속 파내기 코러", alt:"애호박과 함께 놓인 야채 코러",
+   q:"야채 코러", cat:"prep", tag:"애호박·가지 속 파기 2분 → 20초",
+   why:"애호박전·가지구이·속 채운 요리는 속을 파내야 덜 질척이고 잘 익어요. 숟가락으로 파면 과육이 뭉개지는데 코러는 양쪽 칼날로 속만 도려내요."},
+  {k:"rice-washer", img:"/static/kit/rice-washer.jpg", name:"쌀 세척봉", alt:"쌀 씻는 물가에 세운 쌀 세척봉",
+   q:"쌀 세척봉", cat:"prep", tag:"쌀 씻기 찬물에 손 담그기 0",
+   why:"쌀을 씻을 때마다 손을 찬물에 담그면 손이 시리고 물을 세 번 갈아야 해요. 세척봉을 넣고 휘저으면 손을 안 담그고 씻고, 위쪽 배수 틈으로 쌀은 남기고 물만 빠져요."},
+  {k:"disposable-cutting-board", img:"/static/kit/disposable-cutting-board.jpg", name:"일회용 위생 도마 (도마 위 커버)", alt:"겹쳐 놓은 일회용 위생 도마",
+   q:"일회용 위생도마", cat:"prep", tag:"생고기·생선 도마 설거지 0",
+   why:"생고기·생선을 썬 도마는 냄새가 배고 채소 도마와 분리해야 해서 설거지가 두 배예요. 쓰고 버리는 얇은 위생 도마를 한 장 깔고 썰면 도마를 안 씻고, 소분용 냉동 비닐로도 그대로 써요."},
+  {k:"pot-clamp", img:"/static/kit/pot-clamp.jpg", name:"냄비 집게 (뜨거운 냄비·뚜껑 잡기)", alt:"실리콘 패드가 달린 냄비 집게",
+   q:"냄비 집게", cat:"prep", tag:"뚜껑 열 때 화상 위험 0",
+   why:"인덕션 위에서 끓는 냄비 뚜껑을 맨손이나 행주로 들면 수증기에 화상 입기 쉬워요. 실리콘 패드가 달린 냄비 집게로 잡으면 뚜껑·찜기·전골 냄비를 안전하게 옮길 수 있어요."},
+  {k:"electric-slicer", img:"/static/kit/electric-slicer.jpg", name:"무선 전동 슬라이서 (만능)", alt:"양파를 썰어 담은 무선 전동 슬라이서",
+   q:"전동 슬라이서", cat:"prep", tag:"양파·감자 슬라이스 5분 → 1분",
+   why:"감자전·양파 슬라이스·김장 무채처럼 양이 많은 채썰기는 손이 아프고 10분 가까이 걸려요. 버튼 한 번으로 밀면 두께가 같은 슬라이스가 통에 담겨 손목 부담 없이 끝나요."},
+  {k:"multicooker", img:"/static/kit/multicooker.jpg", name:"멀티쿠커 (1~2인용)", alt:"뚜껑과 숟가락이 함께 놓인 사각 멀티쿠커",
+   q:"멀티쿠커", cat:"cook", tag:"라면·찌개·찜 한 대로",
+   why:"원룸 주방에는 냄비·찜기·전기포트를 다 둘 자리가 없어요. 멀티쿠커 한 대면 라면·찌개·계란찜·구운계란까지 한 기기로 되고, 끓으면 전원을 내려 불 안 켜도 돼요."},
+  {k:"foldable-colander", img:"/static/kit/foldable-colander.jpg", name:"접이식 실리콘 채반 (찜기 겸용)", alt:"펼친 모습과 접은 모습의 접이식 실리콘 채반",
+   q:"접이식 실리콘 채반", cat:"cook", tag:"채반 부피 4분의 1로",
+   why:"채반은 크고 둥글어 서랍에 넣기 어렵고, 씻은 채소·면을 건질 때만 쓰고 나면 자리만 차지해요. 접으면 납작해지고 펼치면 채반·찜기·과일 바구니로 써요."},
+  {k:"airfryer", img:"/static/kit/airfryer.jpg", name:"에어프라이어 (4~6L)", alt:"바구니가 달린 블랙 에어프라이어",
+   q:"에어프라이어", cat:"cook", tag:"튀김·구이 기름 없이 15분",
+   why:"튀김냄비는 기름을 버리고 정리하는 게 일이에요. 에어프라이어는 기름을 거의 안 쓰고 삼겹살·닭날개·냉동만두·군고구마를 15분에 구워 설거지도 바구니 하나면 돼요."},
+  {k:"silicone-pot-lid", img:"/static/kit/silicone-pot-lid.jpg", name:"실리콘 만능 냄비뚜껑", alt:"가운데가 유리인 실리콘 만능 냄비뚜껑",
+   q:"실리콘 냄비뚜껑", cat:"cook", tag:"뚜껑 안 맞는 냄비 0",
+   why:"프라이팬·냄비마다 뚜껑 크기가 달라 맞는 걸 찾느라 서랍을 뒤지게 돼요. 가장자리가 실리콘이라 지름이 조금 달라도 착 붙고, 세워 두면 뒤집개·국자 받침대로도 써요."},
+  {k:"milk-frother", img:"/static/kit/milk-frother.jpg", name:"전동 우유거품기 (핸디형)", alt:"우유 거품을 낸 유리잔에 꽂힌 전동 우유거품기",
+   q:"우유거품기", cat:"cook", tag:"카페 라떼 거품 30초",
+   why:"라떼·카푸치노를 집에서 만들려고 냄비로 우유를 데우면 설거지가 늘고 거품도 잘 안 나요. 핸디형 거품기는 우유를 30초 만에 부드러운 거품으로 만들고 세제 없이 헹구면 돼요."},
+  {k:"mini-sealer", img:"/static/kit/mini-sealer.jpg", name:"미니 실링기 (봉지 열밀봉)", alt:"봉지 옆에 놓인 흰색 미니 실링기",
+   q:"미니 실링기", cat:"store", tag:"과자·냉동 비닐 봉지 밀봉 3초",
+   why:"먹다 남은 과자·냉동 채소 비닐은 지퍼백으로 옮기기 번거롭고 습기에 눅눅해져요. 봉지 입구를 미니 실링기에 넣고 누르면 3초 만에 열로 밀봉돼 냄새·습기를 막아요."},
+  {k:"bag-cap", img:"/static/kit/bag-cap.jpg", name:"봉지캡 (봉지 입구 캡)", alt:"과자 봉지 입구에 끼운 봉지캡",
+   q:"봉지캡", cat:"store", tag:"라면·시리얼 봉지 쏟아짐 0",
+   why:"라면·소금·설탕 봉지를 자르면 입구가 넓어서 덜어 쓸 때마다 쏟아져요. 봉지 위에 끼워 돌리면 병처럼 한 번에 조금씩 꺼내고 다시 닫아 둘 수 있어요."},
+  {k:"zipper-bag", img:"/static/kit/zipper-bag.jpg", name:"지퍼백 (미니·대형)", alt:"파란 지퍼선이 있는 대형 지퍼백",
+   q:"지퍼백", cat:"store", tag:"다진 채소·육수 소분 1분",
+   why:"다진 마늘·육수·반찬을 비닐봉지에 묶으면 새고 냉동실이 엉켜요. 지퍼백에 납작하게 눌러 담으면 세워 꽂아 둘 수 있고, 미니 사이즈는 볶음밥용 채소 소분에 딱 맞아요."},
+  {k:"silicone-zipper-bag", img:"/static/kit/silicone-zipper-bag.jpg", name:"실리콘 지퍼백 (재사용)", alt:"자주색과 반투명 실리콘 지퍼백 세트",
+   q:"실리콘 지퍼백", cat:"store", tag:"반찬·과일 냉동백 재사용",
+   why:"비닐 지퍼백을 매번 버리면 돈도 들고 환경도 신경 쓰여요. 실리콘 지퍼백은 씻어서 다시 쓰고, 전자레인지·열탕·식세기까지 되며 국물도 새지 않아요."},
+  {k:"grain-container", img:"/static/kit/grain-container.jpg", name:"밀폐 잡곡통 (투명)", alt:"잡곡을 담은 투명 밀폐 잡곡통",
+   q:"밀폐 잡곡통", cat:"store", tag:"잡곡·쌀·시리얼 한눈에",
+   why:"잡곡을 봉지째 냉장고에 넣으면 벌레·습기에 약하고 뭐가 남았는지 안 보여요. 투명 밀폐 통에 담으면 양이 한눈에 보이고, 네 겹 실링이면 습기·냄새를 막아요."},
+  {k:"mesh-storage", img:"/static/kit/mesh-storage.jpg", name:"다용도 그물 보관망 (양파·감자)", alt:"양파와 감자를 담아 걸어 둔 그물 보관망",
+   q:"그물 보관망", cat:"store", tag:"양파·감자 싹·무름 0",
+   why:"양파·감자를 봉지째 두면 땀이 차서 금방 무르고 싹이 나요. 그물망에 한 겹으로 담아 바람이 통하게 걸어 두면 두 배 오래 가요."},
+  {k:"fridge-bin", img:"/static/kit/fridge-bin.jpg", name:"냉장고 수납 바구니 (투명 정리함)", alt:"채소와 작은 병을 담은 투명 냉장고 수납 바구니",
+   q:"냉장고 정리함", cat:"store", tag:"냉장고 앞줄만 꺼내는 일 0",
+   why:"냉장고 칸에 작은 통이 흩어져 있으면 안쪽 소스·반찬이 앞줄에 가려져요. 투명 바구니에 같은 종류를 모아 넣으면 통째로 당겨 한 번에 꺼내고 빈 자리도 한눈에 보여요."},
+  {k:"kitchen-marker", img:"/static/kit/kitchen-marker.jpg", name:"지워지는 키친 마카 (식재료 날짜 표시)", alt:"나란히 놓인 흰색 키친 마카 네 자루",
+   q:"주방 마카", cat:"store", tag:"소분 용기 날짜 표시 3초",
+   why:"소분해 얼린 고기·반찬은 언제 넣었는지 깜빡하고 버리게 돼요. 유리·플라스틱에 날짜를 쓰고 나중에 세제로 닦으면 지워져서 마스킹테이프 없이 관리할 수 있어요."},
+  {k:"microwave-lid", img:"/static/kit/microwave-lid.jpg", name:"전자레인지 뚜껑 (26cm)", alt:"증기 구멍이 있는 원형 전자레인지 뚜껑",
+   q:"전자레인지 뚜껑", cat:"store", tag:"데울 때 랩·튐 없음",
+   why:"밥·국을 데울 때마다 랩을 씌우면 랩이 아깝고 전자레인지 안에 국물이 튀어요. 실리콘 테두리 뚜껑을 그릇 위에 올리면 김이 새지 않고 튐도 막아요."},
+  {k:"wrap-cutter", img:"/static/kit/wrap-cutter.jpg", name:"랩·호일 커터기 (자석 2단)", alt:"랩을 넣은 2단 랩·호일 커터기",
+   q:"랩커터기", cat:"store", tag:"랩 뜯다 뭉치는 일 0",
+   why:"랩을 손으로 뜯으면 뭉치고 칼을 찾다 랩이 들러붙어요. 슬라이딩 커터기 안에 랩·호일·키친타월을 넣어 두고 누르며 뜯으면 한 번에 반듯하게 잘려요."},
+  {k:"kitchen-towel-holder", img:"/static/kit/kitchen-towel-holder.jpg", name:"키친타올·행주 걸이 (자석/상부장)", alt:"키친타월 롤을 끼운 자석 키친타올 홀더",
+   q:"키친타올 홀더", cat:"clean", tag:"한 손으로 키친타월 툭 뽑기",
+   why:"키친타월 롤을 세워 두면 요리 중 젖은 손으로 잡기 어려워요. 상부장 밑이나 냉장고에 붙이는 홀더는 한 손으로 뽑아 쓸 수 있고, 행주를 걸어 말리기에도 좋아요."},
+  {k:"dish-wash-tub", img:"/static/kit/dish-wash-tub.jpg", name:"설거지통 (스텐 물빠짐)", alt:"손잡이가 달린 스테인리스 설거지통",
+   q:"설거지통", cat:"clean", tag:"물 아끼고 식기 한 번에 담기",
+   why:"흐르는 물에 하나씩 씻으면 물을 많이 쓰고 기름기 그릇이 싱크대에 널려요. 설거지통에 물을 받아 한 번에 담가 불린 뒤 씻으면 물도 아끼고 설거지 시간도 줄어요."},
+  {k:"corn-mesh-scrubber", img:"/static/kit/corn-mesh-scrubber.jpg", name:"옥수수 망사 수세미", alt:"옥수수 망사 수세미 세 개",
+   q:"옥수수 수세미", cat:"clean", tag:"코팅 팬 안 긁고 기름때 잘 닦임",
+   why:"철수세미는 코팅 팬에 흠집을 내고 스펀지는 금방 망가져요. 옥수수 망사 수세미는 접거나 펴서 컵 안까지 닦이고, 눌어붙은 때도 잘 지워 가성비가 좋아요."},
+  {k:"microfiber-dishcloth", img:"/static/kit/microfiber-dishcloth.jpg", name:"극세사 행주 (빨아쓰는 행주)", alt:"겹쳐 놓은 초극세사 행주",
+   q:"극세사 행주", cat:"clean", tag:"기름기 한 번에 닦이는 행주",
+   why:"면행주는 기름을 닦아도 번지고 냄새가 빨리 배요. 극세사 행주는 기름과 물을 흡수해 한 번에 닦이고, 삶아 여러 번 쓸 수 있어요."},
+  {k:"degreaser", img:"/static/kit/degreaser.jpg", name:"주방 기름때 클리너 (렌지후드용)", alt:"빈 라벨의 주방 기름때 제거제 스프레이",
+   q:"주방 기름때 제거제", cat:"clean", tag:"후드 필터 기름때 문지르기 10분 → 3분",
+   why:"렌지후드 필터와 가스레인지에 굳은 기름때는 주방세제로 문질러도 잘 안 지워져요. 후드용 거품 클리너를 뿌려 10~20분 두었다 헹구면 문지르지 않고 녹아 내려요."},
+  {k:"cutlery-drainer", img:"/static/kit/cutlery-drainer.jpg", name:"물빠짐 수저통", alt:"숟가락과 젓가락을 꽂은 물빠짐 수저통",
+   q:"물빠짐 수저통", cat:"clean", tag:"수저 물기 안 고이고 한 번에 꺼내기",
+   why:"수저를 통에 그대로 꽂으면 바닥에 물이 고여 냄새가 나고 숟가락을 꺼낼 때 미끄러워요. 타공된 수저통은 물이 바로 빠지고 식기건조대에 걸어 둘 수 있어요."},
+  {k:"drying-mat", img:"/static/kit/drying-mat.jpg", name:"실리콘 식기 건조 매트", alt:"조리대에 펼친 실리콘 식기 건조 매트",
+   q:"실리콘 식기 건조 매트", cat:"clean", tag:"냄비·컵 올려 말리기, 접어 보관",
+   why:"큰 냄비나 간단히 씻은 컵은 식기건조대에 넣기도 애매해요. 실리콘 매트를 조리대에 깔면 물기 있는 냄비·컵을 올려 두고, 안 쓸 때는 반으로 접어 보관해요."},
+  {k:"drawer-mat", img:"/static/kit/drawer-mat.jpg", name:"주방 서랍 매트 (항균 논슬립)", alt:"절반을 편 주방 서랍 매트 롤",
+   q:"주방 서랍 매트", cat:"clean", tag:"서랍 오염·미끄러짐 방지",
+   why:"주방 서랍 바닥엔 양념·기름이 새고 수저가 미끄러져 달그락거려요. 방수·논슬립 매트를 깔면 오염을 막고, 더러워지면 꺼내 씻으면 돼요."},
+  {k:"manual-grinder", img:"/static/kit/manual-grinder.jpg", name:"세라믹 수동 그라인더 (소금·후추)", alt:"유리 몸통의 스테인리스 수동 소금·후추 그라인더",
+   q:"소금 후추 그라인더", cat:"season", tag:"통후추 향 살리고 굵기 조절",
+   why:"미리 간 후추가루는 향이 금방 날아가요. 세라믹 날 수동 그라인더는 필요할 때 갈아서 향이 살아 있고, 배터리 없이 오래 써요."},
+  {k:"rotating-spice-rack", img:"/static/kit/rotating-spice-rack.jpg", name:"회전 스텐 양념통 세트 (6종)", alt:"유리 양념통 6개가 올라간 회전 양념통 세트",
+   q:"회전 양념통 세트", cat:"season", tag:"안쪽 양념 3초에 꺼내기",
+   why:"찬장 안쪽 양념은 앞의 병을 다 꺼내야 손이 닿아요. 회전 트레이에 양념통을 올려 두면 돌려서 뒤에 있는 된장·고추장까지 3초 만에 꺼내요."},
+  {k:"squeeze-sauce-bottle", img:"/static/kit/squeeze-sauce-bottle.jpg", name:"압착 소스통 (마요네즈·케찹)", alt:"뾰족한 노즐이 달린 압착 소스통 세 개",
+   q:"소스통 짜는병", cat:"season", tag:"소스병 마지막까지 짜 쓰기",
+   why:"마요네즈·케찹 큰 병은 무겁고 마지막에 숟가락으로 긁어야 해요. 짜는 소스통에 옮겨 담으면 한 손으로 원하는 만큼 짜고, 뚜껑이 일체형이라 잃어버리지 않아요."},
+  {k:"detergent-dispenser", img:"/static/kit/detergent-dispenser.jpg", name:"주방 세제 디스펜서", alt:"펌프형 흰색 주방 세제 디스펜서",
+   q:"주방 세제 디스펜서", cat:"season", tag:"세제 적정량 자동, 흘림 0",
+   why:"세제병을 기울여 짜면 너무 많이 나오고 병 입구가 미끌미끌해요. 디스펜서에 담아 누르면 적정량이 나와 설거지할 때 흘리지 않고 위생적이에요."},
+  {k:"powder-detergent-jar", img:"/static/kit/powder-detergent-jar.jpg", name:"가루 세제 소분통 (1L)", alt:"스푼을 넣은 가루 세제 소분통",
+   q:"가루 세제 소분통", cat:"season", tag:"베이킹소다·과탄산소다 한 통에",
+   why:"과탄산소다·베이킹소다·구연산을 봉지째 두면 넘어지고 스푼이 없어 손에 퍼 담게 돼요. 소분통에 부어 스푼과 함께 두면 한 스푼씩 깔끔하게 꺼내요."},
+  {k:"press-salt-box", img:"/static/kit/press-salt-box.jpg", name:"원터치 소금·후추 양념통 (프레스형)", alt:"누르면 열리는 원터치 소금·후추 양념통 두 개",
+   q:"원터치 소금통", cat:"season", tag:"소금·후추 한 손으로 뿌리기",
+   why:"소금·후추 통을 열고 숟가락으로 떠서 뿌리면 양이 들쭉날쭉하고 손이 젖으면 뭉쳐요. 버튼을 누르면 뚜껑이 열려 한 손으로 바로 뿌리고, 구멍 크기로 양을 조절해요."}
 ];
 
 /* v71: 주방 필수템 카드 — 홈 .v2row 가로형(82px 실사 썸네일 + 번호 + 태그 + 설명 + 쿠팡 링크 칩) */
@@ -5921,21 +6152,41 @@ function kitCard(x, i){
       '<p class="v2row-meta">' + escHtml(x.why) + '</p>' +
       (x.cr ? '<s class="kcr">사진: ' + escHtml(x.cr.a) + ' · <a href="' + escAttr(x.cr.lu) + '" target="_blank" rel="noopener">' + escHtml(x.cr.l) + '</a> · <a href="' + escAttr(x.cr.u) + '" target="_blank" rel="noopener">Wikimedia Commons</a></s>' : '') +
       '<div class="v2row-price">' +
-        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + (popUrl(x.q) || CP_LINK) + '" target="_blank" rel="noopener sponsored nofollow">쿠팡 인기상품 ›</a>' +
+        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + (popUrl(x.q) || CP_LINK) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>' +
       '</div>' +
     '</div></article>';
 }
 
+/* v89.13: 주방 필수템 99종 — 카테고리 칩(전체 + 5개) 필터 */
+const KIT_CATS = [["prep", "손질·전처리"], ["cook", "조리·팬·냄비·가전"], ["store", "계량·보관·소분"], ["clean", "설거지·위생·정리"], ["season", "양념·오일·디스펜서"]];
+let KIT_CAT = "전체";
+function kitCatLabel(c){ const f = KIT_CATS.filter(x => x[0] === c)[0]; return f ? f[1] : ""; }
+function kitCatCount(c){ return c === "전체" ? KIT.length : KIT.filter(x => x.cat === c).length; }
 function drawKit(){
   const box = $("kitList");
   if(!box) return;
-  if(!box.dataset.done){
-    box.innerHTML = KIT.map(kitCard).join("");
-    box.dataset.done = "1";
-  }
-  tabHead($("kitSecTitle"), "주방 필수템", KIT.length + "가지");
+  const rows = KIT.map((x, i) => ({x: x, i: i})).filter(o => KIT_CAT === "전체" || o.x.cat === KIT_CAT);
+  box.innerHTML = rows.map(o => kitCard(o.x, o.i)).join("");
+  box.dataset.done = "1";
+  tabHead($("kitSecTitle"), KIT_CAT === "전체" ? "주방 필수템" : "주방 필수템 · " + kitCatLabel(KIT_CAT), rows.length + "가지");
   const chips = $("kitChips");
-  if(chips) chips.innerHTML = '<span class="uchip on">전체 <b>' + KIT.length + '</b></span>';
+  if(chips){
+    chips.innerHTML = "";
+    const all = document.createElement("button");
+    all.type = "button"; all.className = "uchip" + (KIT_CAT === "전체" ? " on" : "");
+    all.dataset.cat = "전체"; all.setAttribute("aria-pressed", KIT_CAT === "전체" ? "true" : "false");
+    all.innerHTML = '전체 <b>' + KIT.length + '</b>';
+    all.onclick = () => { if(KIT_CAT === "전체") return; KIT_CAT = "전체"; drawKit(); };
+    chips.appendChild(all);
+    KIT_CATS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "uchip" + (KIT_CAT === c[0] ? " on" : "");
+      b.dataset.cat = c[0]; b.setAttribute("aria-pressed", KIT_CAT === c[0] ? "true" : "false");
+      b.innerHTML = escHtml(c[1]) + ' <b>' + kitCatCount(c[0]) + '</b>';
+      b.onclick = () => { if(KIT_CAT === c[0]) return; KIT_CAT = c[0]; drawKit(); };
+      chips.appendChild(b);
+    });
+  }
   markChipScroll();
 }
 
@@ -5964,8 +6215,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.12"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.12"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.13"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.13"); }
 }
 
 function xmasShow(id){
@@ -5979,8 +6230,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.12"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.12"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.13"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.13"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -6019,7 +6270,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.12"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.13"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){
