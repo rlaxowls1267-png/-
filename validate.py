@@ -208,7 +208,8 @@ def main():
     errors = {k: [] for k in ["empty_items", "ing_mismatch", "step_qty", "use_parse", "cost",
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
-                              "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate"]}
+                              "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
+                              "header", "wish"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -946,7 +947,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.18' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.19' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -980,7 +981,7 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.webp?v=89.18' not in html_k or 'babgap-sign-xmas.webp?v=89.18' not in html_k:
+        if 'babgap-sign.webp?v=89.19' not in html_k or 'babgap-sign-xmas.webp?v=89.19' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 v69 webp 캐시 버스터 없음")
         # v69: 투명 로고(RGBA WebP) 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(간판 숨김·배너 캐러셀 바로)
         if 'mix-blend-mode:multiply' in html_k:
@@ -1055,7 +1056,7 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'logo.src = "/babgap-sign.webp?v=89.18";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.18";' not in html_k:
+        if 'logo.src = "/babgap-sign.webp?v=89.19";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.19";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
@@ -1196,7 +1197,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.18' not in sw_v:
+        if 'babgap-v89.19' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1207,7 +1208,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.18"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.19"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1950,6 +1951,29 @@ def main():
         print("\n[밥충이 1.5배속 v89.10] #bcVideo defaultPlaybackRate/playbackRate 1.5 + loadedmetadata·play 재적용 검사")
     except Exception as e:                             # noqa: BLE001
         errors["bc_rate"].append(f"밥충이 1.5배속 가드 실패 {e!r}")
+
+    # 30) v89.19: 상단 헤더 정렬(바로장보기↔공유하기/홈 화면에 추가 6px 밀착) + 찜 기능 가드
+    try:
+        for _n in ('justify-content:flex-start;gap:6px;height:42px', '#topShop{margin-left:auto}',
+                   '.brandrow{gap:6px}', 'class="toppill topshop" id="topShop"', 'id="topInstall"'):
+            if _n not in html_v:
+                errors["header"].append(f"v89.19 헤더 정렬 요소 없음: {_n}")
+        if 'justify-content:space-between;gap:8px;height:42px' in html_v:
+            errors["header"].append("v89.19: .brandrow space-between 이 남아 바로장보기가 가운데 붕 뜬다")
+        if '.brandrow{gap:5px}' in html_v or '.brandrow{gap:4px}' in html_v:
+            errors["header"].append("v89.19: 모바일 .brandrow 간격이 6px 이 아님")
+        for _n in ('id="wishOpen"', 'id="wishList"', 'id="wishSheet"', 'btn.id = "wishBtn"',
+                   'const WISH_KEY = "bg_wish";', 'function wishLoad', 'function wishAdd', 'function wishRemove',
+                   'function mountWishBtn', 'function openWishSheet', 'function drawWishList',
+                   'mountWishBtn(D);', 'btn.className = "wishbtn";', 'footToast("찜한 요리에 담았어요")',
+                   '#viewDetail .wishbtn{position:absolute;top:12px;right:12px', 'wishSave(arr.slice(0, 100));'):
+            if _n not in html_v:
+                errors["wish"].append(f"v89.19 찜 요소 없음: {_n}")
+        if html_v.find('id="tpSearchWrap"') > html_v.find('id="wishOpen"') or html_v.find('id="wishOpen"') > html_v.find('id="v2Box"'):
+            errors["wish"].append("v89.19: 찜한 요리 알약은 검색창 아래·TOP100 위가 아니다")
+        print("\n[v89.19 헤더·찜] 우상단 6px 밀착 CSS + 상세 찜 버튼·bg_wish 저장·홈 찜한 요리 시트 검사")
+    except Exception as e:                             # noqa: BLE001
+        errors["wish"].append(f"v89.19 헤더·찜 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

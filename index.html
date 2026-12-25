@@ -681,12 +681,13 @@
 
   /* 상단 바 — 작은 로고 · 홈 화면에 추가 · 탭 5칸 */
   .topbar{background:rgba(245,250,255,.84);backdrop-filter:saturate(1.4) blur(14px);padding:8px 0 10px}
-  .brandrow{justify-content:space-between;gap:8px;height:42px}
+  /* v89.19: space-between 이 '바로장보기'를 가운데에 띄우던 것 수정 — 왼쪽은 로고(+홈으로), 오른쪽 끝에 바로장보기·공유하기/홈 화면에 추가가 6px 간격으로 밀착 */
+  .brandrow{justify-content:flex-start;gap:6px;height:42px}
   .brand{display:flex;align-items:center;height:40px;padding:0;background:none}
   .toplogo{display:block;width:104px;height:auto}
-  .brandtag{margin:0 auto 0 4px;font-size:10.5px;font-weight:800;color:var(--acc-dk);letter-spacing:-.1px;white-space:nowrap}
+  .brandtag{margin:0 0 0 4px;font-size:10.5px;font-weight:800;color:var(--acc-dk);letter-spacing:-.1px;white-space:nowrap}
   /* v72: 4개 탭 화면 상단바 '‹ 홈으로' 필 — '메리 크리스마스' 자리에 표시(높이 변화 0, 배너 안 밀림) */
-  .tophome{flex:0 0 auto;margin:0 auto 0 4px;display:inline-flex;align-items:center;justify-content:center;height:34px;
+  .tophome{flex:0 0 auto;margin:0 0 0 4px;display:inline-flex;align-items:center;justify-content:center;height:34px;
     padding:0 14px 0 11px;border:1px solid #A9D3FF;border-radius:999px;background:var(--acc-tint);color:var(--acc-dk);
     font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.35px;line-height:1;white-space:nowrap;cursor:pointer;
     box-shadow:0 2px 8px rgba(14,95,214,.14)}
@@ -696,22 +697,24 @@
   .toppill.topshop{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
     background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(14,95,214,.24)}
   .toppill.topshop:active{background:var(--acc-dk);border-color:var(--acc-dk)}
+  /* v89.19: 우측 액션 묶음 — 바로장보기 왼쪽 여백을 자동으로 밀어 '바로장보기 ─ 6px ─ 공유하기/홈 화면에 추가'로 오른쪽 끝에 붙인다 */
+  #topShop{margin-left:auto}
   .toppill{flex:0 0 auto;border:1px solid var(--card-border);background:rgba(255,255,255,.92);color:var(--ink);
     border-radius:999px;padding:9px 14px;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
     cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(22,75,150,.06)}
   .toppill:active{background:#fff}
   /* v72: 390px 한 줄에 로고 · 메리 크리스마스(또는 ‹ 홈으로) · 바로장보기 · 홈 화면에 추가/공유하기가 겹치지·줄바꿈되지 않게 */
   @media(max-width:430px){
-    .brandrow{gap:5px}
+    .brandrow{gap:6px}
     .toplogo{width:88px}
-    .brandtag{font-size:9.5px;margin:0 auto 0 0;letter-spacing:-.3px}
+    .brandtag{font-size:9.5px;margin:0 0 0 0;letter-spacing:-.3px}
     .toppill{padding:8px 9px;font-size:10.5px;letter-spacing:-.3px}
-    .tophome{height:32px;padding:0 10px 0 8px;font-size:11px;margin:0 auto 0 0}
+    .tophome{height:32px;padding:0 10px 0 8px;font-size:11px;margin:0 0 0 0}
     .tophome .chev{font-size:15px;margin-right:2px}
     .topshop{padding:8px 9px}
   }
   @media(max-width:360px){
-    .brandrow{gap:4px}
+    .brandrow{gap:6px}
     .toplogo{width:80px}
     .brandtag{font-size:8.5px}
     .toppill{padding:7px 7px;font-size:9.5px}
@@ -1873,6 +1876,29 @@ body.in-detail #readProg{display:block}
 #viewDetail .wishbtn.on .wheart{color:#FF4D6D}
 #viewDetail .wishbtn.pop{animation:v6pop .36s cubic-bezier(.3,.7,.4,1)}
 
+/* ══ v89.19: 찜한 요리 — 홈 진입 알약(검색창 아래) · 하단 시트 목록 ══ */
+.wishrow{display:flex;justify-content:flex-end;margin:8px 0 0}
+.wishpill{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 13px;border-radius:999px;border:1px solid #A9D3FF;background:linear-gradient(180deg,#FFFFFF 0%,#E4F1FF 100%);color:#0B4FC4;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;line-height:1;cursor:pointer;box-shadow:0 1px 2px rgba(20,90,200,.12),0 3px 8px rgba(30,120,230,.10);white-space:nowrap}
+.wishpill .wheart{font-size:13px;line-height:1;color:#FF4D6D}
+.wishpill b{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#0E5FD6;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:0}
+.wishpill:active{background:#DCEEFF}
+.wishpill.empty .wheart{color:#9DB6D6}
+.wishpill.empty b{background:#B9CDE6}
+#wishList{display:grid;gap:8px;margin:4px 0 14px;max-height:52vh;overflow-y:auto}
+.wishrow-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #D2E7FF;border-radius:16px;background:linear-gradient(180deg,#FFFFFF 0%,#F5FAFF 100%)}
+.wishrow-open{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:11px;border:0;background:none;padding:0;font-family:inherit;text-align:left;cursor:pointer;color:inherit}
+.wishrow-thumb{flex:0 0 auto;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#EAF4FF;border:1px solid #D2E7FF;display:block}
+.wishrow-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.wishrow-txt b{font-size:14px;font-weight:900;letter-spacing:-.4px;color:#16233A;line-height:1.25;overflow-wrap:anywhere}
+.wishrow-txt small{font-size:11.5px;font-weight:800;color:#0E5FD6;letter-spacing:-.2px}
+.wishrow-del{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid #D2E7FF;background:#fff;color:#5B6B82;font-family:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer}
+.wishrow-del:active{background:#EAF4FF}
+.wish-empty{margin:0 0 14px;padding:22px 12px;border:1px dashed #C7DEFF;border-radius:16px;background:#F5FAFF;text-align:center;color:#5B6B82;font-size:12.5px;font-weight:700;line-height:1.6}
+.wish-empty b{display:block;margin-bottom:4px;font-size:14px;font-weight:900;color:#16233A}
+.wish-sheet-title .wheart{color:#FF4D6D;font-size:15px;vertical-align:-1px}
+.wish-sheet-title #wishSheetCnt{color:#0E5FD6}
+.wish-sheet-sub{margin:0 0 12px;font-size:12px;font-weight:700;color:#5B6B82;letter-spacing:-.2px}
+
 /* ⑥ 인분 스테퍼 (− N인분 +) */
 #viewDetail .rserv{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 0}
 #viewDetail .servstep{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid #A9D3FF;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);box-shadow:0 2px 8px rgba(24,108,230,.10)}
@@ -1986,7 +2012,7 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.18" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.19" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">집밥 한 끼, <em>얼마</em>면 될까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -2030,7 +2056,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=89.18&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=89.19&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -2046,7 +2072,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.18" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.19" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
@@ -2066,7 +2092,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.18" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.19" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">집밥 한 끼, <em>얼마</em>면 될까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -2108,6 +2134,10 @@ window.logoFail = function(img){
           <ol class="tp-ranks" id="tpRanks"></ol>
           <p class="tp-hint">요리를 누르면 재료·원가·2인분 레시피를 바로 보여드려요</p>
         </section>
+      </div>
+      <!-- v89.19: 찜한 요리 진입 — 검색창 아래 오른쪽 알약 버튼(0개여도 눌러서 안내 표시) -->
+      <div class="wishrow" id="wishRow">
+        <button class="wishpill empty" id="wishOpen" type="button" aria-label="찜한 요리 목록 열기"><span class="wheart" aria-hidden="true">♥</span>찜한 요리 <b id="wishCnt">0</b></button>
       </div>
       <div class="mi-tray" id="miTray" hidden></div>
       <section class="v2sec" id="v2Box">
@@ -2401,6 +2431,17 @@ window.logoFail = function(img){
       <button class="sheet-btn ghost" id="sheetClose" type="button">닫기</button>
     </div>
   </div>
+  <!-- v89.19: 찜한 요리 목록 하단 시트 -->
+  <div class="sheet" id="wishSheet" hidden>
+    <div class="sheet-bg" id="wishBg"></div>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+      <div class="sheet-grip"></div>
+      <h3 class="wish-sheet-title" id="wishTitle"><span class="wheart" aria-hidden="true">♥</span> 찜한 요리 <span id="wishSheetCnt">0</span></h3>
+      <p class="wish-sheet-sub">탭하면 레시피로 이동해요 · × 를 누르면 찜에서 빠져요</p>
+      <div id="wishList"></div>
+      <button class="sheet-btn ghost" id="wishClose" type="button">닫기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -2410,7 +2451,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.18";
+const APP_VER = "babgap-v89.19";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -5267,6 +5308,7 @@ function renderData(d){
   }
   const pb = $("priceBasis");
   if(pb) pb.textContent = "실제 쓰는 양 기준 · 양념 포함 · 실제 가격과 다를 수 있어요";
+  mountWishBtn(D);
   drawNutri(d.nutri);
   setupV7Motion();
 }
@@ -5499,6 +5541,131 @@ function footToast(msg){
   document.body.appendChild(t);
   setTimeout(() => { if(t.parentNode) t.parentNode.removeChild(t); }, 2600);
 }
+
+/* ---------- v89.19: 찜한 요리 (localStorage bg_wish · 상세 찜 버튼 · 홈 찜한 요리 시트) ---------- */
+const WISH_KEY = "bg_wish";
+let WISH_MEM = [];
+function wishLoad(){
+  try{
+    const raw = localStorage.getItem(WISH_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(x => x && typeof x === "object" && x.k).map(x => ({
+      k: String(x.k), name: String(x.name || ""),
+      img: (typeof x.img === "string" && x.img.indexOf("/static/") === 0) ? x.img : "",
+      cost: Number(x.cost) || 0
+    }));
+  }catch(e){ return WISH_MEM.slice(); }
+}
+function wishSave(arr){
+  WISH_MEM = arr.slice();
+  try{ localStorage.setItem(WISH_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function wishHas(k){ k = String(k || ""); return !!k && wishLoad().some(x => x.k === k); }
+function wishCount(){ return wishLoad().length; }
+function wishAdd(item){
+  const k = String((item && item.k) || "").trim();
+  if(!k) return false;
+  const arr = wishLoad().filter(x => x.k !== k);
+  const img = (item && typeof item.img === "string" && item.img.indexOf("/static/") === 0) ? item.img : "";
+  arr.unshift({k: k, name: String((item && item.name) || ""), img: img, cost: Number(item && item.cost) || 0});
+  wishSave(arr.slice(0, 100));
+  return true;
+}
+function wishRemove(k){
+  k = String(k || "");
+  const arr = wishLoad();
+  const next = arr.filter(x => x.k !== k);
+  if(next.length === arr.length) return false;
+  wishSave(next);
+  return true;
+}
+function paintWishBtn(btn, k){
+  const on = wishHas(k);
+  btn.classList.toggle("on", on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.setAttribute("aria-label", on ? "찜 해제" : "찜하기");
+  btn.innerHTML = '<span class="wheart" aria-hidden="true">' + (on ? "♥" : "♡") + '</span>찜';
+}
+function mountWishBtn(d){
+  const box = $("dishHero");
+  if(!box || !d || !d.k) return;
+  const old = $("wishBtn"); if(old && old.parentNode) old.parentNode.removeChild(old);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "wishbtn";
+  btn.id = "wishBtn";
+  btn.setAttribute("data-k", String(d.k));
+  paintWishBtn(btn, d.k);
+  btn.onclick = (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    const k = btn.getAttribute("data-k") || "";
+    if(wishHas(k)){
+      wishRemove(k);
+      footToast("찜에서 뺐어요");
+    } else {
+      const cur = (CUR_DISH && CUR_DISH.k === k) ? CUR_DISH : d;
+      wishAdd({k: k, name: cur.name || "", img: cur.image_t || cur.image || "", cost: Number(cur.per) || 0});
+      footToast("찜한 요리에 담았어요");
+    }
+    paintWishBtn(btn, k);
+    btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+    setTimeout(() => btn.classList.remove("pop"), 420);
+    try{ TRACK.send("ev", {name: "wish_toggle", dish: String(d.name || "").slice(0, 60), on: wishHas(k)}); }catch(e){}
+    wishRefresh();
+  };
+  box.appendChild(btn);
+}
+function drawWishList(){
+  const box = $("wishList"); if(!box) return;
+  const arr = wishLoad();
+  if(!arr.length){
+    box.innerHTML = '<div class="wish-empty"><b>아직 찜한 요리가 없어요</b>마음에 드는 요리 상세에서 ♡ 찜을 누르면 여기에 모여요.</div>';
+    return;
+  }
+  box.innerHTML = "";
+  arr.forEach(x => {
+    const row = document.createElement("div");
+    row.className = "wishrow-item";
+    row.setAttribute("data-k", x.k);
+    const thumb = x.img
+      ? '<img class="wishrow-thumb" src="' + escAttr(bustImg(x.img)) + '" alt="" loading="lazy" decoding="async">'
+      : '<span class="wishrow-thumb" aria-hidden="true"></span>';
+    const cost = x.cost ? '<small>1인분 ' + won(x.cost) + '</small>' : "";
+    row.innerHTML =
+      '<button class="wishrow-open" type="button" aria-label="' + escAttr((x.name || x.k) + " 레시피 보기") + '">' + thumb +
+        '<span class="wishrow-txt"><b>' + escHtml(x.name || x.k) + '</b>' + cost + '</span></button>' +
+      '<button class="wishrow-del" type="button" aria-label="' + escAttr((x.name || x.k) + " 찜에서 빼기") + '">×</button>';
+    row.querySelector(".wishrow-open").onclick = () => { closeWishSheet(); openDish({k: x.k, name: x.name}); };
+    row.querySelector(".wishrow-del").onclick = (ev) => {
+      ev.stopPropagation();
+      wishRemove(x.k);
+      footToast("찜에서 뺐어요");
+      wishRefresh();
+    };
+    box.appendChild(row);
+  });
+}
+function wishRefresh(){
+  const n = wishCount();
+  const cnt = $("wishCnt"); if(cnt) cnt.textContent = String(n);
+  const pill = $("wishOpen");
+  if(pill){ pill.classList.toggle("empty", n === 0); pill.setAttribute("aria-label", "찜한 요리 " + n + "개 목록 열기"); }
+  const sc = $("wishSheetCnt"); if(sc) sc.textContent = String(n);
+  const sh = $("wishSheet"); if(sh && !sh.hidden) drawWishList();
+}
+function openWishSheet(){
+  const sh = $("wishSheet"); if(!sh) return;
+  wishRefresh();
+  drawWishList();
+  sh.hidden = false;
+  try{ TRACK.send("ev", {name: "wish_open", n: wishCount()}); TRACK.flush(); }catch(e){}
+}
+function closeWishSheet(){ const sh = $("wishSheet"); if(sh) sh.hidden = true; }
+if($("wishOpen")) $("wishOpen").onclick = openWishSheet;
+if($("wishClose")) $("wishClose").onclick = closeWishSheet;
+if($("wishBg")) $("wishBg").onclick = closeWishSheet;
+wishRefresh();
 
 (function(){
   const card = $("installBar"), topBtn = $("topInstall");
@@ -5777,7 +5944,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=89.18&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=89.19&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -6338,8 +6505,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.18"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.18"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.19"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.19"); }
 }
 
 function xmasShow(id){
@@ -6353,8 +6520,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.18"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.18"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.19"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.19"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -6393,7 +6560,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.18"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.19"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){
