@@ -157,7 +157,9 @@ LIVE_PRICES = os.path.join(DATA_DIR, "data", "live_prices.json")
 KST = timezone(timedelta(hours=9))
 
 LPTAG = "AF0945470"
-COUPANG_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 쿠팡파트너스 공식 추적 링크(모든 상품 클릭 링크의 단일 주소)
+# v89.15 (2026-12-25): 공용 메인 링크(jz0sMaaSBg) 폐기 — 상품 링크가 없으면 빈 값으로 두고(버튼 숨김)
+# 공용 홈 링크로 fallback하지 않는다. 상품 링크는 쿠팡 파트너스 실 API의 AFFSDP 직링크만 쓴다.
+COUPANG_LINK = ""
 
 # ── v89.5: 물값 0원 원칙 — 순수 물은 금액에 포함하지 않는다 (2026-12-24 태진님 지시) ──
 # 물·생수·얼음처럼 돈을 들이지 않고 쓰는 재료. 육수·설탕물·소금물·녹말물·김치국물 같은
@@ -2527,7 +2529,7 @@ def _ing_items(d):
             "n": nm,
             "use": _amount_text(d, nm),
             "est": True,
-            "url": g.get("cp") or COUPANG_LINK,
+            "url": g.get("cp") or "",
             "pick": g.get("pick", ""),
             "prep": g.get("prep", ""),
             "keep": g.get("keep", ""),
@@ -2664,12 +2666,14 @@ def api_reuse():
             p = book.get(nm) or {}
             q = _q(p.get("prod") or nm)
             _pu = _popular_of(nm)
+            if _pu and not _pop_hit(nm, _pu.get("prod")):
+                _pu = None
             prices.append({
                 "name": nm,
                 "price": p.get("price"),
                 "src": p.get("src") or "coupang",
-                "url": (_pu.get("url") if _pu else "") or COUPANG_LINK,
-                "search": COUPANG_LINK,
+                "url": (_pu.get("url") if _pu else "") or "",
+                "search": "",
             })
         out.append({"k": d.get("k"), "name": d.get("name"), "cuisine": d.get("cuisine", ""),
                     "image": img_out(d.get("image")),
@@ -2880,7 +2884,7 @@ def _conv_items_out(items):
                 row["img"] = _pu.get("img")
             row["pop"] = True
         else:
-            row["url"] = it.get("l") or COUPANG_LINK
+            row["url"] = it.get("l") or ""
             row["pop"] = False
         out.append(row)
     return out
@@ -3869,16 +3873,24 @@ def _tools_out(rows):
         row["name"] = name
         row["n"] = name
         _pu = _popular_of(name)
+        _url = ""
         if _pu and _pu.get("url") and _pop_ok(name, _pu.get("prod"), kind="tool"):
-            row["url"] = _pu["url"]
-            if isinstance(row.get("links"), list):
-                links = []
-                for ln in row["links"]:
-                    ln2 = dict(ln) if isinstance(ln, dict) else ln
-                    if isinstance(ln2, dict) and ln2.get("shop") == "coupang":
-                        ln2["url"] = _pu["url"]
-                    links.append(ln2)
-                row["links"] = links
+            _url = _pu["url"]
+        # v89.15: 상품 링크가 없으면 공용 링크(jz0sMaaSBg)로 fallback하지 않고 빈 값으로 둔다
+        if _url:
+            row["url"] = _url
+        else:
+            row.pop("url", None)
+        if isinstance(row.get("links"), dict):
+            row["links"] = {kk: _url for kk in row["links"].keys()}
+        elif isinstance(row.get("links"), list):
+            links = []
+            for ln in row["links"]:
+                ln2 = dict(ln) if isinstance(ln, dict) else ln
+                if isinstance(ln2, dict) and ln2.get("shop") == "coupang":
+                    ln2["url"] = _url
+                links.append(ln2)
+            row["links"] = links
         out.append(row)
     return out
 
@@ -3903,6 +3915,9 @@ def api_popular():
                     ok = not any(w in prod.lower() for w in _cp.TOOL_WRONG)
             except Exception:
                 ok = False
+            if ok:
+                u = v.get("url") or ""
+                ok = bool(u) and "AFFSDP" in u and "lptag=AF0945470" in u and "jz0sMaaSBg" not in u
             if ok:
                 items[k] = {"u": v.get("url"), "p": prod, "pr": v.get("price")}
         at = ca.get("at")
@@ -4124,7 +4139,7 @@ def web_robots():
 
 
 def sitemap_keys():
-    """사이트맵에 넣을 요리 key 전체 — 기본 데이터 10,784개 + 검색으로 새로 만든 요리."""
+    """사이트맵에 넣을 요리 key 전체 — 노출 요리(기본 데이터)만. v89.15: 검색으로 새로 만든 임시 요리(gen_*)는 제외."""
     seen = set()
     out = []
     for r in menu_rows() or []:
@@ -4132,14 +4147,6 @@ def sitemap_keys():
         if k and k not in seen and not is_hidden(k):
             seen.add(k)
             out.append(k)
-    try:
-        for k in (generated() or {}):
-            k = str(k or "").strip()
-            if k and k not in seen:
-                seen.add(k)
-                out.append(k)
-    except Exception:
-        pass
     return out
 
 

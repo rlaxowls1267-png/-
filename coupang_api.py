@@ -28,7 +28,7 @@ HOST = "https://api-gateway.coupang.com"
 SEARCH_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/search"
 DEEPLINK_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink"
 LPTAG = "AF0945470"
-OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
+OFFICIAL_LINK = ""   # v89.15: 공용 메인 링크(jz0sMaaSBg) 폐기 — 링크가 없으면 빈 값(버튼 숨김)
 CALLS_PER_HOUR = int(os.environ.get("COUPANG_CALLS_PER_HOUR", "8"))
 
 

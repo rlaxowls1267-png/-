@@ -12,7 +12,7 @@ import re
 import urllib.parse
 
 LPTAG = "AF0945470"
-OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
+OFFICIAL_LINK = ""   # v89.15: 공용 메인 링크(jz0sMaaSBg) 폐기 — 링크가 없으면 빈 값(버튼 숨김)
 
 try:                                                 # 단가 상식 규칙은 price_rules 한 곳만 본다
     import price_rules as PR

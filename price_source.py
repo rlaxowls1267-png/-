@@ -27,7 +27,7 @@ import urllib.request
 
 BASE = "https://sikbisaver.kr/search?q="
 LPTAG = "AF0945470"
-OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
+OFFICIAL_LINK = ""   # v89.15: 공용 메인 링크(jz0sMaaSBg) 폐기 — 링크가 없으면 빈 값(버튼 숨김)
 UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
 HERE = os.path.dirname(os.path.abspath(__file__))

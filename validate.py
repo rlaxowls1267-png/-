@@ -40,7 +40,21 @@ PWA_ASSETS = ["sw.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
 ING = os.path.join(HERE, "data", "ingredients.json")
 SUB_RULES = os.path.join(HERE, "data", "sub_rules.json")
 LPTAG = "AF0945470"
-OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # 모든 쿠팡 상품 클릭 링크(공식 추적 링크)
+OFFICIAL_LINK = "https://link.coupang.com/a/jz0sMaaSBg"   # v89.15: 공용 메인 링크 — 상품 링크로는 쓰지 않는다(바로장보기 버튼 1곳만)
+
+
+def _is_aff(url):
+    """쿠팡 파트너스 실 API 가 돌려준 상품 직링크(AFFSDP·lptag=AF0945470)."""
+    return (isinstance(url, str) and url.startswith("https://link.coupang.com/re/AFFSDP?")
+            and "lptag=AF0945470" in url)
+
+
+def _link_ok(url):
+    """v89.15: 상품 링크는 AFFSDP 직링크 또는 빈 값(링크 없음·버튼 숨김). 공용 메인 링크는 금지."""
+    u = str(url or "")
+    if "jz0sMaaSBg" in u:
+        return False
+    return u == "" or _is_aff(u)
 CONV = os.path.join(HERE, "data", "convenience.json")
 SEASON = os.path.join(HERE, "data", "seasonal.json")
 
@@ -196,7 +210,7 @@ def main():
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate"]}
     for _g in ings:
-        if _g.get("cp") and _g.get("cp") != OFFICIAL_LINK:
+        if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
     for d in menu:
         k, name = d.get("k"), d.get("name", "")
@@ -224,7 +238,7 @@ def main():
                     errors["cost"].append(f"{name}/{it['n']}: cost {it['cost']} vs {want}")
             # 6) 링크 — 모든 상품 클릭은 공식 추적 링크 하나로 통일
             url = str(it.get("url") or "")
-            if url != OFFICIAL_LINK:
+            if not _link_ok(url):
                 errors["link"].append(f"{name}/{it['n']}: {url[:70]}")
         # 6-1) 완성 사진
         img = d.get("image")
@@ -267,7 +281,7 @@ def main():
                 lks = t.get("links")
                 if isinstance(lks, dict):
                     for kk, lv in lks.items():
-                        if lv and lv != OFFICIAL_LINK:
+                        if lv and not _link_ok(lv):
                             errors["link"].append(f"{name}/{t.get('n')} links.{kk}: {str(lv)[:70]}")
         # 8) 이름 표기
         if name in BANNED_NAMES:
@@ -316,12 +330,12 @@ def main():
                 continue        # 상품 사진 자체가 없는 재료(식비세이버 카드에 사진 없음)는 넘어간다
             if not c.get("img") or not c.get("url"):
                 errors["ing_photo"].append(f"{nm}: 후보에 사진·링크 없음")
-            elif c["url"] != OFFICIAL_LINK:
-                errors["ing_photo"].append(f"{nm}: 후보 링크가 공식 링크가 아님 {str(c['url'])[:60]}")
+            elif not _link_ok(c["url"]):
+                errors["ing_photo"].append(f"{nm}: 후보 링크가 AFFSDP 직링크가 아님 {str(c['url'])[:60]}")
             elif not c.get("prod"):
                 errors["ing_photo"].append(f"{nm}: 후보 상품명 없음")
-        if v.get("url") and v.get("url") != OFFICIAL_LINK:
-            errors["link"].append(f"{nm}: 대표 링크가 공식 링크가 아님 {str(v.get('url'))[:60]}")
+        if v.get("url") and not _link_ok(v.get("url")):
+            errors["link"].append(f"{nm}: 대표 링크가 AFFSDP 직링크가 아님 {str(v.get('url'))[:60]}")
         if cands and v.get("img") and cands[0].get("img") != v.get("img"):
             errors["ing_photo"].append(f"{nm}: 1순위 사진과 대표 사진 불일치")
     # 10-1) 가격 상식 (엉뚱한 대용량·가공품)
@@ -737,8 +751,8 @@ def main():
                     errors["conv"].append(f"{nm}: 품목명·수량 빔")
                 for f in ("l", "p"):
                     u = str(it.get(f) or "")
-                    if u and u != OFFICIAL_LINK:
-                        errors["conv"].append(f"{nm}/{it.get('n')}: {f} 링크가 공식 링크가 아님 {u[:60]}")
+                    if u and not _link_ok(u):
+                        errors["conv"].append(f"{nm}/{it.get('n')}: {f} 링크가 AFFSDP 직링크가 아님 {u[:60]}")
             steps = d.get("steps") or []
             if not (2 <= len(steps) <= 8):
                 errors["conv"].append(f"{nm}: 조리 순서 {len(steps)}단계")
@@ -932,7 +946,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.14' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.15' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -966,7 +980,7 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.webp?v=89.14' not in html_k or 'babgap-sign-xmas.webp?v=89.14' not in html_k:
+        if 'babgap-sign.webp?v=89.15' not in html_k or 'babgap-sign-xmas.webp?v=89.15' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 v69 webp 캐시 버스터 없음")
         # v69: 투명 로고(RGBA WebP) 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(간판 숨김·배너 캐러셀 바로)
         if 'mix-blend-mode:multiply' in html_k:
@@ -1021,8 +1035,11 @@ def main():
         cards = re.findall(r"\{k:\"([a-z-]+)\", img:\"/static/kit/([^\"]+)\"", html_k)
         if len(cards) < 22:
             errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(22개 이상이어야 함)")
-        if OFFICIAL_LINK not in html_k or "www.coupang.com" in html_k:
-            errors["kit"].append("index.html 쿠팡 링크가 공식 추적 링크(jz0sMaaSBg)로 통일되지 않음")
+        if ("www.coupang.com" in html_k or html_k.count("link.coupang.com/a/jz0sMaaSBg") != 1
+                or 'id="topShop" href="https://link.coupang.com/a/jz0sMaaSBg"' not in html_k):
+            errors["kit"].append("v89.15: index.html 공용 링크(jz0sMaaSBg)는 바로장보기 버튼 1곳만 허용")
+        if "const CP_LINK" in html_k:
+            errors["kit"].append("v89.15: index.html 에 CP_LINK fallback 상수가 남아 있음")
         # v45: 쿠팡 이동 버튼(장보기·최저가상품·판매많은상품·도구표시·부위칩·편의점·재사용·주방꿀템)은 새 창(새 탭)에서 열린다 — target="_blank" rel="noopener" 필수
         _cp_mark = ("coupang.com", "CP_LINK", 'data-ck="conv"', 'data-ck="low"', 'data-ck="pop"', 'data-ck="tool"',
                     'data-ck="cut"', 'data-ck="reuse"', 'class="lk ', 'class="sb-btn"', 'class="sb"', 'class="toolmark"',
@@ -1038,7 +1055,7 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'logo.src = "/babgap-sign.webp?v=89.14";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.14";' not in html_k:
+        if 'logo.src = "/babgap-sign.webp?v=89.15";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.15";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
@@ -1179,7 +1196,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.14' not in sw_v:
+        if 'babgap-v89.15' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1190,7 +1207,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.14"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.15"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")

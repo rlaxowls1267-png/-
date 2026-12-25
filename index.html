@@ -1944,7 +1944,7 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.14" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.15" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
@@ -1988,7 +1988,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=89.14&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=89.15&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -2004,7 +2004,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.14" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.15" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
@@ -2024,7 +2024,7 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.14" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.15" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
@@ -2367,7 +2367,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.14";
+const APP_VER = "babgap-v89.15";
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2891,14 +2891,14 @@ function drawConvCats(){
 
 /* v89.7: 편의점 3열 그리드 타일 — 홈 v8 viralCard·#v2Grid .tile 과 같은 구조(사진 + Jalnan 제목 + 하단 칩) */
 const CONV_PRICE = {
-  markjeongsik: {text: "10,900원", src: "shop_note: 2026년 CU 표시가 10,900원(3자 정리)"},
-  markjeongsik_wonjo: {text: "약 5,700원", src: "shop_note: 편의점 구입비용 합계는 약 5,700원"},
-  dosirak_bokkeumbap: {text: "약 4,000원", src: "shop_note: 이 도시락은 약 4,000원"},
-  gamdongran: {text: "약 1,600원", src: "shop_note: 편의점에서는 2개 1,600원쯤"},
-  buldak_cheese_risotto: {text: "4,600원", src: "ref 영상 제목: 방마카세 — 4,600원 불닭 치즈 리조또"},
-  chapagetti_egg_fried_rice: {text: "3,780원", src: "ref 영상 제목: 방마카세 — 3,780원 짜파게티 범벅 반숙란 볶음밥"},
-  shinramyun_toowoomba: {text: "3,150원", src: "ref 영상 제목: 방마카세 — 3,150원 신라면 투움바 파스타"},
-  kongguksu_omakase: {text: "3,300원", src: "ref 영상 제목: 방마카세 — 3,300원 콩국수 오마카세"},
+  markjeongsik: {text: "10,900원", src: "2026년 12월 CU 판매가 기준 10,900원"},
+  markjeongsik_wonjo: {text: "약 5,700원", src: "편의점에서 사면 재료 합계 약 5,700원"},
+  dosirak_bokkeumbap: {text: "약 4,000원", src: "편의점 도시락 가격 약 4,000원 기준"},
+  gamdongran: {text: "약 1,600원", src: "편의점에서 2개에 약 1,600원"},
+  buldak_cheese_risotto: {text: "4,600원", src: "유튜브 '방마카세' 영상에 나온 4,600원 기준"},
+  chapagetti_egg_fried_rice: {text: "3,780원", src: "유튜브 '방마카세' 영상에 나온 3,780원 기준"},
+  shinramyun_toowoomba: {text: "3,150원", src: "유튜브 '방마카세' 영상에 나온 3,150원 기준"},
+  kongguksu_omakase: {text: "3,300원", src: "유튜브 '방마카세' 영상에 나온 3,300원 기준"},
 };
 /* CC0 사진 1종(콩국수 오마카세) — 목록 API 에는 image_from 이 없어 key 로 표시 */
 const CONV_CC0 = {kongguksu_omakase: 1};
@@ -3043,7 +3043,9 @@ function goConv(){
 /* v89.7: 편의점 품목 쿠팡 링크 — 요리 상세와 같은 단일 '상품 보기 ↗' 버튼.
    링크는 쿠팡 파트너스 인기 상품(서버가 _popular_of 로 같은 상품으로 맞춘 it.url · 없으면 공식 링크 it.l). */
 function convBuyLink(it){
-  const href = it.url || it.l || CP_LINK;
+  /* v89.15: 공용 메인 링크(jz0sMaaSBg) fallback 제거 — 링크가 없으면 버튼을 내리지 않는다 */
+  const href = it.url || it.l || "";
+  if(!href) return "";
   return '<a class="buy" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(href) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>';
 }
 
@@ -4141,8 +4143,8 @@ function isFreeIng(n){
   const s = String(n || "").replace(/\s+/g, "");
   return FREE_INGS.indexOf(s) !== -1;
 }
-const CP_LINK = "https://link.coupang.com/a/jz0sMaaSBg";
-const cSearch = n => CP_LINK;
+/* v89.15: 공용 메인 링크(jz0sMaaSBg) fallback 폐기 — 상품 링크가 없으면 빈 문자열(버튼 숨김) */
+const cSearch = n => "";
 
 /* v75: 익숙한 단위 병기 — 재료 계량(g·ml) 옆에 밥숟가락·종이컵·개수·공기를 "주표기 · 보조" 형식으로 붙인다.
    기준: 밥숟가락 15ml · 작은술 5ml · 종이컵 180ml · 밥 한 공기 210g(앱 데이터),
@@ -4310,7 +4312,7 @@ function useTxt(it){
   return m.hint ? m.main + '<span class="mh"> · ' + m.hint + '</span>' : m.main;
 }
 
-const cPick = (n, mode) => CP_LINK;
+const cPick = (n, mode) => "";
 var CATMAP = {"마늘": "채소", "양파": "채소", "설탕": "양념·향신", "계란": "유제품·계란", "간장": "장·소스", "대파": "채소", "버터": "유제품·계란", "밀가루": "곡물·면", "돼지고기": "육류", "소금": "양념·향신", "토마토": "채소", "고춧가루": "양념·향신", "참기름": "기름·오일", "소고기": "육류", "닭고기": "육류", "쌀밥": "곡물·면", "고추": "채소", "국간장": "장·소스", "당근": "채소", "우유": "유제품·계란", "생강": "채소", "감자": "채소", "레몬": "과일·견과", "올리브오일": "기름·오일", "새우": "해산물", "식초": "양념·향신", "쪽파": "채소", "고수": "채소", "고추장": "채소", "후추": "양념·향신", "오이": "채소", "생크림": "유제품·계란", "전분": "곡물·면", "무": "채소", "쌀": "곡물·면", "두부": "장·소스", "양배추": "채소", "마요네즈": "장·소스", "치즈": "유제품·계란", "피시소스": "해산물", "물": "음료·주류", "꿀": "양념·향신", "참깨": "양념·향신", "밀가루면": "곡물·면", "파슬리": "양념·향신", "라임": "과일·견과", "식용유": "기름·오일", "커민": "양념·향신", "미림": "양념·향신", "코코넛밀크": "과일·견과", "요거트": "유제품·계란", "빵가루": "곡물·면", "파르미지아노": "유제품·계란", "김치": "해산물", "김": "해산물", "된장": "장·소스", "청양고추": "채소", "이스트": "곡물·면", "찹쌀": "곡물·면", "상추": "채소", "새우젓": "해산물", "다시마": "해산물", "계피": "양념·향신", "또띠아": "곡물·면", "당면": "곡물·면", "시금치": "채소", "표고버섯": "채소", "가지": "채소", "양고기": "육류", "피망": "채소", "식빵": "빵·가공", "콩나물": "채소", "삶은계란": "유제품·계란", "케첩": "장·소스", "다진마늘": "채소", "소시지": "육류", "모차렐라": "유제품·계란", "숙주": "채소", "팥": "곡물·면", "베이컨": "육류", "들깨가루": "기타", "배추": "채소", "어묵": "해산물", "바게트": "빵·가공", "토마토소스": "채소", "만두": "빵·가공", "청경채": "채소", "가쓰오부시": "해산물", "바질": "양념·향신", "페이스트리": "곡물·면", "가람마살라": "양념·향신", "아몬드": "과일·견과", "깻잎": "채소", "콩": "곡물·면", "해물": "해산물", "아보카도": "채소", "민트": "채소", "강황": "양념·향신", "기": "기타", "초콜릿": "과일·견과", "애호박": "채소", "겨자": "장·소스", "굴소스": "해산물", "물엿": "양념·향신", "땅콩": "과일·견과", "와사비": "장·소스", "스파게티면": "곡물·면", "체다치즈": "유제품·계란", "번": "빵·가공", "양상추": "채소", "쌀국수면": "곡물·면", "렌틸콩": "곡물·면", "대추": "채소", "부추": "채소", "얼음": "음료·주류", "생선": "해산물", "셀러리": "채소", "병아리콩": "곡물·면", "바나나": "과일·견과", "햄": "육류", "떡": "곡물·면", "노른자": "유제품·계란", "오징어": "해산물", "두반장": "장·소스", "튀김가루": "해산물", "파프리카가루": "채소", "레몬그라스": "과일·견과", "라임즙": "과일·견과", "레몬즙": "과일·견과", "피타": "곡물·면", "딸기": "과일·견과", "닭가슴살": "육류", "멸치": "해산물", "메밀면": "곡물·면", "스타아니스": "양념·향신", "카레가루": "양념·향신", "액젓": "해산물", "만두피": "곡물·면", "청주": "양념·향신", "우동면": "곡물·면", "화이트와인": "음료·주류", "바닐라": "양념·향신", "머스터드": "장·소스", "꽃게": "해산물", "홍합": "해산물", "새송이버섯": "채소", "완두콩": "곡물·면", "참치": "해산물", "파스타면": "곡물·면", "피클": "장·소스", "메이플시럽": "양념·향신", "사프란": "양념·향신", "올리브": "기타", "채소": "채소", "옥수수가루": "채소", "커리페이스트": "장·소스", "카다멈": "양념·향신", "커리잎": "양념·향신", "겨자씨": "장·소스", "배": "과일·견과", "견과류": "과일·견과", "찹쌀가루": "곡물·면", "춘장": "장·소스", "연유": "유제품·계란", "발사믹": "장·소스", "오레가노": "양념·향신", "루꼴라": "채소", "옥수수": "채소", "라면": "곡물·면", "소면": "곡물·면", "잣": "과일·견과", "단무지": "채소", "콩가루": "곡물·면", "마라소스": "양념·소스", "연어": "해산물", "미소": "장·소스", "피자도": "빵·가공", "호두": "과일·견과", "타마린드": "장·소스", "커리": "기타", "타히니": "장·소스", "바지락": "해산물", "미나리": "채소", "돼지 등뼈": "육류", "우거지": "채소", "고사리": "채소", "굴": "해산물", "미역": "해산물", "곱창": "육류", "부침가루": "곡물·면", "유부": "장·소스", "로즈마리": "양념·향신", "칠리소스": "장·소스", "크림치즈": "유제품·계란", "라이스페이퍼": "곡물·면", "바나나잎": "과일·견과", "캐슈넛": "과일·견과", "귀리": "곡물·면", "아이스크림": "유제품·계란", "시래기": "채소", "사골": "육류", "인삼": "채소", "밤": "채소", "순대": "육류", "고구마": "채소", "장어": "기타", "배즙": "과일·견과", "참치캔": "해산물", "파인애플": "과일·견과", "차": "음료·주류", "페페론치노": "기타", "리코타": "유제품·계란", "강낭콩": "곡물·면", "방울토마토": "채소", "흰자": "유제품·계란", "페타": "유제품·계란", "양송이버섯": "채소", "크래커": "빵·가공", "바비큐소스": "장·소스", "베이킹파우더": "양념·향신", "와플": "빵·가공", "망고": "과일·견과", "정향": "양념·향신", "마살라": "양념·향신", "파니르": "유제품·계란", "코코넛": "과일·견과", "그래놀라": "곡물·면", "블루베리": "과일·견과", "오렌지": "과일·견과", "사워크림": "유제품·계란", "아몬드가루": "과일·견과", "브로콜리": "채소", "고추기름": "채소", "동태": "해산물", "달걀": "유제품·계란", "소갈비": "육류", "칼국수면": "곡물·면", "겨자소스": "장·소스", "대구": "해산물", "누룽지": "곡물·면", "홍어": "해산물", "낙지": "해산물", "오리고기": "육류", "오리": "기타", "돼지갈비": "육류", "녹두": "기타", "호박": "기타", "단호박": "기타", "찹쌀떡": "곡물·면", "쌀가루": "곡물·면", "오향": "기타", "스리라차": "음료·주류", "해산물": "해산물", "문어": "해산물", "마카로니": "기타", "와인": "음료·주류", "베샤멜": "기타", "로메인": "기타", "파파야": "기타", "땅콩소스": "과일·견과", "석류": "기타", "피스타치오": "기타", "그릭요거트": "유제품·계란", "사과": "과일·견과", "땅콩버터": "과일·견과", "크랜베리": "과일·견과", "호박씨": "기타", "코코아가루": "기타", "명란": "해산물", "선지": "기타", "들기름": "기름·오일", "토란대": "기타", "은행": "기타", "북어": "기타", "동치미": "기타", "목살": "육류", "보리": "기타", "주꾸미": "기타", "닭발": "육류", "연근": "채소", "고등어": "해산물", "전복": "해산물", "도라지": "기타", "홍고추": "채소", "조청": "기타", "닭날개": "육류", "콩비지": "곡물·면", "연어알": "해산물", "쯔유": "기타", "타르타르": "기타", "멜론": "기타", "붕어": "기타", "치아바타": "기타", "고르곤졸라": "기타", "버섯": "기타", "맥주": "음료·주류", "그뤼에르치즈": "유제품·계란", "퀴노아": "기타", "카야잼": "기타", "병아리콩가루": "곡물·면", "불구르": "기타", "석류즙": "기타", "국수": "기타", "허브": "기타", "쯔지키": "기타", "타피오카": "기타", "비스킷": "기타", "마시멜로": "기타", "치아씨": "기타", "웨이프로틴": "기타", "프로틴": "기타", "케일": "기타", "곤약": "기타", "흑설탕": "양념·향신", "인절미": "기타", "수박": "기타", "사이다": "음료·주류", "바닐라빈": "양념·향신", "에스프레소": "기타", "슈가파우더": "기타", "젤라틴": "기타", "카라멜": "기타", "머랭": "기타", "순두부": "장·소스", "청국장": "기타", "우럭": "기타", "미꾸라지": "기타", "복어": "기타", "아욱": "기타", "근대": "기타", "열무김치": "해산물", "소머리": "기타", "느타리버섯": "기타", "팽이버섯": "기타", "염소고기": "육류", "아귀": "기타", "소꼬리": "기타", "족발": "기타", "회": "기타", "초고추장": "채소", "날치알": "기타", "곤드레": "기타", "묵은지": "기타", "우엉": "기타", "갈치": "기타", "명태": "기타", "코다리": "기타", "조기": "해산물", "병어": "기타", "꽁치": "해산물", "메추리알": "기타", "오징어채": "해산물", "더덕": "기타", "파래": "기타", "해파리": "기타", "묵": "기타", "총각무": "채소", "열무": "채소", "갓": "기타", "멸치육수": "해산물", "밀떡": "곡물·면", "김치국물": "해산물", "양념간장": "장·소스", "흑임자": "기타", "잣가루": "과일·견과", "깨": "기타", "솔잎": "기타", "소주": "음료·주류", "엿기름": "기타", "곶감": "기타", "파": "기타", "막창": "기타", "대창": "기타", "쌈장": "기타", "쌈채소": "채소", "갈매기살": "기타", "떡국떡": "곡물·면", "골뱅이": "기타", "번데기": "빵·가공", "민어": "기타", "분모자": "기타", "밀전병": "기타", "쯔란": "기타", "건두부": "장·소스", "마늘쫑": "채소", "마": "기타", "돈카츠소스": "장·소스", "타코야키소스": "장·소스", "오코노미야키소스": "장·소스", "닭다리살": "육류", "폰즈": "기타", "데미글라스": "기타", "녹차": "음료·주류", "낫토": "기타", "통깨": "기타", "쿠키": "기타", "붕장어": "기타", "성게": "해산물", "성게알": "해산물", "소스": "양념·소스", "산초": "기타", "페스토": "기타", "페코리노": "기타", "세이지": "기타", "펜네": "기타", "프로슈토": "기타", "페퍼로니": "기타", "토마토페이스트": "채소", "영어머핀": "기타", "메밀가루": "곡물·면", "크루아통": "기타", "브리치즈": "유제품·계란", "포도": "과일·견과", "핫소스": "장·소스", "블루치즈": "유제품·계란", "호그롤": "기타", "베이킹소다": "기타", "비트": "기타", "염소치즈": "유제품·계란", "그린커리페이스트": "장·소스", "죽순": "기타", "레드커리페이스트": "장·소스", "마사만커리페이스트": "장·소스", "생새우": "해산물", "닭다리": "육류", "강황가루": "양념·향신", "목이버섯": "기타", "공심채": "기타", "닭기름": "육류", "코코넛잼": "과일·견과", "월계수잎": "기타", "커리가루": "기타", "삼발오엘렉": "기타", "콜리플라워": "기타", "분유": "기타", "향신료": "기타", "자두": "과일·견과", "쿠스쿠스": "기타", "수막": "기타", "카타이피": "기타", "시럽": "양념·향신", "오크라": "기타", "자타르": "기타", "하리사": "기타", "포도잎": "과일·견과", "대구알": "해산물", "할루미": "기타", "하몽": "기타", "초리조": "기타", "케이퍼": "기타", "하라페뇨": "기타", "소내장": "기타", "피칸": "기타", "아이싱": "기타", "딸기잼": "과일·견과", "랍스터": "기타", "셰리주": "기타", "꽃게살": "해산물", "칠면조": "곡물·면", "마리나라소스": "장·소스", "쫄면": "곡물·면", "스팸": "기타", "콩고기": "곡물·면", "템페": "기타", "검은콩": "곡물·면", "코코넛오일": "과일·견과", "파프리카": "채소", "크레아틴": "기타", "다크초콜릿": "과일·견과", "두유": "기타", "아사이베리": "기타", "나물": "채소", "아스파라거스": "기타", "해바라기씨": "기타", "복숭아": "과일·견과", "마스카포네": "기타", "레이디핑거": "기타", "식용색소": "기타", "크루아상": "기타", "브라우니": "기타", "레몬제스트": "과일·견과", "잼": "기타", "아몬드슬라이스": "과일·견과", "유자": "기타", "기름": "기름·오일", "해물모둠": "해산물", "말차": "양념·향신", "건바질": "양념·향신", "청양고추가루": "양념·향신", "바닐라익스트랙": "양념·향신", "바닐라향": "양념·향신", "바닐라파우더": "양념·향신", "샴페인": "음료·주류", "브랜디": "음료·주류", "럼": "음료·주류", "위스키": "음료·주류", "스카치": "음료·주류", "리큐르": "음료·주류", "나초치즈소스": "양념·소스", "떡볶이소스": "양념·소스"};
 var BANK = null;
 function bankInit(){
@@ -4341,14 +4343,14 @@ function makeLinks(it){
   a1.dataset.ck = "low";
   a1.dataset.ing = nm;
   // 최저가 = 위에 적힌 '1~2인분 소분 상품' 그 상품 (값·사진과 같은 상품으로 보낸다)
-  a1.href = CP_LINK;
+  a1.href = "";
   a1.target = "_blank"; a1.rel = "noopener";
   a1.textContent = "최저가상품";
   var a2 = document.createElement("a");
   a2.className = "lk pop";
   a2.dataset.ck = "pop";
   a2.dataset.ing = nm;
-  a2.href = CP_LINK;
+  a2.href = "";
   a2.target = "_blank"; a2.rel = "noopener";
   a2.textContent = "판매많은상품";
   box.appendChild(a1);
@@ -4407,7 +4409,7 @@ const markTools = steps => (steps || []).map(t => {
       const inTag = before.lastIndexOf("<") > before.lastIndexOf(">");
       const inA = before.lastIndexOf("<a ") > before.lastIndexOf("</a>");
       if (inTag || inA) { res += out.slice(i, j + w.length); i = j + w.length; continue; }
-      res += out.slice(i, j) + '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '" href="' + (popUrl(w) || CP_LINK) + '" target="_blank" rel="noopener">' + w + '</a>';
+      res += out.slice(i, j) + '<a class="toolmark" data-ck="tool" data-tool="' + escAttr(w) + '"' + (popUrl(w) ? ' href="' + escAttr(popUrl(w)) + '"' : '') + ' target="_blank" rel="noopener">' + w + '</a>';
       i = j + w.length;
     }
     out = res;
@@ -4431,8 +4433,11 @@ const cutMatch = (nm, meat) => {
 const cutBox = name => {
   const nm = String(name || "");
   const chip = (label, cls) => {
-    const q = encodeURIComponent(label.replace(/ (추천|대체)$/, ""));
-    return '<a class="cut ' + (cls || "") + '" href="' + CP_LINK + '" target="_blank" rel="noopener">' + label + '</a>';
+    const base = label.replace(/ (추천|대체)$/, "");
+    const u = popUrl(base);
+    return u
+      ? '<a class="cut ' + (cls || "") + '" href="' + escAttr(u) + '" target="_blank" rel="noopener">' + label + '</a>'
+      : '<span class="cut ' + (cls || "") + '">' + label + '</span>';
   };
   if (CUTDATA && CUTDATA.cut && cutMatch(nm, CUTDATA.meat)) {
     const subs = Array.isArray(CUTDATA.sub) ? CUTDATA.sub : [];
@@ -4452,14 +4457,14 @@ const cutBox = name => {
   }
   return "";
 };
-const cBest = n => CP_LINK;
+const cBest = n => "";
 
 
 /* ══════════════════ v89: preview-shorts v17 검증분 — 숫자 롤링·인분 스테퍼·장보기 비교·쇼츠 카드 ══════════════════ */
 const RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 let CUR_DISH = null;
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
-function dur(s){ s = Number(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function dur(s){ s = Number(s || 0); if(!(s > 0)) return ""; return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
 
 function delivMidOf(d){
   const dv = d.deliv || [0, 0];
@@ -4633,7 +4638,7 @@ function shortsHtml(d){
   var embed = "https://www.youtube.com/embed/" + d.sid + "?playsinline=1&rel=0";
   return '<section class="svcard" id="shortsCard" aria-label="유튜브 쇼츠 레시피">' +
     '<div class="svtop"><span class="svtag"><span class="svico">' + "<svg viewBox=\"0 0 24 17\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"24\" height=\"17\" rx=\"4.5\" fill=\"#FF0000\"/><path d=\"M9.6 4.9 L9.6 12.1 L16.2 8.5 Z\" fill=\"#fff\"/></svg>" + '</span>유튜브 쇼츠 레시피</span>' +
-      '<span class="svdur">' + dur(d.dur) + '</span></div>' +
+      (Number(d.dur) > 0 ? '<span class="svdur">' + dur(d.dur) + '</span>' : '') + '</div>' +
     '<div class="svframe"><iframe src="' + embed + '" title="' + esc(d.name) + ' 유튜브 쇼츠 레시피 영상" ' +
       'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
     '<div class="svcredit">' +
@@ -4641,7 +4646,7 @@ function shortsHtml(d){
         '<a class="svname" href="' + url + '" target="_blank" rel="noopener">' + esc(d.channel) + '</a>' +
         '<a class="svorig" href="' + url + '" target="_blank" rel="noopener">원본 영상 보기 <span aria-hidden="true">↗</span></a></div>' +
       '<div class="svtitle">' + esc(d.title) + '</div>' +
-      '<div class="svmeta"><a class="svurl" href="' + url + '" target="_blank" rel="noopener">youtube.com/shorts/' + esc(d.sid) + '</a><span class="svtok"> · 조회 ' + d.views.toLocaleString("ko-KR") + '회</span><span class="svtok"> · 길이 ' + dur(d.dur) + '</span></div>' +
+      '<div class="svmeta"><a class="svurl" href="' + url + '" target="_blank" rel="noopener">youtube.com/shorts/' + esc(d.sid) + '</a><span class="svtok"> · 조회 ' + d.views.toLocaleString("ko-KR") + '회</span>' + (Number(d.dur) > 0 ? '<span class="svtok"> · 길이 ' + dur(d.dur) + '</span>' : '') + '</div>' +
     '</div>' +
   '</section>';
 }
@@ -5092,8 +5097,11 @@ function renderData(d){
       : (_maxAdd <= 1 ? "하나만 더 사면 되는 요리" : "남은 재료가 많이 겹치는 요리");
     let html = '<div class="reusehead"><b>남은 재료로 내일 한 끼</b><span>' + escHtml(_shTxt + _addTxt) + '</span></div><div class="reuse">';
     list.forEach(it=>{
-      const ex = it.extra.map(e=> '<a class="buy" href="' + escAttr(e.url || cSearch(e.name)) + '" target="_blank" rel="noopener">' +
-        escHtml(e.name) + (e.use ? ' <small>' + escHtml(prettyUse(e.use)) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '') + '</a>').join(" ");
+      const ex = it.extra.map(e=>{
+        const u = e.url || cSearch(e.name);
+        const inner = escHtml(e.name) + (e.use ? ' <small>' + escHtml(prettyUse(e.use)) + '</small>' : "") + (e.price ? ' <span class="pr">' + won(e.price) + '</span>' : '');
+        return u ? '<a class="buy" href="' + escAttr(u) + '" target="_blank" rel="noopener sponsored nofollow">' + inner + '</a>' : '<span class="buy">' + inner + '</span>';
+      }).join(" ");
       const sh = (it.shared_names || []).join(" · ");
       const img = bustImg(it.image_t || it.image || "");
       html += '<div class="reuse-item" data-k="' + escAttr(it.k) + '">' +
@@ -5654,7 +5662,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=89.14&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=89.15&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -5990,7 +5998,7 @@ const KIT = [
    q:"진공 밀폐용기", cat:"store", tag:"반찬 신선도 2배, 꺼내 먹기 편함",
    why:"매일 꺼내 먹는 반찬은 봉투 포장보다 용기가 편해요. 뚜껑에 펌프로 공기를 빼 둔 유리 용기는 국물·반찬 냄새가 섞이지 않고 신선도가 오래가요."},
   {k:"veggie-keeper", img:"/static/kit/veggie-keeper.jpg", name:"채소 신선보관 용기 (파통·채반형)", alt:"채반에 대파와 상추를 담은 채소 보관용기",
-   q:"채소 보관용기", cat:"store", tag:"대파·상추 시들기 3일 → 1주일",
+   q:"채소 보관 용기", cat:"store", tag:"대파·상추 시들기 3일 → 1주일",
    why:"대파·상추·부추를 봉지째 넣으면 물이 생겨 잎이 금방 무르고 냉장고 냄새가 배요. 채반이 있는 긴 용기에 넣으면 물기가 아래로 빠져 잎이 시들지 않아요."},
   {k:"stainless-bat", img:"/static/kit/stainless-bat.jpg", name:"스테인리스 바트 (소분·냉동)", alt:"뚜껑이 있는 스테인리스 바트",
    q:"스텐 바트", cat:"store", tag:"고기·채소 냉동 소분·해동 한 번에",
@@ -6152,7 +6160,7 @@ function kitCard(x, i){
       '<p class="v2row-meta">' + escHtml(x.why) + '</p>' +
       (x.cr ? '<s class="kcr">사진: ' + escHtml(x.cr.a) + ' · <a href="' + escAttr(x.cr.lu) + '" target="_blank" rel="noopener">' + escHtml(x.cr.l) + '</a> · <a href="' + escAttr(x.cr.u) + '" target="_blank" rel="noopener">Wikimedia Commons</a></s>' : '') +
       '<div class="v2row-price">' +
-        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + (popUrl(x.q) || CP_LINK) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>' +
+        (popUrl(x.q) ? '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.q) + '" href="' + escAttr(popUrl(x.q)) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>' : '') +
       '</div>' +
     '</div></article>';
 }
@@ -6215,8 +6223,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.14"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.14"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.15"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.15"); }
 }
 
 function xmasShow(id){
@@ -6230,8 +6238,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.14"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.14"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.15"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.15"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -6270,7 +6278,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.14"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.15"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){
