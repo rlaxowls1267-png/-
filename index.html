@@ -14,8 +14,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=89">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=89">
 <meta name="theme-color" content="#F5FAFF">
-<meta name="description" content="요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
-<title>밥값 — 배달보다 집밥, 한 끼 얼마 아낄까?</title>
+<meta name="description" content="요리 이름만 치면 집밥 한 그릇 원가, 재료별 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
+<title>밥값 — 집밥 한 끼 원가, 한 눈에</title>
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://babgap.app/">
 <meta property="og:site_name" content="밥값">
@@ -23,16 +23,16 @@
 <meta property="og:url" content="https://babgap.app/">
 <meta name="naver-site-verification" content="d91567f7c961887348e7f46bbfad814a6ec848c9" />
 <meta name="google-site-verification" content="MSZwP9CkhFR-D5JCnVX5oJNXrEu_eM0mL_L4qyQKwec" />
-<meta property="og:title" content="밥값 — 배달보다 집밥, 한 끼 얼마 아낄까?">
-<meta property="og:description" content="요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
+<meta property="og:title" content="밥값 — 집밥 한 끼 원가, 한 눈에">
+<meta property="og:description" content="요리 이름만 치면 집밥 한 그릇 원가, 재료별 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
 <meta property="og:image" content="https://babgap.app/og-image-sky.jpg?v=89.7">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="밥값 — 배달보다 집밥, 한 끼 얼마 아낄까? 대표 배너">
+<meta property="og:image:alt" content="밥값 — 집밥 한 끼 원가, 한 눈에 대표 배너">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="밥값 — 배달보다 집밥, 한 끼 얼마 아낄까?">
-<meta name="twitter:description" content="요리 이름만 치면 집밥 한 그릇 원가, 배달 평균가 비교, 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
+<meta name="twitter:title" content="밥값 — 집밥 한 끼 원가, 한 눈에">
+<meta name="twitter:description" content="요리 이름만 치면 집밥 한 그릇 원가, 재료별 최저가 장보기와 인기 레시피까지 한 번에 보여 드려요. 회원가입 없이 무료, 결제는 쿠팡에서 안전하게 이뤄져요.">
 <meta name="twitter:image" content="https://babgap.app/og-image-sky.jpg?v=89.7">
 <style>
   /* 간판 로고(둥근 3D 서체)와 어울리는 둥근 한글 서체 — 부제 전용 (확정 시안: 카페24 써라운드 + 나눔스퀘어라운드) */
@@ -1459,6 +1459,18 @@
 #v2Grid .tile .nm span{display:block;white-space:nowrap;width:max-content;margin:0 auto}
 #v2Grid .tile:active{transform:scale(.97);border-color:#7FB9FF;box-shadow:0 1px 4px rgba(24,108,230,.14), inset 0 1px 0 rgba(255,255,255,.95)}
 #v2Grid .tile:focus-visible{outline:2px solid #1A6FE0;outline-offset:2px}
+/* v89.18: 홈 TOP100 카드 — 1인분 원가 · 조리시간 · 칼로리 · 쇼츠 배지 (DELIV_UI=false 새 화면) */
+#v2Grid .tile{padding:8px 4px 10px}
+#v2Grid .tile .tile-shorts{position:absolute;top:5px;right:4px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:21px;height:15px;border-radius:5px;background:#FF1A1A;box-shadow:0 0 0 1.5px #fff,0 2px 5px rgba(220,20,20,.25);pointer-events:none}
+#v2Grid .tile .tile-shorts svg{width:12px;height:12px;display:block}
+#v2Grid .tile .nm{min-height:33px;display:flex;flex-direction:column;justify-content:center}
+#v2Grid .tile .tile-price{display:flex;align-items:baseline;justify-content:center;gap:3px;margin-top:2px;white-space:nowrap;line-height:1.15}
+#v2Grid .tile .tile-price small{font-size:10px;font-weight:800;color:#5B6B82;letter-spacing:-.3px}
+#v2Grid .tile .tile-price b{font-size:13px;font-weight:900;color:#0E5FD6;letter-spacing:-.55px;font-variant-numeric:tabular-nums}
+#v2Grid .tile .tile-meta{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:4px;white-space:nowrap;line-height:1}
+#v2Grid .tile .tile-meta .tm{display:inline-flex;align-items:center;gap:1.5px;height:15px;padding:0 4.5px;border-radius:999px;background:#EAF4FF;border:1px solid #D3E6FF;color:#2E6CB8;font-size:9px;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+#v2Grid .tile .tile-meta .tm svg{width:7.5px;height:7.5px;flex:0 0 auto}
+#v2Grid .tile .tile-meta .tm.kc{background:#F1F7FF}
 
 /* v89.7: 편의점 레시피 3열 그리드 — v89.10 원형 사진(84px·#B7D8FF 링) + 아래 이름(Cafe24Ssurround) + 아래 칩 */
 #convHits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:0;align-items:stretch}
@@ -1554,6 +1566,36 @@
 #viewDetail .hero img{width:100%;height:100%;object-fit:cover;display:block}
 #viewDetail .herocredit{margin:0 2px 10px;font-size:10.5px;color:var(--sub);line-height:1.5;text-align:right;letter-spacing:-.1px;word-break:keep-all;font-weight:700}
 #viewDetail .vidwrap{margin:8px 0 2px;text-align:left}
+
+/* ══ v89.18: 배달값 제거 새 화면 — '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드 (DELIV_UI=false) ══ */
+#viewDetail .nd-cost{margin:14px 0 0;padding:13px 14px 12px;border:1px solid #D2E7FF;border-radius:20px;background:linear-gradient(180deg,#FFFFFF 0%,#F5FAFF 100%);box-shadow:0 6px 18px rgba(24,108,230,.07);letter-spacing:-.3px}
+#viewDetail .nd-cost .ndc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#viewDetail .nd-cost .ndc-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#EAF4FF;border:1px solid #CBE2FF;color:#0E5FD6;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1}
+#viewDetail .nd-cost .ndc-base{font-size:11px;font-weight:700;color:#5B6B82;letter-spacing:-.2px}
+#viewDetail .nd-cost .ndc-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:11px}
+#viewDetail .nd-cost .ndc-per{flex:0 0 auto;min-width:0}
+#viewDetail .nd-cost .ndc-per small{display:block;font-size:12px;font-weight:800;color:#2E6CB8;letter-spacing:-.25px;line-height:1.2}
+#viewDetail .nd-cost .ndc-per b{display:block;margin-top:2px;font-size:31px;font-weight:900;color:#0E5FD6;letter-spacing:-1.3px;line-height:1.08;font-variant-numeric:tabular-nums;white-space:nowrap}
+#viewDetail .nd-cost .ndc-per b span{font-size:.62em;font-weight:800;letter-spacing:-.4px;margin-left:1px}
+#viewDetail .nd-cost .ndc-side{flex:0 0 auto;text-align:right;padding-bottom:2px}
+#viewDetail .nd-cost .ndc-side small{display:block;font-size:11px;font-weight:800;color:#5B6B82;letter-spacing:-.2px;line-height:1.2}
+#viewDetail .nd-cost .ndc-side b{display:block;margin-top:1px;font-size:16.5px;font-weight:900;color:#16233A;letter-spacing:-.6px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#viewDetail .nd-cost .ndc-side b span{font-size:.82em;font-weight:800;margin-left:1px}
+#viewDetail .nd-cost .ndc-side i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;font-weight:700;color:#5B6B82;letter-spacing:-.2px}
+#viewDetail .nd-cost .ndc-foot{display:flex;align-items:center;gap:7px;margin-top:11px;padding-top:9px;border-top:1px dashed #CFE3FA;font-size:11.5px;font-weight:700;color:#5B6B82;letter-spacing:-.2px;white-space:nowrap;flex-wrap:wrap;row-gap:2px}
+#viewDetail .nd-cost .ndc-foot b{color:#16233A;font-weight:900}
+@keyframes ndNumPulse{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+#viewDetail .nd-cost .pulse{animation:ndNumPulse .28s ease-out}
+#viewDetail .nd-left{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:10px 0 0;padding:10px 11px 10px 12px;border-radius:18px;background:linear-gradient(135deg,#EAF4FF 0%,#D5E9FF 100%);border:1.5px solid #9CCBFF;text-align:left;font-family:inherit;cursor:pointer;letter-spacing:-.3px;box-shadow:0 4px 12px rgba(24,108,230,.10),inset 0 1px 0 rgba(255,255,255,.70)}
+#viewDetail .nd-left:active{transform:translateY(1px)}
+#viewDetail .nd-left .ndl-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:#FFFFFF;border:1px solid #BFDDFF;box-shadow:0 2px 6px rgba(24,108,230,.10)}
+#viewDetail .nd-left .ndl-ico svg{width:20px;height:20px;display:block}
+#viewDetail .nd-left .ndl-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+#viewDetail .nd-left .ndl-txt b{font-size:14.5px;font-weight:900;letter-spacing:-.45px;line-height:1.25;color:#0B4FC4}
+#viewDetail .nd-left .ndl-txt i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:-.2px;line-height:1.3;color:#2E6CB8}
+#viewDetail .nd-left .ndl-chev{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;color:#0E5FD6;font-size:15px;font-weight:900;line-height:1;box-shadow:0 1px 4px rgba(24,108,230,.15)}
+#viewDetail #reuseBox{scroll-margin-top:106px}
+@media (prefers-reduced-motion: reduce){#viewDetail .nd-cost .pulse{animation:none}}
 
 /* 배달 vs 집밥 비교 (라이브 v33) */
 #viewDetail .shock{margin:14px 0 0;padding:0;border:0;border-radius:0;background:none}
@@ -1944,8 +1986,8 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
-  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.17" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
-  <p class="splash-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
+  <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.18" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+  <p class="splash-lead">집밥 한 끼, <em>얼마</em>면 될까?</p>
   <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
 </div>
 <script>
@@ -1988,7 +2030,7 @@ window.logoFail = function(img){
       var next = base;
       if(n === 1 && /\.webp$/i.test(base)) next = base.replace(/\.webp$/i, ".png");
       else if(n >= 2 && /\.png$/i.test(base)) next = base.replace(/\.png$/i, ".webp");
-      img.src = next + "?v=89.17&r=" + n + "&t=" + Date.now();
+      img.src = next + "?v=89.18&r=" + n + "&t=" + Date.now();
       return;
     }
     var span = document.createElement("span");
@@ -2004,7 +2046,7 @@ window.logoFail = function(img){
 <div class="app">
   <header class="topbar" id="topbar">
     <div class="brandrow">
-      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.17" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
+      <button class="brand" id="brandHome" type="button" aria-label="밥값 홈"><img class="toplogo" id="topLogo" src="/babgap-sign.webp?v=89.18" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366"></button>
       <p class="brandtag" id="brandTag" hidden>메리 크리스마스</p>
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
@@ -2024,9 +2066,9 @@ window.logoFail = function(img){
   <section class="view" id="viewHome">
     <div class="signwrap">
       <span class="signbox">
-        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.17" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
+        <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.18" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
-      <p class="sign-lead">배달보다 <em>집밥</em>, 한 끼 얼마 아낄까?</p>
+      <p class="sign-lead">집밥 한 끼, <em>얼마</em>면 될까?</p>
       <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
     </div>
     <div class="tpHome" id="tpHome">
@@ -2075,7 +2117,7 @@ window.logoFail = function(img){
         <p class="ainote">📸 음식 사진은 AI 생성 이미지 · 누르면 원가·재료·참고 쇼츠 확인</p>
         <div class="v2grid" id="v2Grid"></div>
         <button class="v2more" id="v2More" type="button">화제 영상 더 보기 <span aria-hidden="true">›</span></button>
-        <p class="v2note" id="v2Note">조회수·원가·칼로리는 2026.12.21 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준 · 배달가 비교는 밥값 앱 배달 평균가 기준</p>
+        <p class="v2note" id="v2Note">조회수·원가·칼로리는 2026.12.21 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준</p>
       </section>
     </div>
     <div class="quickline" id="quickChips" role="group" aria-label="많이 찾는 요리">
@@ -2130,6 +2172,7 @@ window.logoFail = function(img){
       <div id="servStepSlot"></div>
       <div class="shock" id="shockBanner" hidden></div>
       <div id="shopCmpSlot"></div>
+      <div id="ndBlock" hidden></div>
       <section class="kcalcard" id="kcalCard" hidden aria-label="1인분 예상 칼로리"></section>
       <div class="inghead" id="ingHead" hidden><b id="ingHeadTitle">재료</b><span id="ingHeadSub">2인분 · 양념 포함</span></div>
       <div id="rows"></div>
@@ -2333,7 +2376,7 @@ window.logoFail = function(img){
     <div class="f2links f2l2">
       <button type="button" data-doc="terms">이용약관</button><button type="button" data-doc="privacy">개인정보 처리방침</button><button type="button" data-doc="contact">제휴·문의</button>
     </div>
-    <p class="f2note">본 사이트에 표시되는 재료·배달 가격은 1~2인분 기준 참고가이며, 시세 및 배달 조건 변동에 따라 실제 구매·주문 시 약간의 차이가 있을 수 있습니다. 일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
+    <p class="f2note">본 사이트에 표시되는 재료 가격은 1~2인분 기준 참고가이며, 시세 변동에 따라 실제 구매 시 약간의 차이가 있을 수 있습니다. 일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
     <p class="f2copy">Copyright © babgap. All Rights Reserved.</p>
   </footer>
   <!-- 푸터 안내 모달 (서비스 소개·레시피 기준·이용안내·이용약관·개인정보 처리방침·제휴 문의) -->
@@ -2367,7 +2410,16 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.17";
+const APP_VER = "babgap-v89.18";
+
+/* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
+   '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
+   되돌리기: 이 한 줄을 true 로. */
+const DELIV_UI = false;
+const IC_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.4v13.2L19 12z" fill="#fff"/></svg>';
+const IC_CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M12 7v5.4l3.4 2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+const IC_FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9 2.2c.4 3.2-2.1 4.7-3.5 7-1 1.6-.8 2.9-.8 2.9s-1.5-1.2-1.8-3.4C4.8 10.9 4.2 12.7 4.2 14.4 4.2 18.9 7.7 22 12 22s7.8-2.9 7.8-7.4c0-4.5-3.5-7.7-6.9-12.4z" fill="currentColor"/></svg>';
+const IC_BOWL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 11.4h17.6c0 4.3-3.3 7.6-7.4 7.9l.5 1.5h-3.8l.5-1.5c-4.1-.3-7.4-3.6-7.4-7.9z" fill="#0E5FD6"/><path d="M8.2 8.9c-.5-1.1.5-1.8.1-3M12 8.9c-.5-1.1.5-1.8.1-3M15.8 8.9c-.5-1.1.5-1.8.1-3" fill="none" stroke="#4D9BF5" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
 /* ---------- 이용 인사이트 (익명 집계 — 개인정보 없음) ---------- */
 const TRACK = (() => {
@@ -2618,10 +2670,10 @@ async function loadViral(silent){
     const _nt = $("v2Note");
     if(_nt && d.updated){
       const _dt = String(d.updated).replace(/-/g, ".");
-      _nt.innerHTML = "조회수·원가·칼로리는 " + escHtml(_dt) + " 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준 · 배달가 비교는 밥값 앱 배달 평균가 기준";
+      _nt.innerHTML = "조회수·원가·칼로리는 " + escHtml(_dt) + " 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준";
     }
     /* v44: 백그라운드 복귀 시 자동 갱신 — 내용이 그대로면 다시 그리지 않아 깜빡임·렉 없이 조용히 넘어간다 */
-    const sig = items.map(it => [it.k, it.per, it.save_pct, it.views, it.rank, it.kcal].join(":")).join("|");
+    const sig = items.map(it => [it.k, it.per, it.save_pct, it.views, it.rank, it.kcal, it.cook_min, it.has_shorts ? 1 : 0].join(":")).join("|");
     if(silent && sig === VIRAL.sig) return;
     VIRAL.items = items;
     VIRAL.sig = sig;
@@ -2647,8 +2699,17 @@ function viralCard(it){
   const lines = tileLines(it.name);
   const fs = lines.length === 1 ? 15 : 14;
   const nm = lines.map(x => '<span>' + escHtml(x) + '</span>').join("");
+  /* v89.18: 카드에 1인분 원가 · 조리시간 · 칼로리 · 쇼츠 배지 (DELIV_UI=false 새 화면) */
+  const _hasSh = (it.has_shorts !== undefined) ? !!it.has_shorts : !!(it.video_url || it.shorts);
+  const _homeExtra = DELIV_UI ? "" :
+    (it.per ? '<span class="tile-price"><small>1인분</small><b>' + won(it.per) + '</b></span>' : '') +
+    ((it.cook_min || it.kcal) ? '<span class="tile-meta">' +
+      (it.cook_min ? '<span class="tm">' + IC_CLOCK + Number(it.cook_min) + '분</span>' : '') +
+      (it.kcal ? '<span class="tm kc">' + IC_FLAME + Number(it.kcal).toLocaleString("ko-KR") + 'kcal</span>' : '') +
+    '</span>' : '');
   art.innerHTML = '<span class="ph"><img src="' + escAttr(bustImg(it.thumb || "")) + '" alt="' + escAttr((it.name || "") + " AI 생성 사진") + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\';this.closest(\'.tile\').classList.add(\'is-ready\');this.closest(\'.tile\').classList.remove(\'is-loading\')"></span>' +
-    '<span class="txt"><span class="nm" data-fs="' + fs + '" style="--fs:' + fs + 'px">' + nm + '</span></span>';
+    ((DELIV_UI || !_hasSh) ? '' : '<span class="tile-shorts" aria-hidden="true">' + IC_PLAY + '</span>') +
+    '<span class="txt"><span class="nm" data-fs="' + fs + '" style="--fs:' + fs + 'px">' + nm + '</span>' + _homeExtra + '</span>';
   const im = art.querySelector("img");
   if(im){
     const ready = function(){ art.classList.add("is-ready"); art.classList.remove("is-loading"); };
@@ -4775,6 +4836,7 @@ function applyServings(){
 }
 function updateShockUI(){
   const d = CUR_DISH; if(!d) return;
+  if(!DELIV_UI){ updateCostCard(); return; }   /* v89.18: 배달 비교 대신 '집밥 원가' 카드 숫자만 갱신 */
   const n = DET.n, total = DET.total;
   const delMid = delivMidOf(d); if(!delMid) return;
   const delTotal = delMid * n;
@@ -4802,6 +4864,37 @@ function updateShockUI(){
   if(duel) duel.classList.toggle("is-long", Math.max(total, delTotal) >= 100000);
   const sb = $("shSave");
   if(sb) sb.classList.toggle("is-long", Math.abs(gap) >= 100000);
+}
+/* v89.18: 배달값 제거 새 화면 — '집밥 원가' 카드 (인분 스테퍼 − N인분 + 에 따라 실시간 재계산) */
+function costCardHtml(d){
+  const n = DET.n, per = Number(DET.per || 0), total = Number(DET.total || 0);
+  const items = d.items || [];
+  const meta = shopCmpCalc(d, 1);          /* 이 장보기 다 사면·최대 인분 — 배달과 무관한 수치 */
+  const packTotal = meta ? meta.packTotal : items.reduce(function(a, it){ return a + (Number(it.price) || 0); }, 0);
+  const num = function(v){ return (Number(v) || 0).toLocaleString("ko-KR"); };
+  return '<section class="nd-cost" id="ndCost" aria-label="집밥 원가">' +
+    '<div class="ndc-head"><span class="ndc-chip">집밥 원가</span><span class="ndc-base" id="ccBase">' + n + '인분 기준</span></div>' +
+    '<div class="ndc-main">' +
+      '<div class="ndc-per"><small>집밥 1인분</small><b id="ccPer">' + num(per) + '<span>원</span></b></div>' +
+      '<div class="ndc-side"><small id="ccTotLbl">' + n + '인분 재료비</small><b id="ccTot">' + num(total) + '<span>원</span></b>' +
+        '<i id="ccIngMeta">재료 ' + items.length + '개 · 쿠팡 최저가</i></div>' +
+    '</div>' +
+    (packTotal ? '<div class="ndc-foot"><span>이 장보기 다 사면 <b id="ccPack">' + num(packTotal) + '원</b></span>' +
+      (meta && meta.servMax ? '<span>·</span><span>최대 약 <b id="ccServ">' + meta.servMax + '인분</b></span>' : '') + '</div>' : '') +
+  '</section>';
+}
+function updateCostCard(){
+  const d = CUR_DISH; if(!d) return;
+  const n = DET.n;
+  const num = function(v){ return (Number(v) || 0).toLocaleString("ko-KR"); };
+  const perEl = $("ccPer"), totEl = $("ccTot"), lbl = $("ccTotLbl"), base = $("ccBase");
+  if(perEl) perEl.innerHTML = num(DET.per) + '<span>원</span>';
+  if(totEl) totEl.innerHTML = num(DET.total) + '<span>원</span>';
+  if(lbl) lbl.textContent = n + "인분 재료비";
+  if(base) base.textContent = n + "인분 기준";
+  if(!RM){
+    [perEl, totEl].forEach(function(el){ if(!el) return; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); });
+  }
 }
 function shopCmpUpdate(){
   const d = CUR_DISH; if(!d) return;
@@ -5119,6 +5212,17 @@ function renderData(d){
         openDish({k: el.dataset.k});
       };
     });
+    /* v89.18: '남은 재료로 내일 뭐 해 먹지?' 카드 — 클릭하면 이 남은 재료 섹션(#reuseBox)으로 이동 */
+    const _slot = $("ndLeftSlot");
+    if(_slot && !DELIV_UI && CUR_DISH && CUR_DISH.k === d.k){
+      const _lead = _sh.length ? _sh.join("·") + _shJosa + " 남았어요" : "";
+      _slot.innerHTML = '<button class="nd-left" id="leftBtn" type="button">' +
+        '<span class="ndl-ico" aria-hidden="true">' + IC_BOWL + '</span>' +
+        '<span class="ndl-txt"><b>남은 재료로 내일 뭐 해 먹지?</b><i>' + escHtml(_lead || "남은 재료가 있어요") + ' · 다른 요리 ' + list.length + '가지</i></span>' +
+        '<span class="ndl-chev" aria-hidden="true">›</span></button>';
+      const _lb = $("leftBtn");
+      if(_lb) _lb.onclick = function(){ const t = $("reuseBox"); if(t) t.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "start"}); };
+    }
   }).catch(()=>{});
 
 
@@ -5136,16 +5240,30 @@ function renderData(d){
     syncServUI();
   }
   const shock = $("shockBanner");
+  const cmpSlot = $("shopCmpSlot");
+  const ndBlock = $("ndBlock");
   const _delMid = delivMidOf(D);
   const _okShock = !!(per && _delMid);
-  if(shock){
-    shock.hidden = !_okShock;
-    shock.innerHTML = _okShock ? shockInnerHtml(D) : "";
-  }
-  const cmpSlot = $("shopCmpSlot");
-  if(cmpSlot){ cmpSlot.innerHTML = shopCmpHtml(D); }
-  if(LAST_SHARE && LAST_SHARE.name === (d.name || "")){
-    LAST_SHARE.del = _delMid; LAST_SHARE.deliv = d.deliv || [0,0];
+  if(DELIV_UI){
+    if(shock){
+      shock.hidden = !_okShock;
+      shock.innerHTML = _okShock ? shockInnerHtml(D) : "";
+    }
+    if(cmpSlot){ cmpSlot.hidden = false; cmpSlot.innerHTML = shopCmpHtml(D); }
+    if(ndBlock){ ndBlock.hidden = true; ndBlock.innerHTML = ""; }
+    if(LAST_SHARE && LAST_SHARE.name === (d.name || "")){
+      LAST_SHARE.del = _delMid; LAST_SHARE.deliv = d.deliv || [0,0];
+    }
+  } else {
+    /* v89.18: 배달 비교 대신 '집밥 원가' 카드 + '남은 재료로…' 카드 (재료 목록의 상품 보기 ↗ 로 이어진다) */
+    if(shock){ shock.hidden = true; shock.innerHTML = ""; }
+    if(cmpSlot){ cmpSlot.hidden = true; cmpSlot.innerHTML = ""; }
+    if(ndBlock){
+      if(per > 0 && sum > 0){
+        ndBlock.hidden = false;
+        ndBlock.innerHTML = costCardHtml(D) + '<div id="ndLeftSlot"></div>';
+      } else { ndBlock.hidden = true; ndBlock.innerHTML = ""; }
+    }
   }
   const pb = $("priceBasis");
   if(pb) pb.textContent = "실제 쓰는 양 기준 · 양념 포함 · 실제 가격과 다를 수 있어요";
@@ -5342,7 +5460,7 @@ async function shareCard(){
     const bits = [];
     if(share.cost) bits.push((share.serv || LAST_DISH.servings || 2) + "인분 재료비 " + fmtWon(share.cost));
     if(per) bits.push("한 그릇 " + fmtWon(per));
-    if(del && per && del > per) bits.push("배달 " + fmtWon(del) + "보다 " + fmtWon(del - per) + " 아껴요");
+    if(DELIV_UI && del && per && del > per) bits.push("배달 " + fmtWon(del) + "보다 " + fmtWon(del - per) + " 아껴요");
     const text = (LAST_DISH.name || "") + (bits.length ? " — " + bits.join(" · ") : "") + " · 밥값";
     const dk = String((LAST_DISH && LAST_DISH.k) || (new URLSearchParams(location.search).get("dish") || "")).trim();
     const url = dk ? shareDishUrl(dk) : shareHomeUrl();   // v70: ?dish=키&v=v70 — 상세 주소에 현재 버전 쿼리를 자동으로 붙인다
@@ -5525,7 +5643,7 @@ function footToast(msg){
   if(!btn) return;
   btn.onclick = async () => {
     TRACK.send("ev", {name: "share_site"}); TRACK.flush();
-    const data = {title: "밥값 · 집밥 원가 & 장보기", text: "배달보다 집밥, 한 끼 얼마 아낄까?", url: SITE_URL};
+    const data = {title: "밥값 · 집밥 원가 & 장보기", text: "집밥 한 끼 원가와 장보기, 한 번에", url: SITE_URL};
     try{
       if(navigator.share){ await navigator.share(data); return; }
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -5545,10 +5663,10 @@ function footToast(msg){
   if(!sheet || !body) return;
   const DOCS = {
     about: {t: "서비스 소개", h: `
-      <p><b>밥값</b>은 같은 요리를 집에서 해 먹을 때 드는 재료비와 배달로 시켜 먹을 때의 값을 나란히 보여 주는 서비스입니다.</p>
+      <p><b>밥값</b>은 같은 요리를 집에서 해 먹을 때 드는 재료비와 1인분 원가를 보여 주는 서비스입니다.</p>
       <p>요리 이름이나 재료를 입력하면 2인분 기준 계량과 조리 순서, 재료별 최저가 상품과 판매량이 많은 상품 링크, 남은 재료로 만들 수 있는 다른 요리를 한 화면에 정리해 보여 드립니다.</p>
       <p>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 화면을 함께 제공하며, 회원가입 없이 무료로 이용할 수 있습니다.</p>
-      <p>배달을 줄이고 집밥을 늘리는 것이 목표입니다. 오늘 한 끼 값을 직접 비교해 보세요.</p>`},
+      <p>오늘 한 끼 집밥 값을 직접 확인해 보세요.</p>`},
     basis: {t: "레시피 기준", h: `
       <p>레시피는 <b>유튜브 조회수 100만 회가 넘는 요리 영상</b>과 직접 조사해 정리한 레시피 자료를 바탕으로 작성했습니다.</p>
       <p>계량은 2인분 기준이며, 그램 옆에 큰술·작은술로 환산한 값을 함께 표시합니다.</p>
@@ -5557,15 +5675,12 @@ function footToast(msg){
         <li>조리 순서는 영상과 자료의 순서를 그대로 따랐습니다.</li>
         <li>재료비는 소분 상품의 최저가에 그 요리에 실제로 쓰는 양의 비율을 곱해 계산합니다.</li>
       </ul>
-      <p>배달 값은 배달 플랫폼에서 팔리는 같은 메뉴 가격의 평균값입니다.</p>
       <p>모든 가격은 확인일을 기준으로 표시하며, 실제 판매가와 다를 수 있습니다.</p>`},
     guide: {t: "이용안내", h: `
       <h4>검색</h4>
       <p>요리 이름이나 재료를 입력하면 그 요리의 장보기표와 조리 순서가 나옵니다.</p>
       <h4>가격과 시세</h4>
-      <p>재료비는 쿠팡에서 판매 중인 1~2인분 소분 상품의 최저가를 기준으로 하고, 요리에 실제로 쓰는 양의 비율만 반영합니다. 상품 가격과 배달 메뉴 가격은 수시로 변동하므로 화면에 표시된 확인일 기준의 참고가로 보아 주시고, 실제 결제·주문 금액과 다를 수 있습니다.</p>
-      <h4>배달 비교</h4>
-      <p>한 그릇 값을 배달 플랫폼에서 팔리는 메뉴 평균가와 견주어 보여 드립니다. 최소 주문 금액이나 지역별 조건에 따라 차이가 날 수 있습니다.</p>
+      <p>재료비는 쿠팡에서 판매 중인 1~2인분 소분 상품의 최저가를 기준으로 하고, 요리에 실제로 쓰는 양의 비율만 반영합니다. 상품 가격은 수시로 변동하므로 화면에 표시된 확인일 기준의 참고가로 보아 주시고, 실제 결제 금액과 다를 수 있습니다.</p>
       <h4>홈 화면 추가와 공유</h4>
       <p>푸터의 홈에 추가를 누르면 앱처럼 열 수 있고, 공유를 누르면 이 화면 주소가 공유 시트로 열립니다.</p>
       <p>일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다. 이로 인해 이용자가 부담하는 금액은 달라지지 않습니다.</p>`},
@@ -5573,7 +5688,7 @@ function footToast(msg){
       <p>본 약관은 밥값(이하 “서비스”)이 제공하는 요리·장보기 정보 이용 조건을 정합니다. 서비스를 이용하면 본 약관에 동의한 것으로 봅니다.</p>
       <h4>1. 서비스 내용</h4>
       <ul>
-        <li>요리 검색, 2인분 기준 계량과 조리 순서, 재료별 상품 링크, 배달 값 비교</li>
+        <li>요리 검색, 2인분 기준 계량과 조리 순서, 재료별 상품 링크</li>
         <li>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 정보</li>
       </ul>
       <p>서비스는 회원가입 없이 무료로 제공되며, 운영상 필요에 따라 내용을 변경하거나 일부 기능을 중단할 수 있습니다.</p>
@@ -5581,7 +5696,7 @@ function footToast(msg){
       <p>서비스 이용 중 궁금한 점이나 오류 제보, 정보 삭제 요청은 아래 주소로 알려 주세요. 확인 후 처리하겠습니다.</p>
       <p><b>이메일</b> <a href="mailto:jinmillion@naver.com">jinmillion@naver.com</a></p>
       <h4>3. 가격 정보와 제휴</h4>
-      <p>서비스가 표시하는 재료비와 배달 값은 확인일 기준 참고가이며, 실제 판매가와 배달 조건에 따라 다를 수 있습니다. 상품 구매와 배달 주문은 이용자와 판매자(쿠팡 등) 사이의 계약이며, 서비스는 그 거래의 당사자가 아닙니다.</p>
+      <p>서비스가 표시하는 재료비는 확인일 기준 참고가이며, 실제 판매가에 따라 다를 수 있습니다. 상품 구매는 이용자와 판매자(쿠팡 등) 사이의 계약이며, 서비스는 그 거래의 당사자가 아닙니다.</p>
       <p>서비스는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받습니다. 이로 인해 이용자가 부담하는 금액은 달라지지 않습니다.</p>
       <h4>4. 레시피 정보의 이용</h4>
       <p>조리 순서와 계량은 참고 자료입니다. 조리 과정의 안전(화상, 식중독, 알레르기 등)은 이용자가 확인하고 책임져야 합니다.</p>
@@ -5662,7 +5777,7 @@ if("serviceWorker" in navigator){
       ["/babgap-sign.webp", "/babgap-sign-xmas.webp"].forEach(u => {
         const im = new Image();
         im.onload = im.onerror = () => { if(--left <= 0){ clearTimeout(timer); fin(); } };
-        im.src = u + "?v=89.17&pre=" + encodeURIComponent(ver || "49");
+        im.src = u + "?v=89.18&pre=" + encodeURIComponent(ver || "49");
       });
     });
   }
@@ -5828,91 +5943,91 @@ document.addEventListener("click", e=>{
 
 /* ---------- 주방꿀템 (시간·손품을 줄여 주는 도구만) ---------- */
 const KIT = [
-  {k:"chopper", img:"/static/kit/chopper.jpg", name:"야채 다지기 (초퍼)", alt:"손잡이를 당겨 양파를 다지는 수동 초퍼",
+  {k:"chopper", img:"/static/kit/chopper.jpg", name:"야채 다지기 (초퍼)", alt:"흰색 돔 뚜껑과 굴곡진 투명 통이 달린 야채 초퍼",
    q:"야채 다지기", cat:"prep", tag:"다지기 10분 → 1분",
    why:"양파 반 개, 당근 40g을 칼로 다지면 눈물나고 손목이 아파요. 손잡이를 당기면 굵기가 고른 다짐이 몇 번에 끝나고, 다진 게 통에 그대로 담겨서 도마도 덜 지지분해져요.",
    dishes:[["동그랑땡","donggeurangddaeng"],["감자전","gamjajeon"],["김치전","gimchijeon"]]},
-  {k:"spinner", img:"/static/kit/spinner.jpg", name:"야채 탈수기 (샐러드 스피너)", alt:"손으로 눌러 돌리는 야채 탈수기에 감자를 담은 모습",
+  {k:"spinner", img:"/static/kit/spinner.jpg", name:"야채 탈수기 (샐러드 스피너)", alt:"분홍 손잡이 뚜껑과 투명 손잡이가 달린 샐러드 스피너",
    q:"야채 탈수기", cat:"prep", tag:"물기 짜기 5분 → 10초",
    why:"씻은 채소를 손으로 짜면 무침이 물러지고, 튀김·구이에서는 기름이 튀어요. 돌리기만 하면 물기가 확 빠져 아삭함이 남고, 키친타월로 하나하나 닦는 수고도 없어요.",
    dishes:[["봄동겉절이","bomdonggeotjeoli"],["오이무침","oimuchim"],["무생채","musaengchae"]]},
-  {k:"airfryer", img:"/static/kit/airfryer-tray.jpg", name:"실리콘 에어프라이어 용기", alt:"실리콘 용기에 담아 구운 고기와 채소",
+  {k:"airfryer", img:"/static/kit/airfryer-tray.jpg", name:"실리콘 에어프라이어 용기", alt:"꽃잎 모양 테두리의 크림색 원형 실리콘 에어프라이어 용기",
    q:"실리콘 에어프라이어 용기", cat:"cook", tag:"설거지 0 → 용기 하나",
    why:"종이호일은 살 때마다 돈이고, 없으면 기름이 바구니로 다 흘러요. 실리콘 용기 하나면 기름은 빠지고 바삭함은 남고, 설거지는 용기만 씻으면 끝나요. 전자레인지·오븐에도 그대로 들어가요.",
    dishes:[["수퍼크리스피삼겹살","supeokeuriseupisamgyeopsal"],["트러플감자튀김","teureopeulgamjatwigim"],["아스파라거스구이","aseuparageoseugui"]]},
-  {k:"oil", img:"/static/kit/oil-spray.jpg", name:"오일 스프레이", alt:"팬 위에 기름을 고르게 뿌리는 오일 스프레이",
+  {k:"oil", img:"/static/kit/oil-spray.jpg", name:"오일 스프레이", alt:"노란 기름이 담긴 크림색 캡 유리 오일 스프레이병 두 개",
    q:"오일 스프레이", cat:"season", tag:"기름 1큰술 → 3분의 1",
    why:"팬에 기름을 둘러 버리면 한 번에 1큰술(약 120kcal)이 들어가요. 스프레이는 같은 면적에 얇게 붙어서 기름을 아끼고, 고기·에어프라이어 요리의 겉만 살짝 코팅할 때 따로 병을 기울일 필요도 없어요.",
    dishes:[["삼겹살구이","samgyeopsalgui"],["소불고기","sobulgogi"],["떡갈비","ddeokgalbi"]]},
-  {k:"shears", img:"/static/kit/shears.jpg", name:"다목적 주방 가위", alt:"도마 위에서 새우와 허브를 자르는 주방 가위",
+  {k:"shears", img:"/static/kit/shears.jpg", name:"다목적 주방 가위", alt:"금속 고리 손잡이 스테인리스 주방 가위와 갈색 가죽 칼집",
    q:"주방 가위", cat:"prep", tag:"도마+칼 → 가위 하나",
    why:"닭·갈비처럼 뼈 있는 재료, 파·김처럼 긴 재료는 도마에 올리기 전에 가위가 더 빨라요. 도마와 칼을 하나 덜 꺼내면 설거지도 그만큼 줄어요.",
    dishes:[["닭볶음탕","dalbokeumtang"],["갈비찜","galbijjim"],["닭갈비","dalgalbi"]]},
-  {k:"egg", img:"/static/kit/egg-timer.jpg", name:"계란 타이머", alt:"계란 모양 반숙·완숙 타이머",
+  {k:"egg", img:"/static/kit/egg-timer.jpg", name:"계란 타이머", alt:"빨간 닭벼슬이 달린 크림색 계란 모양 주방 타이머",
    q:"계란 타이머", cat:"cook", tag:"반숙·완숙 실패 0",
    why:"계란은 1분 차이로 반숙과 완숙이 갈리는데, 핸드폰 타이머는 깜빡하기 쉬워요. 계란 모양 타이머는 끓는 물에 계란과 같이 넣으면 색이 변해서, 지금이 반숙인지 완숙인지 눈으로 바로 보여요.",
    dishes:[["반숙달걀주먹밥","bansukdalgyaljumeokbap"],["계란장조림","gyeranjangjorim"],["감자샐러드","gamjasaelreodeu"]]},
-  {k:"slicer", img:"/static/kit/slicer.jpg", name:"만능 채칼 (슬라이서)", alt:"손으로 밀어 오이를 채 써는 채칼",
+  {k:"slicer", img:"/static/kit/slicer.jpg", name:"만능 채칼 (슬라이서)", alt:"크림색 만능 채칼과 투명 받침 용기, 교체용 날들",
    q:"만능 채칼", cat:"prep", tag:"채썰기 10분 → 1분",
    why:"무·당근·오이를 채 썰면 칼질에 10분, 두께도 들쭉날쭉해 간이 고르지 않아요. 채칼은 한 번에 같은 두께로 밀려서 무침·잡채·김장이 훨씬 빨라지고, 손가락 벨 일도 적어요.",
    dishes:[["잡채","japchae"],["무생채","musaengchae"],["김장김치","gimjanggimchi"]]},
-  {k:"electric-chopper", img:"/static/kit/electric-chopper.jpg", name:"전동 마늘·양념 다지기", alt:"전원 버튼을 누르면 마늘과 양파가 곱게 다져지는 소형 전동 다지기", cr:{a:"Air fans", l:"CC BY-SA 4.0", lu:"https://creativecommons.org/licenses/by-sa/4.0/", u:"https://commons.wikimedia.org/wiki/File:Tritatutto_Moulinex_Illico.jpg"},
+  {k:"electric-chopper", img:"/static/kit/electric-chopper.jpg", name:"전동 마늘·양념 다지기", alt:"스테인리스 모터와 투명 통이 달린 전동 마늘·양념 다지기",
    q:"전동 마늘 다지기", cat:"prep", tag:"양념 다지기 5분 → 10초",
    why:"마늘·양파·생강을 칼로 다지면 눈물 나고 손목이 아파요. 버튼 한 번이면 굵기가 고른 다짐이 10초 만에 통에 담겨서, 칼질과 도마 설거지까지 줄어요.",
    dishes:[["소불고기","sobulgogi"],["떡갈비","ddeokgalbi"],["제육볶음","jeyuk"]]},
-  {k:"splatter-guard", img:"/static/kit/splatter-guard.jpg", name:"기름튐·넘침 방지 냄비 덮개", alt:"프라이팬 위에 씌워 기름 튐을 막는 구멍 뚫린 금속 덮개",
+  {k:"splatter-guard", img:"/static/kit/splatter-guard.jpg", name:"기름튐·넘침 방지 냄비 덮개", alt:"길고 납작한 손잡이가 달린 회색 구멍 뚫린 기름튐 방지 덮개",
    q:"냄비 기름튐 방지 덮개", cat:"cook", tag:"기름튐·넘침 0",
    why:"삼겹살·튀김을 구우면 기름이 튀어 가스레인지가 온통 지저분해지고, 국을 끓이면 넘쳐 불이 꺼져요. 덮개를 씌워 두면 기름은 막고 김은 빠져서 레인지를 닦을 일이 줄어요.",
    dishes:[["삼겹살구이","samgyeopsalgui"],["김치전","gimchijeon"],["감자전","gamjajeon"]]},
-  {k:"freezer-tray", img:"/static/kit/freezer-tray.jpg", name:"냉동 소분 실리콘 큐브 트레이", alt:"칸이 나뉜 실리콘 큐브 트레이 두 개", cr:{a:"Gmhofmann", l:"CC BY-SA 3.0", lu:"https://creativecommons.org/licenses/by-sa/3.0/", u:"https://commons.wikimedia.org/wiki/File:Eiswuerfelform-silikon.jpg"},
+  {k:"freezer-tray", img:"/static/kit/freezer-tray.jpg", name:"냉동 소분 실리콘 큐브 트레이", alt:"투명 뚜껑이 덮인 살구색 4칸 실리콘 냉동 소분 트레이",
    q:"실리콘 냉동 큐브 트레이", cat:"store", tag:"소분·해동 1분",
    why:"다진 마늘·육수를 비닐봉지에 넣어 얼리면 꺼내기도 부서지고 해동도 오래 걸려요. 칸에 나눠 얼려 두면 한 끼씩 똑 떼어 냄비에 넣으면 끝나고, 실리콘 트레이는 휘어서 쉽게 비워져요.",
    dishes:[["떡국","ddeokguk"],["떡만둣국","tteokmandutguk"],["부대찌개","budaejjigae"]]},
-  {k:"egg-steamer", img:"/static/kit/egg-steamer.jpg", name:"전자레인지 2단 계란찜기", alt:"전자레인지 안에 넣는 닭 모양 2단 달걀 찜기", cr:{a:"User:Fornax", l:"CC BY-SA 3.0", lu:"https://creativecommons.org/licenses/by-sa/3.0/", u:"https://commons.wikimedia.org/wiki/File:Eierkocher_Huhn_Mikrowelle.jpg"},
+  {k:"egg-steamer", img:"/static/kit/egg-steamer.jpg", name:"전자레인지 2단 계란찜기", alt:"반투명 뚜껑을 덮은 회색 실리콘 전자레인지 계란찜기",
    q:"전자레인지 계란찜기", cat:"cook", tag:"계란찜 15분 → 3분",
    why:"계란찜을 냄비에 찌면 15분 넘게 불 앞에 서 있어야 해요. 전자레인지에 2단으로 넣으면 3분 만에 부드러운 계란찜이 완성되고, 밥솥이나 냄비 자리도 차지하지 않아요.",
    dishes:[["계란찜","gyeranjjim"],["달걀찜","dalgyaljjim"],["반숙계란찜","bansukgyeranjjim"]]},
-  {k:"standing-ladle", img:"/static/kit/standing-ladle.jpg", name:"스탠딩 국자·주걱 (거치대)", alt:"냄비 옆에 걸어 국자를 세워 두는 스테인리스 거치대", cr:{a:"Patricia Harold", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Vertical_Spoon_Rest.jpg"},
+  {k:"standing-ladle", img:"/static/kit/standing-ladle.jpg", name:"스탠딩 국자·주걱 (거치대)", alt:"분홍 무지개 모양 뚜껑 거치대와 분홍 손잡이 스푼 두 개",
    q:"국자 거치대 스탠딩", cat:"cook", tag:"주걱 놓을 곳 1개",
    why:"국을 끓이다 국자를 내려놓을 곳이 없어 뚜껑이나 도마에 올리면 국물이 묻어요. 냄비에 걸어 세워 두면 국물은 냄비로 돌아가고 조리대는 깨끗하게 유지돼요.",
    dishes:[["미역국","miyeokguk"],["된장찌개","dwenjang"],["만둣국","mandutguk"]]},
-  {k:"magnetic-spoons", img:"/static/kit/magnetic-spoons.jpg", name:"자석 계량스푼 세트", alt:"한데 모아 꽂아 둔 계량스푼 한 벌",
+  {k:"magnetic-spoons", img:"/static/kit/magnetic-spoons.jpg", name:"자석 계량스푼 세트", alt:"한데 포개어 놓은 골드색 자석 계량스푼 세트와 평탄기",
    q:"자석 계량 스푼 세트", cat:"store", tag:"계량스푼 분실 0",
    why:"계량스푼 5개가 서랍에서 따로 놀아 1작은술·1큰술을 찾느라 한참 헤매요. 자석으로 붙어 한 덩어리로 보관되고, 가운데를 잡으면 필요한 하나만 쏙 떨어져요.",
    dishes:[["떡볶이","tteokbokki"],["계란장조림","gyeranjangjorim"],["멸치볶음","myeolchibokeum"]]},
-  {k:"silicone-strainer", img:"/static/kit/silicone-strainer.jpg", name:"실리콘 만능 거름망 (스파게티 건지기)", alt:"인덕션 위에 올려 둔 실리콘 구멍 거름망",
+  {k:"silicone-strainer", img:"/static/kit/silicone-strainer.jpg", name:"실리콘 만능 거름망 (스파게티 건지기)", alt:"냄비에 끼워 쓰는 회색 실리콘 클립형 거름망",
    q:"실리콘 냄비 거름망", cat:"cook", tag:"건지기 3분 → 10초",
    why:"국수를 건질 때 채에 여러 번 나눠 담으면 뜨거운 김에 얼굴이 닿고 설거지도 늘어요. 냄비에 끼워 물만 따르면 면·채소가 한 번에 남아서 바로 비비거나 접시에 담기 쉬워요.",
    dishes:[["비빔국수","bibimguksu"],["잔치국수","janchiguksu"],["알리오올리오","alrioolrio"]]},
-  {k:"can-opener", img:"/static/kit/can-opener.jpg", name:"원터치 병따개·캔 오프너", alt:"손잡이를 쥐고 돌리면 뚜껑이 열리는 금속 캔 오프너",
+  {k:"can-opener", img:"/static/kit/can-opener.jpg", name:"원터치 병따개·캔 오프너", alt:"하얀 배와 주황 부리가 있는 펭귄 모양 병따개",
    q:"원터치 병따개", cat:"prep", tag:"병뚜껑 30초 → 1초",
    why:"힘센 손이 아니면 병뚜껑이 잘 안 열리고, 캔 따개는 어디 뒀는지 잊어버려요. 한 손으로 누르기만 하면 뚜껑이 한 번에 열려서 손목 힘을 쓰지 않아요.",
    dishes:[["참치김치찌개","chamchigimchijjigae"],["참치마요덮밥","chamchimayodeopbap"],["콘치즈","konchijeu"]]},
-  {k:"tofu-press", img:"/static/kit/tofu-press.jpg", name:"두부·채소 물기 짜는 프레스", alt:"손잡이를 눌러 물기를 짜는 스테인리스 프레스",
+  {k:"tofu-press", img:"/static/kit/tofu-press.jpg", name:"두부·채소 물기 짜는 프레스", alt:"뚜껑과 잠금 클립이 달린 반투명 회색 사각 두부틀",
    q:"두부 물기 제거 프레스", cat:"prep", tag:"두부 물기 20분 → 3분",
    why:"두부를 키친타월로 싸서 눌러 두면 20분을 기다려야 하고, 물이 덜 빠지면 부침개가 질어져요. 프레스에 끼워 돌리기만 하면 3분 만에 물기가 빠져 부침·조림이 더 바삭해져요.",
    dishes:[["두부부침","dububuchim"],["두부조림","dubujorim"],["두반장두부조림","dubanjangdubujorim"]]},
-  {k:"heat-diffuser", img:"/static/kit/heat-diffuser.jpg", name:"가스레인지 불꽃 보호 디퓨저", alt:"가스레인지 버너 위에 올린 원형 열 확산 디퓨저", cr:{a:"Andy / Andrew Fogg from near Cambridge, UK", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Heat_diffuser_for_a_gas_cooker_(332131168).jpg"},
+  {k:"heat-diffuser", img:"/static/kit/heat-diffuser.jpg", name:"가스레인지 불꽃 보호 디퓨저", alt:"동심원 홈이 파인 흑연색 원형 가스레인지 열 확산판",
    q:"가스레인지 열확산판", cat:"cook", tag:"작은 냄비 눌어붙음 0",
    why:"작은 냄비를 가스 불 위에 올리면 불꽃이 옆으로 삐져나와 손잡이가 뜨겁고 가스가 새요. 불 위에 디퓨저를 깔면 열이 고르게 퍼져 작은 냄비도 눌어붙지 않고 가스도 아껴요.",
    dishes:[["순두부찌개","sundubujjigae"],["고추장찌개","gochujangjjigae"],["계란국","gyeranguk"]]},
-  {k:"egg-separator", img:"/static/kit/egg-separator.jpg", name:"계란 흰자 분리기", alt:"볼 위에 걸쳐 계란 노른자를 가운데 담은 분리기", cr:{a:"Joel Kramer", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Egg_separator_(5545241770).jpg"},
+  {k:"egg-separator", img:"/static/kit/egg-separator.jpg", name:"계란 흰자 분리기", alt:"노른자가 담긴 스테인리스 와이어 계란 흰자 분리기와 유리볼",
    q:"계란 흰자 분리기", cat:"prep", tag:"노른자 분리 30초 → 3초",
    why:"계란 껍질을 오가며 노른자를 분리하면 껍질이 들어가고 노른자가 터져 버려요. 분리기에 계란을 깨면 노른자는 가운데 남고 흰자는 아래로 빠져 3초 만에 끝나요.",
    dishes:[["마카롱","makarong"],["아몬드머랭쿠키","amondeumeoraengkuki"],["돈가스","dongaseu"]]},
-  {k:"turntable", img:"/static/kit/turntable.jpg", name:"냉장고·찬장 회전 트레이", alt:"찬장 모서리 안에 설치된 회전 선반",
+  {k:"turntable", img:"/static/kit/turntable.jpg", name:"냉장고·찬장 회전 트레이", alt:"투명 아크릴 타원형 냉장고 회전 트레이",
    q:"냉장고 회전 트레이", cat:"store", tag:"안쪽 양념 꺼내기 30초 → 3초",
    why:"냉장고·찬장 안쪽 양념병은 앞의 것들을 다 꺼내야 손이 닿아요. 받침대를 돌리면 뒤에 있는 된장·고추장·오일까지 3초 만에 꺼낼 수 있어요.",
    dishes:[["비빔밥","bibimbap"],["부대찌개","budaejjigae"],["떡볶이","tteokbokki"]]},
-  {k:"foldable-cup", img:"/static/kit/foldable-cup.jpg", name:"접이식 실리콘 계량컵", alt:"눈금이 표시된 접이식 실리콘 컵", cr:{a:"Tatsuo Yamashita", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Collapsible_Folding_Silicone_Cup_in_Japan.jpg"},
+  {k:"foldable-cup", img:"/static/kit/foldable-cup.jpg", name:"접이식 실리콘 계량컵", alt:"차콜·노랑·흰색 사각 접이식 실리콘 계량컵 세 개",
    q:"접이식 실리콘 컵 계량", cat:"store", tag:"계량컵 부피 4분의 1로",
    why:"계량컵은 부피가 커서 서랍에 넣기도, 여러 개 쌓기도 애매해요. 접으면 납작해져 한 칸에 여러 개가 들어가고, 실리콘이라 벽에 반죽이 덜 붙어 설거지도 쉬워요.",
    dishes:[["핫케이크","hatkeikeu"],["팬케이크","paenkeikeu"],["스콘","seukon"]]},
-  {k:"egg-slicer", img:"/static/kit/egg-slicer.jpg", name:"계란 슬라이서", alt:"삶은 계란을 올리고 철사로 눌러 써는 계란 슬라이서", cr:{a:"Tool Dude8mm", l:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0/", u:"https://commons.wikimedia.org/wiki/File:Eierschneider_Kitchen_Budget_Tool_Edited_2020_(49927777257).jpg"},
+  {k:"egg-slicer", img:"/static/kit/egg-slicer.jpg", name:"계란 슬라이서", alt:"삶은 계란을 6조각과 슬라이스로 써는 흰색 2WAY 계란 커터",
    q:"계란 슬라이서 커터", cat:"prep", tag:"계란 썰기 2분 → 3초",
    why:"삶은 계란을 칼로 썰면 노른자가 부서져 도마가 지저분해지고 모양도 반듯하지 않아요. 계란을 올리고 한 번 누르면 같은 두께로 한 번에 잘려 김밥·샐러드가 예뻐져요.",
    dishes:[["김밥","gimbap"],["감자샐러드","gamjasaelreodeu"],["에그샌드위치","egeusaendeuwichi"]]},
-  {k:"kitchen-scale", img:"/static/kit/kitchen-scale.jpg", name:"디지털 주방 저울", alt:"스테인리스 계량판이 달린 디지털 주방 저울", cr:{a:"Frank O'Grady", l:"CC BY 4.0", lu:"https://creativecommons.org/licenses/by/4.0/", u:"https://commons.wikimedia.org/wiki/File:OXO_Food_Scale_(54816588739).jpg"},
+  {k:"kitchen-scale", img:"/static/kit/kitchen-scale.jpg", name:"디지털 주방 저울", alt:"하단 표시창이 있는 스테인리스 사각 디지털 주방 저울",
    q:"디지털 주방 저울", cat:"store", tag:"0.1g 계량으로 베이킹 실패 0",
    why:"베이킹 재료를 컵·스푼으로만 재면 밀가루 한 컵이 바뀔 때마다 무게가 달라 실패해요. 저울에 그릇을 올려 0으로 맞추면 한 그릇에 차례로 담아 재서 설거지도 하나, 맛도 매번 똑같아요.",
    dishes:[["초코쿠키","chokokuki"],["파운드케이크","paundeukeikeu"],["마들렌","madeulren"]]},
@@ -6174,7 +6289,7 @@ function drawKit(){
   const box = $("kitList");
   if(!box) return;
   const rows = KIT.map((x, i) => ({x: x, i: i})).filter(o => KIT_CAT === "전체" || o.x.cat === KIT_CAT);
-  box.innerHTML = rows.map(o => kitCard(o.x, o.i)).join("");
+  box.innerHTML = rows.map((o, j) => kitCard(o.x, j)).join("");
   box.dataset.done = "1";
   tabHead($("kitSecTitle"), KIT_CAT === "전체" ? "주방 필수템" : "주방 필수템 · " + kitCatLabel(KIT_CAT), rows.length + "가지");
   const chips = $("kitChips");
@@ -6223,8 +6338,8 @@ function xmasClear(){
   document.documentElement.classList.remove("xmas");
   document.querySelectorAll(".snow").forEach(n => n.remove());
   const bt = $("brandTag"); if(bt) bt.setAttribute("hidden", "");
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.17"); }   // 12/26 0시부터 기본 로고로 자동 복귀
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.17"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign.webp"; si.setAttribute("src", "/babgap-sign.webp?v=89.18"); }   // 12/26 0시부터 기본 로고로 자동 복귀
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign.webp"; tl.setAttribute("src", "/babgap-sign.webp?v=89.18"); }
 }
 
 function xmasShow(id){
@@ -6238,8 +6353,8 @@ function xmasApply(){
   xmasShow("brandTag");
 
   // ⓪ 간판을 크리스마스 전구 로고로 (12/26 0시에 xmasClear()가 기본 로고로 되돌린다)
-  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.17"); }
-  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.17"); }
+  const si = $("signImg"); if(si){ si.dataset.retry = "0"; si.dataset.logo = "/babgap-sign-xmas.webp"; si.setAttribute("src", "/babgap-sign-xmas.webp?v=89.18"); }
+  const tl = $("topLogo"); if(tl){ tl.dataset.retry = "0"; tl.dataset.logo = "/babgap-sign-xmas.webp"; tl.setAttribute("src", "/babgap-sign-xmas.webp?v=89.18"); }
 
   // ① 은은한 눈송이 — 터치·스크롤을 막지 않는다(pointer-events:none)
   if(!document.querySelector(".snow")){
@@ -6278,7 +6393,7 @@ xmasApply();
     sessionStorage.setItem("bg_splash", "1");
   }catch(e){}
   const logo = $("splashLogo");
-  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.17"; }
+  if(logo){ logo.dataset.retry = "0"; logo.dataset.logo = "/babgap-sign.webp"; logo.src = "/babgap-sign.webp?v=89.18"; }
   document.documentElement.classList.add("splashing");
   let done = false;
   function splashDone(){

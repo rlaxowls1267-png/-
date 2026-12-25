@@ -2423,6 +2423,9 @@ def api_viral():
             row.setdefault("views", (d.get("video") or {}).get("views") or 0)
             row.setdefault("video_url", (d.get("video") or {}).get("url") or ((d.get("ref") or [{}])[0].get("u") or ""))
             row.setdefault("thumb", d.get("image") or d.get("image_t") or "")
+        # v89.18: 홈 TOP100 카드 배지 — 조리시간(cook_min)·쇼츠 유무(has_shorts). per·kcal 는 아래에서 채우고, deliv·fee 등 배달 데이터는 그대로 둔다.
+        row["cook_min"] = int((d or {}).get("cook_min") or 0)
+        row["has_shorts"] = bool(shorts_of(row.get("k")))
         mid = r10((deliv[0] + deliv[1]) / 2.0) if deliv and deliv[1] else 0
         gap = max(0, mid - per) if mid and per else 0
         row["thumb"] = img_out(row.get("thumb") or "")

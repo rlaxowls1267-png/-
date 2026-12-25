@@ -191,44 +191,53 @@
    ],
    "items": [
     {
-     "n": "스파게티 컵라면",
-     "use": "1개",
-     "l": "",
-     "p": ""
-    },
-    {
-     "n": "컵 떡볶이",
-     "use": "1개",
-     "l": "",
-     "p": ""
-    },
-    {
-     "n": "핫바",
+     "n": "자이언트 떡볶이",
      "use": "1개",
      "l": "",
      "p": "",
-     "memo": "쿠팡은 10개입 묶음이 기본"
+     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+    },
+    {
+     "n": "콕콕 스파게티",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9729929340&itemId=29116814160&vendorItemId=96040823413&traceid=V0-153-a3e37595f0f77c32&requestid=20261226015010361298299464&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9729929340&itemId=29116814160&vendorItemId=96040823413&traceid=V0-153-a3e37595f0f77c32&requestid=20261226015010361298299464&token=31850C%7CMIXED&pt=0&slot=8"
+    },
+    {
+     "n": "미니비엔나",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7313397448&itemId=18740755161&vendorItemId=85873036039&traceid=V0-153-7ae18cc19ed48628&requestid=20261226025625579178993991&token=31850C%7CMIXED&pt=0&slot=10",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7313397448&itemId=18740755161&vendorItemId=85873036039&traceid=V0-153-7ae18cc19ed48628&requestid=20261226025625579178993991&token=31850C%7CMIXED&pt=0&slot=10"
+    },
+    {
+     "n": "뿌려먹는 자연치즈",
+     "use": "1봉지",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9546105491&itemId=28479434243&vendorItemId=95429603576&traceid=V0-153-1b11dfee1508d41b&requestid=20261226025630081203955608&token=31850C%7CMIXED&pt=0&slot=9",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9546105491&itemId=28479434243&vendorItemId=95429603576&traceid=V0-153-1b11dfee1508d41b&requestid=20261226025630081203955608&token=31850C%7CMIXED&pt=0&slot=9"
+    },
+    {
+     "n": "참치마요 삼각김밥",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015101914297692862&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015101914297692862&token=31850C%7CMIXED&pt=0&slot=1",
+     "memo": "쿠팡은 3개입·14개입 묶음"
     },
     {
      "n": "스트링치즈",
      "use": "2개",
-     "l": "",
-     "p": ""
-    },
-    {
-     "n": "피자치즈",
-     "use": "1종이컵",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9744118628&itemId=29168307603&vendorItemId=96090033158&traceid=V0-153-1c7833d9a7fe480f&requestid=20261224202143771251427357&token=31850C%7CMIXED&pt=0&slot=9",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9744118628&itemId=29168307603&vendorItemId=96090033158&traceid=V0-153-1c7833d9a7fe480f&requestid=20261224202143771251427357&token=31850C%7CMIXED&pt=0&slot=9"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     }
    ],
    "steps": [
-    "컵 떡볶이에 물을 부어 전자레인지에서 3분 돌린다.",
-    "스파게티 컵라면은 뜨거운 물로 면을 불린 뒤 물을 따라낸다.",
-    "떡볶이에 스파게티 면과 소스를 함께 넣어 골고루 섞는다.",
-    "핫바를 한 입 크기로 잘라 얹고 스트링치즈와 피자치즈를 올려 전자레인지에서 2분 더 돌린다."
+    "자이언트 떡볶이에 소스와 뜨거운 물을 부어 전자레인지에 4분 돌린다.",
+    "콕콕 스파게티에 건더기만 넣고 뜨거운 물을 부어 3분 둔다.",
+    "자이언트 떡볶이에 스파게티 면을 넣고 분말스프와 소스를 넣어 잘 비빈다.",
+    "비엔나 소세지와 뿌려먹는 자연치즈를 뿌려 전자레인지에 1분 더 돌린다.",
+    "남은 소스에 참치마요 삼각김밥과 스트링치즈를 넣고 전자레인지에 1분 돌린 뒤 비벼 먹는다."
    ],
-   "tip": "치즈는 마지막 2분에만 올려야 잘 늘어난다. 핫바는 미리 데워 두어야 속까지 뜨뜻하다.",
+   "tip": "떡이 잘 안 익는 편이라 4분을 꼭 채운다. 남은 소스에 참치마요 삼각김밥과 스트링치즈를 넣어 비벼 먹으면 더 꿀맛이다.",
    "videos": [
     {
      "title": "British Highschoolers try Best Korean 7-ELEVEN Food Combos for the first time!!",
@@ -255,7 +264,7 @@
      "url": "https://www.youtube.com/watch?v=hnvIoHkKKSc"
     }
    ],
-   "shop_note": "편의점 4가지 조합. 2016년 경향신문 기준 6,000원어치 → 2026년 CU 표시가 10,900원(3자 정리).",
+   "shop_note": "영상 기준 구성: 자이언트 떡볶이 2,000원 + 콕콕 스파게티 1,000원 + 미니비엔나 1,600원 + 뿌려먹는 자연치즈 1,000원 + 참치마요 삼각김밥 900원(2016년 가격).",
    "image": "/static/dish_imgs/markjeongsik.jpg",
    "image_t": "/static/dish_imgs/thumbs/markjeongsik.jpg",
    "image_from": {
@@ -272,7 +281,7 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · Following Mark's Dinner (Mark's dinner recipe, Real eating show) |MylynnTV",
+     "s": "유튜브 · 편의점을 털어라 마크정식 따라하기 (편의점 구매부터 마크정식 레시피, 리얼 먹방까지 100% 풀 코스 영상) 자이언트 떡볶이 콕콕콕 스파게티 치즈 | 키즈 크리에이터 마이린TV",
      "u": "https://www.youtube.com/watch?v=V1ewYsHnYyA",
      "r": null
     }
@@ -288,37 +297,44 @@
     {
      "n": "콕콕콕 스파게티",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9729929340&itemId=29116814160&vendorItemId=96040823413&traceid=V0-153-a3e37595f0f77c32&requestid=20261226015010361298299464&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9729929340&itemId=29116814160&vendorItemId=96040823413&traceid=V0-153-a3e37595f0f77c32&requestid=20261226015010361298299464&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
-     "n": "마늘 소시지",
+     "n": "프랑크 소시지",
      "use": "1개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6216391364&itemId=4443641&vendorItemId=84318447901&traceid=V0-153-a16ea0b00c5f7cb5&requestid=20261224204944050205717483&token=31850C%7CMIXED&pt=0&slot=9",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6216391364&itemId=4443641&vendorItemId=84318447901&traceid=V0-153-a16ea0b00c5f7cb5&requestid=20261224204944050205717483&token=31850C%7CMIXED&pt=0&slot=9"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6216391364&itemId=12417582490&vendorItemId=84318454612&traceid=V0-153-a16ea0b00c5f7cb5&requestid=20261224203143258204053364&token=31850C%7CMIXED&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6216391364&itemId=12417582490&vendorItemId=84318454612&traceid=V0-153-a16ea0b00c5f7cb5&requestid=20261224203143258204053364&token=31850C%7CMIXED&pt=0&slot=2"
     },
     {
-     "n": "모짜렐라 피자치즈",
-     "use": "20g",
-     "l": "",
-     "p": ""
+     "n": "스트링치즈",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
+    },
+    {
+     "n": "단무지(피클)",
+     "use": "약간",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8513672446&itemId=25012150469&vendorItemId=94290112784&traceid=V0-153-cf4627ddb86a2fde&requestid=20261225152906240128895076&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8513672446&itemId=25012150469&vendorItemId=94290112784&traceid=V0-153-cf4627ddb86a2fde&requestid=20261225152906240128895076&token=31850C%7CGM&pt=0&slot=2"
     }
    ],
    "steps": [
-    "마늘 소시지는 전자레인지로 30초간 데워 둔다.",
-    "자이언트 떡볶이와 콕콕콕 스파게티에는 각각 물을 부어 준다.",
-    "떡볶이 용기는 전자레인지에서 3분 돌려낸다.",
-    "스파게티의 물을 따라 버리고, 면과 스프는 떡볶이에 넣어 버무린다.",
-    "소시지를 썰어 넣고 치즈를 올린 뒤 30초간 더 돌린다."
+    "자이언트 떡볶이에 물을 부어 전자레인지에서 3분 돌린다.",
+    "콕콕콕 스파게티에 뜨거운 물을 부어 3분 불린 뒤 물을 따라낸다.",
+    "떡볶이에 스파게티 면과 스프를 넣어 잘 비빈다.",
+    "프랑크 소시지를 썰어 넣고 스트링치즈를 올려 30초~1분 더 돌린다.",
+    "단무지(피클)를 곁들인다."
    ],
-   "tip": "떡볶이 2,200원 + 스파게티 1,000원 + 소시지 1,500원 + 치즈 1,000원, 모두 5,700원어치로 만드는 조합이다.",
+   "tip": "마이린 TV 기준 재료는 자이언트 떡볶이, 콕콕콕 스파게티, 프랑크 소시지, 스트링치즈, 단무지(피클) 5가지다.",
    "videos": [
     {
-     "title": "Following Mark's Dinner (Mark's dinner recipe, Real eating show) |MylynnTV",
+     "title": "편의점을 털어라 마크정식 따라하기 (편의점 구매부터 마크정식 레시피, 리얼 먹방까지 100% 풀 코스 영상) 자이언트 떡볶이 콕콕콕 스파게티 치즈 | 키즈 크리에이터 마이린TV",
      "channel": "마이린 TV",
      "views": 674210,
      "pub": "2017-01-16",
-     "kind": "리뷰",
+     "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=V1ewYsHnYyA"
     },
     {
@@ -338,7 +354,6 @@
      "url": "https://www.youtube.com/watch?v=u9eJa08dNPA"
     }
    ],
-   "shop_note": "편의점 구입비용 합계는 약 5,700원.",
    "image": "/static/dish_imgs/markjeongsik_wonjo.jpg",
    "image_t": "/static/dish_imgs/thumbs/markjeongsik_wonjo.jpg",
    "image_from": {
@@ -355,8 +370,8 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · Spicy Stir-fried Chicken Noodles + Chapagetti (Cucumber Kimchi, Green Onion Kimchi)",
-     "u": "https://www.youtube.com/watch?v=fBJ1LN3qKQ8",
+     "s": "유튜브 · 짜파게티+불닭볶음면 불닭게티 만드는법!중독성 강한 꿀맛조합Jjapagetti fire Noodle",
+     "u": "https://www.youtube.com/watch?v=leeKXTrMZ7g",
      "r": null
     }
    ],
@@ -376,26 +391,28 @@
      "memo": "쿠팡은 12개입부터"
     },
     {
-     "n": "슬라이스치즈",
-     "use": "1장",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3"
-    },
-    {
-     "n": "달걀",
-     "use": "1개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
+     "n": "피자치즈",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9744118628&itemId=29168307603&vendorItemId=96090033158&traceid=V0-153-1c7833d9a7fe480f&requestid=20261224202143771251427357&token=31850C%7CMIXED&pt=0&slot=9",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9744118628&itemId=29168307603&vendorItemId=96090033158&traceid=V0-153-1c7833d9a7fe480f&requestid=20261224202143771251427357&token=31850C%7CMIXED&pt=0&slot=9"
     }
    ],
    "steps": [
-    "냄비에 물을 끓인 뒤 짜파게티와 불닭볶음면의 면을 한꺼번에 삶는다.",
-    "야채스프를 넣고 물은 4~5숟가락만 남겨 둔 채 따라 버린다.",
-    "짜파게티 스프와 불닭소스를 넣어 잘 비빈다.",
-    "그릇에 옮겨 담고 달걀프라이와 슬라이스치즈를 얹어 치즈가 녹도록 둔다."
+    "끓는 물에 짜파게티 면과 불닭볶음면 면을 함께 넣고 삶는다.",
+    "면이 살짝 덜 익은 듯하면 불을 끄고 남은 물을 따라낸다.",
+    "짜파게티 스프와 올리브유, 불닭소스를 넣고 비빈다.",
+    "약불에서 피자치즈를 넣어 잘 섞고, 불닭볶음면 후레이크를 뿌려 마무리한다."
    ],
-   "tip": "불닭소스는 처음에 반만 넣고 맛을 본 뒤 더해도 된다. 맵다고 느껴지면 우유를 조금 섞는다.",
+   "tip": "맵찔이라면 짜파게티 2봉에 불닭볶음면 1봉, 2:1 비율로 해도 좋다. 피자치즈가 매운맛을 눌러 준다.",
    "videos": [
+    {
+     "title": "짜파게티+불닭볶음면 불닭게티 만드는법!중독성 강한 꿀맛조합Jjapagetti fire Noodle",
+     "channel": "뽀유TV",
+     "views": 557824,
+     "pub": "2019-04-26",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=leeKXTrMZ7g"
+    },
     {
      "title": "Spicy Stir-fried Chicken Noodles + Chapagetti (Cucumber Kimchi, Green Onion Kimchi)",
      "channel": "굿찌 GOODZZI",
@@ -411,14 +428,6 @@
      "pub": "2026-10-06",
      "kind": "리뷰",
      "url": "https://www.youtube.com/watch?v=Mg8h3XIP4P0"
-    },
-    {
-     "title": "Jjapagetti + Buldak Bokkeum Myeon: How to Make Buldak Ghetto! An Addictive, Delicious Combination",
-     "channel": "뽀유TV",
-     "views": 557824,
-     "pub": "2019-04-26",
-     "kind": "리뷰",
-     "url": "https://www.youtube.com/watch?v=leeKXTrMZ7g"
     }
    ],
    "image": "/static/dish_imgs/buldakgeti.jpg",
@@ -437,19 +446,12 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 💙August Convenience Store Review Mukbang!💙",
-     "u": "https://www.youtube.com/watch?v=GZbGrR1ZVJs",
+     "s": "유튜브 · 카레+너구리, 맛 보장 카구리 만들기",
+     "u": "https://www.youtube.com/watch?v=wO4qIxSo634",
      "r": null
     }
    ],
    "items": [
-    {
-     "n": "카레라면",
-     "use": "1봉",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=100506817&itemId=17905187139&vendorItemId=85067936045&traceid=V0-153-feadb45c310b50dc&requestid=20261224120924962274825060&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=100506817&itemId=17905187139&vendorItemId=85067936045&traceid=V0-153-feadb45c310b50dc&requestid=20261224120924962274825060&token=31850C%7CMIXED&pt=0&slot=1",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
-    },
     {
      "n": "너구리",
      "use": "1봉",
@@ -457,19 +459,40 @@
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8826288636&itemId=25720037760&vendorItemId=3000141660&traceid=V0-153-5a90cb87101a21ed&requestid=20261224121938606050621013&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
-     "n": "대파",
-     "use": "1/2대",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-153-ea3e109dddeaf065&requestid=20261224030825779044464202&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-153-ea3e109dddeaf065&requestid=20261224030825779044464202&token=31850C%7CMIXED&pt=0&slot=1"
+     "n": "고형 카레",
+     "use": "1조각",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9816462072&itemId=29399973875&vendorItemId=96310797215&traceid=V0-153-108d37f90d2a9d6e&requestid=20261226003635206305888426&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9816462072&itemId=29399973875&vendorItemId=96310797215&traceid=V0-153-108d37f90d2a9d6e&requestid=20261226003635206305888426&token=31850C%7CMIXED&pt=0&slot=7"
+    },
+    {
+     "n": "부추",
+     "use": "약간",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=4778233357&itemId=6106535456&vendorItemId=73402886072&traceid=V0-153-453758eaae202abc&requestid=20261225152652381286884113&token=31850C%7CMIXED&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=4778233357&itemId=6106535456&vendorItemId=73402886072&traceid=V0-153-453758eaae202abc&requestid=20261225152652381286884113&token=31850C%7CMIXED&pt=0&slot=3"
+    },
+    {
+     "n": "달걀노른자",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1105179192&itemId=7349022344&vendorItemId=74640220167&traceid=V0-153-089304a78cf44748&requestid=20261226015033724129530249&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1105179192&itemId=7349022344&vendorItemId=74640220167&traceid=V0-153-089304a78cf44748&requestid=20261226015033724129530249&token=31850C%7CMIXED&pt=0&slot=6"
     }
    ],
    "steps": [
-    "냄비에 물 5종이컵을 부어 끓인다.",
-    "물이 끓어오르면 스프를 먼저 풀어 준 다음 면을 넣어 끓인다.",
-    "면이 다 익으면 채 썬 대파를 얹어 마무리한다."
+    "부추를 잘게 썬다.",
+    "끓는 물에 고형 카레 1조각과 너구리 건더기스프, 분말스프(1/2만)를 넣는다.",
+    "고형 카레가 충분히 풀어지면 면을 넣고 끓인다.",
+    "그릇에 담고 부추와 달걀노른자를 올려 마무리한다."
    ],
-   "tip": "카레 향을 살리려면 너구리 스프는 반만 넣는다. 물 양은 라면 두 개를 끓일 때보다 적게 잡는다.",
+   "tip": "너구리 분말스프는 1/2만 넣는다. 짜장라면·계란·치즈·불닭소스를 더하는 변형도 영상에 소개된다.",
    "videos": [
+    {
+     "title": "카레+너구리, 맛 보장 카구리 만들기",
+     "channel": "심히의 부엌 / SimHe's Kitchen",
+     "views": 54150,
+     "pub": "2021-02-14",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=wO4qIxSo634"
+    },
     {
      "title": "💙August Convenience Store Review Mukbang!💙",
      "channel": "sini시니",
@@ -477,14 +500,6 @@
      "pub": "2024-08-15",
      "kind": "리뷰",
      "url": "https://www.youtube.com/watch?v=GZbGrR1ZVJs"
-    },
-    {
-     "title": "Curry + Neoguri, Making Kaguri Guaranteed Taste",
-     "channel": "심히의 부엌 / SimHe's Kitchen",
-     "views": 54150,
-     "pub": "2021-02-14",
-     "kind": "리뷰",
-     "url": "https://www.youtube.com/watch?v=wO4qIxSo634"
     },
     {
      "title": "[Convenience Store Food Hacks] Episode 5: The Raccoon That Fell for Curry, Kaguri",
@@ -511,8 +526,8 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 농심 신제품 앵그리 짜파구리 짜장라면 컵라면 먹어보기 후기ㅣ짜파게티 + 매콤 너구리를 편의점 컵라면으로 즐기기 - 모먹찌",
-     "u": "https://www.youtube.com/watch?v=0GtCduyWjcQ",
+     "s": "유튜브 · 농심 짜파구리 레시피 (Chapaguri, Jjapaguri Recipe)",
+     "u": "https://www.youtube.com/watch?v=t26Qio0_neY",
      "r": null
     }
    ],
@@ -532,14 +547,21 @@
     }
    ],
    "steps": [
-    "끓는 물에 너구리 면부터 먼저 넣어 30초간 삶는다.",
-    "이어서 짜파게티 면도 더해 3분 30초 동안 계속 끓인다. 면이 80%쯤 익을 때까지다.",
-    "면 삶은 물을 1/2컵만 남기고 나머지는 따라 버린다.",
-    "스프는 짜파게티 1, 너구리 1/2의 비율로 섞어 푼다.",
-    "중불에서 1분간 뒤적여 양념이 면에 배게 한다."
+    "끓는 물에 짜파게티 면, 너구리 면과 후레이크를 넣고 4분 30초간 끓인다.",
+    "면수를 150ml(약 2국자) 남기고 나머지 물을 버린다.",
+    "짜파게티 분말스프 1개, 너구리 분말스프 1/2개, 올리브 조미유를 넣고 비빈다.",
+    "골고루 섞으며 약한 불에서 30초간 볶는다."
    ],
-   "tip": "수프 비율이 맛을 좌우한다. 면수가 부족해 뻑뻑하면 남겨 둔 것을 조금씩 보탠다.",
+   "tip": "면수 150ml(약 2국자)를 남기고, 스프는 짜파게티 1개에 너구리 1/2개 비율로 넣는다. 토핑을 올려도 맛있다.",
    "videos": [
+    {
+     "title": "농심 짜파구리 레시피 (Chapaguri, Jjapaguri Recipe)",
+     "channel": "농심 nongshim",
+     "views": 757373,
+     "pub": "2020-02-24",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=t26Qio0_neY"
+    },
     {
      "title": "농심 신제품 앵그리 짜파구리 짜장라면 컵라면 먹어보기 후기ㅣ짜파게티 + 매콤 너구리를 편의점 컵라면으로 즐기기 - 모먹찌",
      "channel": "모먹찌 - 간단요리, 자취요리",
@@ -684,9 +706,8 @@
     {
      "n": "페투치니",
      "use": "2인분",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9278956521&itemId=86411591&vendorItemId=91022645325&traceid=V0-153-cc229e823681c619&clickBeacon=1811f5e0-0084-11f2-ac22-9623c8570898%7E3&requestid=20261226015614120267934046&token=31850C%7CMIXED&pt=1&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9278956521&itemId=86411591&vendorItemId=91022645325&traceid=V0-153-cc229e823681c619&clickBeacon=1811f5e0-0084-11f2-ac22-9623c8570898%7E3&requestid=20261226015614120267934046&token=31850C%7CMIXED&pt=1&slot=5"
     },
     {
      "n": "우유",
@@ -764,8 +785,8 @@
     {
      "n": "불닭볶음밥",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5071292835&itemId=6862960154&vendorItemId=74155556225&traceid=V0-153-4bd37ba1cde7bf2e&requestid=20261226015615443155012770&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5071292835&itemId=6862960154&vendorItemId=74155556225&traceid=V0-153-4bd37ba1cde7bf2e&requestid=20261226015615443155012770&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "달걀",
@@ -776,15 +797,15 @@
     {
      "n": "콘샐러드",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8341422526&itemId=24160345682&vendorItemId=91178942775&traceid=V0-153-d0be055ffe6851fe&requestid=20261226015015753145437541&token=31850C%7CMIXED&pt=0&slot=10",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8341422526&itemId=24160345682&vendorItemId=91178942775&traceid=V0-153-d0be055ffe6851fe&requestid=20261226015015753145437541&token=31850C%7CMIXED&pt=0&slot=10"
     },
     {
      "n": "소시지바",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1722835322&itemId=19271933271&vendorItemId=86387108341&traceid=V0-153-bff3783bb8275b7b&clickBeacon=65ddbb60-0084-11f2-8051-bb64da7d9286%7E3&requestid=20261226015824635044462806&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1722835322&itemId=19271933271&vendorItemId=86387108341&traceid=V0-153-bff3783bb8275b7b&clickBeacon=65ddbb60-0084-11f2-8051-bb64da7d9286%7E3&requestid=20261226015824635044462806&token=31850C%7CMIXED&pt=1&slot=1",
+     "memo": "쿠팡은 10개입 묶음"
     }
    ],
    "steps": [
@@ -915,9 +936,8 @@
     {
      "n": "불닭떡볶이",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7852023974&itemId=21404108682&vendorItemId=88460689483&traceid=V0-153-aedb9398205f7149&requestid=20261226015025586147295549&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7852023974&itemId=21404108682&vendorItemId=88460689483&traceid=V0-153-aedb9398205f7149&requestid=20261226015025586147295549&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "카레라면",
@@ -929,15 +949,15 @@
     {
      "n": "소시지바",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1722835322&itemId=19271933271&vendorItemId=86387108341&traceid=V0-153-bff3783bb8275b7b&clickBeacon=65ddbb60-0084-11f2-8051-bb64da7d9286%7E3&requestid=20261226015824635044462806&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1722835322&itemId=19271933271&vendorItemId=86387108341&traceid=V0-153-bff3783bb8275b7b&clickBeacon=65ddbb60-0084-11f2-8051-bb64da7d9286%7E3&requestid=20261226015824635044462806&token=31850C%7CMIXED&pt=1&slot=1",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "삶은달걀",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1354181605&itemId=13079252201&vendorItemId=80340874439&traceid=V0-153-e7ba97ac615c407c&requestid=20261226015028240267938123&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1354181605&itemId=13079252201&vendorItemId=80340874439&traceid=V0-153-e7ba97ac615c407c&requestid=20261226015028240267938123&token=31850C%7CMIXED&pt=0&slot=6"
     },
     {
      "n": "슬라이스치즈",
@@ -988,8 +1008,8 @@
     {
      "n": "짜장 라면",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8245814701&itemId=19612792206&vendorItemId=70505287845&traceid=V0-153-154f22c9260185a6&requestid=20261226015030958255088526&token=31850C%7CMIXED&pt=0&slot=10",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8245814701&itemId=19612792206&vendorItemId=70505287845&traceid=V0-153-154f22c9260185a6&requestid=20261226015030958255088526&token=31850C%7CMIXED&pt=0&slot=10"
     },
     {
      "n": "떡볶이떡",
@@ -1086,16 +1106,15 @@
     {
      "n": "스팸",
      "use": "1/2캔",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6135467626&itemId=19565688168&vendorItemId=86673561691&traceid=V0-153-1028a4cddb1a0551&requestid=20261226015625146255085706&token=31850C%7CMIXED&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6135467626&itemId=19565688168&vendorItemId=86673561691&traceid=V0-153-1028a4cddb1a0551&requestid=20261226015625146255085706&token=31850C%7CMIXED&pt=0&slot=2",
      "memo": "쿠팡은 10개입부터"
     },
     {
      "n": "핫바",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡은 10개입 묶음이 기본"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6363805424&itemId=25140920248&vendorItemId=92139877758&traceid=V0-153-a15a5b86df8b5820&clickBeacon=3c187be0-0083-11f2-a87d-2e87697977c9%7E3&requestid=20261226015005000178991050&token=31850C%7CMIXED&pt=1&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6363805424&itemId=25140920248&vendorItemId=92139877758&traceid=V0-153-a15a5b86df8b5820&clickBeacon=3c187be0-0083-11f2-a87d-2e87697977c9%7E3&requestid=20261226015005000178991050&token=31850C%7CMIXED&pt=1&slot=5"
     },
     {
      "n": "두부",
@@ -1186,9 +1205,8 @@
     {
      "n": "달걀노른자",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1105179192&itemId=7349022344&vendorItemId=74640220167&traceid=V0-153-089304a78cf44748&requestid=20261226015033724129530249&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1105179192&itemId=7349022344&vendorItemId=74640220167&traceid=V0-153-089304a78cf44748&requestid=20261226015033724129530249&token=31850C%7CMIXED&pt=0&slot=6"
     },
     {
      "n": "양파",
@@ -1247,8 +1265,8 @@
     {
      "n": "사리곰탕 큰사발면",
      "use": "1개",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=86307&itemId=6878233&vendorItemId=88125725227&traceid=V0-153-9e1d67e8690846a0&requestid=20261226015035083178996215&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=86307&itemId=6878233&vendorItemId=88125725227&traceid=V0-153-9e1d67e8690846a0&requestid=20261226015035083178996215&token=31850C%7CMIXED&pt=0&slot=6",
      "memo": "쿠팡은 5개입부터"
     },
     {
@@ -1315,8 +1333,8 @@
     {
      "n": "순대·내장",
      "use": "1줌",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7257729806&itemId=21005584708&vendorItemId=88069444746&traceid=V0-153-3d695555b60bcf6a&requestid=20261226015057878129534472&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7257729806&itemId=21005584708&vendorItemId=88069444746&traceid=V0-153-3d695555b60bcf6a&requestid=20261226015057878129534472&token=31850C%7CMIXED&pt=0&slot=1",
      "q": "순대 내장"
     },
     {
@@ -1328,8 +1346,8 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "대파",
@@ -1565,8 +1583,8 @@
     {
      "n": "스팸",
      "use": "1/2캔",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6135467626&itemId=19565688168&vendorItemId=86673561691&traceid=V0-153-1028a4cddb1a0551&requestid=20261226015625146255085706&token=31850C%7CMIXED&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6135467626&itemId=19565688168&vendorItemId=86673561691&traceid=V0-153-1028a4cddb1a0551&requestid=20261226015625146255085706&token=31850C%7CMIXED&pt=0&slot=2",
      "memo": "쿠팡은 10개입부터"
     },
     {
@@ -1646,8 +1664,8 @@
     {
      "n": "생생우동",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7709185473&itemId=20660445490&vendorItemId=77426442703&traceid=V0-153-7cfdf2b3d1e3be4a&requestid=20261226015626587298291001&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7709185473&itemId=20660445490&vendorItemId=77426442703&traceid=V0-153-7cfdf2b3d1e3be4a&requestid=20261226015626587298291001&token=31850C%7CMIXED&pt=0&slot=6"
     },
     {
      "n": "김치사발면",
@@ -1790,40 +1808,34 @@
    ],
    "items": [
     {
-     "n": "버터장조림 삼각김밥",
+     "n": "까르보나라 불닭볶음면",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡은 3개입·14개입 묶음"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=56647207&itemId=585296839&vendorItemId=4531865276&traceid=V0-153-fd3466f22402e76c&requestid=20261226025634213169762792&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=56647207&itemId=585296839&vendorItemId=4531865276&traceid=V0-153-fd3466f22402e76c&requestid=20261226025634213169762792&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "참치마요 삼각김밥",
      "use": "1개",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015101914297692862&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015101914297692862&token=31850C%7CMIXED&pt=0&slot=1",
      "memo": "쿠팡은 3개입·14개입 묶음"
     },
     {
-     "n": "우유",
-     "use": "190ml",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
-     "memo": "쿠팡은 4개입 묶음"
-    },
-    {
-     "n": "슬라이스치즈",
-     "use": "1장",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3"
+     "n": "뿌려먹는 모짜렐라",
+     "use": "1봉지",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9743175215&itemId=29164219081&vendorItemId=95542199160&traceid=V0-153-8968919d7ea0aa86&clickBeacon=88487ca0-008c-11f2-8fa0-59b5664f8c04%7E3&requestid=20261226025638312155015424&token=31850C%7CMIXED&pt=1&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9743175215&itemId=29164219081&vendorItemId=95542199160&traceid=V0-153-8968919d7ea0aa86&clickBeacon=88487ca0-008c-11f2-8fa0-59b5664f8c04%7E3&requestid=20261226025638312155015424&token=31850C%7CMIXED&pt=1&slot=5"
     }
    ],
    "steps": [
-    "삼각김밥은 김을 떼어 내고 밥만 남긴다.",
-    "우유 190ml에 밥 2개를 담아 잘 으깬다.",
-    "슬라이스치즈와 소금 한 꼬집을 더해 섞는다.",
-    "떼어 둔 김을 잘게 썰어 위에 뿌리면 완성이다."
+    "불닭볶음면에 물을 붓고 익으면 물은 자작하게 남기고 버린다.",
+    "스프를 넣고 면을 비벼 준다.",
+    "삼각김밥을 통째로 넣고 숟가락으로 면을 자르듯이 함께 비빈다.",
+    "뿌려먹는 치즈를 넣는다.",
+    "치즈가 녹을 정도만 전자레인지에 돌린다(강 기준 2분).",
+    "골고루 비벼서 마무리한다."
    ],
-   "tip": "피자치즈를 더해도 좋다. 우유 때문에 싱거워지므로 소금 한 꼬집은 꼭 넣는다.",
+   "tip": "치즈는 녹을 정도로만 돌린다. 전자레인지 강 기준 2분이면 충분하다.",
    "videos": [
     {
      "title": "Korean style triangle kimbap recipe Triangle Rice Ball",
@@ -1876,8 +1888,8 @@
     {
      "n": "삼각김밥",
      "use": "2개",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015629279305887205&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015629279305887205&token=31850C%7CMIXED&pt=0&slot=8",
      "memo": "쿠팡은 3개입·14개입 묶음"
     },
     {
@@ -1952,15 +1964,14 @@
     {
      "n": "편의점 김밥",
      "use": "1줄",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8721494676&itemId=25333944659&vendorItemId=92328714804&traceid=V0-153-83f0e1cf7d2805d0&requestid=20261226015107383003754728&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8721494676&itemId=25333944659&vendorItemId=92328714804&traceid=V0-153-83f0e1cf7d2805d0&requestid=20261226015107383003754728&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "미트볼",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6429568406&itemId=13869999362&vendorItemId=93041073442&traceid=V0-153-51c70de0d0f8a593&clickBeacon=620dbd10-0083-11f2-af20-15881cea470d%7E3&requestid=20261226015108718069991395&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6429568406&itemId=13869999362&vendorItemId=93041073442&traceid=V0-153-51c70de0d0f8a593&clickBeacon=620dbd10-0083-11f2-af20-15881cea470d%7E3&requestid=20261226015108718069991395&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "모짜렐라 치즈",
@@ -1986,7 +1997,6 @@
      "url": "https://www.youtube.com/watch?v=vzEJ_kcU11w"
     }
    ],
-   "shop_note": "편의점 김밥은 쿠팡에 거의 없어요. 편의점에서 사는 게 확실합니다.",
    "image": "/static/dish_imgs/gimbap_meatball.jpg",
    "image_t": "/static/dish_imgs/thumbs/gimbap_meatball.jpg",
    "image_from": {
@@ -2003,18 +2013,17 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · Real Mukbang:) The Best Late-night Snack ☆ Spicy Ramen with Ham, Fried Gimbap",
-     "u": "https://www.youtube.com/watch?v=2qczajSCImU",
+     "s": "유튜브 · 먹고 남은 딱딱한 김밥 촉촉하게 먹는 법 김밥전 만들기",
+     "u": "https://www.youtube.com/watch?v=JRuE8WMfpaU",
      "r": null
     }
    ],
    "items": [
     {
      "n": "남은 김밥",
-     "use": "1줄 반",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "use": "1줄",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8721494676&itemId=25333944659&vendorItemId=92328714804&traceid=V0-153-83f0e1cf7d2805d0&requestid=20261226015107383003754728&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8721494676&itemId=25333944659&vendorItemId=92328714804&traceid=V0-153-83f0e1cf7d2805d0&requestid=20261226015107383003754728&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "달걀",
@@ -2023,19 +2032,34 @@
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
     },
     {
+     "n": "소금",
+     "use": "1꼬집",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4"
+    },
+    {
      "n": "식용유",
-     "use": "약간",
+     "use": "넉넉히",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=570412&itemId=20489095876&vendorItemId=3000131356&traceid=V0-153-bebdc5465264cefb&clickBeacon=e2857f40-0075-11f2-9b75-4e47f11d97af%7E3&requestid=20261226001431323077082427&token=31850C%7CMIXED&pt=1&slot=4",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=570412&itemId=20489095876&vendorItemId=3000131356&traceid=V0-153-bebdc5465264cefb&clickBeacon=e2857f40-0075-11f2-9b75-4e47f11d97af%7E3&requestid=20261226001431323077082427&token=31850C%7CMIXED&pt=1&slot=4"
     }
    ],
    "steps": [
-    "김밥을 퐁당 담글 수 있게 달걀을 잘 풀어 둔다.",
-    "팬에 기름을 살짝 두르고 김밥을 얹는다.",
-    "앞뒤로 뒤집어 가며 약불에서 데우듯 구워 낸다."
+    "볼에 달걀 2개와 소금 1꼬집을 넣고 곱게 푼다.",
+    "김밥을 달걀물에 적신다는 생각으로 30초 정도 담가 둔다.",
+    "예열된 팬에 식용유를 넉넉히 두르고 달걀물에 적신 김밥을 넣어 앞뒤로 노릇노릇하게 굽는다.",
+    "센불이면 빨리 타므로 약불에서 굽는다."
    ],
-   "tip": "센불이면 금세 타니 주의한다. 김밥 자체에 간이 있어 달걀에는 소금을 넣지 않는다.",
+   "tip": "김밥 자체에 간이 있어 소금은 1꼬집만 넣는다. 약불에서 천천히 구워야 타지 않는다.",
    "videos": [
+    {
+     "title": "먹고 남은 딱딱한 김밥 촉촉하게 먹는 법 김밥전 만들기",
+     "channel": "동주키친 DONGJUKITCHEN",
+     "views": 4181,
+     "pub": "2021-02-21",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=JRuE8WMfpaU"
+    },
     {
      "title": "Real Mukbang:) The Best Late-night Snack ☆ Spicy Ramen with Ham, Fried Gimbap",
      "channel": "[햄지]Hamzy",
@@ -2078,8 +2102,8 @@
     {
      "n": "밥",
      "use": "2공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "참치캔",
@@ -2103,9 +2127,8 @@
     {
      "n": "햄·당근·양파·애호박",
      "use": "적당량",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9285359365&itemId=27966800024&vendorItemId=96027153477&traceid=V0-153-640005cad3698549&requestid=20261225152722401104206674&token=31850C%7CGM&pt=0&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9285359365&itemId=27966800024&vendorItemId=96027153477&traceid=V0-153-640005cad3698549&requestid=20261225152722401104206674&token=31850C%7CGM&pt=0&slot=4"
     }
    ],
    "steps": [
@@ -2166,43 +2189,49 @@
     {
      "n": "밥",
      "use": "2공기",
-     "l": "",
-     "p": ""
-    },
-    {
-     "n": "참치캔",
-     "use": "1개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28330898061&vendorItemId=96175101241&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3aa02a30-0077-11f2-9cbd-bf5433da706f%7E3&requestid=20261226002408597178990446&token=31850C%7CMIXED&pt=1&slot=6",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28330898061&vendorItemId=96175101241&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3aa02a30-0077-11f2-9cbd-bf5433da706f%7E3&requestid=20261226002408597178990446&token=31850C%7CMIXED&pt=1&slot=6",
-     "memo": "쿠팡은 3캔부터"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "삼각김밥김",
      "use": "2장",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8637099608&itemId=26155523668&vendorItemId=93135448009&traceid=V0-153-f0c68895d6ba5394&clickBeacon=559696e0-0076-11f2-8ce1-b6e68c19c2f0%7E3&requestid=20261226001744355155300084&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8637099608&itemId=26155523668&vendorItemId=93135448009&traceid=V0-153-f0c68895d6ba5394&clickBeacon=559696e0-0076-11f2-8ce1-b6e68c19c2f0%7E3&requestid=20261226001744355155300084&token=31850C%7CMIXED&pt=1&slot=4",
      "memo": "쿠팡은 3개입·14개입 묶음"
     },
     {
-     "n": "치즈",
-     "use": "1장",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6888037728&itemId=16527490625&vendorItemId=83714437249&traceid=V0-153-767b9e8ab758ef77&clickBeacon=06ba5d90-ff8b-11f1-a1d1-fc5904391a94%7E3&requestid=20261224201320314097872205&token=31850C%7CMIXED&pt=1&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6888037728&itemId=16527490625&vendorItemId=83714437249&traceid=V0-153-767b9e8ab758ef77&clickBeacon=06ba5d90-ff8b-11f1-a1d1-fc5904391a94%7E3&requestid=20261224201320314097872205&token=31850C%7CMIXED&pt=1&slot=3"
+     "n": "소고기 다짐육",
+     "use": "200g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=183863052&itemId=526509714&vendorItemId=4367058606&traceid=V0-153-d617ae7117207bb4&requestid=20261224031847747326046332&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=183863052&itemId=526509714&vendorItemId=4367058606&traceid=V0-153-d617ae7117207bb4&requestid=20261224031847747326046332&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
-     "n": "통닭",
-     "use": "2조각",
-     "l": "",
-     "p": ""
+     "n": "고추장",
+     "use": "4숟가락",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9603999234&itemId=28670238746&vendorItemId=95612210451&traceid=V0-153-ae2e2dc63caa46a9&clickBeacon=a1480f20-ff8a-11f1-b154-37eef64586fc%7E3&requestid=20261224201030102213884091&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9603999234&itemId=28670238746&vendorItemId=95612210451&traceid=V0-153-ae2e2dc63caa46a9&clickBeacon=a1480f20-ff8a-11f1-b154-37eef64586fc%7E3&requestid=20261224201030102213884091&token=31850C%7CMIXED&pt=1&slot=3"
+    },
+    {
+     "n": "설탕",
+     "use": "1½숟가락",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
+    },
+    {
+     "n": "참기름",
+     "use": "3숟가락",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9519439579&itemId=19636227&vendorItemId=3028750268&traceid=V0-153-97fb4bfa06e10882&requestid=20261224122218245251422138&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9519439579&itemId=19636227&vendorItemId=3028750268&traceid=V0-153-97fb4bfa06e10882&requestid=20261224122218245251422138&token=31850C%7CMIXED&pt=0&slot=6"
     }
    ],
    "steps": [
-    "밥에 소금과 깨소금, 참기름을 넣어 간을 맞춘다.",
-    "참치는 고추장으로 버무리고, 통닭은 다져서 데리야끼 소스에 적신다.",
-    "틀에 밥을 깐 뒤 속을 채우고 밥으로 덮는다. 틀뚜껑으로 꾹 눌러 준다.",
-    "삼각김밥김으로 감싸 완성한다."
+    "소고기 다짐육 200g에 고추장 4숟가락, 설탕 1½숟가락, 다진 마늘 1숟가락, 참기름 3숟가락을 넣고 골고루 버무린다.",
+    "팬에 버무린 소고기를 넣고 수분이 날아갈 때까지 볶아 한김 식힌다.",
+    "밥에 참기름을 조금 두르고 고슬고슬하게 섞는다.",
+    "삼각김밥 틀에 밥을 깔고 볶은 소고기고추장을 채운 뒤 밥으로 덮어 틀뚜껑으로 꾹 누른다.",
+    "삼각김밥김으로 감싼다."
    ],
-   "tip": "속을 넣은 다음 틀뚜껑으로 꾹 눌러야 속이 꽉 찬다.",
+   "tip": "소고기는 수분이 날아갈 때까지 볶아야 속이 질척해지지 않는다. 속을 넣은 다음 틀뚜껑으로 꾹 눌러야 속이 꽉 찬다.",
    "videos": [
     {
      "title": "편의점 보다 맛있는 속이 꽉찬 소고기고추장볶음 삼각김밥 만들기. Super delicious Korean Spicy Beef Triangle Sushi recipe.",
@@ -2238,8 +2267,8 @@
     {
      "n": "밥",
      "use": "1인분",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "고추참치",
@@ -2320,8 +2349,8 @@
     {
      "n": "편의점 치킨",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9392135455&itemId=26391846102&vendorItemId=96411213637&traceid=V0-153-527cdc2e3c66981c&clickBeacon=63beef80-0083-11f2-910b-2e4221198d65%7E3&requestid=20261226015111525238813988&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9392135455&itemId=26391846102&vendorItemId=96411213637&traceid=V0-153-527cdc2e3c66981c&clickBeacon=63beef80-0083-11f2-910b-2e4221198d65%7E3&requestid=20261226015111525238813988&token=31850C%7CMIXED&pt=1&slot=4"
     },
     {
      "n": "김치",
@@ -2332,8 +2361,8 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "달걀",
@@ -2365,7 +2394,7 @@
      "url": "https://www.youtube.com/watch?v=nzrhC4bXmDI"
     }
    ],
-   "shop_note": "편의점 치킨은 쿠팡에 없어요. 편의점에서 사세요.",
+   "shop_note": "편의점 치킨은 쿠팡에선 편의점 조각치킨 상품으로 대체돼요.",
    "image": "/static/dish_imgs/chicken_kimchi_bap.jpg",
    "image_t": "/static/dish_imgs/thumbs/chicken_kimchi_bap.jpg",
    "image_from": {
@@ -2389,44 +2418,51 @@
    ],
    "items": [
     {
-     "n": "김치",
-     "use": "한 그릇",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9792693165&itemId=29323402874&vendorItemId=96234728488&traceid=V0-153-ce1e9a503b608382&clickBeacon=cd8c26c0-ff8a-11f1-8238-d3cf64131e74%7E3&requestid=20261224201144360178337648&token=31850C%7CMIXED&pt=1&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9792693165&itemId=29323402874&vendorItemId=96234728488&traceid=V0-153-ce1e9a503b608382&clickBeacon=cd8c26c0-ff8a-11f1-8238-d3cf64131e74%7E3&requestid=20261224201144360178337648&token=31850C%7CMIXED&pt=1&slot=1"
-    },
-    {
      "n": "참치",
-     "use": "150g",
+     "use": "85g",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28762250319&vendorItemId=95699484521&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3849be50-ff8b-11f1-85e5-0d0a86e41b59%7E3&requestid=20261224201443477231130150&token=31850C%7CMIXED&pt=1&slot=3",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28762250319&vendorItemId=95699484521&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3849be50-ff8b-11f1-85e5-0d0a86e41b59%7E3&requestid=20261224201443477231130150&token=31850C%7CMIXED&pt=1&slot=3",
      "memo": "쿠팡은 3캔부터"
     },
     {
+     "n": "들기름",
+     "use": "2큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9351468693&itemId=27742684119&vendorItemId=94703745603&traceid=V0-153-7c918175222446d4&clickBeacon=0eebeb90-002c-11f2-9113-da5baa397dc9%7E3&requestid=20261225152602977091665792&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9351468693&itemId=27742684119&vendorItemId=94703745603&traceid=V0-153-7c918175222446d4&clickBeacon=0eebeb90-002c-11f2-9113-da5baa397dc9%7E3&requestid=20261225152602977091665792&token=31850C%7CMIXED&pt=1&slot=1"
+    },
+    {
      "n": "대파",
-     "use": "1/2대",
+     "use": "35g",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-153-ea3e109dddeaf065&requestid=20261224030825779044464202&token=31850C%7CMIXED&pt=0&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-153-ea3e109dddeaf065&requestid=20261224030825779044464202&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
-     "n": "참기름",
-     "use": "1숟가락",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9519439579&itemId=19636227&vendorItemId=3028750268&traceid=V0-153-97fb4bfa06e10882&requestid=20261224122218245251422138&token=31850C%7CMIXED&pt=0&slot=6",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9519439579&itemId=19636227&vendorItemId=3028750268&traceid=V0-153-97fb4bfa06e10882&requestid=20261224122218245251422138&token=31850C%7CMIXED&pt=0&slot=6"
+     "n": "김치",
+     "use": "500g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9792693165&itemId=29323402874&vendorItemId=96234728488&traceid=V0-153-ce1e9a503b608382&clickBeacon=cd8c26c0-ff8a-11f1-8238-d3cf64131e74%7E3&requestid=20261224201144360178337648&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9792693165&itemId=29323402874&vendorItemId=96234728488&traceid=V0-153-ce1e9a503b608382&clickBeacon=cd8c26c0-ff8a-11f1-8238-d3cf64131e74%7E3&requestid=20261224201144360178337648&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
-     "n": "설탕",
-     "use": "1.5숟가락",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
+     "n": "고춧가루",
+     "use": "1큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7757563012&itemId=20911973109&vendorItemId=3009605777&traceid=V0-153-d0a5b7d980d47662&clickBeacon=932dd460-ff8a-11f1-aca5-19f10b716811%7E3&requestid=20261224201006425058064949&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7757563012&itemId=20911973109&vendorItemId=3009605777&traceid=V0-153-d0a5b7d980d47662&clickBeacon=932dd460-ff8a-11f1-aca5-19f10b716811%7E3&requestid=20261224201006425058064949&token=31850C%7CMIXED&pt=1&slot=4"
+    },
+    {
+     "n": "고추장",
+     "use": "1큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9603999234&itemId=28670238746&vendorItemId=95612210451&traceid=V0-153-ae2e2dc63caa46a9&clickBeacon=a1480f20-ff8a-11f1-b154-37eef64586fc%7E3&requestid=20261224201030102213884091&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9603999234&itemId=28670238746&vendorItemId=95612210451&traceid=V0-153-ae2e2dc63caa46a9&clickBeacon=a1480f20-ff8a-11f1-b154-37eef64586fc%7E3&requestid=20261224201030102213884091&token=31850C%7CMIXED&pt=1&slot=3"
     }
    ],
    "steps": [
-    "가위로 잘라 낸 잘 익은 김치를 참기름과 같이 중불에서 2분 이상 볶는다.",
-    "김치가 숨을 죽이면 설탕 1.5숟가락을 더해 볶는다.",
-    "김치가 든 그릇에 물을 가득 부은 뒤 국물이 80% 졸아들 때까지 센불에서 끓인다.",
-    "불을 끄기 바로 전에 참치를 기름째 투입해 10초간만 볶는다."
+    "통조림 참치 85g을 체에 밭쳐 기름을 뺀다.",
+    "팬을 달구고 들기름 2큰술과 송송 썬 대파 35g을 넣어 볶다가, 잘게 썬 익은 김치 500g을 넣어 볶는다.",
+    "고춧가루 1큰술, 고추장 1큰술, 설탕 1큰술, 다진 마늘 1큰술, 후춧가루 약간, 매실청 1큰술을 넣어 13분 정도 볶는다.",
+    "참치를 넣어 볶다가 통깨 1큰술, 참기름 1큰술을 넣어 섞는다.",
+    "그릇에 담는다."
    ],
-   "tip": "참치는 마지막 10초에만 넣어야 비린내가 안 난다.",
+   "tip": "참치는 마지막에 넣고 짧게 볶아야 비린내가 안 난다. 매실청 1큰술이 김치의 신맛을 잡아 준다.",
    "videos": [
     {
      "title": "[최요비] 1분 레시피 | 참치김치볶음 | 김선영",
@@ -2553,8 +2589,8 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "조미김",
@@ -2609,40 +2645,67 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 참치마요덮밥 만드는법 백종원 황금레시피 소스만들기 간단한 자취요리 아이들 반찬 재료 : E049",
-     "u": "https://www.youtube.com/watch?v=a6lK9NA7jgI",
+     "s": "유튜브 · 참치마요 참지마요.. 마요덮밥 3가지 완전정복 tuna.chicken.spam mayo with rice ツナ.チキン. スパム マヨ丼",
+     "u": "https://www.youtube.com/watch?v=DBQ-TJguJU8",
      "r": null
     }
    ],
    "items": [
     {
-     "n": "참치마요 삼각김밥",
-     "use": "2개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡은 3개입·14개입 묶음"
+     "n": "밥",
+     "use": "1공기",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
-     "n": "편의점 치킨",
-     "use": "1개",
-     "l": "",
-     "p": ""
+     "n": "양파",
+     "use": "1/4개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7"
     },
     {
-     "n": "마요네즈",
-     "use": "1숟가락",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2"
+     "n": "간장",
+     "use": "1큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8901800465&itemId=29037940764&vendorItemId=95965199746&traceid=V0-153-dfa55cee14efa6b5&clickBeacon=96031470-ff8a-11f1-8171-bfddabedb569%7E3&requestid=20261224201011230044469328&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8901800465&itemId=29037940764&vendorItemId=95965199746&traceid=V0-153-dfa55cee14efa6b5&clickBeacon=96031470-ff8a-11f1-8171-bfddabedb569%7E3&requestid=20261224201011230044469328&token=31850C%7CMIXED&pt=1&slot=3"
+    },
+    {
+     "n": "올리고당",
+     "use": "1큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7038369303&itemId=17397493773&vendorItemId=84566952035&traceid=V0-153-960e4f6ba8477ff5&clickBeacon=e41ce820-0075-11f2-b11a-43433a6a9a09%7E3&requestid=20261226001433984015775653&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7038369303&itemId=17397493773&vendorItemId=84566952035&traceid=V0-153-960e4f6ba8477ff5&clickBeacon=e41ce820-0075-11f2-b11a-43433a6a9a09%7E3&requestid=20261226001433984015775653&token=31850C%7CMIXED&pt=1&slot=4"
+    },
+    {
+     "n": "참치",
+     "use": "1/2캔",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28762250319&vendorItemId=95699484521&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3849be50-ff8b-11f1-85e5-0d0a86e41b59%7E3&requestid=20261224201443477231130150&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28762250319&vendorItemId=95699484521&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3849be50-ff8b-11f1-85e5-0d0a86e41b59%7E3&requestid=20261224201443477231130150&token=31850C%7CMIXED&pt=1&slot=3",
+     "memo": "쿠팡은 3캔부터"
+    },
+    {
+     "n": "치킨",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9392135455&itemId=26391846102&vendorItemId=96411213637&traceid=V0-153-527cdc2e3c66981c&clickBeacon=63beef80-0083-11f2-910b-2e4221198d65%7E3&requestid=20261226015111525238813988&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9392135455&itemId=26391846102&vendorItemId=96411213637&traceid=V0-153-527cdc2e3c66981c&clickBeacon=63beef80-0083-11f2-910b-2e4221198d65%7E3&requestid=20261226015111525238813988&token=31850C%7CMIXED&pt=1&slot=4"
     }
    ],
    "steps": [
-    "삼각김밥의 김은 떼어 따로 두고 밥만 남긴다.",
-    "남긴 밥에 참치마요를 넣어 고루 섞는다.",
-    "찢어 놓은 치킨을 밥 위에 얹고 전자레인지로 3분 돌린다.",
-    "잘게 찢은 김을 올린 뒤 마요네즈를 뿌려 마무리한다."
+    "양파 1/4개를 채 썰어 간장 1큰술, 물 1큰술, 올리고당 1큰술(1:1:1)과 함께 팬에 넣고 조린다.",
+    "참치 반 개를 마요네즈 1숟가락, 설탕 반 숟가락과 섞어 참치마요를 만든다.",
+    "달걀 2개를 풀어 스크램블처럼 반쯤 익힌다.",
+    "그릇에 밥을 담고 간장양파조림, 참치마요, 치킨을 올린다.",
+    "마요네즈를 뿌리고 김가루를 올려 마무리한다."
    ],
-   "tip": "참치마요 삼각김밥에 간장소스가 들어간 제품을 고르면 맛이 더 비슷해진다.",
+   "tip": "간장·물·올리고당은 1:1:1 비율이다. 치킨은 남은 치킨을 원하는 만큼 넣는다.",
    "videos": [
+    {
+     "title": "참치마요 참지마요.. 마요덮밥 3가지 완전정복 tuna.chicken.spam mayo with rice ツナ.チキン. スパム マヨ丼",
+     "channel": "한끼냠",
+     "views": 29666,
+     "pub": "2020-03-26",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=DBQ-TJguJU8"
+    },
     {
      "title": "참치마요덮밥 만드는법 백종원 황금레시피 소스만들기 간단한 자취요리 아이들 반찬 재료 : E049",
      "channel": "ggangs_kitchen",
@@ -2668,7 +2731,6 @@
      "url": "https://www.youtube.com/watch?v=XPUqEIa62po"
     }
    ],
-   "shop_note": "삼각김밥은 쿠팡에서 낱개로 팔지 않아요(3개입·14개입 묶음).",
    "image": "/static/dish_imgs/chamchimayo_chicken.jpg",
    "image_t": "/static/dish_imgs/thumbs/chamchimayo_chicken.jpg",
    "image_from": {
@@ -2701,8 +2763,8 @@
     {
      "n": "간장닭강정",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8515086269&itemId=24650576691&vendorItemId=91661187257&traceid=V0-153-8dc9b69b0ba30010&requestid=20261226015639117238816559&token=31850C%7CMIXED&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8515086269&itemId=24650576691&vendorItemId=91661187257&traceid=V0-153-8dc9b69b0ba30010&requestid=20261226015639117238816559&token=31850C%7CMIXED&pt=0&slot=2"
     },
     {
      "n": "모짜렐라치즈",
@@ -2775,9 +2837,9 @@
     {
      "n": "편의점 닭꼬치",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8497143877&itemId=24593525287&vendorItemId=91605148555&traceid=V0-153-7fbf744dd1307bab&requestid=20261226015121151305887597&token=31850C%7CMIXED&pt=0&slot=9",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8497143877&itemId=24593525287&vendorItemId=91605148555&traceid=V0-153-7fbf744dd1307bab&requestid=20261226015121151305887597&token=31850C%7CMIXED&pt=0&slot=9",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "양파",
@@ -2794,14 +2856,14 @@
     {
      "n": "메밀소바장국",
      "use": "1큰술",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9737455478&itemId=18625453472&vendorItemId=85760839966&traceid=V0-153-042cd6ed6c74c0fa&requestid=20261226015122474024445578&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9737455478&itemId=18625453472&vendorItemId=85760839966&traceid=V0-153-042cd6ed6c74c0fa&requestid=20261226015122474024445578&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     }
    ],
    "steps": [
@@ -2931,8 +2993,8 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "달걀",
@@ -3017,8 +3079,8 @@
     {
      "n": "스팸",
      "use": "1/2통",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6135467626&itemId=19565688168&vendorItemId=86673561691&traceid=V0-153-1028a4cddb1a0551&requestid=20261226015625146255085706&token=31850C%7CMIXED&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6135467626&itemId=19565688168&vendorItemId=86673561691&traceid=V0-153-1028a4cddb1a0551&requestid=20261226015625146255085706&token=31850C%7CMIXED&pt=0&slot=2",
      "memo": "쿠팡은 10개입부터"
     },
     {
@@ -3030,8 +3092,8 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "양파",
@@ -3105,8 +3167,8 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "달걀",
@@ -3193,8 +3255,8 @@
     {
      "n": "감자과자",
      "use": "1봉",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=13288253&itemId=1053055&vendorItemId=95588560916&traceid=V0-153-2e37966f6e32b9f7&requestid=20261226015644991267938945&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=13288253&itemId=1053055&vendorItemId=95588560916&traceid=V0-153-2e37966f6e32b9f7&requestid=20261226015644991267938945&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "모짜렐라치즈",
@@ -3205,8 +3267,9 @@
     {
      "n": "스트링치즈",
      "use": "2개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "체다치즈",
@@ -3247,7 +3310,6 @@
      "url": "https://www.youtube.com/watch?v=NIuKgrNhdFk"
     }
    ],
-   "shop_note": "감자과자는 쿠팡에서 12개입 묶음이 기본이에요.",
    "image": "/static/dish_imgs/oji_cheese_fry.jpg",
    "image_t": "/static/dish_imgs/thumbs/oji_cheese_fry.jpg",
    "image_from": {
@@ -3273,14 +3335,15 @@
     {
      "n": "오감자",
      "use": "한 접시",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=10120524&itemId=24179271842&vendorItemId=91197191198&traceid=V0-153-3969fe4b316d67e4&requestid=20261226015646398147298109&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=10120524&itemId=24179271842&vendorItemId=91197191198&traceid=V0-153-3969fe4b316d67e4&requestid=20261226015646398147298109&token=31850C%7CMIXED&pt=0&slot=6"
     },
     {
      "n": "스트링치즈",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "체다치즈",
@@ -3354,8 +3417,8 @@
     {
      "n": "나쵸과자",
      "use": "1봉",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1022171&itemId=4203497&vendorItemId=3005060280&traceid=V0-153-969500c97a1ee52d&requestid=20261226015129594169764325&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1022171&itemId=4203497&vendorItemId=3005060280&traceid=V0-153-969500c97a1ee52d&requestid=20261226015129594169764325&token=31850C%7CMIXED&pt=0&slot=8",
      "memo": "쿠팡은 12개입부터"
     },
     {
@@ -3374,8 +3437,9 @@
     {
      "n": "스트링치즈",
      "use": "3개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "마요네즈",
@@ -3400,7 +3464,6 @@
      "url": "https://www.youtube.com/watch?v=iOkQLDxSFQQ"
     }
    ],
-   "shop_note": "나쵸는 쿠팡에서 12개입부터 팔아요.",
    "image": "/static/dish_imgs/nacho_cheese.jpg",
    "image_t": "/static/dish_imgs/thumbs/nacho_cheese.jpg",
    "image_from": {
@@ -3417,60 +3480,67 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · Challenge to eat 5 Korean super spicy ramen in 5 minutes🔥 Samyang Ramen eating show★ ㅣ MUKBANG",
-     "u": "https://www.youtube.com/watch?v=T1t9zimGxfk",
+     "s": "유튜브 · 프라이팬 VS 에어프라이어, 백종원이 추천하는 인생 콘치즈는?",
+     "u": "https://www.youtube.com/watch?v=zS_o6psOt9g",
      "r": null
     }
    ],
    "items": [
     {
      "n": "옥수수통조림",
-     "use": "150g",
+     "use": "1캔(340g)",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7944468317&itemId=19174114582&vendorItemId=71052928276&traceid=V0-153-99f79e5806f79b26&clickBeacon=70447570-ff4f-11f1-8f67-cda6cd2b2f05%7E3&requestid=20261224130647578324634847&token=31850C%7CMIXED&pt=1&slot=5",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7944468317&itemId=19174114582&vendorItemId=71052928276&traceid=V0-153-99f79e5806f79b26&clickBeacon=70447570-ff4f-11f1-8f67-cda6cd2b2f05%7E3&requestid=20261224130647578324634847&token=31850C%7CMIXED&pt=1&slot=5",
      "memo": "쿠팡은 6개입부터"
     },
     {
-     "n": "버터",
-     "use": "1큰술",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9626280249&itemId=29424834011&vendorItemId=96353777479&traceid=V0-153-f25c295573581ac5&clickBeacon=d28e2a40-002c-11f2-9d82-a57dd4d580e5%7E3&requestid=20261225153131216251314942&token=31850C%7CMIXED&pt=1&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9626280249&itemId=29424834011&vendorItemId=96353777479&traceid=V0-153-f25c295573581ac5&clickBeacon=d28e2a40-002c-11f2-9d82-a57dd4d580e5%7E3&requestid=20261225153131216251314942&token=31850C%7CMIXED&pt=1&slot=1"
+     "n": "양파",
+     "use": "1/10개(25g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7"
+    },
+    {
+     "n": "황설탕",
+     "use": "1큰술(12g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "마요네즈",
-     "use": "적당량",
+     "use": "4큰술(64g)",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2"
     },
     {
-     "n": "피자치즈",
-     "use": "약간",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9744118628&itemId=29168307603&vendorItemId=96090033158&traceid=V0-153-1c7833d9a7fe480f&requestid=20261224202143771251427357&token=31850C%7CMIXED&pt=0&slot=9",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9744118628&itemId=29168307603&vendorItemId=96090033158&traceid=V0-153-1c7833d9a7fe480f&requestid=20261224202143771251427357&token=31850C%7CMIXED&pt=0&slot=9"
+     "n": "모짜렐라치즈",
+     "use": "1컵(100g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6888037728&itemId=16527490625&vendorItemId=83714437249&traceid=V0-153-767b9e8ab758ef77&clickBeacon=e063ef90-ff48-11f1-9343-589135f89e66%7E3&requestid=20261224121949228287010377&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6888037728&itemId=16527490625&vendorItemId=83714437249&traceid=V0-153-767b9e8ab758ef77&clickBeacon=e063ef90-ff48-11f1-9343-589135f89e66%7E3&requestid=20261224121949228287010377&token=31850C%7CMIXED&pt=1&slot=4"
+    },
+    {
+     "n": "버터",
+     "use": "1큰술(12g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9626280249&itemId=29424834011&vendorItemId=96353777479&traceid=V0-153-f25c295573581ac5&clickBeacon=d28e2a40-002c-11f2-9d82-a57dd4d580e5%7E3&requestid=20261225153131216251314942&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9626280249&itemId=29424834011&vendorItemId=96353777479&traceid=V0-153-f25c295573581ac5&clickBeacon=d28e2a40-002c-11f2-9d82-a57dd4d580e5%7E3&requestid=20261225153131216251314942&token=31850C%7CMIXED&pt=1&slot=1"
     }
    ],
    "steps": [
-    "약불로 팬을 달군 뒤 버터를 녹인다.",
-    "옥수수콘을 국물 1~2숟가락과 함께 넣어 볶는다.",
-    "마요네즈를 더해 뒤적이며 섞는다.",
-    "피자치즈를 올리고 약불에서 녹이면 마무리다."
+    "통조림 옥수수의 물기를 완전히 뺀다.",
+    "양파를 잘게 다진다.",
+    "팬에 버터를 녹여 옥수수와 양파를 볶는다.",
+    "수분이 날아가면 황설탕을 넣고 계속 볶는다.",
+    "양파가 노릇해지면 불을 끄고 마요네즈를 넣어 고루 펴 바른다.",
+    "모짜렐라치즈를 올리고 뚜껑을 덮어 약불에서 녹인다.",
+    "치즈가 완전히 녹으면 파슬리를 뿌려 마무리한다."
    ],
-   "tip": "버터는 약불에서 녹인다. 마요네즈 양으로 고소함을 조절한다.",
+   "tip": "에어프라이어 버전은 양파 1/6개(40g)에 후추를 더해 180도에서 9~10분 굽는다. 파슬리를 뿌려 마무리한다.",
    "videos": [
     {
-     "title": "Challenge to eat 5 Korean super spicy ramen in 5 minutes🔥 Samyang Ramen eating show★ ㅣ MUKBANG",
-     "channel": "굿찌 GOODZZI",
-     "views": 5442930,
-     "pub": "2022-12-22",
-     "kind": "리뷰",
-     "url": "https://www.youtube.com/watch?v=T1t9zimGxfk"
-    },
-    {
-     "title": "[ENG] Frying Pan vs Air Fryer: Baek Jong-won's Ultimate Corn Cheese?",
+     "title": "프라이팬 VS 에어프라이어, 백종원이 추천하는 인생 콘치즈는?",
      "channel": "백종원 PAIK JONG WON",
      "views": 4293857,
      "pub": "2020-06-18",
-     "kind": "리뷰",
+     "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=zS_o6psOt9g"
     }
    ],
@@ -3500,20 +3570,21 @@
     {
      "n": "스파게티 라면",
      "use": "1봉",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331000386&itemId=17909995523&vendorItemId=85067934277&traceid=V0-153-a4b1abc1ba64cf68&requestid=20261226015130917204056543&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331000386&itemId=17909995523&vendorItemId=85067934277&traceid=V0-153-a4b1abc1ba64cf68&requestid=20261226015130917204056543&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "감자과자",
      "use": "2종이컵",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=13288253&itemId=1053055&vendorItemId=95588560916&traceid=V0-153-2e37966f6e32b9f7&requestid=20261226015644991267938945&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=13288253&itemId=1053055&vendorItemId=95588560916&traceid=V0-153-2e37966f6e32b9f7&requestid=20261226015644991267938945&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "스트링치즈",
      "use": "3개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "파슬리",
@@ -3562,37 +3633,46 @@
    ],
    "items": [
     {
-     "n": "라면",
-     "use": "1봉지",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7958974&itemId=93553&vendorItemId=3000207618&traceid=V0-153-2d25f09476b2dcfc&requestid=20261224201310882205717123&token=31850C%7CMIXED&pt=0&slot=10",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7958974&itemId=93553&vendorItemId=3000207618&traceid=V0-153-2d25f09476b2dcfc&requestid=20261224201310882205717123&token=31850C%7CMIXED&pt=0&slot=10"
+     "n": "라면사리",
+     "use": "2봉지",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5122093303&itemId=21486173866&vendorItemId=90822445489&traceid=V0-153-02a069d853b6f147&requestid=20261226025647792267931280&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5122093303&itemId=21486173866&vendorItemId=90822445489&traceid=V0-153-02a069d853b6f147&requestid=20261226025647792267931280&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
-     "n": "견과류",
-     "use": "3봉지",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9542160558&itemId=28464286405&vendorItemId=95414668710&traceid=V0-153-22e7c88d7f6c154d&requestid=20261224201745615286196667&token=31850C%7CMIXED&pt=0&slot=10",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9542160558&itemId=28464286405&vendorItemId=95414668710&traceid=V0-153-22e7c88d7f6c154d&requestid=20261224201745615286196667&token=31850C%7CMIXED&pt=0&slot=10"
+     "n": "볶은깨",
+     "use": "20g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7119770396&itemId=29142434287&vendorItemId=96065950823&traceid=V0-153-cd21fb375249480a&clickBeacon=9bae57e0-ff8a-11f1-810f-d5a827f3dada%7E3&requestid=20261224201020744231131528&token=31850C%7CMIXED&pt=1&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7119770396&itemId=29142434287&vendorItemId=96065950823&traceid=V0-153-cd21fb375249480a&clickBeacon=9bae57e0-ff8a-11f1-810f-d5a827f3dada%7E3&requestid=20261224201020744231131528&token=31850C%7CMIXED&pt=1&slot=2"
+    },
+    {
+     "n": "땅콩",
+     "use": "한줌",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9698815926&itemId=29011967574&vendorItemId=95940064588&traceid=V0-153-ded8894dbe1f3b58&clickBeacon=3f807c20-002d-11f2-970c-61d1de45c80c%7E3&requestid=20261225153433981165220692&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9698815926&itemId=29011967574&vendorItemId=95940064588&traceid=V0-153-ded8894dbe1f3b58&clickBeacon=3f807c20-002d-11f2-970c-61d1de45c80c%7E3&requestid=20261225153433981165220692&token=31850C%7CMIXED&pt=1&slot=1"
+    },
+    {
+     "n": "조청",
+     "use": "230g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7041959056&itemId=20721143836&vendorItemId=92983616633&traceid=V0-153-07069b2c39054b8c&clickBeacon=23ee8050-fefd-11f1-94c3-6838d1590943%7E3&requestid=20261224031740743015778148&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7041959056&itemId=20721143836&vendorItemId=92983616633&traceid=V0-153-07069b2c39054b8c&clickBeacon=23ee8050-fefd-11f1-94c3-6838d1590943%7E3&requestid=20261224031740743015778148&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "설탕",
-     "use": "5숟가락",
+     "use": "50g",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
-    },
-    {
-     "n": "올리고당",
-     "use": "2숟가락",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7038369303&itemId=17397493773&vendorItemId=84566952035&traceid=V0-153-960e4f6ba8477ff5&clickBeacon=e41ce820-0075-11f2-b11a-43433a6a9a09%7E3&requestid=20261226001433984015775653&token=31850C%7CMIXED&pt=1&slot=4",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7038369303&itemId=17397493773&vendorItemId=84566952035&traceid=V0-153-960e4f6ba8477ff5&clickBeacon=e41ce820-0075-11f2-b11a-43433a6a9a09%7E3&requestid=20261226001433984015775653&token=31850C%7CMIXED&pt=1&slot=4"
     }
    ],
    "steps": [
-    "라면 면은 봉지에 넣어 잘게 부숴 둔다.",
-    "설탕과 올리고당, 물 1/4종이컵을 팬에 넣어 끓인다.",
-    "설탕이 녹아 없어지면 부순 라면과 견과류를 투입해 고루 섞는다.",
-    "용기에 꾹 눌러 담은 뒤 식힌다."
+    "라면사리를 비닐에 넣어 부수고, 작은 부스러기는 체에 내린다.",
+    "튀김솥에 식용유를 붓고 가열한 뒤 라면을 넣고 튀긴다.",
+    "튀긴 라면은 기름종이에 올려 기름을 완전히 뺀다.",
+    "볼에 라면과 준비한 볶은깨·땅콩을 합친다.",
+    "약불로 달군 궁중팬에 식용유를 둘러 코팅한 뒤 조청을 넣고, 끓으면 설탕을 넣는다.",
+    "바글바글 끓으면 라면과 견과류를 넣고 골고루 묻을 때까지 버무린다.",
+    "종이호일을 깐 사각판에 붓고 꾹꾹 눌러 펼친 뒤 20~30분 식혀 원하는 크기로 썬다."
    ],
-   "tip": "한 덩어리로 굳으려면 식기 전에 눌러 담아야 한다.",
+   "tip": "너무 오래 말리면 자를 때 부서진다. 남은 것은 지퍼백에 넣어 냉장 혹은 냉동실에 보관한다.",
    "videos": [
     {
      "title": "Korean Sweets/Sweet Rice Puffs",
@@ -3648,24 +3728,44 @@
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8721911302&itemId=25424630192&vendorItemId=95191217212&traceid=V0-153-820d2e1ee6633ab7&clickBeacon=f0555120-ff91-11f1-b419-1d1d98aeec3b%7E3&requestid=20261224210249161145433575&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
-     "n": "샐러드",
-     "use": "1팩",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6267481550&itemId=12798421109&vendorItemId=80064458324&traceid=V0-153-f4b6e9b0c073357a&clickBeacon=5b358b80-ff48-11f1-bfbf-d327035a0874%7E3&requestid=20261224121605789098024423&token=31850C%7CMIXED&pt=1&slot=2",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6267481550&itemId=12798421109&vendorItemId=80064458324&traceid=V0-153-f4b6e9b0c073357a&clickBeacon=5b358b80-ff48-11f1-bfbf-d327035a0874%7E3&requestid=20261224121605789098024423&token=31850C%7CMIXED&pt=1&slot=2"
+     "n": "사과",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8274982913&itemId=26333585118&vendorItemId=93310788212&traceid=V0-153-9f99f0066ef82610&clickBeacon=15c13070-0076-11f2-8a20-5ad11a0a5b48%7E3&requestid=20261226001557243315752782&token=31850C%7CMIXED&pt=1&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8274982913&itemId=26333585118&vendorItemId=93310788212&traceid=V0-153-9f99f0066ef82610&clickBeacon=15c13070-0076-11f2-8a20-5ad11a0a5b48%7E3&requestid=20261226001557243315752782&token=31850C%7CMIXED&pt=1&slot=2",
+     "memo": "쿠팡은 8~10개입 묶음"
     },
     {
-     "n": "닭가슴살",
-     "use": "1개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8466648312&itemId=24497232416&vendorItemId=91510370755&traceid=V0-153-31f797e27007638b&requestid=20261225152830680297695474&token=31850C%7CGM&pt=0&slot=6",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8466648312&itemId=24497232416&vendorItemId=91510370755&traceid=V0-153-31f797e27007638b&requestid=20261225152830680297695474&token=31850C%7CGM&pt=0&slot=6"
+     "n": "배",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9749549429&itemId=29192326716&vendorItemId=96113135843&traceid=V0-153-ee0618274c63d9f2&requestid=20261225152807648145432709&token=31850C%7CGM&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9749549429&itemId=29192326716&vendorItemId=96113135843&traceid=V0-153-ee0618274c63d9f2&requestid=20261225152807648145432709&token=31850C%7CGM&pt=0&slot=1"
+    },
+    {
+     "n": "귤",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=2336924232&itemId=4046760107&vendorItemId=72030895202&traceid=V0-153-cb7beeb4ea74a705&requestid=20261226002641505203953157&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=2336924232&itemId=4046760107&vendorItemId=72030895202&traceid=V0-153-cb7beeb4ea74a705&requestid=20261226002641505203953157&token=31850C%7CMIXED&pt=0&slot=8"
+    },
+    {
+     "n": "단감",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6101789633&itemId=12145377704&vendorItemId=79416938906&traceid=V0-153-44ce272de2eaadf4&requestid=20261226025649165297699787&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6101789633&itemId=12145377704&vendorItemId=79416938906&traceid=V0-153-44ce272de2eaadf4&requestid=20261226025649165297699787&token=31850C%7CMIXED&pt=0&slot=8"
+    },
+    {
+     "n": "마요네즈",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2"
     }
    ],
    "steps": [
-    "샐러드용 채소는 가늘게 채 썬다.",
-    "닭가슴살은 전자레인지로 2분 데운 다음 찢어 둔다.",
-    "감자칩 위에 채소와 닭가슴살을 차례로 올린다."
+    "사과, 배, 귤, 단감은 한입 크기로 깍둑 썬다.",
+    "옥수수 통조림은 물기를 빼고 건포도는 잘게 다진다.",
+    "사과·배·귤·단감에 마요네즈를 조금 넣어 버무린다.",
+    "감자칩 위에 새싹채소를 깔고 버무린 과일과 옥수수, 건포도를 올린다."
    ],
-   "tip": "바삭함을 살리려면 감자칩은 먹기 직전에 올린다.",
+   "tip": "감자칩은 먹기 직전에 올려야 바삭하다. 과일은 집에 있는 것으로 바꿔도 된다.",
    "videos": [
     {
      "title": "과일 카나페 만들기/감자칩 카나페/연말 홈 파티/크리스마스 디저트/후르츠 디저트/술안주/배 귤 효능/Canape[수현집밥레시피]",
@@ -3736,9 +3836,8 @@
     {
      "n": "다진쪽파",
      "use": "약간",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8226984913&itemId=29195697725&vendorItemId=73953276187&traceid=V0-153-19b76818859c44bd&clickBeacon=988e24e0-0076-11f2-b892-3d25ae8cc70d%7E3&requestid=20261226001936722286887324&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8226984913&itemId=29195697725&vendorItemId=73953276187&traceid=V0-153-19b76818859c44bd&clickBeacon=988e24e0-0076-11f2-b892-3d25ae8cc70d%7E3&requestid=20261226001936722286887324&token=31850C%7CMIXED&pt=1&slot=4"
     }
    ],
    "steps": [
@@ -3805,9 +3904,8 @@
     {
      "n": "핫바",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡은 10개입 묶음이 기본"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6363805424&itemId=25140920248&vendorItemId=92139877758&traceid=V0-153-a15a5b86df8b5820&clickBeacon=3c187be0-0083-11f2-a87d-2e87697977c9%7E3&requestid=20261226015005000178991050&token=31850C%7CMIXED&pt=1&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6363805424&itemId=25140920248&vendorItemId=92139877758&traceid=V0-153-a15a5b86df8b5820&clickBeacon=3c187be0-0083-11f2-a87d-2e87697977c9%7E3&requestid=20261226015005000178991050&token=31850C%7CMIXED&pt=1&slot=5"
     },
     {
      "n": "모짜렐라치즈",
@@ -3855,7 +3953,6 @@
      "url": "https://www.youtube.com/watch?v=NfV1zzHEglQ"
     }
    ],
-   "shop_note": "핫바는 쿠팡에서 10개입 묶음이 기본이에요.",
    "image": "/static/dish_imgs/hotbar_egg_pizza.jpg",
    "image_t": "/static/dish_imgs/thumbs/hotbar_egg_pizza.jpg",
    "image_from": {
@@ -3872,66 +3969,65 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 하루종일 농심 라뽁구리큰사발면 16개 먹어보기🍜 | 농심,라뽁구리,라뽁구리큰사발면,라뽁구리편의점꿀조합,삼각김밥,반숙란,소세지,군만두,유부초밥,김밥,콘치즈,삶은계란,찰순대",
-     "u": "https://www.youtube.com/watch?v=IXqUkumh3dM",
+     "s": "유튜브 · 불 없이! 뚝딱 만드는 치즈순대. 마트 재료 꿀조합이에요!",
+     "u": "https://www.youtube.com/watch?v=kMksKRBOpiA",
      "r": null
     }
    ],
    "items": [
     {
-     "n": "통순대핫바",
-     "use": "3개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡은 10개입 묶음이 기본"
+     "n": "순대",
+     "use": "320g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7257729806&itemId=21005584708&vendorItemId=88069444746&traceid=V0-153-3d695555b60bcf6a&requestid=20261226015057878129534472&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7257729806&itemId=21005584708&vendorItemId=88069444746&traceid=V0-153-3d695555b60bcf6a&requestid=20261226015057878129534472&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "깻잎",
-     "use": "2장",
+     "use": "5장",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6357346236&itemId=13404238888&vendorItemId=80658954948&traceid=V0-153-d593d11826e5f27f&requestid=20261225152702194128595740&token=31850C%7CGM&pt=0&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6357346236&itemId=13404238888&vendorItemId=80658954948&traceid=V0-153-d593d11826e5f27f&requestid=20261225152702194128595740&token=31850C%7CGM&pt=0&slot=1"
     },
     {
-     "n": "양파",
-     "use": "1/2개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7"
+     "n": "청양고추",
+     "use": "2개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6201953316&itemId=6106220628&vendorItemId=73402571318&traceid=V0-153-bbf565437496d4e6&requestid=20261225152556053091664594&token=31850C%7CGM&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6201953316&itemId=6106220628&vendorItemId=73402571318&traceid=V0-153-bbf565437496d4e6&requestid=20261225152556053091664594&token=31850C%7CGM&pt=0&slot=3"
+    },
+    {
+     "n": "대파",
+     "use": "1/5대",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-153-ea3e109dddeaf065&requestid=20261224030825779044464202&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6528172171&itemId=5911958170&vendorItemId=73210037048&traceid=V0-153-ea3e109dddeaf065&requestid=20261224030825779044464202&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "모짜렐라치즈",
-     "use": "70g",
+     "use": "2봉지",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6888037728&itemId=16527490625&vendorItemId=83714437249&traceid=V0-153-767b9e8ab758ef77&clickBeacon=e063ef90-ff48-11f1-9343-589135f89e66%7E3&requestid=20261224121949228287010377&token=31850C%7CMIXED&pt=1&slot=4",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6888037728&itemId=16527490625&vendorItemId=83714437249&traceid=V0-153-767b9e8ab758ef77&clickBeacon=e063ef90-ff48-11f1-9343-589135f89e66%7E3&requestid=20261224121949228287010377&token=31850C%7CMIXED&pt=1&slot=4"
     },
     {
      "n": "고추장",
-     "use": "1큰술",
+     "use": "약 1/2큰술",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9603999234&itemId=28670238746&vendorItemId=95612210451&traceid=V0-153-ae2e2dc63caa46a9&clickBeacon=a1480f20-ff8a-11f1-b154-37eef64586fc%7E3&requestid=20261224201030102213884091&token=31850C%7CMIXED&pt=1&slot=3",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9603999234&itemId=28670238746&vendorItemId=95612210451&traceid=V0-153-ae2e2dc63caa46a9&clickBeacon=a1480f20-ff8a-11f1-b154-37eef64586fc%7E3&requestid=20261224201030102213884091&token=31850C%7CMIXED&pt=1&slot=3"
     }
    ],
    "steps": [
-    "깻잎과 양파는 통순대핫바와 비슷한 크기로 썬다.",
-    "고추장 1큰술과 설탕 1/2큰술, 중국식 매운소스 1큰술을 넣어 자작하게 섞는다.",
-    "만든 소스에 깻잎과 양파, 순대를 넣어 버무린다.",
-    "모짜렐라치즈를 넉넉히 뿌린 다음 전자레인지로 4분 돌린다."
+    "대파와 청양고추는 두께 0.3cm로 송송 썰고, 깻잎은 반으로 잘라 가늘게 채 썬다.",
+    "순대는 두께 0.5cm로 사선 썬다.",
+    "깊은 볼에 토마토소스 약 3/4컵, 간마늘 1큰술, 고추장 약 1/2큰술, 굵은고추가루 1½큰술, 대파를 섞어 양념장을 만든다.",
+    "움푹 파인 접시에 순대를 겹치지 않게 깔고, 양념장을 순대가 덮이도록 올린다.",
+    "청양고추와 깻잎을 골고루 올린 뒤 다시 순대, 양념장, 청양고추, 깻잎 순으로 한 층 더 쌓는다.",
+    "모짜렐라치즈를 전체에 펼쳐 올리고 전자레인지에 약 4분~4분 30초 돌린다."
    ],
-   "tip": "소스가 자작해지면 순대가 퍼지므로 반의 반쯤 잠길 만큼만 붓는다.",
+   "tip": "1000W 전자레인지 기준 4분 20초. 토마토소스 간이 약하면 꽃소금이나 진간장으로 간을 맞춘다. 그릇이 뜨거우니 행주나 장갑을 끼고 꺼낸다.",
    "videos": [
     {
-     "title": "하루종일 농심 라뽁구리큰사발면 16개 먹어보기🍜 | 농심,라뽁구리,라뽁구리큰사발면,라뽁구리편의점꿀조합,삼각김밥,반숙란,소세지,군만두,유부초밥,김밥,콘치즈,삶은계란,찰순대",
-     "channel": "김복순",
-     "views": 376180,
-     "pub": "2026-02-02",
-     "kind": "레시피",
-     "url": "https://www.youtube.com/watch?v=IXqUkumh3dM"
-    },
-    {
-     "title": "Simple No-Cook Cheese Soondae! A Perfect Combo of Store-Bought Ingredients!",
+     "title": "불 없이! 뚝딱 만드는 치즈순대. 마트 재료 꿀조합이에요!",
      "channel": "백종원 PAIK JONG WON",
      "views": 356375,
      "pub": "2021-06-10",
-     "kind": "리뷰",
+     "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=kMksKRBOpiA"
     },
     {
@@ -3974,9 +4070,8 @@
     {
      "n": "컵오뎅탕",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8299990350&itemId=23992682355&vendorItemId=91013661091&traceid=V0-153-2fba237cf1d7b975&requestid=20261226015713596044462394&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8299990350&itemId=23992682355&vendorItemId=91013661091&traceid=V0-153-2fba237cf1d7b975&requestid=20261226015713596044462394&token=31850C%7CMIXED&pt=0&slot=7"
     },
     {
      "n": "뜨거운 물",
@@ -4050,15 +4145,14 @@
     {
      "n": "자른김치",
      "use": "80g",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9792693165&itemId=29323402874&vendorItemId=96234728488&traceid=V0-153-ce1e9a503b608382&clickBeacon=cd8c26c0-ff8a-11f1-8238-d3cf64131e74%7E3&requestid=20261224201144360178337648&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9792693165&itemId=29323402874&vendorItemId=96234728488&traceid=V0-153-ce1e9a503b608382&clickBeacon=cd8c26c0-ff8a-11f1-8238-d3cf64131e74%7E3&requestid=20261224201144360178337648&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "콩나물",
@@ -4130,15 +4224,16 @@
     {
      "n": "치즈빵",
      "use": "1봉지",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=32566114&itemId=18951236932&vendorItemId=88700021640&traceid=V0-153-fd2cb49abf185ea6&requestid=20261226015813198178990176&token=31850C%7CMIXED&pt=0&slot=9",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=32566114&itemId=18951236932&vendorItemId=88700021640&traceid=V0-153-fd2cb49abf185ea6&requestid=20261226015813198178990176&token=31850C%7CMIXED&pt=0&slot=9",
+     "memo": "쿠팡은 6개입 묶음"
     },
     {
      "n": "소시지바",
      "use": "4개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1722835322&itemId=19271933271&vendorItemId=86387108341&traceid=V0-153-bff3783bb8275b7b&clickBeacon=65ddbb60-0084-11f2-8051-bb64da7d9286%7E3&requestid=20261226015824635044462806&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1722835322&itemId=19271933271&vendorItemId=86387108341&traceid=V0-153-bff3783bb8275b7b&clickBeacon=65ddbb60-0084-11f2-8051-bb64da7d9286%7E3&requestid=20261226015824635044462806&token=31850C%7CMIXED&pt=1&slot=1",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "샐러드",
@@ -4149,8 +4244,8 @@
     {
      "n": "머스터드소스",
      "use": "약간",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8413329969&itemId=24327706850&vendorItemId=91343363563&traceid=V0-153-9e753c10c24cad94&clickBeacon=ea722980-fefc-11f1-b798-96a909be0d7d%7E3&requestid=20261224031604302044466179&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8413329969&itemId=24327706850&vendorItemId=91343363563&traceid=V0-153-9e753c10c24cad94&clickBeacon=ea722980-fefc-11f1-b798-96a909be0d7d%7E3&requestid=20261224031604302044466179&token=31850C%7CMIXED&pt=1&slot=1"
     }
    ],
    "steps": [
@@ -4219,8 +4314,8 @@
     {
      "n": "굵은소금",
      "use": "4큰술",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4"
     }
    ],
    "steps": [
@@ -4282,14 +4377,14 @@
     {
      "n": "미트볼",
      "use": "3개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6429568406&itemId=13869999362&vendorItemId=93041073442&traceid=V0-153-51c70de0d0f8a593&clickBeacon=620dbd10-0083-11f2-af20-15881cea470d%7E3&requestid=20261226015108718069991395&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6429568406&itemId=13869999362&vendorItemId=93041073442&traceid=V0-153-51c70de0d0f8a593&clickBeacon=620dbd10-0083-11f2-af20-15881cea470d%7E3&requestid=20261226015108718069991395&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "반숙란",
      "use": "2개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8542730956&itemId=24739104663&vendorItemId=91747830574&traceid=V0-153-a073f607b9d10e88&requestid=20261224202250090044467754&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8542730956&itemId=24739104663&vendorItemId=91747830574&traceid=V0-153-a073f607b9d10e88&requestid=20261224202250090044467754&token=31850C%7CGM&pt=0&slot=2"
     },
     {
      "n": "달걀",
@@ -4300,8 +4395,8 @@
     {
      "n": "나쵸과자",
      "use": "1/2봉",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1022171&itemId=4203497&vendorItemId=3005060280&traceid=V0-153-969500c97a1ee52d&requestid=20261226015129594169764325&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1022171&itemId=4203497&vendorItemId=3005060280&traceid=V0-153-969500c97a1ee52d&requestid=20261226015129594169764325&token=31850C%7CMIXED&pt=0&slot=8",
      "memo": "쿠팡은 12개입부터"
     },
     {
@@ -4367,44 +4462,50 @@
    ],
    "items": [
     {
-     "n": "달걀",
-     "use": "3개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
-    },
-    {
-     "n": "참치",
-     "use": "1캔",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28762250319&vendorItemId=95699484521&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3849be50-ff8b-11f1-85e5-0d0a86e41b59%7E3&requestid=20261224201443477231130150&token=31850C%7CMIXED&pt=1&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28762250319&vendorItemId=95699484521&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3849be50-ff8b-11f1-85e5-0d0a86e41b59%7E3&requestid=20261224201443477231130150&token=31850C%7CMIXED&pt=1&slot=3",
+     "n": "참치캔",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28330898061&vendorItemId=96175101241&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3aa02a30-0077-11f2-9cbd-bf5433da706f%7E3&requestid=20261226002408597178990446&token=31850C%7CMIXED&pt=1&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6858666780&itemId=28330898061&vendorItemId=96175101241&traceid=V0-153-3f0efd58b32c5dd6&clickBeacon=3aa02a30-0077-11f2-9cbd-bf5433da706f%7E3&requestid=20261226002408597178990446&token=31850C%7CMIXED&pt=1&slot=6",
      "memo": "쿠팡은 3캔부터"
     },
     {
      "n": "옥수수콘",
-     "use": "4숟가락",
+     "use": "1/2캔",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7944468317&itemId=19174114582&vendorItemId=71052928276&traceid=V0-153-99f79e5806f79b26&clickBeacon=70447570-ff4f-11f1-8f67-cda6cd2b2f05%7E3&requestid=20261224130647578324634847&token=31850C%7CMIXED&pt=1&slot=5",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7944468317&itemId=19174114582&vendorItemId=71052928276&traceid=V0-153-99f79e5806f79b26&clickBeacon=70447570-ff4f-11f1-8f67-cda6cd2b2f05%7E3&requestid=20261224130647578324634847&token=31850C%7CMIXED&pt=1&slot=5",
      "memo": "쿠팡은 6개입부터"
     },
     {
-     "n": "소금",
-     "use": "약간",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4"
+     "n": "달걀",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
     },
     {
-     "n": "후추",
-     "use": "약간",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8636251214&itemId=25058534578&vendorItemId=92062798410&traceid=V0-153-3b002b29e7045372&clickBeacon=e06221d0-fefb-11f1-a882-a90c1f2b0aad%7E3&requestid=20261224030837970147290668&token=31850C%7CMIXED&pt=1&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8636251214&itemId=25058534578&vendorItemId=92062798410&traceid=V0-153-3b002b29e7045372&clickBeacon=e06221d0-fefb-11f1-a882-a90c1f2b0aad%7E3&requestid=20261224030837970147290668&token=31850C%7CMIXED&pt=1&slot=1"
+     "n": "양파",
+     "use": "1/4개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7"
+    },
+    {
+     "n": "부침가루",
+     "use": "2큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8636235642&itemId=25058469186&vendorItemId=92062734267&traceid=V0-153-550b7a50b0f85958&clickBeacon=5accf030-fefc-11f1-a6b9-acd31f29b609%7E3&requestid=20261224031203341082847342&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8636235642&itemId=25058469186&vendorItemId=92062734267&traceid=V0-153-550b7a50b0f85958&clickBeacon=5accf030-fefc-11f1-a6b9-acd31f29b609%7E3&requestid=20261224031203341082847342&token=31850C%7CMIXED&pt=1&slot=1"
+    },
+    {
+     "n": "당근",
+     "use": "조금",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6202345562&itemId=19303850378&vendorItemId=86418247788&traceid=V0-153-e4697a05f924f886&requestid=20261224123034844262815047&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6202345562&itemId=19303850378&vendorItemId=86418247788&traceid=V0-153-e4697a05f924f886&requestid=20261224123034844262815047&token=31850C%7CMIXED&pt=0&slot=6"
     }
    ],
    "steps": [
-    "참치의 기름기는 꼭 빼 둔다.",
-    "볼에 옥수수콘과 참치, 달걀을 담고 소금, 후추로 간해 반죽한다.",
-    "기름을 두른 달군 팬에 반죽을 한 입 크기로 떼어 부친다."
+    "참치는 체에 밭쳐 기름을 빼고, 양파 1/4개와 당근 조금은 잘게 다진다.",
+    "볼에 참치캔, 옥수수콘 1/2캔, 달걀 1개, 양파, 당근, 청·홍고추 2개, 부침가루 2큰술, 소금 1/2작은술을 넣고 섞는다.",
+    "달군 팬에 오일을 두르고 반죽을 한 숟가락씩 떠 넣어 앞뒤가 노릇노릇하게 부친다."
    ],
-   "tip": "반죽이 묽다면 부침가루 한 숟가락을 더한다. 야식으로 5분이면 충분하다.",
+   "tip": "청·홍고추 2개와 소금 1/2작은술까지가 영상 기준 간이다. 반죽은 한 숟가락씩 떠 넣어야 동그랗게 부쳐진다.",
    "videos": [
     {
      "title": "옥수수 참치전 만들기 / 입안에서 톡톡~ 식감까지 꽉 잡은 참치동그랑땡",
@@ -4464,28 +4565,29 @@
     {
      "n": "구슬아이스크림",
      "use": "1개",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7441915396&itemId=19353766494&vendorItemId=86466952122&traceid=V0-153-75a97756666b24f2&requestid=20261226015207034129921831&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7441915396&itemId=19353766494&vendorItemId=86466952122&traceid=V0-153-75a97756666b24f2&requestid=20261226015207034129921831&token=31850C%7CMIXED&pt=0&slot=8",
      "memo": "쿠팡은 묶음만"
     },
     {
      "n": "밀키스",
      "use": "1캔",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8043335700&itemId=27266755250&vendorItemId=94233526370&traceid=V0-153-1317c135ed68317d&requestid=20261226015720475297693257&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8043335700&itemId=27266755250&vendorItemId=94233526370&traceid=V0-153-1317c135ed68317d&requestid=20261226015720475297693257&token=31850C%7CMIXED&pt=0&slot=6",
+     "memo": "쿠팡은 6개입 묶음"
     },
     {
      "n": "초코우유",
      "use": "1개",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8184471988&itemId=25321505379&vendorItemId=92316452495&traceid=V0-153-6d6694e5a5e579e4&requestid=20261226015721840069990839&token=31850C%7CMIXED&tcsa-1&pt=1&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8184471988&itemId=25321505379&vendorItemId=92316452495&traceid=V0-153-6d6694e5a5e579e4&requestid=20261226015721840069990839&token=31850C%7CMIXED&tcsa-1&pt=1&slot=6",
      "memo": "쿠팡은 16개입 세트만"
     },
     {
      "n": "죠리퐁",
      "use": "1봉",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7680008043&itemId=20392901671&vendorItemId=85251358522&traceid=V0-153-447e69a7e34b52c0&requestid=20261226015212514044464442&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7680008043&itemId=20392901671&vendorItemId=85251358522&traceid=V0-153-447e69a7e34b52c0&requestid=20261226015212514044464442&token=31850C%7CMIXED&pt=0&slot=8"
     }
    ],
    "steps": [
@@ -4521,7 +4623,6 @@
      "url": "https://www.youtube.com/watch?v=x7d1696ww5g"
     }
    ],
-   "shop_note": "초코우유는 쿠팡에서 16개입 세트만, 우유는 4개입 묶음만 팔아요.",
    "image": "/static/dish_imgs/drink_mix.jpg",
    "image_t": "/static/dish_imgs/thumbs/drink_mix.jpg",
    "image_from": {
@@ -4547,9 +4648,9 @@
     {
      "n": "딸기우유",
      "use": "1/2컵",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡은 4개입 묶음"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8284074738&itemId=25120388664&vendorItemId=95916293994&traceid=V0-153-44068ad7542382db&clickBeacon=89ac6880-0083-11f2-979c-ab31719e8118%7E3&requestid=20261226015215217129923162&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8284074738&itemId=25120388664&vendorItemId=95916293994&traceid=V0-153-44068ad7542382db&clickBeacon=89ac6880-0083-11f2-979c-ab31719e8118%7E3&requestid=20261226015215217129923162&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "요구르트",
@@ -4560,8 +4661,9 @@
     {
      "n": "밀키스",
      "use": "2/3캔",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8043335700&itemId=27266755250&vendorItemId=94233526370&traceid=V0-153-1317c135ed68317d&requestid=20261226015720475297693257&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8043335700&itemId=27266755250&vendorItemId=94233526370&traceid=V0-153-1317c135ed68317d&requestid=20261226015720475297693257&token=31850C%7CMIXED&pt=0&slot=6",
+     "memo": "쿠팡은 6개입 묶음"
     }
    ],
    "steps": [
@@ -4612,47 +4714,46 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 뚱바라떼 아시는 분? 한국인도 잘 모르는 편의점 라떼 레시피! 바나나 우유와 커피와의 만남 술술 이야기하는 중동 현지인들...",
-     "u": "https://www.youtube.com/watch?v=kaZToJyncRM",
+     "s": "유튜브 · GS25편의점 5가지 맛 오리지널 바나나, 바나나 라이트, 바나나 무가당, 메론맛, 딸기맛 뚱바라떼 도전",
+     "u": "https://www.youtube.com/watch?v=fVWea0O9qxU",
      "r": null
     }
    ],
    "items": [
     {
-     "n": "바닐라 라떼(아카페라)",
-     "use": "240ml",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
-    },
-    {
      "n": "메론맛 우유",
-     "use": "240ml",
-     "l": "",
-     "p": "",
+     "use": "1팩",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7209453906&itemId=25280155212&vendorItemId=92275744404&traceid=V0-153-eab7a827511de032&requestid=20261226015723308129534785&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7209453906&itemId=25280155212&vendorItemId=92275744404&traceid=V0-153-eab7a827511de032&requestid=20261226015723308129534785&token=31850C%7CMIXED&pt=0&slot=1",
      "memo": "쿠팡은 4개입 묶음"
     },
     {
-     "n": "얼음",
-     "use": "적당량",
-     "l": "",
-     "p": ""
+     "n": "CAFÉ25 에스프레소",
+     "use": "1샷",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9262366501&itemId=27406269261&vendorItemId=94371932612&traceid=V0-153-89674784aff8a3e8&clickBeacon=dee5d840-ff8e-11f1-8fed-0bc8d3186ae3%7E3&requestid=20261224204051454285071330&token=31850C%7CMIXED&pt=1&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9262366501&itemId=27406269261&vendorItemId=94371932612&traceid=V0-153-89674784aff8a3e8&clickBeacon=dee5d840-ff8e-11f1-8fed-0bc8d3186ae3%7E3&requestid=20261224204051454285071330&token=31850C%7CMIXED&pt=1&slot=5"
+    },
+    {
+     "n": "라지 아이스컵",
+     "use": "1개",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6991772665&itemId=17114730488&vendorItemId=84288351550&traceid=V0-153-5f0f5a610676f3ed&requestid=20261226015321539255086703&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6991772665&itemId=17114730488&vendorItemId=84288351550&traceid=V0-153-5f0f5a610676f3ed&requestid=20261226015321539255086703&token=31850C%7CGM&pt=0&slot=2"
     }
    ],
    "steps": [
-    "컵에 얼음을 담고 살짝 녹을 때까지 둔다.",
-    "바닐라 라떼를 부어 넣는다.",
-    "메론맛 우유를 더한 뒤 빨대로 저어 마무리한다."
+    "라지 아이스컵을 준비한다.",
+    "컵에 메론맛 우유를 먼저 붓는다.",
+    "CAFÉ25 머신에서 에스프레소를 1샷만 뽑아 붓고 섞는다."
    ],
-   "tip": "얼음을 넉넉히 넣어 반쯤 녹았을 때가 가장 맛있다.",
+   "tip": "에스프레소는 2샷이 아니라 1샷이 황금비율이다. 같은 방법을 바나나·바나나 라이트·무가당·딸기맛 우유로 바꿔도 된다.",
    "videos": [
     {
-     "title": "🇰🇷 The Amazing World of Korean Convenience Stores! 🏪✨",
+     "title": "GS25편의점 5가지 맛 오리지널 바나나, 바나나 라이트, 바나나 무가당, 메론맛, 딸기맛 뚱바라떼 도전",
      "channel": "충남홍성GS25편의점",
-     "views": 1869315,
-     "pub": "2026-10-04",
-     "kind": "리뷰",
-     "url": "https://www.youtube.com/watch?v=-Tt5aP3P7pw"
+     "views": 265,
+     "pub": "2026-10-29",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=fVWea0O9qxU"
     },
     {
      "title": "단돈 2800원! GS25 토스 결제로 초간단 뚱바라떼 끝내기",
@@ -4708,8 +4809,9 @@
     {
      "n": "밀키스",
      "use": "적당량",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8043335700&itemId=27266755250&vendorItemId=94233526370&traceid=V0-153-1317c135ed68317d&requestid=20261226015720475297693257&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8043335700&itemId=27266755250&vendorItemId=94233526370&traceid=V0-153-1317c135ed68317d&requestid=20261226015720475297693257&token=31850C%7CMIXED&pt=0&slot=6",
+     "memo": "쿠팡은 6개입 묶음"
     }
    ],
    "steps": [
@@ -4767,8 +4869,8 @@
     {
      "n": "박카스",
      "use": "1병(100ml)",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=4757199971&itemId=365539&vendorItemId=3000272073&traceid=V0-153-0a336d07b7946421&requestid=20261226015219388022230799&token=31850C%7CGM&pt=0&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=4757199971&itemId=365539&vendorItemId=3000272073&traceid=V0-153-0a336d07b7946421&requestid=20261226015219388022230799&token=31850C%7CGM&pt=0&slot=5"
     },
     {
      "n": "파워에이드",
@@ -4818,8 +4920,8 @@
     {
      "n": "콜라",
      "use": "1캔(350ml)",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9371774&itemId=21184770164&vendorItemId=88377301422&traceid=V0-153-90293e766f4ba76f&requestid=20261226015220703003756639&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9371774&itemId=21184770164&vendorItemId=88377301422&traceid=V0-153-90293e766f4ba76f&requestid=20261226015220703003756639&token=31850C%7CMIXED&pt=0&slot=7",
      "memo": "쿠팡은 24캔 묶음만"
     },
     {
@@ -4838,8 +4940,8 @@
     {
      "n": "바닐라아이스크림",
      "use": "1스쿱",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130186041&itemId=383131363&vendorItemId=3930123858&traceid=V0-153-62927c18f059f11d&requestid=20261226015224834069994076&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130186041&itemId=383131363&vendorItemId=3930123858&traceid=V0-153-62927c18f059f11d&requestid=20261226015224834069994076&token=31850C%7CMIXED&pt=0&slot=1",
      "memo": "쿠팡은 묶음만"
     },
     {
@@ -4898,8 +5000,8 @@
     {
      "n": "리치맛 젤리",
      "use": "1개",
-     "l": "",
-     "p": "",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6489328141&itemId=17698401579&vendorItemId=86607945109&traceid=V0-153-d772bc46c5d490c5&requestid=20261226015226197204055493&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6489328141&itemId=17698401579&vendorItemId=86607945109&traceid=V0-153-d772bc46c5d490c5&requestid=20261226015226197204055493&token=31850C%7CMIXED&pt=0&slot=8",
      "memo": "쿠팡은 3개입부터"
     }
    ],
@@ -4960,8 +5062,8 @@
     {
      "n": "카스텔라",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9570129937&itemId=28563148737&vendorItemId=95507702860&traceid=V0-153-66bb218d3d28e62c&clickBeacon=9107f400-0083-11f2-aea5-ac13ede9e37b%7E3&requestid=20261226015227558147295409&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9570129937&itemId=28563148737&vendorItemId=95507702860&traceid=V0-153-66bb218d3d28e62c&clickBeacon=9107f400-0083-11f2-aea5-ac13ede9e37b%7E3&requestid=20261226015227558147295409&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "연두부",
@@ -5108,8 +5210,8 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 로제엽떡에 꽈배기와 밥버거 레전드 꿀조합 | 로제엽기떡볶이,옛날찹쌀꽈배기,봉구스밥버거,생연어,우삼겹,까르보불닭,피자나라치킨공주,페퍼로니피자,화이트어니언치킨,투썸파베초콜릿케이크,꿀떡",
-     "u": "https://www.youtube.com/watch?v=vbW_IqRViDI",
+     "s": "유튜브 · 발렌타인데이 다이제초콜릿 쉽고, 간단하게 만들기 1탄",
+     "u": "https://www.youtube.com/watch?v=aXBXKJeEVg0",
      "r": null
     }
    ],
@@ -5121,8 +5223,8 @@
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7578436475&itemId=20167843808&vendorItemId=95893436821&traceid=V0-153-58c3ee8891c79044&clickBeacon=f62787b0-ff48-11f1-b602-409a77f48a87%7E3&requestid=20261224122025721213425036&token=31850C%7CMIXED&pt=1&slot=4"
     },
     {
-     "n": "초콜릿",
-     "use": "200g",
+     "n": "ABC초콜릿",
+     "use": "적당량",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8583431712&itemId=25128463457&vendorItemId=96426533760&traceid=V0-153-d8fbc62b03b07bde&requestid=20261224204600902285070295&token=31850C%7CMIXED&pt=0&slot=8",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8583431712&itemId=25128463457&vendorItemId=96426533760&traceid=V0-153-d8fbc62b03b07bde&requestid=20261224204600902285070295&token=31850C%7CMIXED&pt=0&slot=8"
     },
@@ -5134,21 +5236,14 @@
     }
    ],
    "steps": [
-    "다이제와 견과류는 지퍼백에 담아 으깬다.",
-    "초콜릿은 중탕하거나 전자레인지로 30초씩 돌려 녹인다.",
-    "녹인 초콜릿에 다이제와 견과류로 만든 가루를 넣어 섞는다.",
-    "랩을 깐 용기에 눌러 담고 1~2시간 냉장실에서 굳혀 썬다."
+    "다이제를 지퍼백에 넣어 부순다.",
+    "견과류도 지퍼백에 넣어 부순다.",
+    "ABC초콜릿을 녹인 뒤 부순 다이제와 견과류를 넣어 꾸덕해질 정도로 섞는다.",
+    "통에 랩을 깔고 재료를 담아 냉장고에 4시간 굳힌다. 냉동실에 넣으면 1~2시간이면 된다.",
+    "알맞은 크기로 잘라 마무리한다."
    ],
-   "tip": "전자레인지는 보면서 30초씩 돌린다. 냉장고에 오래 두면 단단해져서 자르기 힘들다.",
+   "tip": "녹인 초콜릿에 부순 다이제와 견과류를 꾸덕해질 정도로만 섞는다. 급할 땐 냉동실에 1~2시간 굳혀도 된다.",
    "videos": [
-    {
-     "title": "로제엽떡에 꽈배기와 밥버거 레전드 꿀조합 | 로제엽기떡볶이,옛날찹쌀꽈배기,봉구스밥버거,생연어,우삼겹,까르보불닭,피자나라치킨공주,페퍼로니피자,화이트어니언치킨,투썸파베초콜릿케이크,꿀떡",
-     "channel": "김복순",
-     "views": 556679,
-     "pub": "2024-11-23",
-     "kind": "레시피",
-     "url": "https://www.youtube.com/watch?v=vbW_IqRViDI"
-    },
     {
      "title": "발렌타인데이 다이제초콜릿 쉽고, 간단하게 만들기 1탄",
      "channel": "후니채널, Warm meal",
@@ -5156,14 +5251,6 @@
      "pub": "2020-02-17",
      "kind": "레시피",
      "url": "https://www.youtube.com/watch?v=aXBXKJeEVg0"
-    },
-    {
-     "title": "Unboxing Gullón Sugar Free Dark Chocolate Digestive Biscuits",
-     "channel": "펫리뷰",
-     "views": 2701,
-     "pub": "2023-12-24",
-     "kind": "리뷰",
-     "url": "https://www.youtube.com/watch?v=CYfujdHryUg"
     }
    ],
    "image": "/static/dish_imgs/digestive_choco.jpg",
@@ -5191,8 +5278,20 @@
     {
      "n": "꿀호떡",
      "use": "2개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=116347024&itemId=351210549&vendorItemId=3855827453&traceid=V0-153-2b57eb82222ed2fc&requestid=20261226015230249019030516&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=116347024&itemId=351210549&vendorItemId=3855827453&traceid=V0-153-2b57eb82222ed2fc&requestid=20261226015230249019030516&token=31850C%7CMIXED&pt=0&slot=6"
+    },
+    {
+     "n": "슬라이스햄",
+     "use": "2장",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015231626019030736&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015231626019030736&token=31850C%7CMIXED&pt=0&slot=8"
+    },
+    {
+     "n": "슬라이스치즈",
+     "use": "1장",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "달걀",
@@ -5201,24 +5300,18 @@
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
     },
     {
-     "n": "슬라이스햄",
-     "use": "2장",
-     "l": "",
-     "p": ""
-    },
-    {
-     "n": "슬라이스치즈",
-     "use": "1장",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3"
+     "n": "케찹",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7510801622&itemId=19679349034&vendorItemId=86784756549&traceid=V0-153-bd4b1cc207e79d68&requestid=20261225152659881286199651&token=31850C%7CGM&pt=0&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7510801622&itemId=19679349034&vendorItemId=86784756549&traceid=V0-153-bd4b1cc207e79d68&requestid=20261225152659881286199651&token=31850C%7CGM&pt=0&slot=5"
     }
    ],
    "steps": [
     "기름을 두른 팬에서 꿀호떡을 양면으로 굽는다.",
-    "슬라이스햄과 달걀프라이를 차례로 굽는다.",
-    "구운 꿀호떡에 달걀, 햄, 치즈를 올리고 꿀호떡으로 덮는다."
+    "슬라이스햄과 달걀프라이를 차례로 굽는다. 달걀은 반숙으로 부친다.",
+    "구운 꿀호떡에 케찹을 바르고 달걀, 햄, 치즈를 올린 뒤 꿀호떡으로 덮는다."
    ],
-   "tip": "겨울 편의점 간식으로 딱이다. 반숙 달걀이 흘러내릴 때가 가장 맛있다.",
+   "tip": "달걀프라이는 반숙으로 해야 촉촉하다. 꿀호떡은 1개가 아니라 2개를 꼭 써야 맛있다.",
    "videos": [
     {
      "title": "무조건 2개 이상 먹게되는 꿀호떡샌드위치 레시피",
@@ -5282,8 +5375,8 @@
     {
      "n": "슬라이스햄",
      "use": "2장",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015231626019030736&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015231626019030736&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "슬라이스치즈",
@@ -5349,7 +5442,7 @@
   },
   {
    "k": "egg_sandwich",
-   "name": "편의점 에그샌드위치(성시경)",
+   "name": "편의점 에그샌드위치",
    "cat": "샌드위치·빵",
    "src": "유튜브",
    "ref": [
@@ -5361,51 +5454,50 @@
    ],
    "items": [
     {
+     "n": "식빵",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3"
+    },
+    {
      "n": "달걀",
-     "use": "7알",
+     "use": "적당량",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
     },
     {
-     "n": "통밀빵",
-     "use": "4장",
-     "l": "",
-     "p": ""
+     "n": "양파",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1395626422&itemId=2427333714&vendorItemId=70421766607&traceid=V0-153-c83deff978b12a53&requestid=20261224201001695186512380&token=31850C%7CMIXED&pt=0&slot=7"
+    },
+    {
+     "n": "슬라이스치즈",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331318632&itemId=13239405168&vendorItemId=80497435737&traceid=V0-153-59eb29dff769f166&clickBeacon=1a0012a0-0076-11f2-86fc-27a7f20f34ac%7E3&requestid=20261226001604343319479760&token=31850C%7CMIXED&pt=1&slot=3"
+    },
+    {
+     "n": "버터",
+     "use": "적당량",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9626280249&itemId=29424834011&vendorItemId=96353777479&traceid=V0-153-f25c295573581ac5&clickBeacon=d28e2a40-002c-11f2-9d82-a57dd4d580e5%7E3&requestid=20261225153131216251314942&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9626280249&itemId=29424834011&vendorItemId=96353777479&traceid=V0-153-f25c295573581ac5&clickBeacon=d28e2a40-002c-11f2-9d82-a57dd4d580e5%7E3&requestid=20261225153131216251314942&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "마요네즈",
      "use": "적당량",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9410417192&itemId=27912290637&vendorItemId=94870967388&traceid=V0-153-c34444b529ab5e0f&clickBeacon=0cf5e010-fefc-11f1-8f82-3392404823c4%7E3&requestid=20261224030952756024440782&token=31850C%7CMIXED&pt=1&slot=2"
-    },
-    {
-     "n": "설탕",
-     "use": "1/2T",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
-    },
-    {
-     "n": "옐로우머스터드",
-     "use": "적당량",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
-    },
-    {
-     "n": "우유",
-     "use": "약간",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
-     "memo": "쿠팡은 4개입 묶음"
     }
    ],
    "steps": [
-    "달걀은 끓는 물에서 8~9분 삶은 뒤 찬물에 식혀 껍질을 깐다.",
-    "삶은 달걀은 노른자와 흰자를 나눈다.",
-    "노른자에 설탕과 후추, 소금, 우유, 마요네즈를 더해 커스터드 농도로 풀고 다진 흰자를 버무린다.",
-    "빵에 머스터드를 편 뒤 달걀속을 채워 랩으로 단단히 싸고 반으로 썬다."
+    "양파를 채 썰어 프라이팬에 올리고 물을 조금씩 부어가며 갈색이 될 때까지 캐러멜라이징한다.",
+    "식빵은 프라이팬에 버터를 올려 살짝 굽는다.",
+    "프라이팬에 계란을 잘 풀어 익히고 간을 살짝만 한다.",
+    "용기에 고춧가루 1큰술, 황설탕 1큰술, 식초 3큰술을 섞고 마요네즈를 듬뿍 넣어 스리라차 마요소스를 만든다.",
+    "구운 빵에 소스를 바르고 계란과 치즈, 캐러멜라이징한 양파를 듬뿍 얹어 덮는다."
    ],
-   "tip": "일본 편의점 스타일의 핵심은 흰자를 따로 다져 넣는 것이다. 랩으로 싸야 단면이 예쁘다.",
+   "tip": "양파는 물을 조금씩 부어가며 완전히 갈색이 될 때까지 캐러멜라이징한다. 구운 식빵은 세워놓아야 눅눅해지지 않는다.",
    "videos": [
     {
      "title": "[편의점 1만원 레시피] 장안의 화제! 에그 샌드위치 만들기🍳 (feat. 락앤락 데꼬르 IH)",
@@ -5457,8 +5549,8 @@
     {
      "n": "샌드위치용 빵",
      "use": "2장",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3"
     },
     {
      "n": "양배추",
@@ -5475,8 +5567,8 @@
     {
      "n": "삶은달걀",
      "use": "2알",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1354181605&itemId=13079252201&vendorItemId=80340874439&traceid=V0-153-e7ba97ac615c407c&requestid=20261226015028240267938123&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1354181605&itemId=13079252201&vendorItemId=80340874439&traceid=V0-153-e7ba97ac615c407c&requestid=20261226015028240267938123&token=31850C%7CMIXED&pt=0&slot=6"
     },
     {
      "n": "딸기잼",
@@ -5534,18 +5626,35 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · How to make a Monte Cristo Sandwich -Cookingtree",
-     "u": "https://www.youtube.com/watch?v=RsQAoTV6xsc",
+     "s": "유튜브 · 살찌는 조합 = 그 정도로 맛있다는 거죠! 몬테크리스토 샌드위치",
+     "u": "https://www.youtube.com/watch?v=X8VEvBHHOjQ",
      "r": null
     }
    ],
    "items": [
     {
-     "n": "편의점 샌드위치",
-     "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "n": "식빵",
+     "use": "3장",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3"
+    },
+    {
+     "n": "슬라이스햄",
+     "use": "4장(40g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015231626019030736&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015231626019030736&token=31850C%7CMIXED&pt=0&slot=8"
+    },
+    {
+     "n": "체다치즈슬라이스",
+     "use": "4장(80g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6460333318&itemId=14057860631&vendorItemId=81305227704&traceid=V0-153-fe740b7b299f3e16&clickBeacon=2c062d90-0076-11f2-9ee0-03a4d370f486%7E3&requestid=20261226001634544213883497&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6460333318&itemId=14057860631&vendorItemId=81305227704&traceid=V0-153-fe740b7b299f3e16&clickBeacon=2c062d90-0076-11f2-9ee0-03a4d370f486%7E3&requestid=20261226001634544213883497&token=31850C%7CMIXED&pt=1&slot=3"
+    },
+    {
+     "n": "딸기잼",
+     "use": "3큰술(63g)",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7490584112&itemId=27389319736&vendorItemId=95155487703&traceid=V0-153-464af4694a015753&clickBeacon=51ebe890-002d-11f2-b8ae-d073e4481dda%7E3&requestid=20261225153504925077086579&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7490584112&itemId=27389319736&vendorItemId=95155487703&traceid=V0-153-464af4694a015753&clickBeacon=51ebe890-002d-11f2-b8ae-d073e4481dda%7E3&requestid=20261225153504925077086579&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
      "n": "달걀",
@@ -5555,26 +5664,32 @@
     },
     {
      "n": "우유",
-     "use": "2/3컵",
+     "use": "1/3컵(60ml)",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
      "memo": "쿠팡은 4개입 묶음"
-    },
-    {
-     "n": "소금",
-     "use": "한 꼬집",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8123508863&itemId=23052553463&vendorItemId=90086216069&traceid=V0-153-8cb3e0011d7468f9&requestid=20261225152553764112245034&token=31850C%7CGM&pt=0&slot=4"
     }
    ],
    "steps": [
-    "샌드위치는 반으로 썬다. 테두리는 원하는 대로 떼어 낸다.",
-    "소금과 달걀, 우유를 한데 섞어 계란물을 낸다.",
-    "샌드위치를 계란물에 골고루 적신다.",
-    "약불로 달군 기름 두른 팬에서 양면을 노릇노릇 굽는다."
+    "식빵 1장에 딸기잼 약 2/3큰술을 얇게 펴 바르고, 슬라이스햄 2장을 식빵 크기에 맞춰 잘라 올린 뒤 슬라이스치즈 2장을 같은 크기로 잘라 올린다.",
+    "다른 식빵 1장에 딸기잼 약 2/3큰술을 발라 치즈 위에 덮고, 윗면에도 딸기잼 약 2/3큰술을 펴 바른 뒤 슬라이스햄 2장과 슬라이스치즈 2장을 한 번 더 올린다.",
+    "마지막 식빵 1장에 딸기잼 약 2/3큰술을 얇게 발라 덮고, 손바닥으로 샌드위치를 살짝 눌러 잘 붙게 한다.",
+    "깊은 볼에 달걀, 우유, 맛소금 약간을 넣고 골고루 풀어 달걀물을 준비한다.",
+    "프라이팬에 식용유 3큰술을 두르고 중불에 예열한 뒤, 샌드위치를 달걀물에 넣어 앞·뒤·옆면을 돌려가며 골고루 묻힌다.",
+    "예열된 프라이팬에 올리고 중약불로 줄여 뒤집개로 눌러가며 앞뒷면을 굽는다.",
+    "앞뒷면에 골고루 색이 나고 두께가 2/3쯤 가라앉으면 약불로 줄여 옆면을 돌려가며 굽고, 치즈가 완전히 녹으면 불을 끈다.",
+    "도마로 옮겨 먹기 좋은 크기로 잘라 담는다."
    ],
-   "tip": "과일잼과 햄, 치즈가 든 샌드위치에 어울린다. 야채 샌드위치는 맞지 않는다.",
+   "tip": "달걀물에는 맛소금 약간, 팬에는 식용유 3큰술(21g)을 쓴다. 뒤집개로 눌러가며 구워야 속까지 뜨겁고 치즈가 잘 녹는다.",
    "videos": [
+    {
+     "title": "살찌는 조합 = 그 정도로 맛있다는 거죠! 몬테크리스토 샌드위치",
+     "channel": "백종원 PAIK JONG WON",
+     "views": 1176198,
+     "pub": "2021-03-09",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=X8VEvBHHOjQ"
+    },
     {
      "title": "How to make a Monte Cristo Sandwich -Cookingtree",
      "channel": "Cooking tree 쿠킹트리",
@@ -5582,14 +5697,6 @@
      "pub": "2016-10-26",
      "kind": "리뷰",
      "url": "https://www.youtube.com/watch?v=RsQAoTV6xsc"
-    },
-    {
-     "title": "Jam-Packed Monte Cristo Sandwich",
-     "channel": "백종원 PAIK JONG WON",
-     "views": 1176198,
-     "pub": "2021-03-09",
-     "kind": "리뷰",
-     "url": "https://www.youtube.com/watch?v=X8VEvBHHOjQ"
     },
     {
      "title": "🥪Korean Convenience Store Food, Cup Noodle & Monte Cristo Sandwich. Delicious Cooking Recipes",
@@ -5600,7 +5707,6 @@
      "url": "https://www.youtube.com/watch?v=IKbgPc2oe2M"
     }
    ],
-   "shop_note": "편의점 샌드위치는 쿠팡에 없어요. 편의점에서 사세요.",
    "image": "/static/dish_imgs/montecristo.jpg",
    "image_t": "/static/dish_imgs/thumbs/montecristo.jpg",
    "image_from": {
@@ -5626,9 +5732,8 @@
     {
      "n": "편의점 호빵",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7643660061&itemId=20317819463&vendorItemId=87403314768&traceid=V0-153-be75f149f73206dd&requestid=20261226015237486255089632&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7643660061&itemId=20317819463&vendorItemId=87403314768&traceid=V0-153-be75f149f73206dd&requestid=20261226015237486255089632&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "달걀",
@@ -5699,8 +5804,8 @@
     {
      "n": "호빵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7643660061&itemId=20317819463&vendorItemId=87403314768&traceid=V0-153-be75f149f73206dd&requestid=20261226015259632024441293&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7643660061&itemId=20317819463&vendorItemId=87403314768&traceid=V0-153-be75f149f73206dd&requestid=20261226015259632024441293&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "식용유",
@@ -5772,16 +5877,14 @@
     {
      "n": "고기·야채 호빵",
      "use": "4개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9785777089&itemId=29298421454&vendorItemId=96214180766&traceid=V0-153-628020ace6c4d39c&requestid=20261226015731417305886589&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9785777089&itemId=29298421454&vendorItemId=96214180766&traceid=V0-153-628020ace6c4d39c&requestid=20261226015731417305886589&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "편의점 고추잡채",
      "use": "1개",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8411450870&itemId=24320949363&vendorItemId=91336693179&traceid=V0-153-4ea131191ab38590&requestid=20261226015732821069992460&token=31850C%7CMIXED&pt=0&slot=10",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8411450870&itemId=24320949363&vendorItemId=91336693179&traceid=V0-153-4ea131191ab38590&requestid=20261226015732821069992460&token=31850C%7CMIXED&pt=0&slot=10"
     }
    ],
    "steps": [
@@ -5832,8 +5935,8 @@
    "src": "유튜브",
    "ref": [
     {
-     "s": "유튜브 · 대만 사람들이 환장하는 비빔면 🍜 (feat : 마장면 레시피)",
-     "u": "https://www.youtube.com/watch?v=aEtaMLi9ShM",
+     "s": "유튜브 · 마장면 만들기.편의점에 품절된 이경규 마장면을 직접 만들었어요. noodle RECIPE.",
+     "u": "https://www.youtube.com/watch?v=GT3A2SLMFTQ",
      "r": null
     }
    ],
@@ -5845,39 +5948,55 @@
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7200675154&itemId=18200725865&vendorItemId=92633721905&traceid=V0-153-a67081e1c70c8d52&clickBeacon=87c16cd0-ff90-11f1-bd6a-6ff06477f3fb%7E3&requestid=20261224205244229169766199&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
-     "n": "마장면소스",
-     "use": "80g",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
-    },
-    {
      "n": "오이",
-     "use": "30g",
+     "use": "1개",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8034210497&itemId=22473815563&vendorItemId=96117085960&traceid=V0-153-b75565c7012f9c4f&clickBeacon=ea811b50-0075-11f2-9897-e51bd8a09af6%7E3&requestid=20261226001444718129535871&token=31850C%7CMIXED&pt=1&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8034210497&itemId=22473815563&vendorItemId=96117085960&traceid=V0-153-b75565c7012f9c4f&clickBeacon=ea811b50-0075-11f2-9897-e51bd8a09af6%7E3&requestid=20261226001444718129535871&token=31850C%7CMIXED&pt=1&slot=1"
     },
     {
-     "n": "참기름",
-     "use": "15g",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9519439579&itemId=19636227&vendorItemId=3028750268&traceid=V0-153-97fb4bfa06e10882&requestid=20261224122218245251422138&token=31850C%7CMIXED&pt=0&slot=6",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9519439579&itemId=19636227&vendorItemId=3028750268&traceid=V0-153-97fb4bfa06e10882&requestid=20261224122218245251422138&token=31850C%7CMIXED&pt=0&slot=6"
+     "n": "닭가슴살",
+     "use": "1덩이",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8466648312&itemId=24497232416&vendorItemId=91510370755&traceid=V0-153-31f797e27007638b&requestid=20261225152830680297695474&token=31850C%7CGM&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8466648312&itemId=24497232416&vendorItemId=91510370755&traceid=V0-153-31f797e27007638b&requestid=20261225152830680297695474&token=31850C%7CGM&pt=0&slot=6"
     },
     {
-     "n": "청양고추",
-     "use": "1개",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6201953316&itemId=6106220628&vendorItemId=73402571318&traceid=V0-153-bbf565437496d4e6&requestid=20261225152556053091664594&token=31850C%7CGM&pt=0&slot=3",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6201953316&itemId=6106220628&vendorItemId=73402571318&traceid=V0-153-bbf565437496d4e6&requestid=20261225152556053091664594&token=31850C%7CGM&pt=0&slot=3"
+     "n": "땅콩버터",
+     "use": "2큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7522711904&itemId=26610533624&vendorItemId=94763218093&traceid=V0-153-afcc2b13659c0674&clickBeacon=c948f9e0-fefd-11f1-9087-2f157e60e2f9%7E3&requestid=20261224032218212213887095&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7522711904&itemId=26610533624&vendorItemId=94763218093&traceid=V0-153-afcc2b13659c0674&clickBeacon=c948f9e0-fefd-11f1-9087-2f157e60e2f9%7E3&requestid=20261224032218212213887095&token=31850C%7CMIXED&pt=1&slot=1"
+    },
+    {
+     "n": "지마장 소스",
+     "use": "1큰술",
+     "l": "",
+     "p": ""
+    },
+    {
+     "n": "설탕",
+     "use": "1큰술",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
     }
    ],
    "steps": [
-    "청양고추는 송송 썰고 오이는 두드려 으깬 다음 3cm 길이로 자른다.",
-    "다진마늘과 식초, 소금, 설탕, 청양고추, 오이를 담아 섞고 1시간 재운다.",
-    "재운 오이물은 체로 거른 뒤 소스 재료와 합쳐 마장면소스를 만든다.",
-    "불린 쌀국수는 끓는 물에서 익혀 참기름을 입히고 소스와 오이를 얹는다."
+    "적양배추는 곱게 채 썰어 찬물에 담가 둔다.",
+    "대파 흰부분은 3등분해 속 심을 빼고 가늘게 채 썬다.",
+    "오이는 씻어 반은 가늘게 채 썰고 반은 강판에 갈아 즙을 짠다.",
+    "볼에 땅콩버터 2큰술, 지마장 소스 1큰술, 설탕 1큰술, 식초 1큰술, 오이즙을 넣어 소스를 만든다.",
+    "끓는 물에 소금과 월계수잎, 통후추를 넣고 닭가슴살을 삶아 결대로 찢는다.",
+    "끓는 물에 쌀국수를 3분 삶아 찬물에 헹군다.",
+    "그릇에 쌀국수와 소스, 야채, 닭가슴살, 파채를 올려 마무리한다."
    ],
-   "tip": "편의점에서 선보인 그 맛이다. 오이물을 내는 1시간이 핵심이다.",
+   "tip": "오이즙을 넣는 게 포인트다. 쌀국수는 3분 삶아 찬물에 헹궈야 탱탱하다.",
    "videos": [
+    {
+     "title": "마장면 만들기.편의점에 품절된 이경규 마장면을 직접 만들었어요. noodle RECIPE.",
+     "channel": "사계절밥상",
+     "views": 895,
+     "pub": "2019-11-26",
+     "kind": "레시피",
+     "url": "https://www.youtube.com/watch?v=GT3A2SLMFTQ"
+    },
     {
      "title": "Peanut butter noodles...? I gave it a try. Making Taiwanese sesame noodles | YAMMoo",
      "channel": "YAMMoo",
@@ -5920,15 +6039,14 @@
     {
      "n": "닭정육",
      "use": "200g",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8243649575&itemId=20495143499&vendorItemId=86064179032&traceid=V0-153-6f93b44f8d4f2c03&requestid=20261226015307980024442870&token=31850C%7CMIXED&pt=0&slot=10",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8243649575&itemId=20495143499&vendorItemId=86064179032&traceid=V0-153-6f93b44f8d4f2c03&requestid=20261226015307980024442870&token=31850C%7CMIXED&pt=0&slot=10"
     },
     {
      "n": "밥",
      "use": "2공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "양파",
@@ -6068,38 +6186,54 @@
    ],
    "items": [
     {
-     "n": "핫케이크믹스",
-     "use": "4종이컵",
-     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6221369038&itemId=12453073752&vendorItemId=3000047884&traceid=V0-153-12935ee861861a1b&requestid=20261224121327781324632359&token=31850C%7CMIXED&pt=0&slot=1",
-     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6221369038&itemId=12453073752&vendorItemId=3000047884&traceid=V0-153-12935ee861861a1b&requestid=20261224121327781324632359&token=31850C%7CMIXED&pt=0&slot=1"
-    },
-    {
      "n": "달걀",
-     "use": "2개",
+     "use": "5개",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001934083323981428&token=31850C%7CMIXED&pt=0&slot=3"
     },
     {
+     "n": "박력분",
+     "use": "85g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9480943723&itemId=28228201076&vendorItemId=95182017896&traceid=V0-153-e78ab8a16ab3d5f6&requestid=20261226001950304050161621&token=31850C%7CGM&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9480943723&itemId=28228201076&vendorItemId=95182017896&traceid=V0-153-e78ab8a16ab3d5f6&requestid=20261226001950304050161621&token=31850C%7CGM&pt=0&slot=6"
+    },
+    {
      "n": "우유",
-     "use": "2종이컵",
+     "use": "40ml",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130180788&itemId=383114021&vendorItemId=3930089568&traceid=V0-153-03a9507926a4c52a&requestid=20261226001940709267934709&token=31850C%7CMIXED&pt=0&slot=1",
      "memo": "쿠팡은 4개입 묶음"
     },
     {
      "n": "생크림",
-     "use": "2종이컵",
+     "use": "300g",
      "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8288886979&itemId=21319653734&vendorItemId=88379031066&traceid=V0-153-d844cccfe8e09e92&requestid=20261224201457714082842178&token=31850C%7CGM&pt=0&slot=1",
      "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8288886979&itemId=21319653734&vendorItemId=88379031066&traceid=V0-153-d844cccfe8e09e92&requestid=20261224201457714082842178&token=31850C%7CGM&pt=0&slot=1"
+    },
+    {
+     "n": "연유",
+     "use": "30g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=49569&itemId=18107836143&vendorItemId=96224075562&traceid=V0-153-a87d50489cdff72b&clickBeacon=3d93e680-fefd-11f1-b2ba-84d0cbb4753c%7E3&requestid=20261224031823823326041493&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=49569&itemId=18107836143&vendorItemId=96224075562&traceid=V0-153-a87d50489cdff72b&clickBeacon=3d93e680-fefd-11f1-b2ba-84d0cbb4753c%7E3&requestid=20261224031823823326041493&token=31850C%7CMIXED&pt=1&slot=1"
+    },
+    {
+     "n": "설탕",
+     "use": "90g",
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7143767691&itemId=15326731304&vendorItemId=3000136048&traceid=V0-153-43e85a3c00024872&requestid=20261226001930057024440434&token=31850C%7CMIXED&pt=0&slot=1"
     }
    ],
    "steps": [
-    "핫케이크믹스는 체에 내린다.",
-    "달걀과 우유를 넣어 섞은 반죽을 팬에 얇게 부쳐 낸다.",
-    "생크림은 휘핑해 둔다.",
-    "유산지에 빵과 생크림을 얹어 양끝을 맞대어 말고 냉장고에 넣어 30분간 굳힌다."
+    "달걀노른자에 설탕 20g, 소금 1g, 바닐라익스트랙 3g을 넣고 섞는다.",
+    "식물성오일 40g, 따뜻한 우유 40g을 넣어 섞은 뒤 박력분 85g을 체에 쳐 넣고 잠시 둔다.",
+    "달걀흰자에 설탕 90g을 3번에 나눠 넣고 부드러운 머랭을 만든다.",
+    "머랭 1/3을 노른자 반죽에 섞고, 남은 머랭의 반을 넣어 섞은 뒤 나머지 머랭까지 골고루 섞는다.",
+    "오븐 팬에 반죽을 부어 평평하게 정리하고 170도 오븐에서 25분 정도 굽는다(예열 190도).",
+    "뒤집어 식힌 뒤 유산지를 떼고 테두리를 잘라내고, 마무리 부분은 대각선으로 자른다.",
+    "냉동실에 20분 둔 생크림에 설탕 25g과 연유 30g을 넣고 아주 단단하게 휘핑한다.",
+    "시트에 생크림을 올리고 중간에 크림을 두껍게 한 뒤 양 끝 시트가 닿도록 말아 냉장실에서 2시간 굳힌다."
    ],
-   "tip": "굳히는 30분을 기다려야 단면이 예쁘다. 일본 편의점 인기 간식이다.",
+   "tip": "생크림은 냉동실에 20분 넣어 두었다가 휘핑해야 단단하게 된다. 크림에는 연유를 꼭 넣어야 우유 맛이 난다.",
    "videos": [
     {
      "title": "The best roll cake recipe｜ Dojima roll cake｜Swiss roll",
@@ -6157,8 +6291,8 @@
     {
      "n": "누텔라",
      "use": "적당량",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8689199164&itemId=25418805755&vendorItemId=93352648170&traceid=V0-153-59bd92d092ef7114&requestid=20261226015734154297695423&token=31850C%7CMIXED&pt=0&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8689199164&itemId=25418805755&vendorItemId=93352648170&traceid=V0-153-59bd92d092ef7114&requestid=20261226015734154297695423&token=31850C%7CMIXED&pt=0&slot=6"
     },
     {
      "n": "초콜릿",
@@ -6169,8 +6303,8 @@
     {
      "n": "초코송이",
      "use": "적당량",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7608795302&itemId=6241278124&vendorItemId=86203386804&traceid=V0-153-243956553b503f08&requestid=20261226015310689044463954&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7608795302&itemId=6241278124&vendorItemId=86203386804&traceid=V0-153-243956553b503f08&requestid=20261226015310689044463954&token=31850C%7CMIXED&pt=0&slot=7"
     }
    ],
    "steps": [
@@ -6237,15 +6371,14 @@
     {
      "n": "밥",
      "use": "1공기",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8289722456&itemId=28986170754&vendorItemId=96517605754&traceid=V0-153-96d130341491598b&clickBeacon=10cb5d60-ff91-11f1-a19e-645d8ad0e589%7E3&requestid=20261224205634173044468088&token=31850C%7CMIXED&pt=1&slot=3"
     },
     {
      "n": "쌍화탕",
      "use": "2캔",
-     "l": "",
-     "p": "",
-     "memo": "쿠팡에 같은 상품이 없어 편의점 매장에서 사는 품목"
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9885028672&itemId=29616993725&vendorItemId=96060308422&traceid=V0-153-66830c9980461672&requestid=20261226015735547255086653&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9885028672&itemId=29616993725&vendorItemId=96060308422&traceid=V0-153-66830c9980461672&requestid=20261226015735547255086653&token=31850C%7CGM&pt=0&slot=2"
     },
     {
      "n": "김",
@@ -6295,8 +6428,8 @@
     {
      "n": "편의점 치킨",
      "use": "2개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9392135455&itemId=26391846102&vendorItemId=96411213637&traceid=V0-153-527cdc2e3c66981c&clickBeacon=63beef80-0083-11f2-910b-2e4221198d65%7E3&requestid=20261226015111525238813988&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9392135455&itemId=26391846102&vendorItemId=96411213637&traceid=V0-153-527cdc2e3c66981c&clickBeacon=63beef80-0083-11f2-910b-2e4221198d65%7E3&requestid=20261226015111525238813988&token=31850C%7CMIXED&pt=1&slot=4"
     },
     {
      "n": "토마토소스",
@@ -6357,7 +6490,7 @@
      "url": "https://www.youtube.com/watch?v=ourOKhkP9P4"
     }
    ],
-   "shop_note": "편의점 치킨은 쿠팡에 없어요. 편의점에서 사세요.",
+   "shop_note": "편의점 치킨은 쿠팡에선 편의점 조각치킨 상품으로 대체돼요.",
    "image": "/static/dish_imgs/rose_cream_chicken.jpg",
    "image_t": "/static/dish_imgs/thumbs/rose_cream_chicken.jpg",
    "image_from": {
@@ -6383,20 +6516,22 @@
     {
      "n": "불닭볶음면 큰컵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=3630576&itemId=421359352&vendorItemId=91180467561&traceid=V0-153-30fade6b6ef4ebd8&requestid=20261226015736974103061882&token=31850C%7CMIXED&tcsa-1&pt=1&slot=6",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=3630576&itemId=421359352&vendorItemId=91180467561&traceid=V0-153-30fade6b6ef4ebd8&requestid=20261226015736974103061882&token=31850C%7CMIXED&tcsa-1&pt=1&slot=6"
     },
     {
      "n": "삼각김밥",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015629279305887205&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015629279305887205&token=31850C%7CMIXED&pt=0&slot=8",
+     "memo": "쿠팡은 3개입 묶음"
     },
     {
      "n": "스트링치즈",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "파슬리·깨",
@@ -6519,8 +6654,8 @@
     {
      "n": "신라면 소컵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=4498353&itemId=18844719029&vendorItemId=3000104072&traceid=V0-153-76bda21ca8553695&requestid=20261226015738415024446960&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=4498353&itemId=18844719029&vendorItemId=3000104072&traceid=V0-153-76bda21ca8553695&requestid=20261226015738415024446960&token=31850C%7CMIXED&pt=0&slot=8"
     },
     {
      "n": "우유",
@@ -6589,20 +6724,21 @@
     {
      "n": "왕뚜껑 국물라볶이",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9402755109&itemId=27938652923&vendorItemId=94896978998&traceid=V0-153-7e8ac3936d6acc1d&requestid=20261226015317516024444652&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9402755109&itemId=27938652923&vendorItemId=94896978998&traceid=V0-153-7e8ac3936d6acc1d&requestid=20261226015317516024444652&token=31850C%7CMIXED&pt=0&slot=7"
     },
     {
      "n": "반숙란",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8542730956&itemId=24739104663&vendorItemId=91747830574&traceid=V0-153-a073f607b9d10e88&requestid=20261224202250090044467754&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8542730956&itemId=24739104663&vendorItemId=91747830574&traceid=V0-153-a073f607b9d10e88&requestid=20261224202250090044467754&token=31850C%7CGM&pt=0&slot=2"
     },
     {
      "n": "스트링치즈",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1432463339&itemId=19917755598&vendorItemId=87017539321&traceid=V0-153-a95e6b3a4d461d7e&clickBeacon=3ce62c20-0083-11f2-ba06-de3f4dfced2f%7E3&requestid=20261226015006395093376808&token=31850C%7CMIXED&pt=1&slot=4",
+     "memo": "쿠팡은 10개입 묶음"
     },
     {
      "n": "참기름",
@@ -6667,8 +6803,8 @@
     {
      "n": "오뚜기 스파게티 큰컵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331000386&itemId=17909995523&vendorItemId=85067934277&traceid=V0-153-a4b1abc1ba64cf68&requestid=20261226015739766203959641&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6331000386&itemId=17909995523&vendorItemId=85067934277&traceid=V0-153-a4b1abc1ba64cf68&requestid=20261226015739766203959641&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "우유",
@@ -6679,8 +6815,8 @@
     {
      "n": "날계란",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001931442015774673&token=31850C%7CMIXED&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9532199546&itemId=28427484617&vendorItemId=91812656584&traceid=V0-153-478814a61d9bceca&requestid=20261226001931442015774673&token=31850C%7CMIXED&pt=0&slot=3"
     },
     {
      "n": "통후추",
@@ -6737,14 +6873,14 @@
     {
      "n": "검은콩 두유",
      "use": "1팩",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7757580187&itemId=28180431461&vendorItemId=3475718842&traceid=V0-153-d993e5cca80d69aa&requestid=20261226015320203155014737&token=31850C%7CMIXED&pt=0&slot=9",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7757580187&itemId=28180431461&vendorItemId=3475718842&traceid=V0-153-d993e5cca80d69aa&requestid=20261226015320203155014737&token=31850C%7CMIXED&pt=0&slot=9"
     },
     {
      "n": "얼음컵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6991772665&itemId=17114730488&vendorItemId=84288351550&traceid=V0-153-5f0f5a610676f3ed&requestid=20261226015321539255086703&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6991772665&itemId=17114730488&vendorItemId=84288351550&traceid=V0-153-5f0f5a610676f3ed&requestid=20261226015321539255086703&token=31850C%7CGM&pt=0&slot=2"
     },
     {
      "n": "소금",
@@ -6803,14 +6939,15 @@
     {
      "n": "삼각김밥",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015629279305887205&token=31850C%7CMIXED&pt=0&slot=8",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=8687721625&itemId=25222599427&vendorItemId=92218940049&traceid=V0-153-69eddeb160f9aa31&requestid=20261226015629279305887205&token=31850C%7CMIXED&pt=0&slot=8",
+     "memo": "쿠팡은 3개입 묶음"
     },
     {
      "n": "녹차 티백",
      "use": "2개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6971832262&itemId=12812245143&vendorItemId=92620697057&traceid=V0-153-3f6b811766de678c&requestid=20261226015322992145438554&token=31850C%7CMIXED&pt=0&slot=7",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6971832262&itemId=12812245143&vendorItemId=92620697057&traceid=V0-153-3f6b811766de678c&requestid=20261226015322992145438554&token=31850C%7CMIXED&pt=0&slot=7"
     },
     {
      "n": "버터",
@@ -6833,8 +6970,8 @@
     {
      "n": "김가루·와사비·참기름",
      "use": "약간씩",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5562457406&itemId=2155558246&vendorItemId=92250066642&traceid=V0-153-e62353ae56c8cb2f&clickBeacon=6b3863e0-002e-11f2-a363-97102e1a607b%7E3&requestid=20261225154256885155016519&token=31850C%7CMIXED&pt=1&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5562457406&itemId=2155558246&vendorItemId=92250066642&traceid=V0-153-e62353ae56c8cb2f&clickBeacon=6b3863e0-002e-11f2-a363-97102e1a607b%7E3&requestid=20261225154256885155016519&token=31850C%7CMIXED&pt=1&slot=2"
     }
    ],
    "steps": [
@@ -6879,20 +7016,20 @@
     {
      "n": "바나나맛우유",
      "use": "240ml 1병",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=309280841&itemId=25280155233&vendorItemId=92275744434&traceid=V0-153-77b7e2017e971e04&requestid=20261226015324491044466302&token=31850C%7CMIXED&pt=0&slot=9",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=309280841&itemId=25280155233&vendorItemId=92275744434&traceid=V0-153-77b7e2017e971e04&requestid=20261226015324491044466302&token=31850C%7CMIXED&pt=0&slot=9"
     },
     {
      "n": "헤이즐넛 아메리카노 파우치",
      "use": "230ml 1팩",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5821400866&itemId=11159453067&vendorItemId=91033708112&traceid=V0-153-83f371e940e42fec&clickBeacon=b3d0fb80-0083-11f2-a27c-e25a1c882f67%7E3&requestid=20261226015325836238816049&token=31850C%7CMIXED&pt=1&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=5821400866&itemId=11159453067&vendorItemId=91033708112&traceid=V0-153-83f371e940e42fec&clickBeacon=b3d0fb80-0083-11f2-a27c-e25a1c882f67%7E3&requestid=20261226015325836238816049&token=31850C%7CMIXED&pt=1&slot=4"
     },
     {
      "n": "얼음컵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6991772665&itemId=17114730488&vendorItemId=84288351550&traceid=V0-153-5f0f5a610676f3ed&requestid=20261226015321539255086703&token=31850C%7CGM&pt=0&slot=2",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=6991772665&itemId=17114730488&vendorItemId=84288351550&traceid=V0-153-5f0f5a610676f3ed&requestid=20261226015321539255086703&token=31850C%7CGM&pt=0&slot=2"
     },
     {
      "n": "시나몬",
@@ -6903,8 +7040,8 @@
     {
      "n": "다진 견과",
      "use": "한 꼬집",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9542160558&itemId=28464286405&vendorItemId=95414668710&traceid=V0-153-22e7c88d7f6c154d&requestid=20261224201745615286196667&token=31850C%7CMIXED&pt=0&slot=10",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9542160558&itemId=28464286405&vendorItemId=95414668710&traceid=V0-153-22e7c88d7f6c154d&requestid=20261224201745615286196667&token=31850C%7CMIXED&pt=0&slot=10"
     }
    ],
    "steps": [
@@ -7071,8 +7208,8 @@
     {
      "n": "떡",
      "use": "12~15개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1548173516&itemId=2650025169&vendorItemId=70640893745&traceid=V0-153-884eb25f97476514&requestid=20261224122355536318036934&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1548173516&itemId=2650025169&vendorItemId=70640893745&traceid=V0-153-884eb25f97476514&requestid=20261224122355536318036934&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "우유",
@@ -7095,8 +7232,8 @@
     {
      "n": "햄·소세지·어묵",
      "use": "약간",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9285359365&itemId=27966800024&vendorItemId=96027153477&traceid=V0-153-640005cad3698549&requestid=20261225152722401104206674&token=31850C%7CGM&pt=0&slot=4",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=9285359365&itemId=27966800024&vendorItemId=96027153477&traceid=V0-153-640005cad3698549&requestid=20261225152722401104206674&token=31850C%7CGM&pt=0&slot=4"
     }
    ],
    "steps": [
@@ -7142,8 +7279,8 @@
     {
      "n": "식빵 또는 모닝빵",
      "use": "1개",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=1956171516&itemId=3323940471&vendorItemId=71310799325&traceid=V0-153-78dda8dd5c0f3ed3&requestid=20261225152704518204059629&token=31850C%7CGM&pt=0&slot=3"
     },
     {
      "n": "체다치즈",
@@ -7154,8 +7291,8 @@
     {
      "n": "연유 또는 꿀",
      "use": "적당량",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=49569&itemId=18107836143&vendorItemId=96224075562&traceid=V0-153-a87d50489cdff72b&clickBeacon=3d93e680-fefd-11f1-b2ba-84d0cbb4753c%7E3&requestid=20261224031823823326041493&token=31850C%7CMIXED&pt=1&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=49569&itemId=18107836143&vendorItemId=96224075562&traceid=V0-153-a87d50489cdff72b&clickBeacon=3d93e680-fefd-11f1-b2ba-84d0cbb4753c%7E3&requestid=20261224031823823326041493&token=31850C%7CMIXED&pt=1&slot=1"
     }
    ],
    "steps": [
@@ -7212,8 +7349,8 @@
     {
      "n": "샌드위치햄",
      "use": "1장",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015817294238811972&token=31850C%7CMIXED&pt=0&slot=1",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=130170909&itemId=383084866&vendorItemId=3930027013&traceid=V0-153-fa823dbabce465c6&requestid=20261226015817294238811972&token=31850C%7CMIXED&pt=0&slot=1"
     },
     {
      "n": "체다치즈",
@@ -7230,8 +7367,8 @@
     {
      "n": "케첩·마요네즈",
      "use": "약간",
-     "l": "",
-     "p": ""
+     "l": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7510801622&itemId=19679349034&vendorItemId=86784756549&traceid=V0-153-bd4b1cc207e79d68&requestid=20261225152659881286199651&token=31850C%7CGM&pt=0&slot=5",
+     "p": "https://link.coupang.com/re/AFFSDP?lptag=AF0945470&pageKey=7510801622&itemId=19679349034&vendorItemId=86784756549&traceid=V0-153-bd4b1cc207e79d68&requestid=20261225152659881286199651&token=31850C%7CGM&pt=0&slot=5"
     }
    ],
    "steps": [
