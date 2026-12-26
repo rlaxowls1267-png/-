@@ -190,7 +190,14 @@ def parse_use(use):
             return None
     else:
         v = float(v)
-    return v, m.group(2)
+    u = m.group(2)
+    # v89.23: 컵·술 계량 옆에 괄호로 실측 무게를 적어 뒀으면(예: '고춧가루 4컵(360g)'·'1컵(10g)')
+    #   단위보다 괄호 실측을 먼저 쓴다.
+    if u in ("컵", "큰술", "작은술"):
+        ex = rs.explicit_grams(use)
+        if ex is not None:
+            return ex, "g"
+    return v, u
 
 
 def main():
@@ -209,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27"]}
+                              "header", "wish", "data26", "data27", "unit_density"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -947,7 +954,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.22' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.23' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1197,7 +1204,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.22' not in sw_v:
+        if 'babgap-v89.23' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1208,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.22"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.23"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1812,6 +1819,50 @@ def main():
         print(f"\n[비표준 수량 v89.9] 노출 재료 {_qchecked}건 검사 · 비표준 {_qbad_n}건")
     except Exception as e:                             # noqa: BLE001
         errors["qty_std"].append(f"비표준 수량 가드 실패 {e!r}")
+
+    # 27-1) v89.23: 단위 밀도 가드 — 가루·마른 재료가 컵/술 계량인데 밀도 근거 없이
+    #   물 기본값(컵 200g·큰술 15g·작은술 5g)으로 떨어지는 것을 막는다.
+    #   (2026-12-26 굴보쌈 '고춧가루 2컵' → 400g 오류 재발 방지)
+    try:
+        _dsh = json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}
+        _dex = set((_dsh.get("items") or {}).keys())
+        _dfree = {"물", "생수", "수돗물", "정수물", "찬물", "냉수", "온수", "끓는물", "뜨거운물",
+                  "따뜻한물", "미지근한물", "식힌물", "얼음물", "쌀뜨물", "표고불린물", "얼음"}
+        _dry_re = re.compile(r"가루|전분|녹말|깨|후추|소금|설탕|다진마늘|파우더")
+        _dbad = 0
+        _dchecked = 0
+        for _c in range(int(os.environ.get("MENU_PARTS", "11"))):
+            _p = os.path.join(DATA, "menu_%d.json" % _c)
+            if not os.path.exists(_p):
+                continue
+            for _d in json.load(open(_p, encoding="utf-8")):
+                if _d.get("k") not in _dex:
+                    continue
+                _dnm = _d.get("name")
+                _dk = _d.get("k")
+                for _it in (_d.get("items") or []):
+                    _nm = str(_it.get("n") or "")
+                    _nw = "".join(_nm.split())
+                    if (not _nw) or _nw in _dfree or _nw.endswith("육수") or _nw.endswith("국물") or not _it.get("price"):
+                        continue
+                    _pu = parse_use(_it.get("use"))
+                    if not _pu or _pu[1] not in ("컵", "큰술", "작은술"):
+                        continue
+                    _dchecked += 1
+                    _u = _pu[1]
+                    _q = Q.get(_nm)
+                    _qok = bool(_q and _q[0] in ("큰술", "작은술") and _q[3])
+                    if rs.density_of(_nm) is not None or _qok:
+                        continue
+                    if not _dry_re.search(_nw):
+                        continue
+                    _dbad += 1
+                    if _dbad <= 15:
+                        errors["unit_density"].append(
+                            f"{_dnm}({_dk})/{_nm}: {_it.get('use')!r} — 밀도 근거 없이 기본값({200 if _u == '컵' else 15}g)")
+        print(f"\n[단위 밀도 v89.23] 노출 컵·술 계량 {_dchecked}건 검사 · 가루·마른 재료 밀도 근거 없음 {_dbad}건")
+    except Exception as e:                             # noqa: BLE001
+        errors["unit_density"].append(f"단위 밀도 가드 실패 {e!r}")
 
     # 27) v89.10: 재료명 ↔ 상품명 일치 가드 — 노출 요리 재료의 최종 상품(인기상품 → 오늘가격 순)이
     #   재료 이름과 무관하거나 placeholder('쌀밥'·'다진돼지고기 상품' 등)면 FAIL.

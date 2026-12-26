@@ -62,7 +62,13 @@ def parse_use(use):
             return None
     else:
         v = float(v)
-    return v, m.group(2)
+    u = m.group(2)
+    # v89.23: 컵·술 계량 옆 괄호 실측 무게(예: '4컵(360g)')를 단위보다 먼저 쓴다 (validate.py 와 같음)
+    if u in ("컵", "큰술", "작은술"):
+        ex = rs.explicit_grams(use)
+        if ex is not None:
+            return ex, "g"
+    return v, u
 
 
 def main():
