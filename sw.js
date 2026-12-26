@@ -135,7 +135,8 @@
 // v89.31: 🖼️ 숙주볶음·숙주나물볶음 대표 사진 2장을 새 원문 레시피(AI 실사)로 교체(스팸·고추 등 엉뚱 토핑 제거)
 // v89.32: 🛡️ 비가정용(공장·식당·방송·먹방) 영상 전수 스캔 후 HIGH 21종을 가정용 정통 레시피 쇼츠로 교체(HOLD 2종: 사시미·바나나우유) + data32 가정용 영상 가드
 // v89.33: 🗑️ HOLD 2종 삭제 — 알로에사시미(sasimi)·바나나우유(hanse-bananauyu-yt) 노출 제외(visibility hidden·shorts 제거) → 1,734종 + data32 PENDING_HIGH 빈 목록
-const CACHE = "babgap-v89.33";
+// v89.34: 🖼️ 홈 배너 1번 고정 교체(C안) — 「늦게 퇴근한 남편에게 해줄 밥상은?」 (banner_info_1.jpg?v=8934) + 옛 '배달 150만 원' alt 문구 제거
+const CACHE = "babgap-v89.34";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
