@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.29' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.29 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.30' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.30 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1204,8 +1204,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.29' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.29 이 아님")
+        if 'babgap-v89.30' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.30 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1215,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.29"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.30"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2086,8 +2086,8 @@ def main():
         _sh27_path = os.path.join(DATA, "shorts.json")
         _sh27_doc = json.load(open(_sh27_path, encoding="utf-8"))
         _sh27 = _sh27_doc.get("items") or {}
-        if _sh27_doc.get("count") != 1728 or len(_sh27) != 1728:
-            errors["data27"].append(f"v89.21: shorts.json count 가 1728 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
+        if _sh27_doc.get("count") != 1736 or len(_sh27) != 1736:
+            errors["data27"].append(f"v89.21: shorts.json count 가 1736 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
         _sid27 = {"sikhye": "rM8WNH7cvv8", "gochujangjjigae": "FKZLTQIEvo4",
                   "dakbaeksuk-yt": "GcrMJdVbmNI", "beoteoganjanggyeranbap": "UpFIpm5OLl8"}
         for _k27, _s27 in _sid27.items():
@@ -2101,7 +2101,7 @@ def main():
                 errors["data27"].append(f"v89.21: HOLD/SKIP {_k27} 영상이 유지되지 않음")
         if "jz0sMaaSBg" in open(_sh27_path, encoding="utf-8").read():
             errors["data27"].append("v89.21: shorts.json 에 공용 메인 링크 jz0sMaaSBg 가 남아 있음")
-        print("\n[v89.21 데이터] 468종 영상 교체(식혜·고추장찌개·닭한마리백숙·버터간장계란밥) · HOLD/SKIP 유지 · v89.29 중복 정리 후 1,728종 확인")
+        print("\n[v89.21 데이터] 468종 영상 교체(식혜·고추장찌개·닭한마리백숙·버터간장계란밥) · HOLD/SKIP 유지 · v89.29 중복 정리 후 1,736종 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data27"].append(f"v89.21 데이터 가드 실패 {e!r}")
 
@@ -2206,7 +2206,7 @@ def main():
     except Exception as e:                             # noqa: BLE001
         errors["data28"].append(f"v89.26 데이터 가드 실패 {e!r}")
 
-    # 34) v89.27: 홈 「전체 요리」 카탈로그(1,728종 8구분 · v89.29 중복 정리 후) + 「오늘의 레시피」 9종 데이터 가드
+    # 34) v89.27: 홈 「전체 요리」 카탈로그(1,736종 8구분 · v89.29 중복 정리 후) + 「오늘의 레시피」 9종 데이터 가드
     try:
         _cp29 = os.path.join(DATA, "catalog.json")
         _sh29 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
@@ -2220,13 +2220,13 @@ def main():
             _cats29 = _cat29.get("cats") or []
             if _cats29 != ["밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"]:
                 errors["data29"].append(f"v89.27: catalog 구분 목록 이상 {_cats29}")
-            if len(_it29) != 1728 or len(_sh29) != 1728:
-                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1728 아님)")
+            if len(_it29) != 1736 or len(_sh29) != 1736:
+                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1736 아님)")
             _ks29 = [x.get("k") for x in _it29]
             if len(set(_ks29)) != len(_ks29):
                 errors["data29"].append("v89.27: catalog 중복 k")
             if set(_ks29) != set(_sh29.keys()):
-                errors["data29"].append("v89.27: catalog 키 집합이 shorts.json 노출 1,728종과 다름")
+                errors["data29"].append("v89.27: catalog 키 집합이 shorts.json 노출 1,736종과 다름")
             _cc29 = {}
             for x in _it29:
                 _cc29[x.get("cat")] = _cc29.get(x.get("cat"), 0) + 1
@@ -2249,7 +2249,7 @@ def main():
                 errors["data29"].append("v89.27: daily_recipes date/updated_at/label 누락")
             _miss29 = [k for k in _dk29 if k not in _sh29]
             if _miss29:
-                errors["data29"].append(f"v89.27: daily_recipes 키가 노출 1,728종에 없음 {_miss29}")
+                errors["data29"].append(f"v89.27: daily_recipes 키가 노출 1,736종에 없음 {_miss29}")
             _bad29 = [k for k in _dk29 if (_ix29.get(k) or {}).get("idtype") in ("디저트", "음료")]
             if _bad29:
                 errors["data29"].append(f"v89.27: 오늘의 레시피에 디저트·음료가 섞임 {_bad29}")
@@ -2257,7 +2257,7 @@ def main():
         for _need29 in ('@app.get("/api/catalog")', '@app.get("/api/daily_recipes")', 'def api_catalog', 'def api_daily_recipes'):
             if _need29 not in _app29:
                 errors["data29"].append(f"v89.27: app.py 에 {_need29} 없음")
-        print("\n[v89.27 데이터] catalog.json 1,728종 8구분(빈 구분 0) + daily_recipes.json 9종 + /api/catalog·/api/daily_recipes 확인")
+        print("\n[v89.27 데이터] catalog.json 1,736종 8구분(빈 구분 0) + daily_recipes.json 9종 + /api/catalog·/api/daily_recipes 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data29"].append(f"v89.27 데이터 가드 실패 {e!r}")
 
@@ -2319,7 +2319,7 @@ def main():
     except Exception as e:                             # noqa: BLE001
         errors["data30"].append(f"v89.28 정렬 가드 실패 {e!r}")
 
-    # 36) v89.29: 노출 1,728종 '동일 노출명(normalized_name)' 중복 차단 가드 (김치찌개 2개 노출 재발 방지)
+    # 36) v89.29: 노출 1,736종 '동일 노출명(normalized_name)' 중복 차단 가드 (김치찌개 2개 노출 재발 방지)
     try:
         _it31 = (json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")) or {}).get("items") or []
 
@@ -2354,6 +2354,22 @@ def main():
         print("\n[v89.29 중복명] 동일 노출명 중복", len(_dup31), "그룹 · 표기 변형", len(_var31), "그룹 (노출", len(_it31), "종)")
     except Exception as e:                             # noqa: BLE001
         errors["dupe_name"].append(f"v89.29 중복명 가드 실패 {e!r}")
+
+    # 36) v89.29: 변형·대체·퓨전·저당·재활용 영상 오매칭 영구 차단 가드 (data31)
+    #   - 요리명에 없는 변형·대체 키워드가 쇼츠 제목에 있으면 오류(단, k+sid 쌍으로 승인된 항목만 통과)
+    #   - 설명란에서만 드러난 대체재(DESC_FLAG)도 차단
+    #   - BABGAP_VARIANT_STRICT=1 이면 '보류(HIGH_VARIANT 교체 대기)' 도 오류
+    try:
+        import data31_guard as _g31
+        _sh31 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
+        _nm31 = {x.get("k"): x.get("name") for x in (json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")) or {}).get("items") or []}
+        _err31, _warn31, _st31 = _g31.check(_sh31, _nm31, allow_path=os.path.join(DATA, "variant_allowlist.json"))
+        errors["data31"].extend(_err31)
+        print("\n[v89.29 변형가드] 승인유지 %d · 보류 %d · 신규충돌 %d" % (_st31["approved"], _st31["pending"], _st31["new"]))
+        for _w31 in _warn31[:12]:
+            print("   [data31 보류]", _w31)
+    except Exception as e:                             # noqa: BLE001
+        errors["data31"].append(f"v89.29 변형가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

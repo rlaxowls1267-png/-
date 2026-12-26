@@ -1,0 +1,783 @@
+{
+ "updated": "2026-12-26",
+ "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록.",
+ "approved": {
+  "tanghuru": {
+   "sid": "923Kr2Tv12E",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '전자레인지 탕후루'(같은 딸기 탕후루)"
+  },
+  "jjapageti": {
+   "sid": "C7fb0rh7-mI",
+   "verdict": "OK",
+   "reason": "해시태그 #라면"
+  },
+  "one-pan-aglio-e-olio": {
+   "sid": "D2Ez923DEtE",
+   "verdict": "OK",
+   "reason": "'원팬으로 만든' 동일 요리"
+  },
+  "dalgomtang": {
+   "sid": "G7_uPnKgbi4",
+   "verdict": "OK",
+   "reason": "'라면만큼 쉽다' 비유"
+  },
+  "dakgomtang-yt": {
+   "sid": "G7_uPnKgbi4",
+   "verdict": "OK",
+   "reason": "'라면만큼 쉽다' 비유"
+  },
+  "alrioolrio": {
+   "sid": "pxx1NDuuW58",
+   "verdict": "OK",
+   "reason": "'원팬파스타 알리오올리오' 동의어"
+  },
+  "ganjjajang": {
+   "sid": "wyGElxMhtQc",
+   "verdict": "OK",
+   "reason": "'라드로 만든' 동일 요리"
+  },
+  "keurimseupageti": {
+   "sid": "iHPEoMgKCXc",
+   "verdict": "OK",
+   "reason": "'크림파스타' 동의어"
+  },
+  "nasigoraeng": {
+   "sid": "sDAbVXD_Qdg",
+   "verdict": "OK",
+   "reason": "원래 요리(나시고랭)"
+  },
+  "yukgaejang": {
+   "sid": "1QUTB4bq1q0",
+   "verdict": "OK",
+   "reason": "'1시간 끓인 것처럼' 비유"
+  },
+  "20bun-yukgaejang-yt": {
+   "sid": "1QUTB4bq1q0",
+   "verdict": "OK",
+   "reason": "'1시간 끓인 것처럼' 비유"
+  },
+  "roltoseuteu": {
+   "sid": "6EFzDoOWkn4",
+   "verdict": "OK",
+   "reason": "'계란말이처럼' 비유"
+  },
+  "one-pan-toast": {
+   "sid": "6EFzDoOWkn4",
+   "verdict": "OK",
+   "reason": "'계란말이처럼' 비유"
+  },
+  "gajinamul": {
+   "sid": "0x5Fb2ntxMQ",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '에어프라이어 가지나물' — 설명란 '후라이팬으로도 가능' 같은 가지나물"
+  },
+  "jjimdal": {
+   "sid": "c5dmr5AQat0",
+   "verdict": "OK",
+   "reason": "'쇼츠 버전'"
+  },
+  "meokneun-insaeng-jjimdak-yt": {
+   "sid": "c5dmr5AQat0",
+   "verdict": "OK",
+   "reason": "'쇼츠 버전'"
+  },
+  "chikin": {
+   "sid": "a4hLiieU188",
+   "verdict": "OK",
+   "reason": "'찬물로 더 바삭한' 동일 요리 팁"
+  },
+  "yangbaechusaelreodeu": {
+   "sid": "_rRVYztb5gI",
+   "verdict": "OK",
+   "reason": "'혈당까지 잡는' 건강 강조(같은 양배추 샐러드)"
+  },
+  "tomatoseupageti": {
+   "sid": "4VOZQWJiixs",
+   "verdict": "OK",
+   "reason": "'토마토파스타' 동의어"
+  },
+  "tomatodalgyalbokeum-yt": {
+   "sid": "cSdcidZeN7A",
+   "verdict": "OK",
+   "reason": "'다이어트' 링크 문구(같은 토마토달걀볶음)"
+  },
+  "tomatogyeranbokeum": {
+   "sid": "cSdcidZeN7A",
+   "verdict": "OK",
+   "reason": "'다이어트' 링크 문구"
+  },
+  "tomatodalgyalbokeum": {
+   "sid": "cSdcidZeN7A",
+   "verdict": "OK",
+   "reason": "'다이어트' 링크 문구"
+  },
+  "gamjasaelreodeusaendeuwichi": {
+   "sid": "YL8fTA0x4vU",
+   "verdict": "OK",
+   "reason": "'감자활용요리' 해시태그"
+  },
+  "haruhankki-gyeryan-bokki-yt": {
+   "sid": "tHtiCr2mBmw",
+   "verdict": "REVIEW",
+   "reason": "제목 '전자렌지 3분컷 계란볶이' — 조리법 변형(전자레인지), 같은 계란볶이"
+  },
+  "wolnamssam": {
+   "sid": "9IzjGYA0weY",
+   "verdict": "OK",
+   "reason": "'다이어트 영양식' 문구(같은 월남쌈)"
+  },
+  "cheese-tteokbokki-yt": {
+   "sid": "ks_pKsRnMMs",
+   "verdict": "REVIEW",
+   "reason": "제목 '라이스페이퍼 치즈떡볶이' — 앱 재료에 라이스페이퍼 이미 반영 → 레시피 일치(요리명만 변형 미표기)"
+  },
+  "ueongjorim": {
+   "sid": "zZiGYo6x1QQ",
+   "verdict": "OK",
+   "reason": "'정과처럼' 비유"
+  },
+  "gyeran-jang-guksu-yt": {
+   "sid": "LDOQbkw2SiE",
+   "verdict": "OK",
+   "reason": "'라면보다' 비유"
+  },
+  "tako": {
+   "sid": "9cfVF7WmpUU",
+   "verdict": "OK",
+   "reason": "'업그레이드' 문구(같은 타코)"
+  },
+  "dubujeon": {
+   "sid": "sSK2zOzKkJc",
+   "verdict": "REVIEW",
+   "reason": "제목 '애호박두부전' — 설명란 애호박·새우젓·깻잎·계란(밀가루 없음), 앱 재료(두부·양파·당근·밀가루)와 조금 다름"
+  },
+  "dalgaejang": {
+   "sid": "4y_XezA690c",
+   "verdict": "OK",
+   "reason": "'자취생버전'"
+  },
+  "dakgaejang-yt": {
+   "sid": "4y_XezA690c",
+   "verdict": "OK",
+   "reason": "'자취생버전'"
+  },
+  "sundubugyeranjjim": {
+   "sid": "bP3EwFQK-Rk",
+   "verdict": "REVIEW",
+   "reason": "제목 '#전자렌지요리' 순두부계란찜 — 조리법 변형(전자레인지), 같은 계란찜"
+  },
+  "gopchangjeongol": {
+   "sid": "tPUBvm9Z7tM",
+   "verdict": "OK",
+   "reason": "'쇼츠 버전'"
+  },
+  "chadolbakijjim": {
+   "sid": "3v0Xl3JD5Xk",
+   "verdict": "OK",
+   "reason": "'차돌알배추찜' 같은 요리"
+  },
+  "sangchugeotjeoli": {
+   "sid": "la2jzS6roFw",
+   "verdict": "OK",
+   "reason": "'활용만점' 문구(같은 겉절이)"
+  },
+  "gyeranbbang": {
+   "sid": "iUs63cIah1U",
+   "verdict": "REVIEW",
+   "reason": "제목 '종이컵과 전자렌지만 준비하세요 계란빵' — 조리법 변형(전자레인지 계란빵)"
+  },
+  "konseulrousaelreodeu": {
+   "sid": "tHsSgD0933k",
+   "verdict": "REVIEW",
+   "reason": "표기 변형: '다이어트 양배추 샐러드 KFC 코울슬로' — 같은 코울슬로"
+  },
+  "koulseulrosaelreodeu": {
+   "sid": "tHsSgD0933k",
+   "verdict": "REVIEW",
+   "reason": "표기 변형: '다이어트 양배추 샐러드 KFC 코울슬로' — 같은 코울슬로"
+  },
+  "koulseulro": {
+   "sid": "tHsSgD0933k",
+   "verdict": "REVIEW",
+   "reason": "표기 변형: '다이어트 양배추 샐러드 KFC 코울슬로' — 같은 코울슬로"
+  },
+  "gamjachaejeon": {
+   "sid": "iVhVH6BH1zw",
+   "verdict": "REVIEW",
+   "reason": "제목 '노밀가루 감자채전' · 설명란 밀가루 대신 전분 사용 — 앱 재료에 밀가루 없음(전분) → 레시피 일치"
+  },
+  "baekjongwon-gamjachaejeon-yt": {
+   "sid": "iVhVH6BH1zw",
+   "verdict": "REVIEW",
+   "reason": "제목 '노밀가루 감자채전' · 설명란 밀가루 대신 전분 — 앱 재료에 밀가루 없음(감자·소시지·계란)"
+  },
+  "hwangtaemiyeokguk": {
+   "sid": "RAp5WgQvYOs",
+   "verdict": "OK",
+   "reason": "'사골처럼' 비유"
+  },
+  "dubusaelreodeu": {
+   "sid": "chI8GyRXdaI",
+   "verdict": "OK",
+   "reason": "'다이어트 두부 샐러드' 같은 요리"
+  },
+  "chikinwing": {
+   "sid": "4yNLFzc48yE",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '닭날개 에어프라이어 요리' — 같은 치킨윙"
+  },
+  "sagwasaelreodeu": {
+   "sid": "nOR-a2w6aNg",
+   "verdict": "OK",
+   "reason": "'혈당' 건강 강조"
+  },
+  "ttottiatoseuteu": {
+   "sid": "CJIOPRcg_B0",
+   "verdict": "OK",
+   "reason": "'다이어트식단' 해시태그"
+  },
+  "yachaesaelreodeu": {
+   "sid": "EnTwUnOe-ms",
+   "verdict": "OK",
+   "reason": "'성시경 다이어트 토마토 샐러드' 같은 요리"
+  },
+  "tomatosaelreodeu": {
+   "sid": "EnTwUnOe-ms",
+   "verdict": "OK",
+   "reason": "'성시경 다이어트 토마토 샐러드' 같은 요리"
+  },
+  "gogumajulgigimchi": {
+   "sid": "ov-_l2TgC5Y",
+   "verdict": "OK",
+   "reason": "'고춧가루 대신 00' 팁(같은 김치)"
+  },
+  "baekjongwon-dalgyal-samgi-yt": {
+   "sid": "UyBILPe2S3Y",
+   "verdict": "OK",
+   "reason": "'30년 냉면집 계란 삶는 법' 비유"
+  },
+  "abokadosaendeuwichi": {
+   "sid": "WISG9OzlPws",
+   "verdict": "OK",
+   "reason": "'재료활용' 문구"
+  },
+  "manduguk": {
+   "sid": "Y-WKwWA-6-o",
+   "verdict": "OK",
+   "reason": "'라면만큼 쉬운' 비유"
+  },
+  "sagoltteokguk": {
+   "sid": "dPZ8H-INHHE",
+   "verdict": "OK",
+   "reason": "'라면보다 쉬운' 비유"
+  },
+  "sagoltteokmanduguk": {
+   "sid": "dPZ8H-INHHE",
+   "verdict": "OK",
+   "reason": "'라면보다 쉬운' 비유"
+  },
+  "napjak-mandu-yt": {
+   "sid": "_yCVH7Kh7q4",
+   "verdict": "REVIEW",
+   "reason": "제목 '라이스페이퍼 납작 만두' — 앱 재료에 라이스페이퍼 이미 반영 → 레시피 일치(요리명만 변형 미표기)"
+  },
+  "gogi-guksu-yt": {
+   "sid": "aHXKV9Qja-s",
+   "verdict": "OK",
+   "reason": "'라면만큼 쉬운' 비유"
+  },
+  "yoriwangbiryong-gamja-sujebi-yt": {
+   "sid": "8kqo0q33zeg",
+   "verdict": "REVIEW",
+   "reason": "제목 '밀가루 없이 만드는 감자수제비' · 설명란 감자 간 물+전분 — 앱 재료에 밀가루 없음 → 레시피 일치"
+  },
+  "milpoeyu": {
+   "sid": "QfKYaEai1zo",
+   "verdict": "OK",
+   "reason": "'우동까지 마무리' 마무리 사리 언급"
+  },
+  "gajigui": {
+   "sid": "Gq9o3sY7QPM",
+   "verdict": "REVIEW",
+   "reason": "변형: '가지그라탕/치즈가지구이 에어프라이어' — 가지에 토마토소스+모차렐라 (앱은 가지구이)"
+  },
+  "sogogiyukjeon": {
+   "sid": "uOuYnJ1AcTg",
+   "verdict": "REVIEW",
+   "reason": "제목 '육전 부칠 때 밀가루 절대 쓰지 마세요' — 설명란 밀가루 대신 찹쌀가루(앱 재료 부침가루)"
+  },
+  "gogumasaelreodeu": {
+   "sid": "f2V7N996MAE",
+   "verdict": "OK",
+   "reason": "'혈당 걱정 없는' 문구"
+  },
+  "duruchigi": {
+   "sid": "y0JP560mngA",
+   "verdict": "OK",
+   "reason": "문장 속 '대체 뭐가 다를까'(부사)"
+  },
+  "dwaejiduruchigi": {
+   "sid": "y0JP560mngA",
+   "verdict": "OK",
+   "reason": "문장 속 '대체 뭐가 다를까'(부사)"
+  },
+  "hayashi-rice-yt": {
+   "sid": "hp-AOnHOxYs",
+   "verdict": "OK",
+   "reason": "'다이어트 건강식' 문구"
+  },
+  "naengudong": {
+   "sid": "_Blj4_ymy04",
+   "verdict": "OK",
+   "reason": "'다이어트' 해시태그"
+  },
+  "juksundeulkkaebokeum": {
+   "sid": "nUL7BTdNMzU",
+   "verdict": "OK",
+   "reason": "'다이어트 변비' 문구(같은 죽순나물)"
+  },
+  "juksunnamul": {
+   "sid": "nUL7BTdNMzU",
+   "verdict": "OK",
+   "reason": "'다이어트 변비' 문구"
+  },
+  "cheongpomukgimmuchim": {
+   "sid": "vH8DxznKuKo",
+   "verdict": "OK",
+   "reason": "'혈당 걱정 없는 다이어트 음식' 문구"
+  },
+  "cheongpomukmuchim": {
+   "sid": "vH8DxznKuKo",
+   "verdict": "OK",
+   "reason": "'혈당 걱정 없는 다이어트 음식' 문구"
+  },
+  "saeubuchujeon": {
+   "sid": "P_Khayfw6Yo",
+   "verdict": "REVIEW",
+   "reason": "제목 '밀가루 없이 더 바삭하게' · 설명란 '밀가루 부침가루 대신 쌀 부침가루' — 재료 대체 1종"
+  },
+  "soboro-bbang-yt": {
+   "sid": "ltDlVq-V6dI",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '에어프라이어 소보로빵' — 같은 소보로빵"
+  },
+  "chamchi-albap-yt": {
+   "sid": "QOtt7coDFHE",
+   "verdict": "OK",
+   "reason": "'고추참치의 변신' 문구(같은 알밥)"
+  },
+  "keurimrijotto": {
+   "sid": "9AUcVSR-kxg",
+   "verdict": "OK",
+   "reason": "'다이어트' 해시태그(같은 크림리조또)"
+  },
+  "jeonjjigae": {
+   "sid": "MHtMo2FmcOw",
+   "verdict": "OK",
+   "reason": "'명절음식 재활용' = 전찌개의 정의"
+  },
+  "saeutang": {
+   "sid": "GtBlRr5fS-8",
+   "verdict": "OK",
+   "reason": "'라면사리 필수' 사리 제안(같은 새우탕)"
+  },
+  "dubuseuteikeu": {
+   "sid": "790LtYWDGQA",
+   "verdict": "OK",
+   "reason": "'다이어트 반찬' 문구"
+  },
+  "gogumakeikeu": {
+   "sid": "hQ4Rb2SRRqk",
+   "verdict": "OK",
+   "reason": "'다이어트케이크' 해시태그"
+  },
+  "baekjongwon-jokbaldeopbap-yt": {
+   "sid": "aa-r4ZfHFYI",
+   "verdict": "OK",
+   "reason": "'남은 족발 활용' 같은 요리"
+  },
+  "gimchigukbap": {
+   "sid": "E9LUA0a7Ft0",
+   "verdict": "REVIEW",
+   "reason": "설명란 '김치콩나물국밥(갱시기)' + 떡국떡 1줌 — 앱 재료에 떡국떡 없음(소폭 변형)"
+  },
+  "hyeonmibap": {
+   "sid": "Bp5N9yn4sIc",
+   "verdict": "OK",
+   "reason": "'다이어터 식단' 해시태그"
+  },
+  "jwipobokeum": {
+   "sid": "gQGYGhMDOGQ",
+   "verdict": "OK",
+   "reason": "'바로 볶은 것처럼' 비유"
+  },
+  "musaengchaebibimbap-yt": {
+   "sid": "tASB5UWotek",
+   "verdict": "OK",
+   "reason": "'다이어트 요리' 문구"
+  },
+  "musaengchaebibimbap": {
+   "sid": "tASB5UWotek",
+   "verdict": "OK",
+   "reason": "'다이어트 요리' 문구"
+  },
+  "myeolchijumeokbap": {
+   "sid": "2Nu6XYf3h4M",
+   "verdict": "OK",
+   "reason": "'다이어트할 땐' 문구(같은 멸치주먹밥)"
+  },
+  "deunggalbisogeumgui": {
+   "sid": "0nv1DCNVTjg",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '등갈비 소금구이 + 에어프라이어' — 같은 등갈비소금구이(에어프라이어 공구 영상)"
+  },
+  "kkareubonaraseupageti": {
+   "sid": "v4bNi73pS9U",
+   "verdict": "OK",
+   "reason": "'원팬 까르보나라 파스타' 동의어"
+  },
+  "yangsongibeoseotbokeum": {
+   "sid": "Lwqt1gYsHo0",
+   "verdict": "OK",
+   "reason": "'혈당 잡는' 문구(같은 양송이볶음)"
+  },
+  "dalgaseumsalnaengchae": {
+   "sid": "BFXK0l8Rv_Y",
+   "verdict": "OK",
+   "reason": "'다이어트 샐러드' 문구(같은 닭가슴살 냉채)"
+  },
+  "yeolmubibimbap": {
+   "sid": "Rt-DB1sAymI",
+   "verdict": "OK",
+   "reason": "'은근 다이어트 요리' 문구"
+  },
+  "baechuugeojidoenjangguk": {
+   "sid": "TzSxbFN2KA4",
+   "verdict": "OK",
+   "reason": "'우거지 활용법' 문구"
+  },
+  "ttukbaegigyeranjjim": {
+   "sid": "i9Uhdglb6Yk",
+   "verdict": "OK",
+   "reason": "'고깃집처럼' 비유"
+  },
+  "baekjongwon-ttukbaegigyeranjjim-yt": {
+   "sid": "i9Uhdglb6Yk",
+   "verdict": "OK",
+   "reason": "'고깃집처럼' 비유"
+  },
+  "ugeojidoenjangguk": {
+   "sid": "TzSxbFN2KA4",
+   "verdict": "OK",
+   "reason": "'우거지 활용법' 문구"
+  },
+  "neulkeunhobakjuk": {
+   "sid": "HxXKTyqp4w8",
+   "verdict": "OK",
+   "reason": "'죽집처럼' 비유"
+  },
+  "maneulbokeumbap": {
+   "sid": "InhkiC2ySFU",
+   "verdict": "OK",
+   "reason": "'한국인라면' = 한국인+라면(단어 경계)"
+  },
+  "baekjongwon-maneulbokeumbap-yt": {
+   "sid": "InhkiC2ySFU",
+   "verdict": "OK",
+   "reason": "'한국인라면' = 한국인+라면"
+  },
+  "saengyeoneosaelreodeu": {
+   "sid": "XypSjHB4fzs",
+   "verdict": "OK",
+   "reason": "'고단백 저지방' 문구"
+  },
+  "yeoneosaelreodeu": {
+   "sid": "XypSjHB4fzs",
+   "verdict": "OK",
+   "reason": "'고단백 저지방' 문구"
+  },
+  "dubutotmuchim": {
+   "sid": "I7pK_Hih9XM",
+   "verdict": "OK",
+   "reason": "'다이어트할 때' 문구"
+  },
+  "totdubumuchim": {
+   "sid": "I7pK_Hih9XM",
+   "verdict": "OK",
+   "reason": "'다이어트할 때' 문구"
+  },
+  "gultteokguk": {
+   "sid": "ldxic8A8yLk",
+   "verdict": "OK",
+   "reason": "'굴로 만든' 같은 요리"
+  },
+  "yachaepikeul": {
+   "sid": "EKlcWtghrkA",
+   "verdict": "OK",
+   "reason": "'활용법' 문구"
+  },
+  "egeubenedikteu": {
+   "sid": "dwdvpze-xj8",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '전자렌지 에그 베네딕트' — 같은 에그베네딕트(수란 전자렌지)"
+  },
+  "gulrimmandu": {
+   "sid": "2ea8OdVxwpE",
+   "verdict": "OK",
+   "reason": "'만두피 없이' = 굴림만두의 정의(설명란도 '전분만 묻혀서')"
+  },
+  "mokibeoseotbokeum": {
+   "sid": "0IzygYajX0k",
+   "verdict": "OK",
+   "reason": "'저칼로리' 해시태그"
+  },
+  "yangbaechusaendeuwichi": {
+   "sid": "e7plzhVXfew",
+   "verdict": "OK",
+   "reason": "'밥대신' 문구(같은 양배추 샌드위치)"
+  },
+  "haruhankki-yangbaechu-sandwich-yt": {
+   "sid": "e7plzhVXfew",
+   "verdict": "OK",
+   "reason": "'밥대신' 문구"
+  },
+  "agujiritang": {
+   "sid": "voVyVTfsan0",
+   "verdict": "OK",
+   "reason": "'복국처럼' 비유"
+  },
+  "agwitang": {
+   "sid": "voVyVTfsan0",
+   "verdict": "OK",
+   "reason": "'복국처럼' 비유"
+  },
+  "naengmomilmemilsoba": {
+   "sid": "MHr8gw52hPA",
+   "verdict": "OK",
+   "reason": "'쯔유 활용' 문구"
+  },
+  "bibimmemilguksu": {
+   "sid": "JGG6Rl6Hlkg",
+   "verdict": "OK",
+   "reason": "'쟁반막국수/메밀비빔국수' 같은 요리"
+  },
+  "jaengbanbibimmakguksu": {
+   "sid": "JGG6Rl6Hlkg",
+   "verdict": "OK",
+   "reason": "'쟁반막국수/메밀비빔국수' 같은 요리"
+  },
+  "jaengbanmakguksu": {
+   "sid": "JGG6Rl6Hlkg",
+   "verdict": "OK",
+   "reason": "'쟁반막국수/메밀비빔국수' 같은 요리"
+  },
+  "udongsaelreodeu": {
+   "sid": "OWju6lulXnI",
+   "verdict": "OK",
+   "reason": "'다이어트식단' 해시태그"
+  },
+  "baseukeuchijeukeikeu": {
+   "sid": "GaI-JSQsaaQ",
+   "verdict": "REVIEW",
+   "reason": "제목 '#초코바스크치즈케이크' + 에어프라이어 — 설명란 초콜릿·코코아 추가, 앱 재료(크림치즈·계란·생크림·설탕)에 초코 없음"
+  },
+  "cheonsachaesaelreodeu": {
+   "sid": "eRdxaZ8xEFc",
+   "verdict": "OK",
+   "reason": "'다이어트 레시피' 문구"
+  },
+  "dalraeoimuchim": {
+   "sid": "I4qurPwEwD4",
+   "verdict": "OK",
+   "reason": "'소금대신 액젓' 팁(같은 무침)"
+  },
+  "saesongibeoseotdeopbap": {
+   "sid": "9AdNHxGZxQk",
+   "verdict": "OK",
+   "reason": "'다이어트 밀프렙' 문구"
+  },
+  "golbaengibibimguksu": {
+   "sid": "v_A-n8z_bUY",
+   "verdict": "OK",
+   "reason": "'만능 소스장으로 만든' 같은 요리"
+  },
+  "dalkgaseumsaljangjorim": {
+   "sid": "JOIHniS7pwc",
+   "verdict": "OK",
+   "reason": "'다이어트 도시락' 해시태그"
+  },
+  "namuldolsotbibimbap": {
+   "sid": "0KVT1xjDmTc",
+   "verdict": "OK",
+   "reason": "'나물활용법' 문구"
+  },
+  "tteomeokneungogumapija": {
+   "sid": "3Rtjuw4jRNI",
+   "verdict": "REVIEW",
+   "reason": "제목 '떠먹는 고구마피자 전자렌지만 있으면 OK!!' — 조리법 변형(전자레인지)"
+  },
+  "sangchujeon": {
+   "sid": "SUtMlmPMGN4",
+   "verdict": "OK",
+   "reason": "'밥대신' 문구(같은 상추전)"
+  },
+  "oichogochujangmuchim": {
+   "sid": "nrLrqeTAmpg",
+   "verdict": "OK",
+   "reason": "'불없이' = 무침의 정의"
+  },
+  "oichomuchim": {
+   "sid": "nrLrqeTAmpg",
+   "verdict": "OK",
+   "reason": "'불없이' = 무침의 정의"
+  },
+  "gimchimandujeongol": {
+   "sid": "RjzrSEH3QjY",
+   "verdict": "OK",
+   "reason": "'간단한 버전' 같은 요리"
+  },
+  "ssosejiyachaebokeum": {
+   "sid": "iIRqEfCCj3Y",
+   "verdict": "OK",
+   "reason": "'케찹 대신 간장' 양념 팁"
+  },
+  "baekjongwon-gogumasaengchae-yt": {
+   "sid": "H0XRraIKjas",
+   "verdict": "OK",
+   "reason": "'다이어트요리' 해시태그"
+  },
+  "tongsamgyeopobeungui": {
+   "sid": "2ALfc_2-OwQ",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '통삼겹 구이 #에어프라이어' — 같은 통삼겹구이"
+  },
+  "tongsamgyeopsalgui": {
+   "sid": "2ALfc_2-OwQ",
+   "verdict": "REVIEW",
+   "reason": "조리법 변형: '통삼겹 구이 #에어프라이어' — 같은 통삼겹구이"
+  },
+  "hanrasanbokeumbap": {
+   "sid": "s4yDK2o32Ns",
+   "verdict": "OK",
+   "reason": "'한국인처럼 먹는 외국인' 문구"
+  },
+  "bibimkalguksu": {
+   "sid": "h34674Xa0uA",
+   "verdict": "OK",
+   "reason": "'비빔국수 중 최고' 비교"
+  },
+  "tofu-stirfry": {
+   "sid": "oVKvyLUYyJo",
+   "verdict": "REVIEW",
+   "reason": "제목 '두부계란볶음' — 설명란 두부 반 모+계란 4개+들기름, 앱 재료(두부·양파·대파·굴소스)에 계란 없음"
+  },
+  "kachimyeon": {
+   "sid": "ZutGzNUX73I",
+   "verdict": "OK",
+   "reason": "원래 요리(카치면=카레치즈라면)"
+  },
+  "chamchissambap": {
+   "sid": "b8AdY1RzbJo",
+   "verdict": "OK",
+   "reason": "'다이어트 식단' 문구"
+  },
+  "bonggolreseupageti": {
+   "sid": "pGhH5kgP8Sc",
+   "verdict": "REVIEW",
+   "reason": "제목 '조개 안 넣어도 봉골레 파스타' — 조개 대신 조개다시다 1포"
+  },
+  "namulbokeumbap": {
+   "sid": "bEfvyMzkXqo",
+   "verdict": "OK",
+   "reason": "'곤드레나물 볶음밥 다이어트' 문구"
+  },
+  "sogogisataejangjorim": {
+   "sid": "_nXYJF0y5Ug",
+   "verdict": "OK",
+   "reason": "'잡내 제로' 문구"
+  },
+  "deulgireum-makguksu-pasta-yt": {
+   "sid": "LDCsmkNMj2E",
+   "verdict": "SPLIT_NEW",
+   "reason": "변형 영상('들기름 막국수를 파스타로 더 건강하고 맛있게')을 분리해 만든 신규 레시피 — 요리명에 '파스타'를 넣어 정체를 분명히 함. '로더'는 제목 문구('파스타로 더')의 우연한 일치"
+  },
+  "capellini-gukmul-pasta-yt": {
+   "sid": "BCOMCwCSYws",
+   "verdict": "SPLIT_NEW",
+   "reason": "변형 영상('11kg 감량한 잔치국수 레시피 #다이어트 #파스타')을 분리해 만든 신규 레시피 — 김국물+카펠리니 국물 파스타. 제목의 '잔치국수·다이어트'는 원제목 문구"
+  },
+  "rice-paper-kimchi-mandu-yt": {
+   "sid": "puesywFwCN4",
+   "verdict": "SPLIT_NEW",
+   "reason": "변형 영상('밀가루 없이 만드는 초간단 김치만두')을 분리해 만든 신규 레시피 — 라이스페이퍼가 주재료"
+  },
+  "peanut-butter-goguma-bbang-yt": {
+   "sid": "Yt5aELyxDcc",
+   "verdict": "SPLIT_NEW",
+   "reason": "변형 영상('…혈당, 염증 걱정 없는 초간단 다이어트 땅콩버터 고구마빵…')을 분리해 만든 신규 레시피 — 땅콩버터가 주재료"
+  },
+  "microwave-danhobak-bbang-yt": {
+   "sid": "J9JqBCoGiCw",
+   "verdict": "SPLIT_NEW",
+   "reason": "변형 영상('초간단 다이어트 단호박빵 만들기!')을 분리해 만든 신규 레시피 — 전자레인지로 만드는 단호박빵"
+  },
+  "peanut-dak-naengchae-yt": {
+   "sid": "qgI9p0CLIvY",
+   "verdict": "SPLIT_NEW",
+   "reason": "변형 영상('닭냉채 원기회복, 불없이 시원하게 만들어요')을 분리해 만든 신규 레시피 — 땅콩버터 소스 닭냉채"
+  },
+  "chokokeopkeikeu": {
+   "sid": "RDk3qaz1WtY",
+   "verdict": "REVIEW",
+   "reason": "'전자레인지로 뚝딱' 조리 도구 표기 — 같은 초코컵케이크(앱 레시피도 전자레인지 조리)"
+  },
+  "marasyanggwo": {
+   "sid": "fSHC1WW-Glg",
+   "verdict": "REVIEW",
+   "reason": "'다이어트 마라샹궈'(저당 마라소스·언두부) — 같은 마라샹궈의 식단 변형. 조리 구성(우삼겹·새우·청경채·대파·고춧가루·마라소스 8단계) 일치"
+  },
+  "dalkgaseumsalgyeojanaengchae": {
+   "sid": "_ynWMgswS0E",
+   "verdict": "REVIEW",
+   "reason": "'여름 다이어트 한 끼' 식단 표현 — 요리는 닭가슴살 냉채(연겨자 소스 7단계), 앱 재료와 일치"
+  },
+  "gogumappang": {
+   "sid": "OvHUNw5jAYA",
+   "verdict": "REVIEW",
+   "reason": "'전자렌지로 만드는' 조리 도구 표기 — 같은 고구마빵(고구마·계란·우유/두유, 전자레인지 4분)"
+  }
+ },
+ "pending": {
+  "egeusaelreodeu": {
+   "sid": "49IBWKeLC88",
+   "verdict": "HIGH_VARIANT",
+   "reason": "제목 #혈당 #키토 #저탄고지 · 설명란 '마요네즈 대신 그릭요거트' 계란 3개+그릭요거트 100g+머스타드 — 앱 재료(마요네즈·설탕·파프리카)와 불일치"
+  },
+  "kwesadia": {
+   "sid": "Sae-_zeC6go",
+   "verdict": "HIGH_VARIANT",
+   "reason": "제목 '김신영님 38kg 감량 레시피! 다이어트 퀘사디아' · 설명란 고추참치·계란·또띠아 6종 — 앱 재료(옥수수콘·마요네즈·당근)와 불일치"
+  },
+  "sotbap": {
+   "sid": "QZTA7b1YLIQ",
+   "verdict": "HIGH_VARIANT",
+   "reason": "설명란 '소세지김치 토마토솥밥 + 곤약쌀(생략가능)' — 앱 재료(달래·표고버섯) 솥밥과 다른 요리"
+  },
+  "chaesojeon": {
+   "sid": "oEV2Fa6uC9w",
+   "verdict": "HIGH_VARIANT",
+   "reason": "제목 '계란으로 반죽한 다이어트 채소전, 밀가루 NO 글루텐프리' · 설명란 밀가루 없이 계란 4알만으로 반죽"
+  },
+  "yeoneomulhoe": {
+   "sid": "dJ955Wjc8AY",
+   "verdict": "HIGH_VARIANT",
+   "reason": "제목 '다이어트 물회/연어국수' · 설명란 두부곤약면 + 저당고추장 + 제로사이다 — 다이어트 변형(앱 재료 설탕·물엿)"
+  },
+  "oksusuchijeuppang": {
+   "sid": "hLU2UUUUq1c",
+   "verdict": "HIGH_VARIANT",
+   "reason": "제목 '전자레인지 3분!! … 노밀가루 / 아몬드가루빵' · 설명란 밀가루 대신 아몬드가루 100g + 알룰로스"
+  }
+ }
+}
