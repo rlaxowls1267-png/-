@@ -2448,6 +2448,9 @@ def main():
         for _gone in ('/api/_reports', '신고 목록', '접수 현황', '신고 건수'):
             if _gone in _idx_rp:
                 errors["report"].append(f"index.html 에 비공개 오류신고 표시 {_gone} 남음")
+        # 관리자 키는 X-Admin-Key 헤더로만 받는다(쿼리 ?key= 금지)
+        if 'request.args.get("key")' in _app_rp:
+            errors["report"].append("app.py 오류신고 관리자 키가 쿼리 문자열(?key=)로도 받아들여짐")
     except Exception as e:  # noqa: BLE001
         errors["report"].append(f"v89.41 오류신고 가드 실패 {e!r}")
 

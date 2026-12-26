@@ -4345,10 +4345,10 @@ def _rp_update_status(date, rid, status):
 
 
 def _rp_admin_ok():
-    """X-Admin-Key 헤더(또는 ?key=)가 REPORT_ADMIN_KEY 와 같을 때만 통과."""
+    """X-Admin-Key 헤더가 REPORT_ADMIN_KEY 와 같을 때만 통과(쿼리 문자열 키는 허용 안 함)."""
     if not REPORT_ADMIN_KEY:
         return False
-    key = (request.headers.get("X-Admin-Key") or request.args.get("key") or "").strip()
+    key = (request.headers.get("X-Admin-Key") or "").strip()
     if not key:
         return False
     try:
