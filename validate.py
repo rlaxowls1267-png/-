@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.38' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.38 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.39' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.39 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1219,8 +1219,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.38' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.38 이 아님")
+        if 'babgap-v89.39' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.39 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1230,7 +1230,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.38"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.39"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2119,7 +2119,7 @@ def main():
         # HOLD 44 · SKIP 11 은 건드리지 않는다(대표 키)
         # v89.29: muusaengchae(무우생채)는 동일이름 중복 정리로 노출 제외(shorts.items 제거·visibility hidden) → 대표 키에서 뺀다
         for _k27, _s27 in (("naengchaejokbal", "IGIXO5kASC0"),
-                           ("yangnyeomchikin", "yymaD70_s8o"), ("maneulbbang", "YPOqtZy1-c8")):
+                           ("yangnyeomchikin", "WNOwv5xibuQ"), ("maneulbbang", "ItEgwauS-iY")):
             if (_sh27.get(_k27) or {}).get("sid") != _s27:
                 errors["data27"].append(f"v89.21: HOLD/SKIP {_k27} 영상이 유지되지 않음")
         if "jz0sMaaSBg" in open(_sh27_path, encoding="utf-8").read():
@@ -2411,6 +2411,22 @@ def main():
             print("   [data32 경고]", _w32)
     except Exception as e:                             # noqa: BLE001
         errors["data32"].append(f"v89.32 가정용가드 실패 {e!r}")
+
+    # 38) v89.39: 요리 종류 충돌(A)·클립(B)·설명란 레시피 부재(C)·핵심어 부재(D)·잔여 변형(E) 통합 가드 (data33)
+    #   · data31/data32 는 그대로 두고 그 뒤에 추가한다(additive).
+    #   · descs·meta 를 넘기지 않으면 A·B(제목)·E 만 검사 → 현재 데이터 오류 0.
+    try:
+        import data33_type_clip_guard as _g33
+        _sh33 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
+        _nm33 = {x.get("k"): x.get("name") for x in (json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")) or {}).get("items") or []}
+        _err33, _warn33, _st33 = _g33.check(_sh33, _nm33, baseline_path=os.path.join(DATA, "data33_baseline.json"))
+        errors["data33"].extend(_err33)
+        print("\n[v89.39 통합 가드(data33)] HIGH %d · MED %d · LOW %d · 기준선 %d · 신규HIGH %d · 신규MED %d" % (
+            _st33["high"], _st33["med"], _st33["low"], _st33["baseline"], _st33["new_high"], _st33["new_med"]))
+        for _w33 in _warn33[:12]:
+            print("   [data33 경고]", _w33)
+    except Exception as e:  # noqa: BLE001
+        errors["data33"].append(f"v89.39 통합가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
