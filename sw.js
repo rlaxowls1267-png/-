@@ -124,7 +124,8 @@
 // v77: 🥩 고기 손바닥(100g) 병기 제거 — 고기는 g만 표시(정육점 100g·200g 단위). 밥숟가락·작은술·종이컵·개수·공기 병기는 그대로
 // v89.19: 🎨 상단 헤더 정렬 수정(바로장보기↔공유하기/홈 화면에 추가 6px 밀착) · 찜 기능 복구(상세 히어로 ♡ 찜 → bg_wish 저장 · 홈 ♥ 찜한 요리 알약/하단 시트)
 // v89.20: 📚 핵심 재료 누락 66종 교정(버터간장계란밥 UpFIpm5OLl8 교체 포함) · 신규 인기 요리 50종 추가(1,802종 · 사진 50장)
-const CACHE = "babgap-v89.20";
+// v89.21: 🎬 ③ C 468종 영상 교체(검증 통과 새 영상 — READY 468 · HOLD 44 · SKIP 11 유지 · 1,802종)
+const CACHE = "babgap-v89.21";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

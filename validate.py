@@ -209,7 +209,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26"]}
+                              "header", "wish", "data26", "data27"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -947,7 +947,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.20' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.21' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -981,7 +981,7 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.webp?v=89.20' not in html_k or 'babgap-sign-xmas.webp?v=89.20' not in html_k:
+        if 'babgap-sign.webp?v=89.21' not in html_k or 'babgap-sign-xmas.webp?v=89.21' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 v69 webp 캐시 버스터 없음")
         # v69: 투명 로고(RGBA WebP) 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(간판 숨김·배너 캐러셀 바로)
         if 'mix-blend-mode:multiply' in html_k:
@@ -1056,7 +1056,7 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'logo.src = "/babgap-sign.webp?v=89.20";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.20";' not in html_k:
+        if 'logo.src = "/babgap-sign.webp?v=89.21";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.21";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
@@ -1197,7 +1197,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.20' not in sw_v:
+        if 'babgap-v89.21' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1208,7 +1208,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.20"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.21"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2004,6 +2004,29 @@ def main():
         print("\n[v89.20 데이터] 버터간장계란밥(UpFIpm5OLl8) · 신규 50종 키·영상·사진 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data26"].append(f"v89.20 데이터 가드 실패 {e!r}")
+
+    # 32) v89.21: ③ C 468종 영상 교체(READY 468 · HOLD 44 · SKIP 11 유지) 데이터 가드
+    try:
+        _sh27_path = os.path.join(DATA, "shorts.json")
+        _sh27_doc = json.load(open(_sh27_path, encoding="utf-8"))
+        _sh27 = _sh27_doc.get("items") or {}
+        if _sh27_doc.get("count") != 1802 or len(_sh27) != 1802:
+            errors["data27"].append(f"v89.21: shorts.json count 가 1802 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
+        _sid27 = {"sikhye": "rM8WNH7cvv8", "gochujangjjigae": "FKZLTQIEvo4",
+                  "dakbaeksuk-yt": "GcrMJdVbmNI", "beoteoganjanggyeranbap": "UpFIpm5OLl8"}
+        for _k27, _s27 in _sid27.items():
+            if (_sh27.get(_k27) or {}).get("sid") != _s27:
+                errors["data27"].append(f"v89.21: {_k27} 영상이 {_s27} 이 아님({(_sh27.get(_k27) or {}).get('sid')})")
+        # HOLD 44 · SKIP 11 은 건드리지 않는다(대표 키)
+        for _k27, _s27 in (("muusaengchae", "KQXYVRRGjRg"), ("naengchaejokbal", "IGIXO5kASC0"),
+                           ("yangnyeomchikin", "yymaD70_s8o"), ("maneulbbang", "YPOqtZy1-c8")):
+            if (_sh27.get(_k27) or {}).get("sid") != _s27:
+                errors["data27"].append(f"v89.21: HOLD/SKIP {_k27} 영상이 유지되지 않음")
+        if "jz0sMaaSBg" in open(_sh27_path, encoding="utf-8").read():
+            errors["data27"].append("v89.21: shorts.json 에 공용 메인 링크 jz0sMaaSBg 가 남아 있음")
+        print("\n[v89.21 데이터] 468종 영상 교체(식혜·고추장찌개·닭한마리백숙·버터간장계란밥) · HOLD/SKIP 유지 · 1,802종 확인")
+    except Exception as e:                             # noqa: BLE001
+        errors["data27"].append(f"v89.21 데이터 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
