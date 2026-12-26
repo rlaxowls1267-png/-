@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-27",
- "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거.",
+ "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거.",
  "approved": {
   "tanghuru": {
    "sid": "923Kr2Tv12E",
@@ -177,11 +177,6 @@
    "verdict": "OK",
    "reason": "'차돌알배추찜' 같은 요리"
   },
-  "sangchugeotjeoli": {
-   "sid": "la2jzS6roFw",
-   "verdict": "OK",
-   "reason": "'활용만점' 문구(같은 겉절이)"
-  },
   "gyeranbbang": {
    "sid": "iUs63cIah1U",
    "verdict": "REVIEW",
@@ -291,11 +286,6 @@
    "sid": "8kqo0q33zeg",
    "verdict": "REVIEW",
    "reason": "제목 '밀가루 없이 만드는 감자수제비' · 설명란 감자 간 물+전분 — 앱 재료에 밀가루 없음 → 레시피 일치"
-  },
-  "milpoeyu": {
-   "sid": "QfKYaEai1zo",
-   "verdict": "OK",
-   "reason": "'우동까지 마무리' 마무리 사리 언급"
   },
   "gajigui": {
    "sid": "Gq9o3sY7QPM",
@@ -427,11 +417,6 @@
    "verdict": "OK",
    "reason": "'다이어트할 땐' 문구(같은 멸치주먹밥)"
   },
-  "deunggalbisogeumgui": {
-   "sid": "0nv1DCNVTjg",
-   "verdict": "REVIEW",
-   "reason": "조리법 변형: '등갈비 소금구이 + 에어프라이어' — 같은 등갈비소금구이(에어프라이어 공구 영상)"
-  },
   "kkareubonaraseupageti": {
    "sid": "v4bNi73pS9U",
    "verdict": "OK",
@@ -441,11 +426,6 @@
    "sid": "Lwqt1gYsHo0",
    "verdict": "OK",
    "reason": "'혈당 잡는' 문구(같은 양송이볶음)"
-  },
-  "dalgaseumsalnaengchae": {
-   "sid": "BFXK0l8Rv_Y",
-   "verdict": "OK",
-   "reason": "'다이어트 샐러드' 문구(같은 닭가슴살 냉채)"
   },
   "yeolmubibimbap": {
    "sid": "Rt-DB1sAymI",
@@ -667,11 +647,6 @@
    "verdict": "OK",
    "reason": "'비빔국수 중 최고' 비교"
   },
-  "tofu-stirfry": {
-   "sid": "oVKvyLUYyJo",
-   "verdict": "REVIEW",
-   "reason": "제목 '두부계란볶음' — 설명란 두부 반 모+계란 4개+들기름, 앱 재료(두부·양파·대파·굴소스)에 계란 없음"
-  },
   "chamchissambap": {
    "sid": "b8AdY1RzbJo",
    "verdict": "OK",
@@ -743,36 +718,5 @@
    "reason": "'전자렌지로 만드는' 조리 도구 표기 — 같은 고구마빵(고구마·계란·우유/두유, 전자레인지 4분)"
   }
  },
- "pending": {
-  "egeusaelreodeu": {
-   "sid": "49IBWKeLC88",
-   "verdict": "HIGH_VARIANT",
-   "reason": "제목 #혈당 #키토 #저탄고지 · 설명란 '마요네즈 대신 그릭요거트' 계란 3개+그릭요거트 100g+머스타드 — 앱 재료(마요네즈·설탕·파프리카)와 불일치"
-  },
-  "kwesadia": {
-   "sid": "Sae-_zeC6go",
-   "verdict": "HIGH_VARIANT",
-   "reason": "제목 '김신영님 38kg 감량 레시피! 다이어트 퀘사디아' · 설명란 고추참치·계란·또띠아 6종 — 앱 재료(옥수수콘·마요네즈·당근)와 불일치"
-  },
-  "sotbap": {
-   "sid": "QZTA7b1YLIQ",
-   "verdict": "HIGH_VARIANT",
-   "reason": "설명란 '소세지김치 토마토솥밥 + 곤약쌀(생략가능)' — 앱 재료(달래·표고버섯) 솥밥과 다른 요리"
-  },
-  "chaesojeon": {
-   "sid": "oEV2Fa6uC9w",
-   "verdict": "HIGH_VARIANT",
-   "reason": "제목 '계란으로 반죽한 다이어트 채소전, 밀가루 NO 글루텐프리' · 설명란 밀가루 없이 계란 4알만으로 반죽"
-  },
-  "yeoneomulhoe": {
-   "sid": "dJ955Wjc8AY",
-   "verdict": "HIGH_VARIANT",
-   "reason": "제목 '다이어트 물회/연어국수' · 설명란 두부곤약면 + 저당고추장 + 제로사이다 — 다이어트 변형(앱 재료 설탕·물엿)"
-  },
-  "oksusuchijeuppang": {
-   "sid": "hLU2UUUUq1c",
-   "verdict": "HIGH_VARIANT",
-   "reason": "제목 '전자레인지 3분!! … 노밀가루 / 아몬드가루빵' · 설명란 밀가루 대신 아몬드가루 100g + 알룰로스"
-  }
- }
+ "pending": {}
 }

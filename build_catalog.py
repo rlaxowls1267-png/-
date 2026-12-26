@@ -5,9 +5,10 @@ v89.29: 동일이름 중복 120그룹 정리(제외 74) 후 노출 1,728종 기�
 v89.30: 정통 영상 교체 16종 + 변형 영상에서 분리한 신규 레시피 8종 → 노출 1,736종.
 v89.33: HOLD 2종 삭제(sasimi·hanse-bananauyu-yt) → 노출 1,734종.
 v89.40: HOLD 34종 재검색 — 교체 15종 + 삭제 19종 → 노출 1,715종.
+v89.42: 2차 전수점검(MED·의심·보류) — 교체 49종 + 삭제 9종 → 노출 1,706종.
 
 입력 (읽기만):
-  data/shorts.json      노출 1,715종 목록(키) + 쇼츠 조회수(views)
+  data/shorts.json      노출 1,706종 목록(키) + 쇼츠 조회수(views)
   data/menu_index.json  이름·cuisine·idtype·1인분 원가(per)·대표 사진 경로
   data/calories.json    칼로리(kcal) — dishes[k][0]
   data/menu_*.json      조리시간(cook_min, 영상 연결 280종)
@@ -163,7 +164,7 @@ def main():
     assert not unknown, "알 수 없는 구분: %s" % unknown[:5]
     empty = [c for c in CATS if counts.get(c, 0) == 0]
     assert not empty, "빈 구분: %s" % empty
-    assert sum(counts.values()) == len(rows) == 1715, (sum(counts.values()), len(rows))
+    assert sum(counts.values()) == len(rows) == 1706, (sum(counts.values()), len(rows))
 
     out = {
         "updated": str(shorts_doc.get("updated") or ""),

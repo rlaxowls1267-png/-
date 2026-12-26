@@ -99,70 +99,31 @@ PENDING_HIGH = {}
 #   REVIEW: 의심·확인 필요
 # v89.40(2026-12-27): HOLD 34종 재검색 — 교체 15종·삭제 19종 중 REVIEW 에 있던 4종 제거
 #   (miyeokguk·eomukjorim·guljjamppong 교체 · nudeugimbap 삭제 → 새 sid/미노출이라 목록 정리)
+# v89.42(2026-12-27): 2차 전수점검 정리 — 교체 49종·삭제 9종 중 REVIEW 19종·APPROVED 2종 제거
 REVIEW = {
-    "jumeokbap": {
-        "sid": "ieJrwrkGLEg",
-        "why": "먀쿡 '[짱구는 못말려] 얼굴보다 더 큰 킹사이즈 주먹밥' — 애니 재현·대왕 사이즈, 레시피인지 먹방인지 확인 필요 (전체요리 3위·4,543만 뷰)"
-    },
     "gimchibokeumbap": {
         "sid": "lyhSBLDOamE",
         "why": "제목 '(업장용)김치볶음밥 양념만들기' — 상업(업장)용 양념 배합. 전체요리 15위·1,319만 뷰"
-    },
-    "bean-sprout-soup": {
-        "sid": "-u9NMKdEkcU",
-        "why": "킴서울 '매운 음식점에서 주면… 리필하는 시원한 콩나물국' — 음식점 스타일 재현 레시피 여부 확인 필요 (전체요리 25위)"
-    },
-    "muguk": {
-        "sid": "a1obzltlGZs",
-        "why": "김나영의 nofilterTV — 셀럽 채널의 소고기 무국 영상(설명란에 레시피 없음, 전체요리 46위)"
     },
     "samgyetang": {
         "sid": "e8ldLVmL_hw",
         "why": "Mrs_river10 '15인분 삼계탕' — 59초 대용량 조리(레시피 여부 확인 필요)"
     },
-    "dwaejigukbap": {
-        "sid": "5EOQDZ7Qrc4",
-        "why": "이대박 '서울에서는 돼지국밥을 왜 안 먹을까?'(18초) — 정보성 영상인지 레시피인지 확인 필요"
-    },
     "kongnamulnaengguk": {
         "sid": "pPY_HYOKObk",
         "why": "채널아하(채널A 행복한아침) — 방송 레시피 클립"
-    },
-    "godeungeogui": {
-        "sid": "4kvLsshjtE0",
-        "why": "건강해져 썰 — 이슈·방송 클립 채널의 고등어구이 팁(레시피 여부 확인 필요)"
     },
     "galchijorim": {
         "sid": "BQ88N8Kk_eo",
         "why": "예능내컷 — 냉장고를 부탁해 '최강록 갈치조림 덮밥' 방송 클립"
     },
-    "sotbap": {
-        "sid": "QZTA7b1YLIQ",
-        "why": "나니까 — '솥밥 전문가가 선택한 1등솥밥' 설명란 소세지김치 토마토솥밥(변형 의심)"
-    },
     "beikeonjumeokbap": {
         "sid": "434PwgnCpQg",
         "why": "애니밥 — '[짱구는못말려] 대왕베이컨주먹밥' 애니 재현(레시피·재료 확인 필요)"
     },
-    "sundaegukbap": {
-        "sid": "G0YIlfdfnfA",
-        "why": "한끼대첩 — 제목 '업소용 순대국 맛내기'(상업용 표현)"
-    },
-    "ribonjumeokbap": {
-        "sid": "AMuRLMQQqI4",
-        "why": "제목 '#유료광고 최유라 맞간장' — 간장 브랜드 유료 광고 레시피"
-    },
-    "myeolchikalguksu": {
-        "sid": "cg5dvretf0o",
-        "why": "푸짐스 — 제목은 레시피지만 해시태그·설명이 라면 제품 리뷰 중심"
-    },
     "oikkakdugi": {
         "sid": "DvOmi9CsRPI",
         "why": "후다닥공구TV — 오이 20개 대용량 레시피·공구 채널"
-    },
-    "mugochujangajji": {
-        "sid": "pPDFVtlnFwg",
-        "why": "김진옥요리가좋다 — '무고추장아찌' 키인데 영상은 '삭힌고추 고추장아찌' (다른 요리 공유 의심)"
     },
     "bibimmyeon": {
         "sid": "762uFZQVjQ0",
@@ -176,21 +137,9 @@ REVIEW = {
         "sid": "xzp3l9g4KWA",
         "why": "쇼츠클립 — 강레오 단호박 스프 방송 클립(레시피 소개인지 예능 클립인지 확인 필요)"
     },
-    "syabeusyabeu": {
-        "sid": "1ODs8duhj0c",
-        "why": "우와소 Wowcow '샤브샤브' 18초 — 설명 없음(광고 문의만), 레시피 영상인지 확인 필요"
-    },
     "tomatoseupageti": {
         "sid": "4VOZQWJiixs",
         "why": "망구미 — 코스트코 토마토홀 '추천템' 홍보 중심(레시피 포함)"
-    },
-    "hwangtaeguk": {
-        "sid": "EFepp4uTF4U",
-        "why": "굿레터 — 김정난 황태국 다이어트 정보 + 쿠팡 파트너스(황태채 추천)"
-    },
-    "hwogwosogogi": {
-        "sid": "5ysj2vkmJHQ",
-        "why": "이상한 과자가게 — 훠궈 토마토탕 레시피(댓글 이벤트·제품 증정 포함)"
     },
     "seuteikeudeopbap": {
         "sid": "gsKTpEDzwQA",
@@ -200,14 +149,6 @@ REVIEW = {
         "sid": "0COyUEANhC0",
         "why": "청이레시피 — 설명란에 저압냄비 판매·주문(010) 안내가 붙은 레시피 영상(광고성)"
     },
-    "doenjangramyeon": {
-        "sid": "Ir4wGaWPZMY",
-        "why": "엉이밥상 — 나혼자산다 아기맹수 냉이된장라면 재현 레시피(정상 가능)"
-    },
-    "hakataramen": {
-        "sid": "tQCCm4tJHCE",
-        "why": "뚝딱거리는cooking — 코스트코 추천템(이푸도 하카타라멘) 개봉·조리(제품 리뷰)"
-    },
     "madeulren": {
         "sid": "A6v0j5AgN7s",
         "why": "이상한 과자가게 — '베이킹하는 사람들이 나가서 마들렌 안사먹는 이유?' 조리 과정 여부 확인 필요"
@@ -216,21 +157,9 @@ REVIEW = {
         "sid": "ZSK2wuwhNKA",
         "why": "짧을숏 — 정보·이슈 채널 '백만유튜버가 인정한 한국의 던킨도너츠'"
     },
-    "yakgwa": {
-        "sid": "fpuJoNLtQSg",
-        "why": "이상한 과자가게 — '48시간 만든 약과' 조리 과정 영상일 수 있음"
-    },
-    "makarong": {
-        "sid": "CvErI3rA8ZU",
-        "why": "이상한 과자가게 — '재료비 7000원으로 마카롱' 조리 과정 포함 가능"
-    },
     "tako": {
         "sid": "9cfVF7WmpUU",
         "why": "과장말고 사장하자 — 사업·컨설팅 채널 '타코 업그레이드 해주는 이원일 셰프'"
-    },
-    "beigeul": {
-        "sid": "c151FVX-UTg",
-        "why": "식탁일기 — 베이글 SSG 할인 프로모션 링크 포함(광고·제휴)"
     },
     "hwinangsie": {
         "sid": "uxe_l6_lKG8",
@@ -240,10 +169,6 @@ REVIEW = {
         "sid": "QN6czAZSycA",
         "why": "노브랜드 공식 채널 — 자사 제품(냉동 새우살) 레시피(브랜드 마케팅)"
     },
-    "hoddeok": {
-        "sid": "O77IZOov9Ak",
-        "why": "치커리집 — 쿠팡 겨울 간식템(호떡 믹스) 소개 중심"
-    }
 }
 
 #   APPROVED: 패턴에는 걸리지만 사람이 확인한 정상 가정용 레시피
@@ -255,14 +180,6 @@ APPROVED = {
     "chijeudeunggalbi": {
         "sid": "qRoqpXeMN94",
         "why": ""
-    },
-    "rapseutabeoteogui": {
-        "sid": "zt-cf2ucSaY",
-        "why": "이아온 랍스터 버터구이 asmr — 설명란에 재료(랍스터·버터·마늘) 있음"
-    },
-    "sujepikeul": {
-        "sid": "YHsbCp7QCg4",
-        "why": "쓸모집 수제피클 레시피(피자집 사장님 전수) — 집에서 따라 가능"
     },
     "caesar-salad-yt": {
         "sid": "KoBx7EEBohM",
