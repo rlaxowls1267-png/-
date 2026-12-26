@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.40' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.40 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.41' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.41 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1219,8 +1219,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.40' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.40 이 아님")
+        if 'babgap-v89.41' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.41 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1230,7 +1230,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.40"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.41"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2428,6 +2428,28 @@ def main():
             print("   [data33 경고]", _w33)
     except Exception as e:  # noqa: BLE001
         errors["data33"].append(f"v89.39 통합가드 실패 {e!r}")
+
+    # 39) v89.41: 오류 신고 1안 — 공개 화면은 접수(POST /api/report)만, 목록·상태는 관리자 키 전용(비공개)
+    try:
+        _idx_rp = open(INDEX, encoding="utf-8").read()
+        _app_rp = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for _need in ('@app.post("/api/report")', '@app.get("/api/_reports")',
+                      '/api/_reports/<rid>/status', 'REPORT_ADMIN_KEY', 'hmac.compare_digest',
+                      'REPORT_TYPES', '_rp_rate_ok', 'REPORT_DIR = "reports"'):
+            if _need not in _app_rp:
+                errors["report"].append(f"app.py 에 오류신고 요소 {_need} 없음")
+        for _need in ('id="reportBtn"', 'id="reportCap"', 'id="footReport"', 'id="reportSheet"',
+                      'id="repMemo"', 'maxlength="200"', '보낸 내용은 운영팀만 확인해요',
+                      '잘못된 내용을 알려주시면 바로 고칠게요 · 운영팀만 확인해요',
+                      'fetch("/api/report"', '영상이 안 맞아요', '재료·레시피 오류', '가격·링크 오류'):
+            if _need not in _idx_rp:
+                errors["report"].append(f"index.html 에 오류신고 요소 {_need} 없음")
+        # 공개 화면은 관리자 조회 경로를 절대 부르거나 보여 주지 않는다
+        for _gone in ('/api/_reports', '신고 목록', '접수 현황', '신고 건수'):
+            if _gone in _idx_rp:
+                errors["report"].append(f"index.html 에 비공개 오류신고 표시 {_gone} 남음")
+    except Exception as e:  # noqa: BLE001
+        errors["report"].append(f"v89.41 오류신고 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

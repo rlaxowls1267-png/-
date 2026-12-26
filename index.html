@@ -644,6 +644,42 @@
 .f2links button:active{color:var(--ink);text-decoration:underline}
 .f2links i{font-style:normal;color:#D2E1F2}
 .f2links.f2l2{margin-top:4px}
+/* ── v89.41: 오류 신고 (상세 하단 버튼 + 푸터 링크 + 바텀시트 · 비공개 운영팀 전용 조회) ── */
+#viewDetail .reportbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;margin:10px 0 0;padding:0 12px;border-radius:14px;border:1.5px solid var(--card-border);background:#fff;color:var(--sub);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.2px;cursor:pointer;box-shadow:0 2px 8px rgba(22,75,150,.05)}
+#viewDetail .reportbtn:active{background:var(--paper2)}
+#viewDetail .reportbtn svg{width:15px;height:15px;flex:0 0 auto}
+#viewDetail .reportcap{margin:8px 0 0;text-align:center;font-size:11px;font-weight:600;line-height:1.5;color:var(--mute);letter-spacing:-.2px;word-break:keep-all}
+#footReport{font-weight:700 !important}
+.sheet .rep-card{padding:12px 20px 18px}
+.sheet .rep-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sheet .rep-head h3{flex:1;min-width:0;margin:0;font-size:20px;font-weight:900;letter-spacing:-.7px;color:var(--ink);line-height:1.25}
+.sheet .rep-sub{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:-.2px;line-height:1.45}
+.sheet .rep-x{flex:0 0 auto;width:30px;height:30px;margin:-2px -4px 0 0;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sheet .rep-dish{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border:1px solid #CBE2FF;border-radius:13px;background:linear-gradient(180deg,#F8FBFF 0%,#EDF6FF 100%)}
+.sheet .rep-dish-lb{flex:0 0 auto;font-size:11px;font-weight:800;color:#2E6CB8;letter-spacing:-.2px;white-space:nowrap}
+.sheet .rep-dish-name{min-width:0;font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:-.4px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .rep-dish-input{flex:1 1 auto;min-width:0;height:32px;padding:0 9px;border:1.5px solid #CBE2FF;border-radius:9px;background:#fff;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.sheet .rep-dish-input::placeholder{color:#8FA2B9;font-weight:600}
+.sheet .rep-dish-tag{margin-left:auto;flex:0 0 auto;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #CBE2FF;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:-.2px;white-space:nowrap}
+.sheet .rep-q{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 8px}
+.sheet .rep-q b{font-size:13.5px;font-weight:900;color:var(--ink);letter-spacing:-.3px}
+.sheet .rep-q span{font-size:11px;font-weight:600;color:var(--mute);letter-spacing:-.2px;white-space:nowrap}
+.sheet .rep-types{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sheet .rep-type{display:flex;align-items:center;gap:7px;height:46px;padding:0 10px;border-radius:12px;border:1.5px solid var(--card-border);background:#fff;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.4px;cursor:pointer;text-align:left;white-space:nowrap}
+.sheet .rep-ck{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #BFD6F2;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900;line-height:1}
+.sheet .rep-type.on{border-color:var(--accent);background:#EEF6FF;color:#0B4FC4;box-shadow:0 4px 10px rgba(14,95,214,.12)}
+.sheet .rep-type.on .rep-ck{border-color:var(--accent);background:var(--accent)}
+.sheet .rep-memohead{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 6px}
+.sheet .rep-memohead label{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.sheet .rep-memohead label em{font-style:normal;font-weight:600;color:var(--mute);font-size:11.5px}
+.sheet .rep-count{font-size:11px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:-.1px}
+.sheet .rep-memo{display:block;width:100%;height:62px;padding:10px 12px;border:1.5px solid var(--card-border);border-radius:12px;background:#fff;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--ink);letter-spacing:-.2px;resize:none}
+.sheet .rep-memo::placeholder{color:#8FA2B9}
+.sheet .rep-send{display:block;width:100%;height:50px;margin:12px 0 0;border:0;border-radius:14px;background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.3px;cursor:pointer;box-shadow:0 8px 18px rgba(14,95,214,.26)}
+.sheet .rep-send[disabled]{opacity:.5;box-shadow:none}
+.sheet .rep-note{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px}
+.sheet .rep-priv{display:flex;align-items:center;justify-content:center;gap:5px;margin:9px 0 0;padding:8px;border-radius:10px;background:#F5FAFF;border:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;text-align:center}
+.sheet .rep-priv svg{width:12px;height:12px;flex:0 0 auto}
 .f2note{margin:11px 0 0;font-size:10.5px;color:#6B7E96;line-height:1.65;letter-spacing:-.1px}
 .f2copy{margin:10px 0 0;font-size:10px;color:#5E7289;font-family:var(--mono);letter-spacing:.02em}
 .doc-body{max-height:58vh;overflow-y:auto;margin:2px 0 14px;font-size:12.8px;line-height:1.72;color:#40546C;letter-spacing:-.2px}
@@ -2231,6 +2267,8 @@ window.logoFail = function(img){
       <div id="reuseBox"></div>
       <p class="disc"><b>구매 안내</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡에서 확인해 주세요.</p>
       <button class="sharebtn" id="shareCard" type="button">해당 레시피 공유</button>
+      <button class="reportbtn" id="reportBtn" type="button" aria-label="이 레시피의 오류 신고"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.5A1.8 1.8 0 0 0 3.4 21.2h17.2a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>오류 신고</span></button>
+      <p class="reportcap" id="reportCap">잘못된 내용을 알려주시면 바로 고칠게요 · 운영팀만 확인해요</p>
     </section>
   </section>
 
@@ -2422,7 +2460,7 @@ window.logoFail = function(img){
       <button type="button" data-doc="about">서비스 소개</button><button type="button" data-doc="basis">레시피 기준</button><button type="button" data-doc="guide">이용안내</button>
     </div>
     <div class="f2links f2l2">
-      <button type="button" data-doc="terms">이용약관</button><button type="button" data-doc="privacy">개인정보 처리방침</button><button type="button" data-doc="contact">제휴·문의</button>
+      <button type="button" data-doc="terms">이용약관</button><button type="button" data-doc="privacy">개인정보 처리방침</button><button type="button" data-doc="contact">제휴·문의</button><button type="button" id="footReport">오류 신고</button>
     </div>
     <p class="f2note">본 사이트에 표시되는 재료 가격은 1~2인분 기준 참고가이며, 시세 변동에 따라 실제 구매 시 약간의 차이가 있을 수 있습니다. 일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</p>
     <p class="f2copy">Copyright © babgap. All Rights Reserved.</p>
@@ -2460,6 +2498,41 @@ window.logoFail = function(img){
       <button class="sheet-btn ghost" id="wishClose" type="button">닫기</button>
     </div>
   </div>
+  <!-- v89.41: 오류 신고 바텀시트 (접수만 · 목록/건수/상태는 운영팀 전용 비공개) -->
+  <div class="sheet" id="reportSheet" hidden>
+    <div class="sheet-bg" id="reportBg"></div>
+    <div class="sheet-card rep-card" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+      <div class="sheet-grip"></div>
+      <div class="rep-head">
+        <div>
+          <h3 id="repTitle">오류 신고</h3>
+          <p class="rep-sub">잘못된 부분을 알려주시면 확인 후 바로 고칠게요.</p>
+        </div>
+        <button class="rep-x" id="repX" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="rep-dish" id="repDish">
+        <span class="rep-dish-lb">신고할 요리</span>
+        <b class="rep-dish-name" id="repDishName"></b>
+        <input class="rep-dish-input" id="repDishInput" type="text" maxlength="80" placeholder="요리 이름 (예: 미역국)" aria-label="신고할 요리 이름" autocomplete="off" hidden>
+        <span class="rep-dish-tag" id="repDishTag">자동 입력</span>
+      </div>
+      <p class="rep-q"><b>어떤 점이 잘못됐나요?</b><span>하나만 눌러 주세요</span></p>
+      <div class="rep-types" role="radiogroup" aria-label="오류 유형" id="repTypes">
+        <button type="button" class="rep-type on" role="radio" aria-checked="true" data-type="영상이 안 맞아요"><span class="rep-ck">✓</span>영상이 안 맞아요</button>
+        <button type="button" class="rep-type" role="radio" aria-checked="false" data-type="재료·레시피 오류"><span class="rep-ck"></span>재료·레시피 오류</button>
+        <button type="button" class="rep-type" role="radio" aria-checked="false" data-type="가격·링크 오류"><span class="rep-ck"></span>가격·링크 오류</button>
+        <button type="button" class="rep-type" role="radio" aria-checked="false" data-type="기타"><span class="rep-ck"></span>기타</button>
+      </div>
+      <div class="rep-memohead">
+        <label for="repMemo">한 줄 메모 <em>(선택)</em></label>
+        <span class="rep-count" id="repCount">0 / 200</span>
+      </div>
+      <textarea id="repMemo" class="rep-memo" rows="2" maxlength="200" placeholder="예: 3번 계량이 영상과 달라요" aria-label="한 줄 메모 (선택)"></textarea>
+      <button type="button" class="rep-send" id="repSend">신고 보내기</button>
+      <p class="rep-note" id="repNote">로그인 없이 3초 접수 · 검토 후 바로 반영돼요</p>
+      <p class="rep-priv" id="repPriv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>보낸 내용은 운영팀만 확인해요 · 다른 사람에게는 보이지 않아요</p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -2469,7 +2542,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.40";
+const APP_VER = "babgap-v89.41";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -5966,6 +6039,106 @@ wishRefresh();
   if(close) close.onclick = hideDoc;
   if(bg) bg.onclick = hideDoc;
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !sheet.hidden) hideDoc(); });
+})();
+
+/* v89.41: 오류 신고 — 공개 화면은 접수만. 목록·누적 건수·처리 상태는 화면에 그리지 않는다(운영팀 전용 비공개 조회). */
+(function(){
+  const sheet = $("reportSheet"), bg = $("reportBg"), x = $("repX");
+  const nameEl = $("repDishName"), inputEl = $("repDishInput"), tagEl = $("repDishTag");
+  const typeWrap = $("repTypes"), memoEl = $("repMemo"), cntEl = $("repCount"), sendEl = $("repSend");
+  if(!sheet || !sendEl || !typeWrap) return;
+  const CUR = {key: "", name: "", auto: false, sending: false};
+  let TYPE = "";
+
+  function syncSend(){
+    let ok = !!TYPE && !CUR.sending;
+    if(!CUR.auto && !String(inputEl.value || "").trim()) ok = false;
+    sendEl.disabled = !ok;
+  }
+  function pickType(btn){
+    TYPE = btn.getAttribute("data-type") || "";
+    typeWrap.querySelectorAll(".rep-type").forEach(b => {
+      const on = (b === btn);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      const ck = b.querySelector(".rep-ck");
+      if(ck) ck.textContent = on ? "✓" : "";
+    });
+    syncSend();
+  }
+  typeWrap.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest(".rep-type") : null;
+    if(b) pickType(b);
+  });
+  memoEl.addEventListener("input", () => { cntEl.textContent = memoEl.value.length + " / 200"; });
+  inputEl.addEventListener("input", syncSend);
+
+  function openReportSheet(opt){
+    const o = opt || {};
+    CUR.auto = !!o.dishName;
+    CUR.name = o.dishName || "";
+    CUR.key = o.dishKey || "";
+    CUR.sending = false;
+    if(CUR.auto){
+      nameEl.textContent = CUR.name;
+      nameEl.hidden = false; inputEl.hidden = true; inputEl.value = ""; tagEl.hidden = false;
+    } else {
+      nameEl.textContent = "";
+      nameEl.hidden = true; inputEl.hidden = false; inputEl.value = ""; tagEl.hidden = true;
+    }
+    memoEl.value = "";
+    cntEl.textContent = "0 / 200";
+    sendEl.textContent = "신고 보내기";
+    const first = typeWrap.querySelector(".rep-type");
+    if(first) pickType(first);
+    syncSend();
+    sheet.hidden = false;
+  }
+  function closeReportSheet(){ sheet.hidden = true; }
+
+  function submit(){
+    if(CUR.sending) return;
+    const name = CUR.auto ? CUR.name : String(inputEl.value || "").trim();
+    const memo = String(memoEl.value || "").trim();
+    if(!TYPE || (!name && !memo)) return;
+    CUR.sending = true;
+    sendEl.disabled = true;
+    sendEl.textContent = "보내는 중…";
+    fetch("/api/report", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({dish_key: CUR.key || "", dish_name: name.slice(0, 80), category: TYPE, memo: memo.slice(0, 200)})
+    }).then(r => r.json().catch(() => ({})).then(j => ({st: r.status, ok: !!(r.ok && j && j.ok === true)})))
+      .then(res => {
+        CUR.sending = false;
+        sendEl.textContent = "신고 보내기";
+        if(res.ok){
+          closeReportSheet();
+          footToast("접수됐어요 · 확인 후 바로 고칠게요");
+        } else {
+          syncSend();
+          footToast(res.st === 429 ? "잠시 후 다시 시도해 주세요" : "접수하지 못했어요 · 잠시 후 다시 시도해 주세요");
+        }
+      })
+      .catch(() => {
+        CUR.sending = false;
+        sendEl.textContent = "신고 보내기";
+        syncSend();
+        footToast("접수하지 못했어요 · 잠시 후 다시 시도해 주세요");
+      });
+  }
+  sendEl.addEventListener("click", submit);
+  if(x) x.onclick = closeReportSheet;
+  if(bg) bg.onclick = closeReportSheet;
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !sheet.hidden) closeReportSheet(); });
+
+  const rb = $("reportBtn");
+  if(rb) rb.addEventListener("click", () => {
+    const d = LAST_DISH || {};
+    openReportSheet({dishKey: d.k || "", dishName: d.name || ""});
+  });
+  const fr = $("footReport");
+  if(fr) fr.addEventListener("click", () => openReportSheet({}));
 })();
 
 $("shareCard").addEventListener("click", shareCard);

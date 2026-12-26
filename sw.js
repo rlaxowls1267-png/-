@@ -142,7 +142,8 @@
 // v89.38: 🔥 칼로리 안전한 1단계 691종(누락 308 신규 + 불일치 383 교정) 반영 — 3종 보류(미역·돼지감자 탄단지 역산 불일치) · covered 6,105→6,413 · dish_desc 설명문 kcal 346건 동기화
 // v89.39: 🎬 HIGH 152종 중 118종을 가정용 정통 쇼츠로 교체(HOLD 34종 유지 · data27 고정키 2종 갱신) + data33 통합 가드(요리 종류 충돌·클립·설명란 레시피·핵심어·잔여 변형)
 // v89.40: 🎬 HOLD 34종 재검색 — 교체 15종(미역국·닭볶음 등 정통·가정용 쇼츠) + 삭제 19종(퓨전·하면 등 조건 충족 영상 없음) → 노출 1,734→1,715종
-const CACHE = "babgap-v89.40";
+// v89.41: 🚨 오류 신고 1안 — 상세 하단 '오류 신고' 버튼+푸터 링크 → 바텀시트 접수(POST /api/report) · 목록/상태는 관리자 키 전용 비공개(/api/_reports)
+const CACHE = "babgap-v89.41";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

@@ -2,6 +2,7 @@ import base64
 import collections
 import copy
 import hashlib
+import hmac
 import json
 import math
 import os
@@ -4098,6 +4099,377 @@ def api_insights():
     }
     _AN["insights_cache"][ck] = (time.time(), payload)
     resp = jsonify(payload)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+# ── v89.41: 오류 신고 — 공개 접수(POST /api/report) 1개 + 운영팀 전용 비공개 조회 ──────
+# 원칙(2026-12-27 태진님 지시): 방문자 화면에는 접수만. 목록·누적 건수·처리 상태는
+# 우리만 본다 — 조회·상태 변경은 Render 환경변수 REPORT_ADMIN_KEY 와 일치할 때만 200, 아니면 404.
+# 개인정보 입력칸 없음·IP 원문 미저장(레이트리밋용 해시만 메모리). 저장은 비공개 저장소
+# rlaxowls1267-png/babgap-data-store 의 data-store 브랜치 reports/YYYY-MM-DD.json.
+REPORT_DIR = "reports"
+REPORT_TYPES = ("영상이 안 맞아요", "재료·레시피 오류", "가격·링크 오류", "기타")
+REPORT_STATUSES = ("new", "checked", "fixed", "hidden", "test_done")
+REPORT_ADMIN_KEY = os.environ.get("REPORT_ADMIN_KEY", "")
+REPORT_LOCAL_DIR = os.path.join(DATA_DIR, "data", "reports")
+REPORT_LOCK = threading.Lock()
+REPORT_RL = {"lock": threading.Lock(), "hits": {}}
+REPORT_STATE = {"saved": 0, "last_ok": "", "last_error": ""}
+REPORT_K_RE = re.compile(r"^[a-z0-9-]{1,64}$")
+REPORT_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _rp_clean(s, n):
+    """제어문자 제거·trim·길이 제한. 메모는 평문 그대로 저장(출력은 텍스트로만)."""
+    s = str(s if s is not None else "")
+    s = "".join(ch for ch in s if ch == "\n" or ch == "\t" or ord(ch) >= 32)
+    s = s.replace("\r", " ").strip()
+    return s[:n]
+
+
+def _rp_ip_hash():
+    """레이트리밋 전용 IP 해시(원문 저장·출력 안 함)."""
+    xff = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+    ip = xff or (request.remote_addr or "")
+    return hashlib.sha256(("bg-rep|" + ip).encode("utf-8")).hexdigest()[:16]
+
+
+def _rp_rate_ok():
+    """IP 해시 기준 메모리 레이트리밋 — 분 2 · 시간 10 · 일 30."""
+    now = time.time()
+    key = _rp_ip_hash()
+    with REPORT_RL["lock"]:
+        hits = REPORT_RL["hits"]
+        arr = [t for t in (hits.get(key) or []) if now - t < 86400]
+        if sum(1 for t in arr if now - t < 60) >= 2:
+            hits[key] = arr
+            return False
+        if sum(1 for t in arr if now - t < 3600) >= 10:
+            hits[key] = arr
+            return False
+        if len(arr) >= 30:
+            hits[key] = arr
+            return False
+        arr.append(now)
+        hits[key] = arr
+        if len(hits) > 5000:
+            for k0 in [k1 for k1, v1 in hits.items() if not v1 or now - max(v1) > 86400][:2000]:
+                hits.pop(k0, None)
+    return True
+
+
+def _rp_local_path(date):
+    return os.path.join(REPORT_LOCAL_DIR, "%s.json" % date)
+
+
+def _rp_norm(data, date):
+    out = {"date": date, "updated": "", "items": []}
+    if isinstance(data, dict):
+        out["updated"] = str(data.get("updated") or "")
+        items = data.get("items")
+        if isinstance(items, list):
+            out["items"] = [x for x in items if isinstance(x, dict)]
+    return out
+
+
+def _rp_local_get(date):
+    try:
+        with open(_rp_local_path(date), encoding="utf-8") as f:
+            return _rp_norm(json.load(f), date)
+    except Exception:
+        return _rp_norm(None, date)
+
+
+def _rp_local_put(date, cur):
+    try:
+        os.makedirs(REPORT_LOCAL_DIR, exist_ok=True)
+        with open(_rp_local_path(date), "w", encoding="utf-8") as f:
+            json.dump(cur, f, ensure_ascii=False)
+        return True
+    except Exception as e:
+        REPORT_STATE["last_error"] = "local %r" % (e,)
+        return False
+
+
+def _rp_date_ok(s):
+    s = str(s or "").strip()
+    if not REPORT_DATE_RE.match(s):
+        return False
+    try:
+        datetime.strptime(s, "%Y-%m-%d")
+        return True
+    except Exception:
+        return False
+
+
+def _rp_remote_path(date):
+    return "%s/%s.json" % (REPORT_DIR, date)
+
+
+def _rp_get_day(date):
+    """관리자 조회용 — 저장 브랜치의 reports/<date>.json(없으면 로컬). (day, sha)"""
+    if not _gh_on():
+        return _rp_local_get(date), None
+    from urllib.parse import quote
+    rpath = _rp_remote_path(date)
+    try:
+        j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, rpath, quote(GH_BRANCH, safe="")), timeout=8)
+    except Exception as e:
+        if getattr(e, "code", None) == 404 or "404" in str(e):
+            return _rp_norm(None, date), None
+        raise
+    sha = (j or {}).get("sha")
+    content = (j or {}).get("content") or ""
+    if not content:
+        return _rp_norm(None, date), sha
+    try:
+        return _rp_norm(json.loads(base64.b64decode(content).decode("utf-8", "ignore")), date), sha
+    except Exception:
+        return _rp_norm(None, date), sha
+
+
+def _rp_save_day(date, rec):
+    """reports/<date>.json 에 신고 1건을 병합 저장한다. GH_TOKEN 없으면 로컬 파일.
+    실패해도 예외를 올리지 않고 상태만 남긴다(접수 응답은 항상 조용히 ok)."""
+    now_iso = datetime.now(KST).isoformat()
+    with REPORT_LOCK:
+        if not _gh_on():
+            cur = _rp_local_get(date)
+            cur["items"].append(rec)
+            cur["date"] = date
+            cur["updated"] = now_iso
+            ok = _rp_local_put(date, cur)
+            if ok:
+                REPORT_STATE.update({"saved": REPORT_STATE.get("saved", 0) + 1, "last_ok": now_iso})
+            return ok
+        from urllib.parse import quote
+        rpath = _rp_remote_path(date)
+        for attempt in range(3):
+            sha = None
+            cur = _rp_norm(None, date)
+            try:
+                j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, rpath, quote(GH_BRANCH, safe="")), timeout=8)
+                sha = (j or {}).get("sha")
+                content = (j or {}).get("content") or ""
+                if content:
+                    cur = _rp_norm(json.loads(base64.b64decode(content).decode("utf-8", "ignore")), date)
+            except Exception as e:
+                if getattr(e, "code", None) != 404 and "404" not in str(e):
+                    REPORT_STATE["last_error"] = "get %r" % (e,)
+                    time.sleep(0.8 + attempt)
+                    continue
+                try:
+                    _gh_ensure_branch()
+                except Exception:
+                    pass
+            cur["items"].append(rec)
+            cur["date"] = date
+            cur["updated"] = now_iso
+            body = {
+                "message": "밥값: 오류 신고 %s 접수" % date,
+                "content": base64.b64encode(json.dumps(cur, ensure_ascii=False,
+                                                        separators=(",", ":")).encode("utf-8")).decode("ascii"),
+                "branch": GH_BRANCH,
+            }
+            if sha:
+                body["sha"] = sha
+            try:
+                _gh("PUT", "/repos/%s/contents/%s" % (GH_REPO, rpath), body, timeout=12)
+                _rp_local_put(date, cur)
+                REPORT_STATE.update({"saved": REPORT_STATE.get("saved", 0) + 1, "last_ok": now_iso,
+                                     "last_error": ""})
+                return True
+            except Exception as e:
+                REPORT_STATE["last_error"] = "put %r" % (e,)
+                time.sleep(0.8 + attempt)
+        return False
+
+
+def _rp_update_status(date, rid, status):
+    """관리자 전용 — reports/<date>.json 에서 id 가 rid 인 항목의 status 를 바꾼다."""
+    now_iso = datetime.now(KST).isoformat()
+    with REPORT_LOCK:
+        if not _gh_on():
+            cur = _rp_local_get(date)
+            for it in cur["items"]:
+                if it.get("id") == rid:
+                    it["status"] = status
+                    it["checked_at"] = now_iso
+                    cur["updated"] = now_iso
+                    _rp_local_put(date, cur)
+                    return it
+            return None
+        from urllib.parse import quote
+        rpath = _rp_remote_path(date)
+        for attempt in range(3):
+            sha = None
+            cur = _rp_norm(None, date)
+            try:
+                j = _gh("GET", "/repos/%s/contents/%s?ref=%s" % (GH_REPO, rpath, quote(GH_BRANCH, safe="")), timeout=8)
+                sha = (j or {}).get("sha")
+                content = (j or {}).get("content") or ""
+                if content:
+                    cur = _rp_norm(json.loads(base64.b64decode(content).decode("utf-8", "ignore")), date)
+            except Exception as e:
+                REPORT_STATE["last_error"] = "get %r" % (e,)
+                time.sleep(0.8 + attempt)
+                continue
+            hit = None
+            for it in cur["items"]:
+                if it.get("id") == rid:
+                    it["status"] = status
+                    it["checked_at"] = now_iso
+                    hit = it
+                    break
+            if hit is None:
+                return None
+            cur["date"] = date
+            cur["updated"] = now_iso
+            body = {
+                "message": "밥값: 오류 신고 %s 처리 상태 %s" % (date, status),
+                "content": base64.b64encode(json.dumps(cur, ensure_ascii=False,
+                                                        separators=(",", ":")).encode("utf-8")).decode("ascii"),
+                "branch": GH_BRANCH,
+            }
+            if sha:
+                body["sha"] = sha
+            try:
+                _gh("PUT", "/repos/%s/contents/%s" % (GH_REPO, rpath), body, timeout=12)
+                _rp_local_put(date, cur)
+                return hit
+            except Exception as e:
+                REPORT_STATE["last_error"] = "put %r" % (e,)
+                time.sleep(0.8 + attempt)
+        return None
+
+
+def _rp_admin_ok():
+    """X-Admin-Key 헤더(또는 ?key=)가 REPORT_ADMIN_KEY 와 같을 때만 통과."""
+    if not REPORT_ADMIN_KEY:
+        return False
+    key = (request.headers.get("X-Admin-Key") or request.args.get("key") or "").strip()
+    if not key:
+        return False
+    try:
+        return hmac.compare_digest(key.encode("utf-8"), REPORT_ADMIN_KEY.encode("utf-8"))
+    except Exception:
+        return False
+
+
+@app.post("/api/report")
+def api_report():
+    """공개 오류 신고 접수(유일한 공개 창구). 응답은 {"ok": true} 뿐 — 목록·건수·상태 없음."""
+    if (request.content_length or 0) > 4000:
+        return jsonify(ok=False, error="too_large"), 413
+    data = request.get_json(silent=True)
+    if data is None:
+        try:
+            data = json.loads(request.get_data(as_text=True) or "{}")
+        except Exception:
+            data = None
+    if not isinstance(data, dict):
+        return jsonify(ok=False, error="bad_json"), 400
+    cat = _rp_clean(data.get("category") if data.get("category") is not None else data.get("type"), 40)
+    if cat not in REPORT_TYPES:
+        return jsonify(ok=False, error="category"), 400
+    dish_key = _rp_clean(data.get("dish_key") if data.get("dish_key") is not None else data.get("dish_k"), 64)
+    if dish_key and not REPORT_K_RE.match(dish_key):
+        return jsonify(ok=False, error="dish_key"), 400
+    dish_name = _rp_clean(data.get("dish_name"), 80)
+    memo = _rp_clean(data.get("memo"), 200)
+    if not dish_name and not memo:
+        return jsonify(ok=False, error="empty"), 400
+    if not _rp_rate_ok():
+        resp = jsonify(ok=False, error="too_many")
+        resp.status_code = 429
+        resp.headers["Cache-Control"] = "no-store"
+        resp.headers["Retry-After"] = "60"
+        return resp
+    now = datetime.now(KST)
+    rec = {
+        "id": hashlib.sha1((now.isoformat() + "|" + os.urandom(8).hex()).encode("utf-8")).hexdigest()[:10],
+        "ts": now.isoformat(),
+        "dish_key": dish_key,
+        "dish_name": dish_name,
+        "category": cat,
+        "memo": memo,
+        "status": "new",
+    }
+    if data.get("is_test") is True and _rp_admin_ok():
+        rec["is_test"] = True
+        rec["status"] = "test_done"
+    try:
+        _rp_save_day(now.strftime("%Y-%m-%d"), rec)
+    except Exception as e:
+        REPORT_STATE["last_error"] = "save %r" % (e,)
+    resp = jsonify(ok=True)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.get("/api/_reports")
+def api_reports_list():
+    """운영팀 전용 오류 신고 목록(비공개). 관리자 키 없거나 틀리면 404."""
+    if not _rp_admin_ok():
+        return jsonify(error="not_found"), 404
+    date = (request.args.get("date") or "").strip()
+    if not date:
+        date = datetime.now(KST).strftime("%Y-%m-%d")
+    if not _rp_date_ok(date):
+        return jsonify(ok=False, error="date"), 400
+    try:
+        day, _sha = _rp_get_day(date)
+    except Exception:
+        day, _sha = _rp_norm(None, date)
+    items = list(day.get("items") or [])
+    st = (request.args.get("status") or "").strip()
+    if st:
+        items = [x for x in items if str(x.get("status") or "") == st]
+    items.sort(key=lambda x: str(x.get("ts") or ""), reverse=True)
+    payload = {
+        "ok": True,
+        "date": date,
+        "count": len(items),
+        "total": len(day.get("items") or []),
+        "items": items,
+        "updated": day.get("updated") or "",
+    }
+    resp = jsonify(payload)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@app.post("/api/_reports/<rid>/status")
+def api_report_status(rid):
+    """운영팀 전용 처리 상태 변경(new → checked → fixed → hidden). 관리자 키 필수."""
+    if not _rp_admin_ok():
+        return jsonify(error="not_found"), 404
+    data = request.get_json(silent=True) or {}
+    if not isinstance(data, dict):
+        data = {}
+    st = _rp_clean(data.get("status") or request.args.get("status"), 20)
+    if st not in REPORT_STATUSES:
+        return jsonify(ok=False, error="status"), 400
+    rid = str(rid or "").strip()
+    if not re.match(r"^[0-9a-f]{6,40}$", rid):
+        return jsonify(ok=False, error="id"), 400
+    date = _rp_clean(data.get("date") or request.args.get("date"), 10)
+    dates = [date] if _rp_date_ok(date) else [
+        (datetime.now(KST) - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(8)]
+    try:
+        hit = None
+        hit_date = ""
+        for d0 in dates:
+            hit = _rp_update_status(d0, rid, st)
+            if hit is not None:
+                hit_date = d0
+                break
+    except Exception:
+        hit = None
+    if hit is None:
+        return jsonify(ok=False, error="not_found"), 404
+    resp = jsonify(ok=True, date=hit_date, item=hit)
     resp.headers["Cache-Control"] = "no-store"
     return resp
 
