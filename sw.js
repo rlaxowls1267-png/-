@@ -139,7 +139,8 @@
 // v89.35: 🖼️ 홈 배너 2~5번 고정 교체 — 일상공감 훅 문구(따뜻한 저녁·10분 한 그릇·냉장고 파먹기·아이 반찬) (banner_info_{2,3,4,5}.jpg?v=8935) + alt 갱신
 // v89.36: 🍳 주방 필수템 전면 교체 — 기존 99종(로컬 사진) 제거 → 2026 이슈 주방가전 100종(10개 카테고리 × 10종 · 쿠팡 API 실판매가·공식 이미지·AFFSDP 직링크)
 // v89.37: 🔎 12대 뜻 그룹 유의어 검색(얼큰한거·안 매운 국·10분 간단·다이어트·해장) + 어색한 이름 45종 교체 + 꼬막 양념무침에 꼬막(500g) 추가 + 상품 링크 누락 A+B 16종 72행 연결
-const CACHE = "babgap-v89.37";
+// v89.38: 🔥 칼로리 안전한 1단계 691종(누락 308 신규 + 불일치 383 교정) 반영 — 3종 보류(미역·돼지감자 탄단지 역산 불일치) · covered 6,105→6,413 · dish_desc 설명문 kcal 346건 동기화
+const CACHE = "babgap-v89.38";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
