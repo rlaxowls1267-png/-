@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """v89.27: 홈 「전체 요리」 카탈로그 빌드 — 노출 1,802종 전체를 8개 구분 탭으로 매핑.
+v89.28: 한식 우선 정렬용 cuisine(메뉴 원문 cuisine: 한식·양식·일식…) 필드 추가 — 화면 정렬은 index.html(homeAllOrdered) 담당.
 
 입력 (읽기만):
   data/shorts.json      노출 1,802종 목록(키) + 쇼츠 조회수(views)
-  data/menu_index.json  이름·idtype·1인분 원가(per)·대표 사진 경로
+  data/menu_index.json  이름·cuisine·idtype·1인분 원가(per)·대표 사진 경로
   data/calories.json    칼로리(kcal) — dishes[k][0]
   data/menu_*.json      조리시간(cook_min, 영상 연결 280종)
 
@@ -141,6 +142,7 @@ def main():
             "k": k,
             "name": r.get("name") or k,
             "cat": cat,
+            "cuisine": str(r.get("cuisine") or "").strip(),
             "per": int(r.get("per") or 0),
             "kcal": kcal,
             "cook_min": int(cook.get(k) or 0),

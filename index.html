@@ -2463,7 +2463,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.27";
+const APP_VER = "babgap-v89.28";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -2706,8 +2706,9 @@ function hpClose(){
 }
 
 /* v89.27: 홈 「전체 요리」 — 노출 1,802종을 8구분 탭(밥·찌개·국·탕·면·볶음·구이·찜·반찬·무침·간식)으로
-   나누고, 윗줄은 「오늘의 레시피」(매일 15:00 새 식사 9종) | 「전체요리」 50:50. 기본 선택은 전체요리. */
-let HOME = {all: [], uniq: [], daily: null, meta: null, tab: "전체요리", limit: 9, sig: "", busy: false};
+   나누고, 윗줄은 「오늘의 레시피」(매일 15:00 새 식사 9종) | 「전체요리」 50:50. 기본 선택은 전체요리.
+   v89.28: 「전체요리」 탭은 찌개·국·탕·한식 메인 우선(homeAllOrdered) — 개별 구분 탭은 기존 조회수순 그대로. */
+let HOME = {all: [], uniq: [], ordered: [], daily: null, meta: null, tab: "전체요리", limit: 9, sig: "", busy: false};
 const HOME_PAGE = 27;
 const HOME_TABS = ["오늘의 레시피", "전체요리", "밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"];
 function homeNoteHtml(updated){
@@ -2719,6 +2720,38 @@ function homeUniq(items){
   const seen = {}, out = [];
   (items || []).forEach(it => { const n = String(it.name || it.k || ""); if (seen[n]) return; seen[n] = 1; out.push(it); });
   return out;
+}
+/* v89.28: 「전체요리」 탭 정렬 — 1) 한식 찌개·국·탕  2) 한식 메인(볶음·구이·찜·밥)  3) 기타 한식(면·반찬·무침)
+   4) 비한식 식사  5) 간식(맨 뒤). 1)·2)는 찌개·국·탕 2 : 한식 메인 1 비율로 번갈아 첫 화면부터 균형 있게 섞고,
+   각 무리 안은 조회수 내림차순. 개별 구분 탭(밥·찌개·…)은 기존처럼 조회수 내림차순 그대로. */
+const HOME_FIRST = ["찌개", "국·탕"];
+const HOME_MAIN = ["볶음", "구이·찜", "밥"];
+const HOME_SUB = ["면", "반찬·무침"];
+function homeTier(it){
+  const cat = it && it.cat;
+  if(!cat || cat === "간식") return 5;
+  if(it.cuisine === "한식"){
+    if(HOME_FIRST.indexOf(cat) >= 0) return 1;
+    if(HOME_MAIN.indexOf(cat) >= 0) return 2;
+    if(HOME_SUB.indexOf(cat) >= 0) return 3;
+  }
+  return 4;
+}
+function homeAllOrdered(uniq){
+  const byViews = (a, b) => (Number(b.views) || 0) - (Number(a.views) || 0) ||
+    (Number(a.per) || 999999) - (Number(b.per) || 999999) || String(a.name || "").localeCompare(String(b.name || ""), "ko");
+  const p1 = [], p2 = [], rest = [];
+  (uniq || []).forEach(it => { const t = homeTier(it); (t === 1 ? p1 : t === 2 ? p2 : rest).push(it); });
+  p1.sort(byViews); p2.sort(byViews);
+  rest.sort((a, b) => homeTier(a) - homeTier(b) || byViews(a, b));
+  const out = [];
+  let a = 0, b = 0;
+  while(a < p1.length || b < p2.length){
+    if(a < p1.length) out.push(p1[a++]);
+    if(a < p1.length) out.push(p1[a++]);
+    if(b < p2.length) out.push(p2[b++]);
+  }
+  return out.concat(rest);
 }
 async function loadHome(silent){
   if(HOME.busy) return;
@@ -2736,6 +2769,7 @@ async function loadHome(silent){
     if(silent && sig === HOME.sig) return;
     HOME.all = items;
     HOME.uniq = homeUniq(items);
+    HOME.ordered = homeAllOrdered(HOME.uniq);
     HOME.daily = day;
     HOME.meta = cat;
     HOME.sig = sig;
@@ -2895,7 +2929,7 @@ function drawHomeTabs(){
 }
 function homeTabItems(){
   if(HOME.tab === "오늘의 레시피") return (HOME.daily && HOME.daily.items) || [];
-  if(HOME.tab === "전체요리") return HOME.uniq || [];
+  if(HOME.tab === "전체요리") return HOME.ordered || [];
   return (HOME.uniq || []).filter(it => it.cat === HOME.tab);
 }
 function homeSetTab(tab){

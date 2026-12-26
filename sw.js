@@ -129,7 +129,8 @@
 // v89.25: 🚫 임시 자동 생성(gen_*) 기능 완전 OFF — 온디맨드 생성·복구·저장 차단 + 기존 gen_* 항목 전부 삭제
 // v89.27: 🏠 홈 「전체 요리」 — 반듯한 3줄 탭(오늘의 레시피 | 전체요리 + 밥·찌개·국·탕·면·볶음·구이·찜·반찬·무침·간식) + 제목 줄 ♥ 찜 알약 + 오늘의 레시피 9종(매일 15:00 교체)
 // v89.26: 🔧 모둠 어묵전 → 모둠 어묵전골 통일 + 이름·분류·쇼츠·설명 불일치 HIGH 52종 교정 (분류 44종 · 쇼츠 5종 · 설명 1종) + idtype 오분류 가드
-const CACHE = "babgap-v89.27";
+// v89.28: 🍲 홈 「전체요리」 우선 정렬 — 한식 찌개·국·탕 2 : 한식 메인(볶음·구이·찜·밥) 1 번갈이 → 기타 한식 → 비한식 식사 → 간식 맨 뒤 (catalog cuisine 필드)
+const CACHE = "babgap-v89.28";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

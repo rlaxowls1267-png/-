@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.27' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.27 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.28' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.28 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1204,8 +1204,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.27' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.27 이 아님")
+        if 'babgap-v89.28' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.28 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1215,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.27"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.28"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2259,6 +2259,64 @@ def main():
         print("\n[v89.27 데이터] catalog.json 1,802종 8구분(빈 구분 0) + daily_recipes.json 9종 + /api/catalog·/api/daily_recipes 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data29"].append(f"v89.27 데이터 가드 실패 {e!r}")
+
+    # 35) v89.28: 홈 「전체요리」 우선 정렬 — 한식 찌개·국·탕 2 : 한식 메인 1 번갈이 → 기타 한식 → 비한식 → 간식 맨 뒤
+    try:
+        _it30 = (json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")) or {}).get("items") or []
+        _nocus30 = [x.get("k") for x in _it30 if not x.get("cuisine")]
+        if _nocus30:
+            errors["data30"].append(f"v89.28: catalog cuisine 없는 항목 {len(_nocus30)}종")
+        _seen30, _uniq30 = set(), []
+        for _x30 in _it30:
+            _nm30 = str(_x30.get("name") or _x30.get("k") or "")
+            if _nm30 in _seen30:
+                continue
+            _seen30.add(_nm30)
+            _uniq30.append(_x30)
+
+        def _tier30(it):
+            c30 = it.get("cat")
+            if c30 == "간식":
+                return 5
+            if it.get("cuisine") == "한식":
+                if c30 in ("찌개", "국·탕"):
+                    return 1
+                if c30 in ("볶음", "구이·찜", "밥"):
+                    return 2
+                if c30 in ("면", "반찬·무침"):
+                    return 3
+            return 4
+
+        _p1_30 = sorted([x for x in _uniq30 if _tier30(x) == 1], key=lambda x: -(x.get("views") or 0))
+        _p2_30 = sorted([x for x in _uniq30 if _tier30(x) == 2], key=lambda x: -(x.get("views") or 0))
+        _rest30 = [x for x in _uniq30 if _tier30(x) not in (1, 2)]
+        _ord30, _a30, _b30 = [], 0, 0
+        while _a30 < len(_p1_30) or _b30 < len(_p2_30):
+            if _a30 < len(_p1_30):
+                _ord30.append(_p1_30[_a30]); _a30 += 1
+            if _a30 < len(_p1_30):
+                _ord30.append(_p1_30[_a30]); _a30 += 1
+            if _b30 < len(_p2_30):
+                _ord30.append(_p2_30[_b30]); _b30 += 1
+        _ord30 += sorted(_rest30, key=lambda x: (_tier30(x), -(x.get("views") or 0)))
+        _top9_30 = _ord30[:9]
+        _t9_30 = [_tier30(x) for x in _top9_30]
+        if any(t not in (1, 2) for t in _t9_30):
+            errors["data30"].append(f"v89.28: 전체요리 첫 9장에 기타·비한식·간식이 섞임 {[x.get('name') for x in _top9_30]}")
+        if _t9_30.count(1) < 5 or _t9_30.count(2) < 2:
+            errors["data30"].append(f"v89.28: 전체요리 첫 9장 균형 이상(국물 {_t9_30.count(1)} · 메인 {_t9_30.count(2)})")
+        _snack30 = next((i for i, x in enumerate(_ord30) if x.get("cat") == "간식"), None)
+        _meal30 = max((i for i, x in enumerate(_ord30) if x.get("cat") != "간식"), default=-1)
+        if _snack30 is not None and _snack30 < _meal30:
+            errors["data30"].append("v89.28: 전체요리에서 간식이 식사 앞에 나옴")
+        for _need30 in ('function homeAllOrdered', 'function homeTier', 'HOME.ordered',
+                        'HOME_FIRST = ["찌개", "국·탕"]', 'HOME_MAIN = ["볶음", "구이·찜", "밥"]',
+                        'if(HOME.tab === "전체요리") return HOME.ordered || [];'):
+            if _need30 not in html_v:
+                errors["data30"].append(f"v89.28: index.html 전체요리 우선 정렬 요소 {_need30} 없음")
+        print("\n[v89.28 정렬] 전체요리 첫 9장", [x.get("name") for x in _top9_30], "· 간식 첫 위치", _snack30, "/", len(_ord30))
+    except Exception as e:                             # noqa: BLE001
+        errors["data30"].append(f"v89.28 정렬 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
