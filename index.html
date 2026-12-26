@@ -801,8 +801,6 @@
   .rhead{font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--acc-dk)}
   .rdish{margin:6px 0 4px;font-size:27px;letter-spacing:-1.2px}
   .rserv{font-family:inherit;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:2px}
-  .rserv .rsdot{color:var(--mute)}
-  .rserv #refLine{display:inline;margin:0;font-family:inherit;font-size:12px;font-weight:500;color:var(--sub)}
   .hero{border-radius:18px;margin:14px 0 6px;aspect-ratio:16/10;background:var(--paper2)}
   .hero .herosrc{right:10px;bottom:9px;font-size:10px;background:rgba(17,32,58,.5)}
   .vidwrap{margin:8px 0 2px}
@@ -1561,8 +1559,6 @@
 #viewDetail .rhead{font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--acc-dk);text-align:center}
 #viewDetail .rdish{margin:6px 0 4px;text-align:center;font-size:27px;font-weight:900;letter-spacing:-1.2px;line-height:1.25}
 #viewDetail .rserv{text-align:center;font-family:inherit;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:2px}
-#viewDetail .rserv .rsdot{color:var(--mute)}
-#viewDetail .rserv #refLine{display:inline;margin:0;font-family:inherit;font-size:12px;font-weight:500;color:var(--sub);line-height:inherit}
 #viewDetail .dishdesc{margin:8px 0 2px;font-size:12.5px;line-height:1.55;color:#3A4B61;word-break:keep-all;font-weight:600}
 #viewDetail .stepshold{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--sub);background:var(--paper2);border-radius:10px;padding:10px 12px}
 #viewDetail .hero{position:relative;margin:14px 0 6px;border-radius:18px;overflow:hidden;background:var(--paper2);aspect-ratio:16/10}
@@ -2191,7 +2187,7 @@ window.logoFail = function(img){
     <section class="receipt" id="receipt">
       <div class="rhead">오늘의 장보기</div>
       <h2 class="rdish" id="dishName">요리</h2>
-      <div class="rserv" id="servRow"><span id="serv">2인분 기준</span><span class="rsdot" aria-hidden="true"> · </span><span class="refs" id="refLine"></span></div>
+      <div class="rserv" id="servRow"><span id="serv">2인분 기준</span></div>
       <p class="dishdesc" id="dishDesc" hidden></p>
       <figure class="hero" id="dishHero" hidden>
         <img id="dishHeroImg" alt="" loading="lazy">
@@ -2451,7 +2447,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.21";
+const APP_VER = "babgap-v89.22";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -5029,30 +5025,7 @@ function renderData(d){
   drawHero(d);
   drawShorts(d);
   $("shareCard").disabled = false;
-  let refEl = document.getElementById("refLine");
-  if(!refEl){
-    refEl = document.createElement("div");
-    refEl.id = "refLine"; refEl.className = "refs";
-    $("serv").insertAdjacentElement("afterend", refEl);
-  }
-  const _noEmbedDish = !!(d.video && d.video.no_embed);
-  const _seenRef = {};
-  const refs = (d.ref || []).filter(r=>{
-    if(!r || !(r.t || r.s)) return false;
-    if(_noEmbedDish && (String(r.s || "").indexOf("유튜브") !== -1 || /youtube\.com|youtu\.be/.test(String(r.u || "")))) return false;
-    const key = r.u || r.s || r.t;
-    if(_seenRef[key]) return false;
-    _seenRef[key] = 1; return true;
-  });
-  const _refOne = r => (r.u
-    ? '<a href="' + escAttr(r.u) + '" target="_blank" rel="noopener">' + escHtml(r.s || "") + '</a>'
-    : '<span>' + escHtml(r.s || "") + '</span>') +
-    (r.t ? ' <span style="opacity:.75">' + escHtml(String(r.t).slice(0, 30)) + (String(r.t).length > 30 ? "…" : "") + '</span>' : "");
-  const _ytOk = d.video && !d.video.no_embed && Number(d.video.views) >= 1000000;
-  const _refParts = (_ytOk ? ["유튜브 100만+ 조회"] : [])
-    .concat(refs.filter(r => String(r.s || "") !== "밥값 레시피 검증").slice(0, 2).map(_refOne));
-  if(!_refParts.length || !refs.some(r => String(r.s || "") !== "밥값 레시피 검증")) _refParts.push("밥값 레시피 검증");
-  refEl.innerHTML = "근거: " + _refParts.join(" / ") + (refs.length > 2 ? " 외 " + (refs.length - 2) + "곳" : "");
+  /* v89.22: 상세 상단 '근거: …' 줄 제거(전체 요리 공통) — 영상 아래 채널명·원본 영상 보기는 그대로 */
   const rows = $("rows"); rows.innerHTML = "";
   let sum = 0;
   CUTDATA = null;
