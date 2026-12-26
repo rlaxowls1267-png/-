@@ -112,7 +112,7 @@ SEASON_SYN = {
     '들깨가루': ['깻가루'], '깻가루': ['들깨가루'], '깨소금': ['통깨', '깨'], '통깨': ['깨소금', '깨'],
     '사과식초': ['식초'], '현미식초': ['식초'], '감식초': ['식초'], '매실식초': ['식초'], '레드와인식초': ['식초'],
     '레몬즙': ['레몬'], '라임즙': ['라임'], '생강가루': ['생강'], '마늘가루': ['마늘'], '양파가루': ['양파'],
-    '굴소스': ['굴 소스'], '카레가루': ['커리가루'], '커리가루': ['카레가루'],
+    '굴소스': ['굴 소스'], '카레가루': ['커리가루', '카레'], '커리가루': ['카레가루', '카레'],
     '초고추장': ['초장'], '매실청': ['매실액'], '매실액': ['매실청'],
     '돼지갈비양념': ['갈비양념'], '닭볶음탕양념': ['닭볶음탕'], '불고기양념장': ['불고기양념'],
     '갈비양념장': ['갈비양념'], '핫치킨소스': ['핫치킨'], '스위트칠리소스': ['스위트칠리'],
@@ -209,7 +209,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish"]}
+                              "header", "wish", "data26"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -947,7 +947,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.19' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.20' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -981,7 +981,7 @@ def main():
             errors["kit"].append("v43: iOS 복원 안전장치(pageshow) 또는 100dvh(폴백 100vh)가 없음")
         if 'AbortController' not in sw_src_k or 'FRESH_TIMEOUT_MS' not in sw_src_k:
             errors["kit"].append("v43: sw.js FRESH_PATHS 3초 타임아웃(AbortController)이 없음")
-        if 'babgap-sign.webp?v=89.19' not in html_k or 'babgap-sign-xmas.webp?v=89.19' not in html_k:
+        if 'babgap-sign.webp?v=89.20' not in html_k or 'babgap-sign-xmas.webp?v=89.20' not in html_k:
             errors["kit"].append("index.html 간판 이미지에 v69 webp 캐시 버스터 없음")
         # v69: 투명 로고(RGBA WebP) 누끼 + mix-blend:multiply 제거 + 홈 상단 B안(간판 숨김·배너 캐러셀 바로)
         if 'mix-blend-mode:multiply' in html_k:
@@ -1056,7 +1056,7 @@ def main():
         if 'function isCoupangA' not in html_k or 'a.getAttribute("target") !== "_blank"' not in html_k:
             errors["kit"].append("extLinks() 가 쿠팡 링크도 새 창(target=_blank)으로 열지 않음")
         # v40: 첫 진입 스플래시 로고는 크리스마스 전구 없는 기본 로고 고정
-        if 'logo.src = "/babgap-sign.webp?v=89.19";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.19";' not in html_k:
+        if 'logo.src = "/babgap-sign.webp?v=89.20";' not in html_k and 'logo.src = "/babgap-sign.png?v=89.20";' not in html_k:
             errors["kit"].append("스플래시 로고가 기본 로고(babgap-sign.webp) 고정이 아님")
         if 'xmasOn() ? "/babgap-sign-xmas.png?v=25"' in html_k:
             errors["kit"].append("스플래시 로고에 크리스마스 간판 분기가 남아 있음")
@@ -1197,7 +1197,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.19' not in sw_v:
+        if 'babgap-v89.20' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1208,7 +1208,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.19"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.20"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1974,6 +1974,36 @@ def main():
         print("\n[v89.19 헤더·찜] 우상단 6px 밀착 CSS + 상세 찜 버튼·bg_wish 저장·홈 찜한 요리 시트 검사")
     except Exception as e:                             # noqa: BLE001
         errors["wish"].append(f"v89.19 헤더·찜 가드 실패 {e!r}")
+
+    # 31) v89.20: 핵심 재료 누락 66종 교정(버터간장계란밥 UpFIpm5OLl8 교체 포함) + 신규 인기 요리 50종 데이터 가드
+    try:
+        _sh26 = json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")).get("items") or {}
+        if (_sh26.get("beoteoganjanggyeranbap") or {}).get("sid") != "UpFIpm5OLl8":
+            errors["data26"].append("v89.20: 버터간장계란밥 영상이 UpFIpm5OLl8 이 아님")
+        _b26 = None
+        _need50 = ("spam-tofu-jjaguri-yt", "kkaennip-jangajji-yt", "xiaolongbao-yt", "samgak-gimbap-yt",
+                   "dwaeji-bulbaek-yt", "jaengban-jjajang-yt", "ori-jumulleok-yt", "hayashi-rice-yt", "gul-bossam-yt")
+        _found50 = {k: False for k in _need50}
+        for _ci in range(int(os.environ.get("MENU_PARTS", "11"))):
+            for _d in json.load(open(os.path.join(DATA, "menu_%d.json" % _ci), encoding="utf-8")):
+                if _d.get("k") == "beoteoganjanggyeranbap":
+                    _b26 = _d
+                if _d.get("k") in _found50:
+                    _found50[_d.get("k")] = True
+        if not _b26 or [i.get("n") for i in (_b26.get("items") or [])] != ["쌀밥", "계란", "버터", "진간장", "설탕", "조미김"]:
+            errors["data26"].append("v89.20: 버터간장계란밥 재료 6종(쌀밥·계란·버터·진간장·설탕·조미김)이 아님")
+        _m50 = [k for k, ok in _found50.items() if not ok]
+        if _m50:
+            errors["data26"].append(f"v89.20: 신규 50종 키 없음 {_m50}")
+        _miss_sh50 = [k for k in _need50 if k not in _sh26]
+        if _miss_sh50:
+            errors["data26"].append(f"v89.20: 신규 50종 shorts 없음 {_miss_sh50}")
+        _ph50 = [k for k in _need50 if not os.path.isfile(os.path.join(HERE, "static", "viral", k + ".jpg"))]
+        if _ph50:
+            errors["data26"].append(f"v89.20: 신규 50종 사진 파일 없음 {_ph50}")
+        print("\n[v89.20 데이터] 버터간장계란밥(UpFIpm5OLl8) · 신규 50종 키·영상·사진 확인")
+    except Exception as e:                             # noqa: BLE001
+        errors["data26"].append(f"v89.20 데이터 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
