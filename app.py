@@ -2108,11 +2108,192 @@ SEARCH_CATEGORY_SYNONYMS = {
 }
 
 
+
+# ── v89.xx: 12대 뜻 그룹 유의어 검색 (2026-12-26, 검색창 전용) ───────────────────
+# 데이터: data/mood_groups.json(그룹 정의) · data/mood_map.json(노출 1,734종 그룹 점수·근거)
+# 검색창에서 뜻 그룹 키워드/유사 표현(예: 얼큰한거 · 안 매운 국 · 10분 간단 · 다이어트)이 들어오면
+# 미리 계산해 둔 group 점수순으로 요리를 돌려준다. 요리 이름·재료 이름 질의는 기존 로직 그대로.
+_MOOD = {"at": 0.0, "groups": None, "map": None, "kw": None, "suffix": None,
+         "dish_names": None, "ing_names": None}
+_MOOD_SUFFIX = (
+    "한거요", "한게요", "하는거", "하는게", "한거", "한게", "한걸", "한것", "한데",
+    "한그릇", "한접시", "한끼", "한음식", "한요리", "한메뉴", "한종류", "한가지",
+    "먹고싶은", "먹고싶어", "먹을만한", "먹을거리", "먹을거", "찾아줘", "보여줘",
+    "추천해줘", "해줘요", "해줘", "싶어", "싶은", "같은거", "같은", "추천", "스러운",
+    "스런", "다운", "만한거", "만한", "먹는거", "먹는", "한국물", "한국", "국물",
+    "거리", "아이템", "음식", "요리", "메뉴", "종류", "느낌", "스타일", "편",
+    "거", "게", "걸", "것", "요", "용", "한", "인", "이", "가", "은", "는", "도",
+    "의", "만", "에", "로", "으로", "좀", "뭐", "뭔가", "맛", "식", "식단",
+)
+_MOOD_TYPE = {"국": "soup", "탕": "soup", "찌개": "soup", "전골": "soup", "국물": "soup"}
+_MOOD_SOUP_ID = {"국탕", "찌개", "국", "탕", "전골", "국·찌개", "만둣국", "떡국", "해장국",
+                 "칼국수", "라면", "짬뽕", "우동", "국밥", "스프"}
+
+
+def _mood_data():
+    now = datetime.now(KST).timestamp()
+    if _MOOD["map"] is not None and now - _MOOD["at"] < 300:
+        return _MOOD
+    g = _read_json("mood_groups.json") or {}
+    m = _read_json("mood_map.json") or {}
+    groups = g.get("groups") or []
+    kw = []
+    for grp in groups:
+        for k in (grp.get("keywords") or []):
+            kk = _squash(k)
+            if kk:
+                kw.append((kk, grp.get("id"), grp.get("label") or grp.get("id")))
+    kw.sort(key=lambda x: -len(x[0]))           # 긴 키워드 먼저 (안매운 ＞ 매운)
+    dish_names = set()
+    for r in menu_rows():
+        for n in [r.get("name")] + list(r.get("alias") or []):
+            if n:
+                dish_names.add(_squash(n))
+    ing_names = set()
+    for it in ingredients():
+        for a in [it.get("n")] + list(it.get("alias") or []):
+            if a:
+                ing_names.add(_squash(a))
+    _MOOD.update({"groups": groups, "map": m.get("map") or {}, "kw": kw,
+                  "suffix": tuple(sorted(_MOOD_SUFFIX, key=len, reverse=True)),
+                  "dish_names": dish_names, "ing_names": ing_names, "at": now})
+    return _MOOD
+
+
+def _mood_rest(rest, suffix):
+    """키워드 뒤에 남은 말이 채움말(한거·거·요…)과 유형어(국·탕·찌개…)뿐인지 본다.
+    통과하면 유형 필터('soup' 또는 '')를, 아니면 None을 돌려준다."""
+    dish = ""
+    for _ in range(5):
+        if not rest:
+            return dish
+        if rest in _MOOD_TYPE:
+            return dish or _MOOD_TYPE[rest]
+        for s in suffix:
+            if rest.endswith(s):
+                rest = rest[:-len(s)]
+                break
+        else:
+            return None
+    return dish if not rest else None
+
+
+def _mood_parse(q_raw):
+    """질의가 뜻 그룹 키워드/유사 표현인지 판별. 아니면 None."""
+    md = _mood_data()
+    if not md["kw"]:
+        return None
+    qn = _squash(q_raw)
+    if not qn:
+        return None
+    # 요리 이름·재료 이름과 꼭 같은 질의는 기존 검색을 그대로 쓴다(100% 보존 · 예: 매운탕, 마라탕, 치즈, 크림)
+    if qn in md["dish_names"] or qn in md["ing_names"]:
+        return None
+    max_cook = None
+    m = re.search(r"(\d{1,3})\s*분", str(q_raw or ""))
+    if m:
+        max_cook = int(m.group(1))
+        qn = qn.replace(m.group(1) + "분", "")
+        if not qn:
+            return {"gid": "quick", "label": "간단·빠른", "kw": m.group(0),
+                    "dish": "", "max_cook": max_cook}
+    for kw, gid, label in md["kw"]:
+        if not qn.startswith(kw):
+            continue
+        dish = _mood_rest(qn[len(kw):], md["suffix"])
+        if dish is None:
+            continue
+        return {"gid": gid, "label": label, "kw": kw, "dish": dish, "max_cook": max_cook}
+    # 문장 가운데에 키워드가 있어도 앞뒤가 채움말·유형어뿐이면 받아 준다 (예: 국물 따뜻한거)
+    for kw, gid, label in md["kw"]:
+        pos = qn.find(kw, 1)
+        if pos < 0:
+            continue
+        dl = _mood_rest(qn[:pos], md["suffix"])
+        dr = _mood_rest(qn[pos + len(kw):], md["suffix"])
+        if dl is not None and dr is not None:
+            return {"gid": gid, "label": label, "kw": kw, "dish": dl or dr or "",
+                    "max_cook": max_cook}
+    return None
+
+
+def _mood_soup(v):
+    t = str(v.get("t") or "")
+    if t in _MOOD_SOUP_ID:
+        return True
+    nm = str(v.get("n") or "").replace(" ", "")
+    return bool(re.search(r"(국|탕|찌개|전골|국밥|라면|우동|칼국수|만둣국|떡국|해장국|짬뽕|스프|곰탕)$", nm))
+
+
+def _mood_search(q_raw):
+    """뜻 그룹 검색 — 매칭 없으면 None(기존 검색으로 넘어감)."""
+    it = _mood_parse(q_raw)
+    if not it:
+        return None
+    md = _mood_data()
+    gid = it["gid"]
+    by_k = menu_by_k()
+    cand = []
+    for k, v in md["map"].items():
+        g = (v.get("g") or {}).get(gid)
+        if not g:
+            continue
+        if it.get("dish") == "soup" and not _mood_soup(v):
+            continue
+        within = 1
+        if it.get("max_cook"):
+            # '10분' 은 10분 이내를 먼저, 나머지 빠른 요리는 뒤에 (결과가 비지 않게)
+            cm = int(v.get("m") or 0)
+            within = 1 if (0 < cm <= it["max_cook"]) else 0
+        r = by_k.get(k)
+        if r is None or is_hidden(k):
+            continue
+        vw = 0
+        try:
+            vw = int(((show_of(r) or {}).get("views")) or 0)
+        except Exception:
+            vw = 0
+        cand.append((within, int(g.get("s") or 0), vw, k, g))
+    if not cand:
+        return None
+    if str(it.get("kw") or "").startswith("개운"):
+        # '개운한' 은 국물 해장보다 입안이 개운한 샐러드를 먼저 보여 준다
+        cand.sort(key=lambda x: (-x[0], 0 if "샐러드" in (x[4].get("why") or []) else 1,
+                                 -x[1], -x[2], x[3]))
+    else:
+        cand.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]))
+    out = []
+    for within, s, vw, k, g in cand[:60]:
+        r = by_k.get(k)
+        row = row_summary(r)
+        row["match"] = "뜻그룹"
+        row["why"] = ", ".join(g.get("why") or [])
+        row["mood"] = gid
+        row["mood_label"] = it["label"]
+        row["mood_score"] = s
+        out.append(row)
+    if not out:
+        return None
+    return {"mode": "mood", "q": q_raw, "mood": gid, "mood_label": it["label"],
+            "mood_keyword": it.get("kw") or "", "mood_filter": it.get("dish") or "",
+            "mood_max_cook": it.get("max_cook"), "total": len(cand),
+            "results": out}
+
+
 @app.get("/api/search")
 def api_search():
     q_raw = (request.args.get("q") or "").strip()
     if not q_raw:
         return jsonify(results=[], total=0, suggestions=[])
+    # v89.xx: 12대 뜻 그룹 유의어 검색 — 뜻 그룹 키워드/유사 표현이면 그룹 매칭 결과를 점수순으로.
+    try:
+        _mres0 = _mood_search(q_raw)
+    except Exception:
+        _mres0 = None
+    if _mres0 is not None:
+        if _mres0.get("results"):
+            trend_hit(_mres0["results"][0].get("name") or "")
+        return jsonify(_mres0)
     # v50: 재료 2개 이상이면 교집합(다중 재료) 검색
     _mres = _multi_search(q_raw)
     if _mres is not None:
