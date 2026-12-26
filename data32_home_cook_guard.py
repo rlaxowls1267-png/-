@@ -97,14 +97,12 @@ STEP_RE = re.compile(r"(?:^|\n)\s*(?:\d[\).\]]|①|②|③|1\.|2\.|3\.|▶|✔)"
 PENDING_HIGH = {}
 
 #   REVIEW: 의심·확인 필요
+# v89.40(2026-12-27): HOLD 34종 재검색 — 교체 15종·삭제 19종 중 REVIEW 에 있던 4종 제거
+#   (miyeokguk·eomukjorim·guljjamppong 교체 · nudeugimbap 삭제 → 새 sid/미노출이라 목록 정리)
 REVIEW = {
     "jumeokbap": {
         "sid": "ieJrwrkGLEg",
         "why": "먀쿡 '[짱구는 못말려] 얼굴보다 더 큰 킹사이즈 주먹밥' — 애니 재현·대왕 사이즈, 레시피인지 먹방인지 확인 필요 (전체요리 3위·4,543만 뷰)"
-    },
-    "miyeokguk": {
-        "sid": "jtPQEYqpg_Q",
-        "why": "건강이좋다 — 건강정보 채널의 '맹물에 불리지 마세요' 팁 영상(레시피 여부·조리 과정 확인 필요, 전체요리 8위)"
     },
     "gimchibokeumbap": {
         "sid": "lyhSBLDOamE",
@@ -186,17 +184,9 @@ REVIEW = {
         "sid": "4VOZQWJiixs",
         "why": "망구미 — 코스트코 토마토홀 '추천템' 홍보 중심(레시피 포함)"
     },
-    "nudeugimbap": {
-        "sid": "1iX7eg1Fhas",
-        "why": "츄릅 — '누드김밥 7줄 남편 출근도시락' 89초, 도시락 브이로그 성격 혼합"
-    },
     "hwangtaeguk": {
         "sid": "EFepp4uTF4U",
         "why": "굿레터 — 김정난 황태국 다이어트 정보 + 쿠팡 파트너스(황태채 추천)"
-    },
-    "guljjamppong": {
-        "sid": "FWaS8igfKGA",
-        "why": "성공맛집 얌야미 '굴짬뽕=쉬워서 부끄러운 요리' — 맛집·횟집 채널, 레시피 영상인지 확인 필요"
     },
     "hwogwosogogi": {
         "sid": "5ysj2vkmJHQ",
@@ -205,10 +195,6 @@ REVIEW = {
     "seuteikeudeopbap": {
         "sid": "gsKTpEDzwQA",
         "why": "우유커플 — '육아휴직한 남편 밥챙기기' 육아 브이로그 성격 혼합"
-    },
-    "eomukjorim": {
-        "sid": "UTtpcRlEthc",
-        "why": "채널아하(채널A 행복한아침) — 방송 레시피 클립"
     },
     "ohyangjangyuk": {
         "sid": "0COyUEANhC0",
