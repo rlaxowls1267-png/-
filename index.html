@@ -2118,10 +2118,10 @@ window.logoFail = function(img){
       <section class="v2carousel" id="v2Carousel" aria-label="밥값 주요 안내">
         <div class="v2slides" id="v2Slides">
           <div class="v2slide" data-go="0"><img src="/static/banners/sky/banner_info_1.jpg?v=8934" alt="늦게 퇴근한 남편에게 해줄 밥상은? — 따뜻한 국·찌개부터 든든한 한 그릇까지" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="1"><img src="/static/banners/sky/banner_info_2.jpg?v=89" alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="2"><img src="/static/banners/sky/banner_info_3.jpg?v=89" alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="3"><img src="/static/banners/sky/banner_info_4.jpg?v=89" alt="냉장고 파먹기 — 남은 재료로 다음 한 끼" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
-          <div class="v2slide" data-go="4"><img src="/static/banners/sky/banner_info_5.jpg?v=89" alt="홈 화면에 추가 3초 — 최신 가격 데이터 반영" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="1"><img src="/static/banners/sky/banner_info_2.jpg?v=8935" alt="따뜻한 저녁 — 육아에 지친 아내에게 대신 차려 주는 한 끼는? · 요리 초보도 쉽게 따라 하는 든든한 집밥" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="2"><img src="/static/banners/sky/banner_info_3.jpg?v=8935" alt="10분 한 그릇 — 퇴근했는데 설거지 싫은 밤엔? · 프라이팬 하나로 끝내는 간단 저녁" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="3"><img src="/static/banners/sky/banner_info_4.jpg?v=8935" alt="냉장고 파먹기 — 유통기한 임박한 두부, 뭐부터 만들지? · 남은 재료만 쳐도 딱 맞는 레시피 검색" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
+          <div class="v2slide" data-go="4"><img src="/static/banners/sky/banner_info_5.jpg?v=8935" alt="아이 반찬 — 아이들이 두 공기 비우는 반찬은? · 집에서 따라 하는 쉬운 반찬 쇼츠" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
         </div>
         <div class="v2dots" id="v2Dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
       </section>
@@ -2463,7 +2463,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.34";
+const APP_VER = "babgap-v89.35";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.

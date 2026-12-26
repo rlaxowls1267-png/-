@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.34' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.34 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.35' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.35 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1204,8 +1204,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.34' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.34 이 아님")
+        if 'babgap-v89.35' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.35 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1215,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.34"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.35"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1304,13 +1304,21 @@ def main():
                     errors["viral"].append(f"v72: 배너 규격이 1600×672 JPG 가 아님 {_bn2} {_im2.size} {_im2.format}")
         except Exception as _e2:
             errors["viral"].append(f"v72: 배너 규격 확인 실패({_e2})")
-        # v73: 홈 배너 2·3번 문구 — 2번 '유튜브' 표현 제거(높은 조회수 화제 레시피 / 100만+ 화제 레시피만 모았습니다), 3번 원가 1,920원(golden-egg-fried-rice 실측)
+        # v89.35: 홈 배너 2~5번 문구 — 일상공감 훅 시안(따뜻한 저녁·10분 한 그릇·냉장고 파먹기·아이 반찬)으로 교체
         if '유튜브 100만+ 조회수 검증 레시피' in html_v or '황금 계란볶음밥 1,650원' in html_v:
             errors["viral"].append("v73: 홈 배너 2·3번 옛 문구가 남아 있음")
-        for _need73b in ('alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선"',
-                          'alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal"'):
+        for _need73b in ('alt="따뜻한 저녁 — 육아에 지친 아내에게 대신 차려 주는 한 끼는? · 요리 초보도 쉽게 따라 하는 든든한 집밥"',
+                          'alt="10분 한 그릇 — 퇴근했는데 설거지 싫은 밤엔? · 프라이팬 하나로 끝내는 간단 저녁"',
+                          'alt="냉장고 파먹기 — 유통기한 임박한 두부, 뭐부터 만들지? · 남은 재료만 쳐도 딱 맞는 레시피 검색"',
+                          'alt="아이 반찬 — 아이들이 두 공기 비우는 반찬은? · 집에서 따라 하는 쉬운 반찬 쇼츠"'):
             if _need73b not in html_v:
-                errors["viral"].append(f"v73: 홈 배너 alt 문구 없음 — {_need73b}")
+                errors["viral"].append(f"v89.35: 홈 배너 2~5번 alt 문구 없음 — {_need73b}")
+        for _old73b in ('alt="높은 조회수 화제 레시피 — 100만+ 화제 레시피만 모았습니다 · 황금레시피 TOP 100·해장 30선"',
+                        'alt="원가·칼로리·탄단지 — 황금 계란볶음밥 1,920원·700kcal"',
+                        'alt="냉장고 파먹기 — 남은 재료로 다음 한 끼"',
+                        'alt="홈 화면에 추가 3초 — 최신 가격 데이터 반영"'):
+            if _old73b in html_v:
+                errors["viral"].append(f"v89.35: 홈 배너 2~5번 옛 alt 문구가 남아 있음 — {_old73b}")
         # v49: 식재료 뉴스 6대 주제 확장 — 칩 6개, 유튜브 카드·상세 플레이어, 핵심 방법(points)
         try:
             _st = json.load(open(os.path.join(DATA, "stories.json"), encoding="utf-8"))
