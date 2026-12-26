@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-26",
- "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록.",
+ "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가.",
  "approved": {
   "tanghuru": {
    "sid": "923Kr2Tv12E",
@@ -746,6 +746,11 @@
    "sid": "OvHUNw5jAYA",
    "verdict": "REVIEW",
    "reason": "'전자렌지로 만드는' 조리 도구 표기 — 같은 고구마빵(고구마·계란·우유/두유, 전자레인지 4분)"
+  },
+  "gopchanggui": {
+   "sid": "XaF8y5jOsYI",
+   "verdict": "OK",
+   "reason": "v89.32 교체 — 앱 곱창구이 레시피가 에어프라이어 조리법(180도 10분→뒤집어 10분→자르고 5분) 그대로라 제목 '에어프라이어'는 변형이 아님"
   }
  },
  "pending": {

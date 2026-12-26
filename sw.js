@@ -133,7 +133,8 @@
 // v89.29: 🔁 동일이름 중복 120그룹 정리 — 대표 유지 120 · 현행 유지 1 · 이름변경 56 · 제외 74 → 노출 1,802→1,728종 · validate.py dupe_name 가드(정규화 이름 중복 0)
 // v89.30: 🎬 정통 영상 교체 16종(들기름막국수·잔치국수·짬뽕·토마토스튜·깻잎쌈밥 + 보류 11종) + 변형 영상에서 분리한 신규 레시피 8종(1,728→1,736종) + 숙주볶음·숙주나물볶음·팽이버섯구이·애플파이 설명란 원문 재구성 + validate.py data31 변형가드
 // v89.31: 🖼️ 숙주볶음·숙주나물볶음 대표 사진 2장을 새 원문 레시피(AI 실사)로 교체(스팸·고추 등 엉뚱 토핑 제거)
-const CACHE = "babgap-v89.31";
+// v89.32: 🛡️ 비가정용(공장·식당·방송·먹방) 영상 전수 스캔 후 HIGH 21종을 가정용 정통 레시피 쇼츠로 교체(HOLD 2종: 사시미·바나나우유) + data32 가정용 영상 가드
+const CACHE = "babgap-v89.32";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

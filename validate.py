@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.31' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.31 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.32' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.32 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1204,8 +1204,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.31' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.31 이 아님")
+        if 'babgap-v89.32' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.32 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1215,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.31"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.32"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2370,6 +2370,24 @@ def main():
             print("   [data31 보류]", _w31)
     except Exception as e:                             # noqa: BLE001
         errors["data31"].append(f"v89.29 변형가드 실패 {e!r}")
+
+    # 37) v89.32: 비가정용(공장·식당·길거리·방송·먹방·반응) 영상 영구 차단 가드 — "집에서 따라할 수 있는 영상만" (data32)
+    #   - 채널 블랙리스트 / 제목 하드 블랙리스트 → 오류
+    #   - 소프트 단어(식당·호텔·급식·대용량…)는 조리 신호(레시피·계량) 없을 때만 오류
+    #   - 사람이 확인한 가정용 레시피는 k+sid 쌍으로만 승인(APPROVED) → 영상 바뀌면 다시 검사
+    #   - PENDING_HIGH(HOLD 2종: sasimi·hanse-bananauyu-yt) / REVIEW(의심 40종)는 기본 경고. BABGAP_HOME_COOK_STRICT=1 이면 오류
+    try:
+        import data32_home_cook_guard as _g32
+        _sh32 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
+        _nm32 = {x.get("k"): x.get("name") for x in (json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")) or {}).get("items") or []}
+        _err32, _warn32, _st32 = _g32.check(_sh32, _nm32, allow_path=os.path.join(DATA, "home_cook_allowlist.json"))
+        errors["data32"].extend(_err32)
+        print("\n[v89.32 가정용가드] 승인유지 %d · 교체필요 %d · 의심 %d · 신규 %d" % (
+            _st32["approved"], _st32["pending_high"], _st32["review"], _st32["new"]))
+        for _w32 in _warn32[:12]:
+            print("   [data32 경고]", _w32)
+    except Exception as e:                             # noqa: BLE001
+        errors["data32"].append(f"v89.32 가정용가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():
