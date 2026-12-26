@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,7 +954,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.25' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.26' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1204,7 +1204,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.25' not in sw_v:
+        if 'babgap-v89.26' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1215,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.25"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.26"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2078,6 +2078,107 @@ def main():
         print("\n[v89.21 데이터] 468종 영상 교체(식혜·고추장찌개·닭한마리백숙·버터간장계란밥) · HOLD/SKIP 유지 · 1,802종 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data27"].append(f"v89.21 데이터 가드 실패 {e!r}")
+
+    # 33) v89.26: 요리 분류(idtype) 오분류 가드 — 이름·조리순서와 명백히 충돌하는 분류가 다시 들어오지 않게 잡는다
+    try:
+        _mi28 = json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))
+        _hid28 = set((json.load(open(os.path.join(DATA, "visibility.json"), encoding="utf-8")) or {}).get("hidden") or [])
+        _vis28 = [r for r in _mi28 if r.get("k") not in _hid28]
+        _ix28 = {r.get("k"): r for r in _vis28}
+        _id28 = {
+            'baekjongwon-gamjaseupeu-yt': '국탕',
+            'gangjeong': '튀김',
+            'gyeranbapjeon': '전',
+            'gosarinamul': '무침',
+            'gosarinamulbokeum': '볶음',
+            'gosaribokeum': '볶음',
+            'gimchimandu': '만두',
+            'gimchijeon': '전',
+            'yoriwangbiryong-gimchijjigae-yt': '찌개',
+            'baekjongwon-gimchichamchijuk-yt': '죽',
+            'naengmyeonmugimchi': '김치·절임',
+            'dalgangjeong': '튀김',
+            'daepaesamgyeopsaldubujorim': '조림',
+            'makaronisaelreodeu': '샐러드',
+            'makaronikonsaelreodeu': '샐러드',
+            'mucheongsiraegidoenjangguk': '국탕',
+            'yoriwangbiryong-mukeunjigimchijjim-yt': '찜',
+            'bapdodukjinmichaebokeum': '볶음',
+            'bapjeon': '전',
+            'samgyeopsalganjangjorim': '조림',
+            'samgyeopsalsuyuk': '찜',
+            'samsaeksoborodeopbap': '밥',
+            'sogogicheonggyeongchaebokeum': '볶음',
+            'gimchi': '찌개',
+            'udongsaelreodeu': '샐러드',
+            'umutgasarimuchim': '무침',
+            'jeonboknaejangjuk': '죽',
+            'jeonbokjuk': '죽',
+            'chapssaltangsuyuk': '튀김',
+            'cheonggyeongchaegeotjeoli': '무침',
+            'cheonggyeongchaenamulmuchim': '무침',
+            'cheonggyeongchaedoenjangmuchim': '무침',
+            'cheonggyeongchaemuchim': '무침',
+            'cheonggyeongchaebokeum': '볶음',
+            'cheonggyeongchaesaeubokeum': '볶음',
+            'cheonggukjangjjigae': '찌개',
+            'cheongyanggochumyeolchibokeum': '볶음',
+            'cheongpomukgimmuchim': '무침',
+            'cheongpomukmuchim': '무침',
+            'tangsuyuk': '튀김',
+            'tongsamgyeopsalsuyuk': '찜',
+            'pagimchijeon': '전',
+            'paseutasaelreodeu': '샐러드',
+            'haruhankki-ricepaper-gimmari-yt': '튀김',
+            'eomukjeon-yt': '전골',
+        }
+        for _k28, _t28 in _id28.items():
+            _r28 = _ix28.get(_k28)
+            if not _r28:
+                errors["data28"].append(f"v89.26: 노출 요리 {_k28} 없음")
+            elif (_r28.get("idtype") or "") != _t28:
+                errors["data28"].append(f"v89.26: {_r28.get('name')} idtype {_r28.get('idtype')!r} != {_t28!r}")
+        for _r28 in _vis28:
+            _n28 = str(_r28.get("name") or "").replace(" ", "")
+            _t28 = _r28.get("idtype") or ""
+            if ("청경채" in _n28 or "청국장" in _n28 or "청포묵" in _n28) and _t28 == "디저트":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 가 디저트(청* 오분류)")
+            if _n28.endswith("탕수육") and _t28 != "튀김":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 탕수육인데 idtype {_t28!r}")
+            if _n28 in ("강정", "닭강정") and _t28 != "튀김":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 강정인데 idtype {_t28!r}")
+            if _n28 in ("김치전", "파김치전", "밥전", "계란밥전") and _t28 != "전":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 전인데 idtype {_t28!r}")
+            if _n28.endswith("죽") and _t28 == "전":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 죽인데 idtype '전'")
+            if _n28.endswith("수육") and not _n28.endswith("탕수육") and _t28 not in ("찜", "수육"):
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 수육인데 idtype {_t28!r}")
+            if _n28.endswith("샐러드") and _t28 != "샐러드":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 샐러드인데 idtype {_t28!r}")
+            if _n28.endswith("스프") and _t28 != "국탕":
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 스프인데 idtype {_t28!r}")
+            if _n28.endswith("조림") and _t28 in ("구이", "디저트", "면"):
+                errors["data28"].append(f"v89.26: {_r28.get('name')} 조림인데 idtype {_t28!r}")
+        for _c28 in range(11):
+            for _d28 in json.load(open(os.path.join(DATA, "menu_%d.json" % _c28), encoding="utf-8")):
+                _kk28 = _d28.get("k")
+                if _kk28 in _id28 and (_d28.get("idtype") or "") != _id28[_kk28]:
+                    errors["data28"].append(f"v89.26: 조각 {_d28.get('name')} idtype {_d28.get('idtype')!r} != {_id28[_kk28]!r}")
+        # eomukjeon-yt 이름·쇼츠·설명 통일 확인
+        _e28 = _ix28.get("eomukjeon-yt") or {}
+        if _e28.get("name") != "모둠 어묵전골":
+            errors["data28"].append(f"v89.26: eomukjeon-yt 이름이 모둠 어묵전골이 아님({_e28.get('name')!r})")
+        _sh28 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
+        if (_sh28.get("eomukjeon-yt") or {}).get("sid") != "a5VQZP6xNuk":
+            errors["data28"].append("v89.26: eomukjeon-yt 쇼츠가 a5VQZP6xNuk 이 아님")
+        for _k28b, _s28b in (("godeungeoderiyakkigui", "Tbb297282GQ"), ("dwaejigogidajimyukbokeum", "5Uk4EEsSqEw"),
+                             ("deunggalbigimchijjigae", "gXcxsgkrSZQ"), ("minisaesongibeoseotjorim", "nY6z19aInfI"),
+                             ("chadolbakidoenjangjjigae", "X-8AsgeNJ7M")):
+            if (_sh28.get(_k28b) or {}).get("sid") != _s28b:
+                errors["data28"].append(f"v89.26: {_k28b} 쇼츠가 {_s28b} 이 아님")
+        print("\n[v89.26 데이터] idtype 오분류 가드 44종 + 청*·탕수육·강정·전·죽·수육·샐러드·스프·조림 충돌 검사 · eomukjeon 통일 확인")
+    except Exception as e:                             # noqa: BLE001
+        errors["data28"].append(f"v89.26 데이터 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

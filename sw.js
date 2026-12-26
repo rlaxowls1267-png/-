@@ -127,7 +127,8 @@
 // v89.21: 🎬 ③ C 468종 영상 교체(검증 통과 새 영상 — READY 468 · HOLD 44 · SKIP 11 유지 · 1,802종)
 // v89.24: 🧹 dish_desc 엉뚱한 소개 문장 2,910건 삭제(모순 카드 519키 비움) + 설명문 칼로리 숫자 calories.json 동기화(1,097키)
 // v89.25: 🚫 임시 자동 생성(gen_*) 기능 완전 OFF — 온디맨드 생성·복구·저장 차단 + 기존 gen_* 항목 전부 삭제
-const CACHE = "babgap-v89.25";
+// v89.26: 🔧 모둠 어묵전 → 모둠 어묵전골 통일 + 이름·분류·쇼츠·설명 불일치 HIGH 52종 교정 (분류 44종 · 쇼츠 5종 · 설명 1종) + idtype 오분류 가드
+const CACHE = "babgap-v89.26";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
