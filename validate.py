@@ -216,7 +216,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.26' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v88 가 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.27' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.27 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1155,7 +1155,7 @@ def main():
                     errors["viral"].append(f"{nm}: 원본 영상(video) 없음")
         for need in ('id="v2Hero"', 'id="v2Grid"', 'id="v2More"',
                      'id="searchForm"', 'id="tpPanel"', 'id="tpScrim"', 'id="tpRanks"',
-                     "실시간 검색 순위", 'role="listbox"', "api/viral", "api/trending",
+                     "실시간 검색 순위", 'role="listbox"', "api/catalog", "api/daily_recipes", "api/trending",
                      'class="tp-search"', 'id="tpSearchWrap"', 'data-ck="shop"'):
             if need not in html_v:
                 errors["viral"].append(f"index.html 에 {need} 없음")
@@ -1192,8 +1192,8 @@ def main():
             errors["viral"].append("제거한 화제영상 탭/문구가 남아 있음")
         if 'og-image-sky.jpg?v=89.7' not in html_v:
             errors["viral"].append("og:image 캐시 무효화(?v=68) 없음")
-        if '유튜브 <span class="gold-h2">황금레시피</span> <span class="top100">TOP100</span>' not in html_v:
-            errors["viral"].append("섹션 제목 '유튜브 황금레시피 TOP100' 없음")
+        if 'id="v2Title">전체 <span class="gold-h2">요리</span>' not in html_v:
+            errors["viral"].append("v89.27: 섹션 제목 '전체 요리'(#v2Title) 없음")
         if '🔥</span>유튜브' in html_v or '🔥 유튜브' in html_v:
             errors["viral"].append("섹션 제목에 불 이모지가 남아 있음")
         if html_v.count('id="searchForm"') != 1:
@@ -1204,8 +1204,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.26' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v88 가 아님")
+        if 'babgap-v89.27' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.27 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1215,7 +1215,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.26"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.27"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1507,8 +1507,8 @@ def main():
                      'id="rankBox"', 'id="rankList"', "실시간 음식 검색 순위"):
             if gone in html_v:
                 errors["viral"].append(f"v44: 홈에서 뺀 섹션 {gone} 이 남아 있음")
-        if 'document.visibilityState === "visible" && VIEW === "home"' not in html_v or '"/api/viral?notrack=1"' not in html_v:
-            errors["viral"].append("v44: 백그라운드 복귀 시 /api/viral?notrack=1 자동 갱신 코드가 없음")
+        if 'document.visibilityState === "visible" && VIEW === "home"' not in html_v or '"/api/catalog?notrack=1"' not in html_v:
+            errors["viral"].append("v44: 백그라운드 복귀 시 /api/catalog?notrack=1 자동 갱신 코드가 없음")
         # v44: iOS Safari 입력창 포커스 자동 확대·상세 화면 가로 쏠림 방지
         if 'overflow-x:clip' not in html_v or 'input[type="search"]' not in html_v or 'font-size:16px !important' not in html_v:
             errors["viral"].append("v44: iOS 자동 확대·가로 쏠림 방지 규칙(overflow-x:clip, 입력 글씨 16px)이 없음")
@@ -1541,12 +1541,32 @@ def main():
             # v90: 매일 9종 로테이션으로 카테고리 분포가 매일 바뀐다 — 허용 밖 cat 금지 + 5개 카테고리 모두 1개 이상
             if set(ccount) - set(want) or any(ccount.get(c, 0) < 1 for c in want):
                 errors["viral"].append(f"v45: 카테고리 분포 이상 {ccount}")
-            for need in ('id="v2Chips"', 'V2_CATS', 'function drawViralChips', 'VIRAL.cat', 'it.cat || "한식"', 'class="uchips scroll" id="v2Chips"'):
+            # v89.27: 홈 「전체 요리」 — 반듯한 3줄 탭(오늘의 레시피 | 전체요리 + 8구분) · 숫자 0개 · 옛 TOP100 문구 0건
+            for need in ('id="v2Chips"', 'HOME_TABS', 'function drawHomeTabs', 'function drawHome',
+                         'class="uchips v2tabs" id="v2Chips"', 'id="v2Title"', 'id="v2Day"', 'id="v2TodayLine"',
+                         'function loadHome', '/api/catalog', '/api/daily_recipes'):
                 if need not in html_v:
-                    errors["viral"].append(f"v45: index.html 에 카테고리 칩 요소 {need} 없음")
-            for lab in ('전체', '한식', '분식', '양식', '중식', '디저트'):
-                if ('label: "' + lab + '"') not in html_v:
-                    errors["viral"].append(f"v45: 카테고리 칩 라벨 {lab} 없음")
+                    errors["viral"].append(f"v89.27: index.html 에 구분 탭 요소 {need} 없음")
+            for lab in ('"오늘의 레시피", "전체요리", "밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"',
+                        'grid-template-columns:repeat(4,minmax(0,1fr))', 'grid-column:span 2'):
+                if lab not in html_v:
+                    errors["viral"].append(f"v89.27: 구분 탭 라벨/그리드 {lab} 없음")
+            _box_m = re.search(r'<section class="v2sec" id="v2Box">(.*?)</section>', html_v, re.S)
+            if not _box_m:
+                errors["viral"].append("v89.27: #v2Box 섹션 없음")
+            else:
+                _box_h = _box_m.group(1)
+                for _oldb in ('TOP100', '황금레시피', '100선', '1,802', '1,752', '화제 영상', '모두 보기'):
+                    if _oldb in _box_h:
+                        errors["viral"].append(f"v89.27: #v2Box 에 옛 문구/숫자 잔재 — {_oldb}")
+                for _needb in ('id="v2Title"', 'id="v2Day"', 'id="wishRow"', 'id="wishOpen"', 'id="v2Chips"',
+                               'id="v2TodayLine"', 'id="v2Grid"', 'id="v2More"', 'id="v2Note"'):
+                    if _needb not in _box_h:
+                        errors["viral"].append(f"v89.27: #v2Box 안에 {_needb} 없음")
+                if '최신 데이터 · 조회수순' not in _box_h:
+                    errors["viral"].append("v89.27: 하단 각주에 '최신 데이터 · 조회수순' 없음")
+                if _box_h.find('id="wishOpen"') > _box_h.find('id="v2Chips"'):
+                    errors["viral"].append("v89.27: 찜 알약(#wishRow)은 제목 줄(.v2head) 안·탭보다 위여야 함")
             # v45: 재료 검색 카테고리 필터 (#ingChips) + /api/search cuisine_counts·cuisine 필터
             for need in ('id="ingChips"', 'function renderIngChips', 'cuisine_counts', 'LAST_ING_CAT', '&cuisine='):
                 if need not in html_v:
@@ -2020,8 +2040,13 @@ def main():
                    '#viewDetail .wishbtn{position:absolute;top:12px;right:12px', 'wishSave(arr.slice(0, 100));'):
             if _n not in html_v:
                 errors["wish"].append(f"v89.19 찜 요소 없음: {_n}")
-        if html_v.find('id="tpSearchWrap"') > html_v.find('id="wishOpen"') or html_v.find('id="wishOpen"') > html_v.find('id="v2Box"'):
-            errors["wish"].append("v89.19: 찜한 요리 알약은 검색창 아래·TOP100 위가 아니다")
+        if not (0 <= html_v.find('id="tpSearchWrap"') < html_v.find('id="v2Box"') < html_v.find('id="wishOpen"') < html_v.find('id="v2Chips"')):
+            errors["wish"].append("v89.27: 찜한 요리 알약은 #v2Box 제목 줄(.v2head) 안·구분 탭 위여야 함")
+        _wrow_pos = html_v.find('id="wishRow"')
+        _whead_pos = html_v.find('class="v2head" id="v2Head"')
+        _wchips_pos = html_v.find('id="v2Chips"')
+        if not (0 <= _whead_pos < _wrow_pos < _wchips_pos):
+            errors["wish"].append("v89.27: 찜한 요리 알약(#wishRow)이 제목 줄(.v2head) 안에 있지 않음")
         print("\n[v89.19 헤더·찜] 우상단 6px 밀착 CSS + 상세 찜 버튼·bg_wish 저장·홈 찜한 요리 시트 검사")
     except Exception as e:                             # noqa: BLE001
         errors["wish"].append(f"v89.19 헤더·찜 가드 실패 {e!r}")
@@ -2179,6 +2204,61 @@ def main():
         print("\n[v89.26 데이터] idtype 오분류 가드 44종 + 청*·탕수육·강정·전·죽·수육·샐러드·스프·조림 충돌 검사 · eomukjeon 통일 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data28"].append(f"v89.26 데이터 가드 실패 {e!r}")
+
+    # 34) v89.27: 홈 「전체 요리」 카탈로그(1,802종 8구분) + 「오늘의 레시피」 9종 데이터 가드
+    try:
+        _cp29 = os.path.join(DATA, "catalog.json")
+        _sh29 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
+        _ix29 = {r.get("k"): r for r in json.load(open(os.path.join(DATA, "menu_index.json"), encoding="utf-8"))}
+        _it29 = []
+        if not os.path.isfile(_cp29):
+            errors["data29"].append("v89.27: data/catalog.json 없음")
+        else:
+            _cat29 = json.load(open(_cp29, encoding="utf-8"))
+            _it29 = _cat29.get("items") or []
+            _cats29 = _cat29.get("cats") or []
+            if _cats29 != ["밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"]:
+                errors["data29"].append(f"v89.27: catalog 구분 목록 이상 {_cats29}")
+            if len(_it29) != 1802 or len(_sh29) != 1802:
+                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1802 아님)")
+            _ks29 = [x.get("k") for x in _it29]
+            if len(set(_ks29)) != len(_ks29):
+                errors["data29"].append("v89.27: catalog 중복 k")
+            if set(_ks29) != set(_sh29.keys()):
+                errors["data29"].append("v89.27: catalog 키 집합이 shorts.json 노출 1,802종과 다름")
+            _cc29 = {}
+            for x in _it29:
+                _cc29[x.get("cat")] = _cc29.get(x.get("cat"), 0) + 1
+            for _c29 in ["밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"]:
+                if _cc29.get(_c29, 0) < 1:
+                    errors["data29"].append(f"v89.27: 빈 구분 {_c29}")
+            if sum(_cc29.values()) != len(_it29) or any(x.get("cat") not in _cats29 for x in _it29):
+                errors["data29"].append("v89.27: catalog 에 구분 미배정·허용 밖 cat 항목 있음")
+            if any(not x.get("thumb") or not x.get("per") for x in _it29):
+                errors["data29"].append("v89.27: catalog 에 thumb·per 없는 항목 있음")
+        _dp29 = os.path.join(DATA, "daily_recipes.json")
+        if not os.path.isfile(_dp29):
+            errors["data29"].append("v89.27: data/daily_recipes.json 없음")
+        else:
+            _dd29 = json.load(open(_dp29, encoding="utf-8"))
+            _dk29 = [_x.get("k") if isinstance(_x, dict) else _x for _x in (_dd29.get("items") or [])]
+            if len(_dk29) != 9 or len(set(_dk29)) != 9:
+                errors["data29"].append(f"v89.27: daily_recipes items {len(_dk29)}개 (정확히 9종이어야 함)")
+            if not _dd29.get("date") or not _dd29.get("updated_at") or not _dd29.get("label"):
+                errors["data29"].append("v89.27: daily_recipes date/updated_at/label 누락")
+            _miss29 = [k for k in _dk29 if k not in _sh29]
+            if _miss29:
+                errors["data29"].append(f"v89.27: daily_recipes 키가 노출 1,802종에 없음 {_miss29}")
+            _bad29 = [k for k in _dk29 if (_ix29.get(k) or {}).get("idtype") in ("디저트", "음료")]
+            if _bad29:
+                errors["data29"].append(f"v89.27: 오늘의 레시피에 디저트·음료가 섞임 {_bad29}")
+        _app29 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        for _need29 in ('@app.get("/api/catalog")', '@app.get("/api/daily_recipes")', 'def api_catalog', 'def api_daily_recipes'):
+            if _need29 not in _app29:
+                errors["data29"].append(f"v89.27: app.py 에 {_need29} 없음")
+        print("\n[v89.27 데이터] catalog.json 1,802종 8구분(빈 구분 0) + daily_recipes.json 9종 + /api/catalog·/api/daily_recipes 확인")
+    except Exception as e:                             # noqa: BLE001
+        errors["data29"].append(f"v89.27 데이터 가드 실패 {e!r}")
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

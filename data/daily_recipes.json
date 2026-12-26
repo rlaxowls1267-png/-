@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-26",
+ "updated_at": "2026-12-26T15:30:44+09:00",
+ "label": "매일 오후 3시 새 요리 9종",
+ "rule": "새 요리는 항상 식사·식사대용 — 디저트·음료·빵·간식 제외",
+ "items": [
+  "gul-bossam-yt",
+  "jaengban-jjajang-yt",
+  "nakgopsae-yt",
+  "jeonbok-sotbap-yt",
+  "spam-tofu-jjaguri-yt",
+  "sakedon-yt",
+  "gamja-ongsimi-yt",
+  "myeongran-cream-udon-yt",
+  "banh-mi-yt"
+ ]
+}

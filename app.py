@@ -2450,6 +2450,68 @@ def api_viral():
     return jsonify(updated=data.get("updated") or "", note=data.get("note") or "", items=out)
 
 
+# ── v89.27: 홈 「전체 요리」 카탈로그 + 「오늘의 레시피」 ─────────────────────────────
+# data/catalog.json = build_catalog.py 가 노출 1,802종 전체를 8구분(밥·찌개·국·탕·면·볶음·구이·찜·반찬·무침·간식)으로
+# 매핑해 둔 목록(조회수 내림차순). data/daily_recipes.json = 오늘의 레시피 9종 키 — 매일 15:00 스케줄은 이 파일 하나만 교체한다.
+_CATALOG = {"data": None, "mtime": 0.0}
+_KR_DAYS = ("월", "화", "수", "목", "금", "토", "일")
+
+
+def _catalog():
+    """catalog.json — 파일이 바뀌면 mtime 으로 다시 읽는다(재배포 없이 교체 가능)."""
+    path = os.path.join(DATA_DIR, "data", "catalog.json")
+    try:
+        mt = os.path.getmtime(path)
+        if _CATALOG["data"] is not None and _CATALOG["mtime"] == mt:
+            return _CATALOG["data"]
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        _CATALOG.update({"data": d, "mtime": mt})
+        return d
+    except Exception:
+        return _CATALOG["data"] or {}
+
+
+@app.get("/api/catalog")
+def api_catalog():
+    """v89.27: 홈 「전체 요리」 — 1,802종 카탈로그(8구분 cat·원가 per·칼로리 kcal·조리시간 cook_min·썸네일 thumb)."""
+    d = _catalog()
+    resp = jsonify(updated=d.get("updated") or "", count=int(d.get("count") or 0),
+                   cats=d.get("cats") or [], counts=d.get("counts") or {},
+                   items=d.get("items") or [])
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
+
+
+@app.get("/api/daily_recipes")
+def api_daily_recipes():
+    """v89.27: 홈 「오늘의 레시피」 — data/daily_recipes.json 의 9종 키를 카탈로그 레코드로 채워 내려준다."""
+    d = _read_json("daily_recipes.json") or {}
+    cat = _catalog()
+    byk = {str(it.get("k")): it for it in (cat.get("items") or [])}
+    out, miss = [], []
+    for x in (d.get("items") or []):
+        k = str((x.get("k") if isinstance(x, dict) else x) or "")
+        it = byk.get(k)
+        if it:
+            out.append(it)
+        else:
+            miss.append(k)
+    date_s = str(d.get("date") or "")
+    badge = ""
+    try:
+        _y, _m, _dd = [int(z) for z in date_s.split("-")]
+        _dt = datetime(_y, _m, _dd)
+        badge = ("오늘 " if _dt.date() == datetime.now(KST).date() else "") + "%d.%02d (%s)" % (_m, _dd, _KR_DAYS[_dt.weekday()])
+    except Exception:
+        pass
+    resp = jsonify(date=date_s, updated_at=d.get("updated_at") or "",
+                   label=d.get("label") or "매일 오후 3시 새 요리 9종", badge=badge,
+                   items=out, count=len(out), missing=miss)
+    resp.headers["Cache-Control"] = "no-cache, must-revalidate"
+    return resp
+
+
 PANTRY = {"소금", "설탕", "후추", "식용유", "올리브오일", "간장", "물", "참기름", "다진마늘",
           "마늘", "대파", "고춧가루", "고추장", "된장", "맛술", "전분", "버터", "우유"}
 
