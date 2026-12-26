@@ -703,6 +703,8 @@ def _queue_remote(dishes):
 
 
 def generated():
+    # v89.25: 임시 자동 생성(gen_*) 완전 OFF — 로컬·저장소에 옛 데이터가 남아 있어도 어떤 경로로도 노출하지 않는다.
+    return {}
     now = datetime.now(KST).timestamp()
     if _GEN["data"] is not None and now - _GEN["at"] < 60:
         return _GEN["data"]
@@ -730,6 +732,8 @@ def generated():
 
 
 def save_generated(k, dish):
+    # v89.25: 임시 자동 생성(gen_*) 완전 OFF — 로컬·저장소 어디에도 저장하지 않는다.
+    return
     with _GEN_LOCK:
         data = _read_json("generated.json") or {"dishes": {}}
         data.setdefault("dishes", {})[k] = dish
@@ -2276,8 +2280,8 @@ def api_search():
         return jsonify(results=[], total=0, q=q_raw, mode="conv", suggestions=sugg,
                        note="편의점 꿀조합으로 따로 모은 메뉴예요.")
 
-    # 4) 온디맨드 생성: 실제 레시피 출처로 그 자리에서 만든다 (타이핑 중 gen=0 요청은 제외)
-    allow_gen = request.args.get("gen", "1") != "0"
+    # 4) v89.25: 온디맨드 임시 자동 생성(gen_*) 완전 OFF — ?gen=1 로도 절대 새로 만들지 않는다
+    allow_gen = False
     if allow_gen and len(q) >= 2:
         dish = build_from_recipe(q_raw)
         if dish:
