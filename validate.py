@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.35' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.35 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.36' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.36 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1030,19 +1030,34 @@ def main():
             errors["kit"].append("app.py 아이콘 응답에 no-cache, must-revalidate 없음")
         if not os.path.isfile(os.path.join(HERE, "static", "badges", "kit.png")):
             errors["kit"].append("static/badges/kit.png 없음")
-        kit_dir = os.path.join(HERE, "static", "kit")
-        photos = sorted(f for f in os.listdir(kit_dir) if f.endswith(".jpg")) if os.path.isdir(kit_dir) else []
-        if len(photos) < 22:
-            errors["kit"].append(f"static/kit 사진 {len(photos)}장(22장 이상이어야 함)")
-        for f in photos:
-            if os.path.getsize(os.path.join(kit_dir, f)) < 8000:
-                errors["kit"].append(f"static/kit/{f} 파일이 너무 작음")
-            if "/static/kit/" + f not in html_k:
-                errors["kit"].append(f"index.html 에서 쓰지 않는 사진 static/kit/{f}")
-        # 카드마다 최저가·판매많은 쿠팡 링크(파트너스 ID 포함)가 붙어 있는지
-        cards = re.findall(r"\{k:\"([a-z-]+)\", img:\"/static/kit/([^\"]+)\"", html_k)
-        if len(cards) < 22:
-            errors["kit"].append(f"주방꿀템 카드 {len(cards)}개(22개 이상이어야 함)")
+        # v89.36: 주방 필수템 = 이슈 가전 100종(10개 카테고리 × 10종) — 기존 99종 로컬 사진(/static/kit/) 방식 폐기.
+        #   쿠팡 파트너스 오픈API 실응답(2026-12-26)의 가격·공식 이미지(ads-partners)·AFFSDP 직링크를 그대로 쓴다.
+        _km = re.search(r"const KIT = \[(.*?)\n\];", html_k, re.S)
+        _kb = _km.group(1) if _km else ""
+        _kcards = re.findall(r"\{no:(\d+), cat:\"([a-z]+)\", name:\"", _kb)
+        if len(_kcards) != 100:
+            errors["kit"].append(f"v89.36: 주방 필수템 이슈 가전 카드 {len(_kcards)}개(100개여야 함)")
+        if sorted(int(n) for n, _ in _kcards) != list(range(1, 101)):
+            errors["kit"].append("v89.36: 주방 필수템 번호가 1~100 연속이 아님")
+        _kcat_cnt = collections.Counter(c for _, c in _kcards)
+        if len(_kcat_cnt) != 10 or any(v != 10 for v in _kcat_cnt.values()):
+            errors["kit"].append(f"v89.36: 주방 필수템 카테고리 분포가 10×10 이 아님({dict(_kcat_cnt)})")
+        if _kb.count('"https://link.coupang.com/re/AFFSDP?') != 100 or _kb.count("lptag=AF0945470") != 100:
+            errors["kit"].append("v89.36: 주방 필수템 AFFSDP 직링크(lptag=AF0945470)가 100개가 아님")
+        if _kb.count('"https://ads-partners.coupang.com/image') != 100:
+            errors["kit"].append("v89.36: 주방 필수템 쿠팡 파트너스 공식 이미지(ads-partners)가 100개가 아님")
+        if "jz0sMaaSBg" in _kb or "www.coupang.com" in _kb:
+            errors["kit"].append("v89.36: 주방 필수템에 공용링크(jz0sMaaSBg) 또는 www.coupang.com 주소가 있음")
+        _kban = [w for w in ("최저가", "1위", "평점", "수수료") if w in _kb]
+        if _kban:
+            errors["kit"].append(f"v89.36: 주방 필수템 카드 문구에 금지 표현 {_kban} 이 있음")
+        if "/static/kit/" in html_k:
+            errors["kit"].append("v89.36: 기존 주방꿀템 99종 로컬 사진(/static/kit/) 참조가 남아 있음")
+        _kcats = re.search(r"const KIT_CATS = (\[.*?\]);", html_k)
+        if not _kcats or len(re.findall(r'\["[a-z]+", "[^"]+"\]', _kcats.group(1))) != 10:
+            errors["kit"].append("v89.36: 주방 필수템 KIT_CATS 카테고리 칩 10개가 아님")
+        if '주방 필수템 · 이슈 가전 100가지' not in html_k or '쿠팡 실제가 · 2026-12-26 기준' not in html_k:
+            errors["kit"].append("v89.36: 주방 필수템 제목/기준일 안내가 없음")
         if ("www.coupang.com" in html_k or html_k.count("link.coupang.com/a/jz0sMaaSBg") != 1
                 or 'id="topShop" href="https://link.coupang.com/a/jz0sMaaSBg"' not in html_k):
             errors["kit"].append("v89.15: index.html 공용 링크(jz0sMaaSBg)는 바로장보기 버튼 1곳만 허용")
@@ -1084,7 +1099,7 @@ def main():
             errors["kit"].append("manifest.webmanifest 설명에 안심 문구 없음")
         if man_theme_check(open(MANIFEST, encoding="utf-8").read()):
             errors["kit"].append("manifest theme/background 색이 웜피치(#FAF8F5)가 아님")
-        print(f"\n[주방꿀템] 카드 {len(cards)}개 · 사진 {len(photos)}장 · 크리스마스 테마 조건 확인 · v33 웜피치 요소 확인")
+        print(f"\n[주방꿀템] 이슈 가전 100종 카드 {len(_kcards)}개 · 카테고리 {len(_kcat_cnt)}개 · AFFSDP/공식이미지 100 확인 · 크리스마스 테마 조건 확인 · v33 웜피치 요소 확인")
     except Exception as e:                             # noqa: BLE001
         errors["kit"].append(f"index.html 주방꿀템 검사 실패 {e!r}")
 
@@ -1204,8 +1219,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.35' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.35 이 아님")
+        if 'babgap-v89.36' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.36 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1215,7 +1230,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.35"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.36"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1270,7 +1285,7 @@ def main():
             if need72s not in html_v:
                 errors["viral"].append(f"v72: 바로장보기 버튼 요소 없음 — {need72s}")
         # v72: 4개 탭 섹션 헤더 우측 — 홈과 같은 점+문구 스타일 · 실제 정렬 기준과 일치
-        for need72w in ('최신 데이터 · 조회수순', '최신 데이터 · 번호순', '최신 데이터 · 분류순', '근거 자료 기준',
+        for need72w in ('최신 데이터 · 조회수순', '쿠팡 실제가 · 2026-12-26 기준', '최신 데이터 · 분류순', '근거 자료 기준',
                         '.usec span.v2when{'):
             if need72w not in html_v:
                 errors["viral"].append(f"v72: 탭 헤더 우측 문구/스타일 없음 — {need72w}")
