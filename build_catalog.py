@@ -3,9 +3,10 @@
 v89.28: 한식 우선 정렬용 cuisine(메뉴 원문 cuisine: 한식·양식·일식…) 필드 추가 — 화면 정렬은 index.html(homeAllOrdered) 담당.
 v89.29: 동일이름 중복 120그룹 정리(제외 74) 후 노출 1,728종 기준으로 재빌드.
 v89.30: 정통 영상 교체 16종 + 변형 영상에서 분리한 신규 레시피 8종 → 노출 1,736종.
+v89.33: HOLD 2종 삭제(sasimi·hanse-bananauyu-yt) → 노출 1,734종.
 
 입력 (읽기만):
-  data/shorts.json      노출 1,736종 목록(키) + 쇼츠 조회수(views)
+  data/shorts.json      노출 1,734종 목록(키) + 쇼츠 조회수(views)
   data/menu_index.json  이름·cuisine·idtype·1인분 원가(per)·대표 사진 경로
   data/calories.json    칼로리(kcal) — dishes[k][0]
   data/menu_*.json      조리시간(cook_min, 영상 연결 280종)
@@ -161,7 +162,7 @@ def main():
     assert not unknown, "알 수 없는 구분: %s" % unknown[:5]
     empty = [c for c in CATS if counts.get(c, 0) == 0]
     assert not empty, "빈 구분: %s" % empty
-    assert sum(counts.values()) == len(rows) == 1736, (sum(counts.values()), len(rows))
+    assert sum(counts.values()) == len(rows) == 1734, (sum(counts.values()), len(rows))
 
     out = {
         "updated": str(shorts_doc.get("updated") or ""),
