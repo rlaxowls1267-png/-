@@ -573,7 +573,7 @@ def main():
             errors["copy"].append("공정위 문구가 푸터·구매 안내 두 곳에 있지 않음")
         # v81: 쿠팡 파트너스 최종 승인 반려 대응 — 대가성 고지 최상단 바
         #   · 문서 최상단(첫 <img>·<header class="topbar">·<a id="topShop">·바로장보기보다 앞)에 #affBar
-        #   · 권장 확정 문구('이 게시물은 ... 제공받습니다.') 그대로, 조건부 표현('제공받을 수 있'·'소정의 수수료') 금지
+        #   · 확정 문구('이 서비스는 ... 제공받습니다.', 2026-12-27 태진님 지시로 주어를 '이 서비스는'으로 통일) 그대로, 조건부 표현('제공받을 수 있'·'소정의 수수료') 금지
         #   · 본문과 구별되는 눈에 띄는 색(배경 #FFF3EF · 글자 #B91C1C)과 굵은 글씨
         if 'id="affBar"' not in html:
             errors["copy"].append("v81: 최상단 대가성 고지 바(#affBar)가 없음")
@@ -588,7 +588,7 @@ def main():
                     "v81: 최상단 대가성 고지 바(#affBar)가 첫 이미지(<img>)·상단 헤더(<header>)·바로장보기(#topShop)보다 앞에 있지 않음")
             _aff_end = html.find("</div>", _aff_i)
             _aff_blk = html[_aff_i:_aff_end + 6 if _aff_end > _aff_i else _aff_i + 600]
-            if "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." not in _aff_blk:
+            if "이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." not in _aff_blk:
                 errors["copy"].append("v81: 최상단 고지 바(#affBar)에 쿠팡 권장 확정 문구가 그대로 있지 않음")
             if "제공받을 수 있" in html or "소정의 수수료" in html:
                 errors["copy"].append("v81: 조건부 대가성 표현(제공받을 수 있/소정의 수수료)이 index.html 에 남아 있음")
@@ -658,7 +658,7 @@ def main():
             if gone in html_cm:
                 errors["community"].append(f"index.html 에 삭제한 집밥 수다방 흔적 {gone} 이 남아 있음")
         for need in ('id="splash"', 'id="splashLogo"', "bg_splash",
-                     "집밥 한 끼, <em>얼마</em>면 될까?", "유튜브 100만+ 레시피와 장보기를 한 번에"):
+                     "집밥 한 끼, <em>얼마</em>면 될까?", "유튜브 인기 레시피와 장보기를 한 번에"):
             if need not in html_cm:
                 errors["community"].append(f"index.html 에 {need} 없음")
         if "jinmillion@naver.com" not in html_cm or "mailto:jinmillion@naver.com" not in html_cm:
@@ -935,7 +935,7 @@ def main():
             errors["kit"].append("index.html 에 홈 히어로 카피 '대한민국에서 가장 이슈되는 황금레시피 영상들이 한눈에!' 없음")
         # v42 최종: 홈 상단 간판(.signwrap) 유지 — 로고·부제·서브 문구
         for need in ('class="signwrap"', 'id="signImg"', '집밥 한 끼, <em>얼마</em>면 될까?',
-                     '유튜브 100만+ 레시피와 장보기를 한 번에'):
+                     '유튜브 인기 레시피와 장보기를 한 번에'):
             if need not in html_k:
                 errors["kit"].append(f"index.html 홈 간판(.signwrap)에 {need} 없음")
         if 'class="gold-recipe-txt"' not in html_k or 'class="hero-pt"' not in html_k:
@@ -954,8 +954,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.42' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.42 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.43' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.43 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1219,8 +1219,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.42' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.42 이 아님")
+        if 'babgap-v89.43' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.43 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1230,7 +1230,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.42"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.43"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1543,7 +1543,9 @@ def main():
             if need not in html_v:
                 errors["viral"].append(f"index.html 에 v43 유튜브 플레이어 요소 {need} 없음")
         # v43: 황금레시피는 한국 요리채널 히트작만 — 100만 조회 미만 테스트 영상·옛 테스트 7선 금지
-        low_v = [x.get("name") for x in vitems if int(x.get("views") or 0) < 1000000]
+        # v89.43: 매일 9종 로테이션으로 새로 진입한 요리(entered 날짜 있음)는 100만 미만도 허용.
+        #   (태진님 12-27 지시로 앱 문구도 '100만+' → '유튜브 인기 레시피'로 정렬. 기존 큐레이션 100선은 100만+ 유지)
+        low_v = [x.get("name") for x in vitems if not x.get("entered") and int(x.get("views") or 0) < 1000000]
         if low_v:
             errors["viral"].append(f"100만 조회 미만 영상이 섞임: {low_v}")
         old_names = {"쪽파라면", "성시경 양배추 샐러드", "김 계란국수", "쌀알 볶음라면", "무수분 밥솥 백숙", "원팬 간장치킨", "순두부 계란탕"}

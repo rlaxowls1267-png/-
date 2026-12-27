@@ -2062,12 +2062,12 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 })();
 </script>
 <!-- v81: 쿠팡 파트너스 대가성 고지 — 문서 최상단 첫 줄. 스플래시·상단바·로고·사진·'바로장보기' 링크보다 앞에 둔다. -->
-<div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+<div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
   <img class="splash-logo" id="splashLogo" src="/babgap-sign.webp?v=89.21" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
   <p class="splash-lead">집밥 한 끼, <em>얼마</em>면 될까?</p>
-  <p class="splash-sub">유튜브 100만+ 레시피와 장보기를 한 번에</p>
+  <p class="splash-sub">유튜브 인기 레시피와 장보기를 한 번에</p>
 </div>
 <script>
 /* 이미 이 탭에서 한 번 봤으면 스플래시를 그리기 전에 바로 지운다(깜박임 없이 홈부터) */
@@ -2148,7 +2148,7 @@ window.logoFail = function(img){
         <img class="signimg" id="signImg" src="/babgap-sign.webp?v=89.21" data-logo="/babgap-sign.webp" onerror="logoFail(this)" alt="밥값" width="880" height="366">
       </span>
       <p class="sign-lead">집밥 한 끼, <em>얼마</em>면 될까?</p>
-      <p class="sign-line">유튜브 100만+ 레시피와 장보기를 한 번에</p>
+      <p class="sign-line">유튜브 인기 레시피와 장보기를 한 번에</p>
     </div>
     <div class="tpHome" id="tpHome">
       <!-- v89: 홈 상단 마스코트 — 확정본 babchungi_PURE_WHITE_V7_FINAL_18s (18.4초·순백 배경·무음·24fps) -->
@@ -2542,7 +2542,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.42";
+const APP_VER = "babgap-v89.43";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -5911,7 +5911,7 @@ wishRefresh();
     }
     if(act === "share"){
       TRACK.send("ev", {name: "install_share"}); TRACK.flush();
-      try { await navigator.share({ title: "밥값", text: "유튜브 100만+ 레시피와 장보기", url: SITE_URL }); } catch(e){}
+      try { await navigator.share({ title: "밥값", text: "유튜브 인기 레시피와 장보기", url: SITE_URL }); } catch(e){}
       return;
     }
     if(act === "copy"){
@@ -5961,7 +5961,7 @@ wishRefresh();
       <p>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 화면을 함께 제공하며, 회원가입 없이 무료로 이용할 수 있습니다.</p>
       <p>오늘 한 끼 집밥 값을 직접 확인해 보세요.</p>`},
     basis: {t: "레시피 기준", h: `
-      <p>레시피는 <b>유튜브 조회수 100만 회가 넘는 요리 영상</b>과 직접 조사해 정리한 레시피 자료를 바탕으로 작성했습니다.</p>
+      <p>레시피는 <b>유튜브 인기 요리 영상</b>과 직접 조사해 정리한 레시피 자료를 바탕으로 작성했습니다.</p>
       <p>계량은 2인분 기준이며, 그램 옆에 큰술·작은술로 환산한 값을 함께 표시합니다.</p>
       <ul>
         <li>고기는 요리마다 부위 하나를 정하고, 그 부위를 고른 이유를 함께 적었습니다.</li>
