@@ -16,7 +16,7 @@
   - `ref[]`: 근거 출처(만개의레시피 레시피명·링크·리뷰 수)
 - `data/qty.py` — 재료별 표준 계량(2인분)과 단위당 그램
 - `data/prices.json` — 재료 단가표(참고 단가). `data/prices.json.orig` 는 갱신 전 원본
-- `data/live_prices.json` — 식비세이버(sikbisaver.kr)에서 받은 **오늘 쿠팡 최저가**(소분 우선)
+- `data/live_prices.json` — 밥값(sikbisaver.kr)에서 받은 **오늘 쿠팡 최저가**(소분 우선)
 - `data/recipe_src.json` — 요리별 실제 레시피 원문 재료·조리순서(수집 원본)
 - `data/dish_tools.json` — 요리별 필요 도구
 - `data/generated.json` — 검색 때 그 자리에서 만든 요리(온디맨드) 캐시
@@ -77,7 +77,7 @@ python3 test_search.py     # 대표 검색어·이상한 검색어에서 빈 화
   - 저장 실패분은 `data/generated.pending.json` 에 쌓아 두고 다음 요청 때 다시 시도합니다.
 - 쿠팡파트너스 오픈API 키(`COUPANG_ACCESS_KEY`/`COUPANG_SECRET_KEY`)는 실적 조건(누적 15만 원) 미달로
   아직 발급되지 않아 쓰지 않습니다. 키가 생기면 `coupang_api.py` 가 자동으로 우선 사용하도록 붙여 두었습니다.
-  키가 없으면 지금처럼 식비세이버 수집값 → 참고 단가 → 링크 순으로 조용히 내려갑니다.
+  키가 없으면 지금처럼 밥값 수집값 → 참고 단가 → 링크 순으로 조용히 내려갑니다.
 
 ## 사진
 - 요리 완성 사진: 만개의레시피 레시피 대표 사진(근거로 쓰는 레시피와 같은 출처). `data/dish_images.json`에 수집 이력,
@@ -85,7 +85,7 @@ python3 test_search.py     # 대표 검색어·이상한 검색어에서 빈 화
 - 해외 음식 사진: 위키미디어 공용·위키백과(자유 라이선스만) → TheMealDB → AI 생성 순서로 채웁니다.
   `python3 intl_images.py --run` → `--apply`, 전수 확인은 `python3 verify_intl.py`. AI 사진은
   `static/dish_imgs/{k}.jpg` 로 저장하고 `/static/dish_imgs/...` 로 서빙합니다.
-- 재료 사진: 그 줄에 보이는 **쿠팡 상품** 사진. 식비세이버 카드에서 고르고 `img` + 후보 3개(`cands`)를
+- 재료 사진: 그 줄에 보이는 **쿠팡 상품** 사진. 밥값 카드에서 고르고 `img` + 후보 3개(`cands`)를
   `data/live_prices.json` 에 저장합니다. 1순위가 품절·사진 깨짐이면 다음 후보로 자동 교체.
 - 규칙과 품절 판정 기준은 `docs/사진과_가격_규칙.md` 참고.
 

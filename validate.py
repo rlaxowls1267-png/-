@@ -347,7 +347,7 @@ def main():
                 errors["ing_photo"].append(f"{nm}: 썸네일 크기 아님")
         for c in cands:
             if not c.get("img") and not v.get("img"):
-                continue        # 상품 사진 자체가 없는 재료(식비세이버 카드에 사진 없음)는 넘어간다
+                continue        # 상품 사진 자체가 없는 재료(밥값 카드에 사진 없음)는 넘어간다
             if not c.get("img") or not c.get("url"):
                 errors["ing_photo"].append(f"{nm}: 후보에 사진·링크 없음")
             elif not _link_ok(c["url"]):

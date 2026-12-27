@@ -2,7 +2,7 @@
 """소분 상품으로 고른 값을 data/live_prices.json · data/prices.json · data/menu.json 에 반영한다.
 
 태진님 지시(2026-12-16): "대용량 말고 소분 상품 기준. 처음 장 볼 때 합계가 배달값보다 싸야 한다."
-고르는 규칙은 small_pack.py, 후보 수집은 collect_prices.py(식비세이버) 가 맡고,
+고르는 규칙은 small_pack.py, 후보 수집은 collect_prices.py(밥값) 가 맡고,
 이 스크립트는 그 결과(JSON)를 세 데이터 파일에 같은 값으로 새겨 넣는다.
 
     python3 apply_small.py /workspace/tmp/final_picks.json          # 미리보기
