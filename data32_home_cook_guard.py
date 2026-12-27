@@ -105,14 +105,6 @@ REVIEW = {
         "sid": "lyhSBLDOamE",
         "why": "제목 '(업장용)김치볶음밥 양념만들기' — 상업(업장)용 양념 배합. 전체요리 15위·1,319만 뷰"
     },
-    "samgyetang": {
-        "sid": "e8ldLVmL_hw",
-        "why": "Mrs_river10 '15인분 삼계탕' — 59초 대용량 조리(레시피 여부 확인 필요)"
-    },
-    "kongnamulnaengguk": {
-        "sid": "pPY_HYOKObk",
-        "why": "채널아하(채널A 행복한아침) — 방송 레시피 클립"
-    },
     "galchijorim": {
         "sid": "BQ88N8Kk_eo",
         "why": "예능내컷 — 냉장고를 부탁해 '최강록 갈치조림 덮밥' 방송 클립"

@@ -1053,8 +1053,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.52' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.52 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.53' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.53 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1318,8 +1318,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.52' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.52 이 아님")
+        if 'babgap-v89.53' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.53 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.52"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.53"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2243,11 +2243,11 @@ def main():
         _sh27_path = os.path.join(DATA, "shorts.json")
         _sh27_doc = json.load(open(_sh27_path, encoding="utf-8"))
         _sh27 = _sh27_doc.get("items") or {}
-        if _sh27_doc.get("count") != 1529 or len(_sh27) != 1529:
-            errors["data27"].append(f"v89.21: shorts.json count 가 1529 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
+        if _sh27_doc.get("count") != 1387 or len(_sh27) != 1387:
+            errors["data27"].append(f"v89.21: shorts.json count 가 1387 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
         # v89.51: gochujangjjigae 는 Wave 5 교체(DAxEFAT9_3s — 조건 충족 쇼츠로 교체) → 기준 sid 갱신
         _sid27 = {"sikhye": "rM8WNH7cvv8", "gochujangjjigae": "DAxEFAT9_3s",
-                  "dakbaeksuk-yt": "GcrMJdVbmNI", "beoteoganjanggyeranbap": "UpFIpm5OLl8"}
+                  "beoteoganjanggyeranbap": "UpFIpm5OLl8"}
         for _k27, _s27 in _sid27.items():
             if (_sh27.get(_k27) or {}).get("sid") != _s27:
                 errors["data27"].append(f"v89.21: {_k27} 영상이 {_s27} 이 아님({(_sh27.get(_k27) or {}).get('sid')})")
@@ -2285,7 +2285,6 @@ def main():
             'daepaesamgyeopsaldubujorim': '조림',
             'makaronisaelreodeu': '샐러드',
             'makaronikonsaelreodeu': '샐러드',
-            'mucheongsiraegidoenjangguk': '국탕',
             'yoriwangbiryong-mukeunjigimchijjim-yt': '찜',
             'bapdodukjinmichaebokeum': '볶음',
             'bapjeon': '전',
@@ -2313,7 +2312,6 @@ def main():
             'pagimchijeon': '전',
             'paseutasaelreodeu': '샐러드',
             'haruhankki-ricepaper-gimmari-yt': '튀김',
-            'eomukjeon-yt': '전골',
         }
         for _k28, _t28 in _id28.items():
             _r28 = _ix28.get(_k28)
@@ -2347,13 +2345,8 @@ def main():
                 _kk28 = _d28.get("k")
                 if _kk28 in _id28 and (_d28.get("idtype") or "") != _id28[_kk28]:
                     errors["data28"].append(f"v89.26: 조각 {_d28.get('name')} idtype {_d28.get('idtype')!r} != {_id28[_kk28]!r}")
-        # eomukjeon-yt 이름·쇼츠·설명 통일 확인
-        _e28 = _ix28.get("eomukjeon-yt") or {}
-        if _e28.get("name") != "모둠 어묵전골":
-            errors["data28"].append(f"v89.26: eomukjeon-yt 이름이 모둠 어묵전골이 아님({_e28.get('name')!r})")
+        # v89.53: eomukjeon-yt 는 Wave 7 에서 기준 미달 숨김 → 고정 키 점검 제외
         _sh28 = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
-        if (_sh28.get("eomukjeon-yt") or {}).get("sid") != "a5VQZP6xNuk":
-            errors["data28"].append("v89.26: eomukjeon-yt 쇼츠가 a5VQZP6xNuk 이 아님")
         # v89.40: dwaejigogidajimyukbokeum(돼지고기다짐육볶음)은 HOLD 34종 재검색 결과 삭제 → 고정키에서 뺀다
         for _k28b, _s28b in (("godeungeoderiyakkigui", "Tbb297282GQ"),
                              ("deunggalbigimchijjigae", "gXcxsgkrSZQ"), ("minisaesongibeoseotjorim", "nY6z19aInfI"),
@@ -2378,8 +2371,8 @@ def main():
             _cats29 = _cat29.get("cats") or []
             if _cats29 != ["밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"]:
                 errors["data29"].append(f"v89.27: catalog 구분 목록 이상 {_cats29}")
-            if len(_it29) != 1529 or len(_sh29) != 1529:
-                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1529 아님)")
+            if len(_it29) != 1387 or len(_sh29) != 1387:
+                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1387 아님)")
             _ks29 = [x.get("k") for x in _it29]
             if len(set(_ks29)) != len(_ks29):
                 errors["data29"].append("v89.27: catalog 중복 k")

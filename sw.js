@@ -153,8 +153,9 @@
 // v89.50: 🔧 Wave 4 — 재료 블록 연속성 파서 보강 · 고조회수 41종 정밀 반영(적용 29·교체 6·삭제 6 → 노출 1,709종)
 // v89.51: 🔧 Wave 5 — 잔여 찌개 74종 무보류 최종 처리(적용 6·교체 4·삭제 64 → 노출 1,645종 · viral TOP100 4종 교체)
 // v89.52: 🔧 Wave 6 — 잔여 면 127종 무보류 최종 처리(적용 2·교체 9·삭제 116 → 노출 1,529종 · viral TOP100 13종 교체)
+// v89.53: 🔧 Wave 7 — 잔여 국·탕 183종 무보류 최종 처리(적용 20·교체 21·삭제 142 → 노출 1,387종 · viral TOP100 교체)
 // v89.49: 🔧 Wave 3 — 확정 기준 4종(100만 하한 폐지·viral 쇼츠 기준 통일 / 무수량 재료 '적당량' 0원 / 범위 수량 중간값 원가 / 숨김 35종 유지) · 보류 251종 중 18종 교정 · 된장찌개 소개글 다듬기
-const CACHE = "babgap-v89.52";
+const CACHE = "babgap-v89.53";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

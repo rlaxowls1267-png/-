@@ -537,7 +537,6 @@ import argparse
 
 # 2026-12-26 수동 검토 반영(사람이 오탐/동의어로 확인한 A·D 판정) — audit-work/a_overrides.json·d_overrides.json
 A_OVERRIDES = {
-    "dalkdoritang": ("LOW", "닭도리탕=닭볶음탕 같은 음식(동의어)"),
     "haembeogeo": ("MED", "햄버거 세트 준비 제목(감자튀김은 곁들임)"),
     "jeyukdeopbap": ("LOW", "제목에 제육덮밥(이름) 포함 — '제육볶음 달인'은 수식어"),
     "caesar-salad-yt": ("LOW", "백종원 쿡킹로그 특별방송 멀티 메뉴(시저샐러드 포함)"),
@@ -551,7 +550,6 @@ A_OVERRIDES = {
     "yakgochujangbokeum": ("MED", "약고추장의 활용 예시(김밥) 언급"),
     "sagolramyeon": ("LOW", "사골곰탕+라면 조합 = 사골라면(같은 음식)"),
     "buchuyangpamuchim": ("LOW", "구이부채살=곁들인 고기 재료명"),
-    "ggorigomtang": ("MED", "꼬리찜&곰탕 — 영상이 두 요리 모두 다룸"),
     "kkwarigochuhaembokeum": ("MED", "제목에 다른 요리(소고기미역국) 병기"),
     "odeng": ("MED", "오뎅↔오뎅탕 — 어묵 탕 계열"),
     "padal": ("MED", "파닭↔파닭전 — 같은 재료의 전 변형"),

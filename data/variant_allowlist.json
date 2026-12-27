@@ -12,25 +12,10 @@
    "verdict": "OK",
    "reason": "'라면만큼 쉽다' 비유"
   },
-  "dakgomtang-yt": {
-   "sid": "G7_uPnKgbi4",
-   "verdict": "OK",
-   "reason": "'라면만큼 쉽다' 비유"
-  },
   "nasigoraeng": {
    "sid": "sDAbVXD_Qdg",
    "verdict": "OK",
    "reason": "원래 요리(나시고랭)"
-  },
-  "yukgaejang": {
-   "sid": "1QUTB4bq1q0",
-   "verdict": "OK",
-   "reason": "'1시간 끓인 것처럼' 비유"
-  },
-  "20bun-yukgaejang-yt": {
-   "sid": "1QUTB4bq1q0",
-   "verdict": "OK",
-   "reason": "'1시간 끓인 것처럼' 비유"
   },
   "roltoseuteu": {
    "sid": "6EFzDoOWkn4",
@@ -121,16 +106,6 @@
    "sid": "sSK2zOzKkJc",
    "verdict": "REVIEW",
    "reason": "제목 '애호박두부전' — 설명란 애호박·새우젓·깻잎·계란(밀가루 없음), 앱 재료(두부·양파·당근·밀가루)와 조금 다름"
-  },
-  "dalgaejang": {
-   "sid": "4y_XezA690c",
-   "verdict": "OK",
-   "reason": "'자취생버전'"
-  },
-  "dakgaejang-yt": {
-   "sid": "4y_XezA690c",
-   "verdict": "OK",
-   "reason": "'자취생버전'"
   },
   "sundubugyeranjjim": {
    "sid": "bP3EwFQK-Rk",
@@ -227,21 +202,6 @@
    "verdict": "OK",
    "reason": "'재료활용' 문구"
   },
-  "manduguk": {
-   "sid": "Y-WKwWA-6-o",
-   "verdict": "OK",
-   "reason": "'라면만큼 쉬운' 비유"
-  },
-  "sagoltteokguk": {
-   "sid": "dPZ8H-INHHE",
-   "verdict": "OK",
-   "reason": "'라면보다 쉬운' 비유"
-  },
-  "sagoltteokmanduguk": {
-   "sid": "dPZ8H-INHHE",
-   "verdict": "OK",
-   "reason": "'라면보다 쉬운' 비유"
-  },
   "napjak-mandu-yt": {
    "sid": "_yCVH7Kh7q4",
    "verdict": "REVIEW",
@@ -332,11 +292,6 @@
    "verdict": "OK",
    "reason": "'다이어트' 해시태그(같은 크림리조또)"
   },
-  "saeutang": {
-   "sid": "GtBlRr5fS-8",
-   "verdict": "OK",
-   "reason": "'라면사리 필수' 사리 제안(같은 새우탕)"
-  },
   "dubuseuteikeu": {
    "sid": "790LtYWDGQA",
    "verdict": "OK",
@@ -392,11 +347,6 @@
    "verdict": "OK",
    "reason": "'은근 다이어트 요리' 문구"
   },
-  "baechuugeojidoenjangguk": {
-   "sid": "TzSxbFN2KA4",
-   "verdict": "OK",
-   "reason": "'우거지 활용법' 문구"
-  },
   "ttukbaegigyeranjjim": {
    "sid": "i9Uhdglb6Yk",
    "verdict": "OK",
@@ -406,11 +356,6 @@
    "sid": "i9Uhdglb6Yk",
    "verdict": "OK",
    "reason": "'고깃집처럼' 비유"
-  },
-  "ugeojidoenjangguk": {
-   "sid": "TzSxbFN2KA4",
-   "verdict": "OK",
-   "reason": "'우거지 활용법' 문구"
   },
   "neulkeunhobakjuk": {
    "sid": "HxXKTyqp4w8",
@@ -447,11 +392,6 @@
    "verdict": "OK",
    "reason": "'다이어트할 때' 문구"
   },
-  "gultteokguk": {
-   "sid": "ldxic8A8yLk",
-   "verdict": "OK",
-   "reason": "'굴로 만든' 같은 요리"
-  },
   "yachaepikeul": {
    "sid": "EKlcWtghrkA",
    "verdict": "OK",
@@ -481,16 +421,6 @@
    "sid": "e7plzhVXfew",
    "verdict": "OK",
    "reason": "'밥대신' 문구"
-  },
-  "agujiritang": {
-   "sid": "voVyVTfsan0",
-   "verdict": "OK",
-   "reason": "'복국처럼' 비유"
-  },
-  "agwitang": {
-   "sid": "voVyVTfsan0",
-   "verdict": "OK",
-   "reason": "'복국처럼' 비유"
   },
   "udongsaelreodeu": {
    "sid": "OWju6lulXnI",
