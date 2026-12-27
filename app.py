@@ -3205,13 +3205,45 @@ def _season_item(name):
     return out
 
 
-# ── v89.44: 제철 재료 '상품 보기' 검증 (READY 58종만) ─────────────────
+# ── v89.44: 제철 재료 '상품 보기' 검증 (v89.45: 제철 전용 완화 기준 추가) ─────
 # 2026-12-27 감사(audit_seasonal_110.csv)와 같은 기준:
 #   · coupang_popular 캐시 우선 → 규칙 위반이면 live_prices 대안
 #   · AFFSDP 직링크 + lptag=AF0945470 (공용 메인 링크 jz0sMaaSBg 금지) · 가격 > 0
 #   · kw_hit 이름일치 · household_issues(실제 price·rocket!) 통과 (기존 _pop_ok 는 price=1 이라 쓰지 않는다)
 #   · 표시 규격(pack)이 비면 붙이지 않는다
+# v89.45 (2026-12-27): 위 엄격 기준으로 통과하는 상품이 없는 제철 재료만, 아래 '제철 완화 기준'을 한 번 더 본다.
+#   (요리 재료의 household_issues·금지어·묶음 규칙은 그대로 — 제철 카드에만 적용)
 _SEASON_SHOP = {"at": 0.0, "map": None}
+_SEASON_CAP = {"veg": 3000, "small_veg": 1000, "fruit_nut": 2500}   # 제철 흔한 가정용 크기(g/ml)
+_SEASON_PC = {"fruit_nut": 22000}                                   # 제철 과일 가정용 박스 가격 상한
+_SEASON_CNT_RANGE = re.compile(r"\d+\s*[~\-]\s*\d+\s*(?:입|개|과|미|마리)")   # '4~6입'·'8~10개입' 범위 표기
+
+
+def _season_household_issues(name, prod, price, rocket=None):
+    """v89.45: 제철 재료 전용 가정용 검증 — household_issues 에서 제철만 완화한 항목을 덜어 낸다.
+    · OVERSIZE        : _SEASON_CAP(뿌리·잎 채소·과일) 안의 흔한 가정용 크기면 허용 (당근 1kg·대파 1kg·무 1.5kg)
+    · PRICE_HIGH      : _SEASON_PC(과일 22,000원) 안이면 허용 (한라봉 2kg 19,980원)
+    · NON_ROCKET_HIGH : 비로켓이어도 카테고리 가격 상한 안이면 허용 (홍어 300g 21,900원·생강 300g 6,400원)
+    · '4~6입' 같은 개수 범위 표기는 다중개입(MULTIPACK)으로 보지 않는다
+    금지어(BAN_WORDS·FOOD_BULK)·진짜 묶음/합포장·규격 미표기·가격 상한 초과는 그대로 막는다."""
+    import coupang_popular as _cp
+    s = _SEASON_CNT_RANGE.sub(" ", str(prod or ""))
+    cat = _cp.category_of(name)
+    key, pc = cat[0], cat[4]
+    try:
+        price = int(price or 0)
+    except Exception:
+        price = 0
+    out = []
+    for code in _cp.household_issues(name, s, price, rocket=None):
+        if code == "OVERSIZE" and key in _SEASON_CAP:
+            amt = _cp.spec_amount(s)
+            if amt and amt[0] <= _SEASON_CAP[key] * 1.0001:
+                continue
+        if code == "PRICE_HIGH" and key in _SEASON_PC and price <= _SEASON_PC[key]:
+            continue
+        out.append(code)
+    return out
 
 
 def _season_shop_url_ok(url):
@@ -3242,8 +3274,9 @@ def _season_shop_pack(raw, prod):
     return ""
 
 
-def _season_shop_candidate(name, raw, source):
-    """후보 하나를 감사 기준으로 검증 — 통과하면 shop dict, 아니면 None."""
+def _season_shop_candidate(name, raw, source, relaxed=False):
+    """후보 하나를 감사 기준으로 검증 — 통과하면 shop dict, 아니면 None.
+    relaxed=True 면 v89.45 제철 완화 기준(_season_household_issues)으로 검증한다."""
     if not isinstance(raw, dict):
         return None
     if not _season_shop_url_ok(raw.get("url")):
@@ -3262,9 +3295,11 @@ def _season_shop_candidate(name, raw, source):
         hh_prod = (hh_prod + " " + str(raw.get("pack") or "")).strip()
     try:
         import coupang_popular as _cp
-        issues = _cp.household_issues(
-            name, hh_prod, price,
-            rocket=(raw.get("rocket") if source == "coupang_popular(API)" else None))
+        rocket = raw.get("rocket") if source == "coupang_popular(API)" else None
+        if relaxed:
+            issues = _season_household_issues(name, hh_prod, price, rocket=rocket)
+        else:
+            issues = _cp.household_issues(name, hh_prod, price, rocket=rocket)
     except Exception:
         return None
     if issues:
@@ -3276,6 +3311,17 @@ def _season_shop_candidate(name, raw, source):
             "url": str(raw.get("url")), "src": source}
 
 
+def _season_shop_pick(name, popular, live):
+    """v89.45: 엄격 기준(캐시→live) 먼저, 통과 상품이 없을 때만 제철 완화 기준(캐시→live).
+    엄격 기준으로 이미 READY 인 제철 재료는 완화 기준에 닿지 않아 상품이 바뀌지 않는다."""
+    cand = (_season_shop_candidate(name, popular, "coupang_popular(API)")
+            or _season_shop_candidate(name, live, "live_prices"))
+    if not cand:
+        cand = (_season_shop_candidate(name, popular, "coupang_popular(API)", relaxed=True)
+                or _season_shop_candidate(name, live, "live_prices", relaxed=True))
+    return cand
+
+
 def _season_shop_map():
     now = datetime.now(KST).timestamp()
     if _SEASON_SHOP["map"] is not None and now - _SEASON_SHOP["at"] < 300:
@@ -3283,9 +3329,7 @@ def _season_shop_map():
     live = live_prices()
     out = {}
     for nm in (seasonal_data().get("items") or {}):
-        cand = _season_shop_candidate(nm, _popular_of(nm), "coupang_popular(API)")
-        if not cand:
-            cand = _season_shop_candidate(nm, live.get(nm), "live_prices")
+        cand = _season_shop_pick(nm, _popular_of(nm), live.get(nm))
         if cand:
             out[nm] = cand
     _SEASON_SHOP["map"] = out

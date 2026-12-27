@@ -909,8 +909,11 @@ def main():
             errors["season"].append("v71: app.py 제철 정렬 순서(수산물→과일→채소) 없음")
         if 'rows.sort(key=lambda r: _SEASON_ORDER.get(r.get("cat"), 9))' not in app_s:
             errors["season"].append("v71: api_seasonal 이 수산물→과일→채소로 정렬하지 않음")
-        # v89.44: 제철 재료 '상품 보기' — 검증된 READY 상품만 shop 으로 내려오는지
-        #   (금지어·공용 링크 jz0sMaaSBg·lptag·가격>0·kw_hit·household_issues 실제 가격/로켓)
+        # v89.45: 제철 재료 '상품 보기' — 상세 카드만 · 검증된 shop 만 내려오는지
+        #   (금지어·공용 링크 jz0sMaaSBg·lptag·가격>0·kw_hit·가정용)
+        #   · 1차 엄격 기준(household_issues, 실제 가격/로켓): 캐시 → live
+        #   · 2차 v89.45 제철 완화 기준(_season_household_issues: 뿌리·잎 채소 3kg/1kg · 과일 2.5kg·22,000원 · 비로켓 허용): 캐시 → live
+        #   · 목록 카드(seaCard)에는 상품 줄이 없어야 한다(태진님 IMG_1188 '상품보기는 여기는 없어도돼')
         try:
             import app as _app44
             import coupang_popular as _cp44
@@ -925,20 +928,13 @@ def main():
                 s = str(raw.get("prod") or "").replace("1박스", "1개")
                 if not re.search(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|l)", s, re.I):
                     s = (s + " " + str(raw.get("pack") or "")).strip()
-                return _cp44.household_issues(nm, s, int(raw.get("price") or 0), rocket=rocket)
+                return _app44._season_household_issues(nm, s, int(raw.get("price") or 0), rocket=rocket)
 
             _exp44 = {}
             for _nm in sitems:
-                _p = _cp44.lookup(_nm)
-                _lv = _lp44.get(_nm) or {}
-                if (_p and _okurl44(_p.get("url")) and int(_p.get("price") or 0) > 0
-                        and _cp44.kw_hit(_nm, _p.get("prod") or "")
-                        and not _hh44(_nm, _p, _p.get("rocket"))):
-                    _exp44[_nm] = "coupang_popular(API)"
-                elif (_lv.get("price") and _okurl44(_lv.get("url"))
-                        and _cp44.kw_hit(_nm, _lv.get("prod") or "")
-                        and not _hh44(_nm, _lv, None)):
-                    _exp44[_nm] = "live_prices"
+                _c45 = _app44._season_shop_pick(_nm, _cp44.lookup(_nm), _lp44.get(_nm))
+                if _c45:
+                    _exp44[_nm] = _c45.get("src")
             _got44, _bad44 = {}, []
             for _nm in sitems:
                 _row = _app44._season_item(_nm) or {}
@@ -973,25 +969,33 @@ def main():
                 _iss44 = _hh44(_nm, {"prod": _prod, "price": _pr44, "pack": _raw.get("pack") if _raw else ""},
                                (_raw or {}).get("rocket") if _src == "coupang_popular(API)" else None)
                 if _iss44:
-                    _bad44.append("%s: household_issues %s" % (_nm, _iss44))
+                    _bad44.append("%s: 제철 가정용 기준 밖 %s" % (_nm, _iss44))
             _extra44 = sorted(set(_got44) - set(_exp44))
             _miss44 = sorted(set(_exp44) - set(_got44))
             if _extra44:
-                errors["season"].append("v89.44: 검증 밖 shop 부착 %s" % _extra44[:8])
+                errors["season"].append("v89.45: 검증 밖 shop 부착 %s" % _extra44[:8])
             if _miss44:
-                errors["season"].append("v89.44: READY shop 누락 %s" % _miss44[:8])
+                errors["season"].append("v89.45: READY shop 누락 %s" % _miss44[:8])
             for _b in _bad44[:12]:
-                errors["season"].append("v89.44: " + _b)
-            # 프론트: 목록 카드 .seashop + 상세 '싱싱한 것 고르는 법' 바로 아래(요리 목록 위) 카드
+                errors["season"].append("v89.45: " + _b)
+            # 프론트: 상세 '싱싱한 것 고르는 법' 바로 아래(요리 목록 위) 카드만 · 목록 카드에는 상품 줄 없음
             for _need44 in ('id="seaShopCard"', 'function renderSeaShopCard', 'function seaShopLink',
                             'seaShopOk', 'rel = "sponsored nofollow noopener"', 'e.stopPropagation()'):
                 if _need44 not in html_s:
-                    errors["season"].append("index.html 에 v89.44 제철 상품보기 요소 %s 없음" % _need44)
+                    errors["season"].append("index.html 에 v89.45 제철 상세 상품보기 요소 %s 없음" % _need44)
             if not (html_s.index('id="seaTipBox"') < html_s.index('id="seaShopCard"') < html_s.index('id="seaDishTitle"')):
-                errors["season"].append("v89.44: 제철 상세 상품 카드가 '싱싱한 것 고르는 법' 아래·'이 재료로 만드는 요리' 위에 있지 않음")
-            print("\n[v89.44 제철 상품보기] 검증 shop %d종 (기대 %d종) · 오류 %d" % (len(_got44), len(_exp44), len(_bad44) + len(_extra44) + len(_miss44)))
+                errors["season"].append("v89.45: 제철 상세 상품 카드가 '싱싱한 것 고르는 법' 아래·'이 재료로 만드는 요리' 위에 있지 않음")
+            if '#seasonHits .seashop' in html_s or '#seasonHits .seabuy' in html_s:
+                errors["season"].append("v89.45: 제철 목록 카드용 상품 CSS(.seashop/.seabuy)가 남아 있음")
+            if 'function seaCard(it){' in html_s and 'function drawSeasonMonth(' in html_s:
+                _sc45 = html_s[html_s.index('function seaCard(it){'):html_s.index('function drawSeasonMonth(')]
+                if 'shop' in _sc45.lower() or '상품 보기' in _sc45 or 'seashop' in _sc45.lower():
+                    errors["season"].append("v89.45: 제철 목록 카드(seaCard)에 상품 줄이 남아 있음 — 상세 카드만")
+                if '요리 보기 ›' not in _sc45:
+                    errors["season"].append("v89.45: 제철 목록 카드에 '요리 보기 ›' 줄이 없음")
+            print("\n[v89.45 제철 상품보기] 검증 shop %d종 (기대 %d종) · 오류 %d" % (len(_got44), len(_exp44), len(_bad44) + len(_extra44) + len(_miss44)))
         except Exception as _e44:                         # noqa: BLE001
-            errors["season"].append("v89.44 제철 상품보기 검사 실패 %r" % (_e44,))
+            errors["season"].append("v89.45 제철 상품보기 검사 실패 %r" % (_e44,))
         print(f"\n[제철] 품목 {len(sitems)}개 · "
               " ".join(f"{m}월 {len(smonths.get(str(m)) or [])}" for m in range(1, 13)))
     except FileNotFoundError:
@@ -1037,8 +1041,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.44' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.44 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.45' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.45 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1302,8 +1306,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.44' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.44 이 아님")
+        if 'babgap-v89.45' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.45 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1313,7 +1317,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.44"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.45"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
