@@ -133,10 +133,6 @@ REVIEW = {
         "sid": "xzp3l9g4KWA",
         "why": "쇼츠클립 — 강레오 단호박 스프 방송 클립(레시피 소개인지 예능 클립인지 확인 필요)"
     },
-    "tomatoseupageti": {
-        "sid": "4VOZQWJiixs",
-        "why": "망구미 — 코스트코 토마토홀 '추천템' 홍보 중심(레시피 포함)"
-    },
     "seuteikeudeopbap": {
         "sid": "gsKTpEDzwQA",
         "why": "우유커플 — '육아휴직한 남편 밥챙기기' 육아 브이로그 성격 혼합"

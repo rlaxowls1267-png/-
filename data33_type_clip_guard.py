@@ -561,7 +561,6 @@ D_OVERRIDES = {
     "roltoseuteu": ("LOW", "'돌돌 말아보세요' — 롤 토스트(같은 음식)"),
     "gilgeoritteokboki": ("LOW", "'길거리'는 수식어 — 떡볶이 레시피와 같은 음식"),
     "naengmyeonmugimchi": ("LOW", "냉면무절임=냉면무김치(표기 차이)"),
-    "kaosoi": ("LOW", "제목 영문 표기 khao soi — 같은 음식"),
 }
 
 STRICT_ENV = "BABGAP_DATA33_STRICT"

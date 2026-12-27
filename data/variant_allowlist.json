@@ -1,21 +1,11 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거.",
  "approved": {
   "tanghuru": {
    "sid": "923Kr2Tv12E",
    "verdict": "REVIEW",
    "reason": "조리법 변형: '전자레인지 탕후루'(같은 딸기 탕후루)"
-  },
-  "jjapageti": {
-   "sid": "C7fb0rh7-mI",
-   "verdict": "OK",
-   "reason": "해시태그 #라면"
-  },
-  "one-pan-aglio-e-olio": {
-   "sid": "D2Ez923DEtE",
-   "verdict": "OK",
-   "reason": "'원팬으로 만든' 동일 요리"
   },
   "dalgomtang": {
    "sid": "G7_uPnKgbi4",
@@ -26,21 +16,6 @@
    "sid": "G7_uPnKgbi4",
    "verdict": "OK",
    "reason": "'라면만큼 쉽다' 비유"
-  },
-  "alrioolrio": {
-   "sid": "pxx1NDuuW58",
-   "verdict": "OK",
-   "reason": "'원팬파스타 알리오올리오' 동의어"
-  },
-  "ganjjajang": {
-   "sid": "wyGElxMhtQc",
-   "verdict": "OK",
-   "reason": "'라드로 만든' 동일 요리"
-  },
-  "keurimseupageti": {
-   "sid": "iHPEoMgKCXc",
-   "verdict": "OK",
-   "reason": "'크림파스타' 동의어"
   },
   "nasigoraeng": {
    "sid": "sDAbVXD_Qdg",
@@ -91,11 +66,6 @@
    "sid": "_rRVYztb5gI",
    "verdict": "OK",
    "reason": "'혈당까지 잡는' 건강 강조(같은 양배추 샐러드)"
-  },
-  "tomatoseupageti": {
-   "sid": "4VOZQWJiixs",
-   "verdict": "OK",
-   "reason": "'토마토파스타' 동의어"
   },
   "tomatodalgyalbokeum-yt": {
    "sid": "cSdcidZeN7A",
@@ -412,11 +382,6 @@
    "verdict": "OK",
    "reason": "'다이어트할 땐' 문구(같은 멸치주먹밥)"
   },
-  "kkareubonaraseupageti": {
-   "sid": "v4bNi73pS9U",
-   "verdict": "OK",
-   "reason": "'원팬 까르보나라 파스타' 동의어"
-  },
   "yangsongibeoseotbokeum": {
    "sid": "Lwqt1gYsHo0",
    "verdict": "OK",
@@ -527,26 +492,6 @@
    "verdict": "OK",
    "reason": "'복국처럼' 비유"
   },
-  "naengmomilmemilsoba": {
-   "sid": "MHr8gw52hPA",
-   "verdict": "OK",
-   "reason": "'쯔유 활용' 문구"
-  },
-  "bibimmemilguksu": {
-   "sid": "JGG6Rl6Hlkg",
-   "verdict": "OK",
-   "reason": "'쟁반막국수/메밀비빔국수' 같은 요리"
-  },
-  "jaengbanbibimmakguksu": {
-   "sid": "JGG6Rl6Hlkg",
-   "verdict": "OK",
-   "reason": "'쟁반막국수/메밀비빔국수' 같은 요리"
-  },
-  "jaengbanmakguksu": {
-   "sid": "JGG6Rl6Hlkg",
-   "verdict": "OK",
-   "reason": "'쟁반막국수/메밀비빔국수' 같은 요리"
-  },
   "udongsaelreodeu": {
    "sid": "OWju6lulXnI",
    "verdict": "OK",
@@ -571,11 +516,6 @@
    "sid": "9AdNHxGZxQk",
    "verdict": "OK",
    "reason": "'다이어트 밀프렙' 문구"
-  },
-  "golbaengibibimguksu": {
-   "sid": "v_A-n8z_bUY",
-   "verdict": "OK",
-   "reason": "'만능 소스장으로 만든' 같은 요리"
   },
   "dalkgaseumsaljangjorim": {
    "sid": "JOIHniS7pwc",
@@ -632,20 +572,10 @@
    "verdict": "OK",
    "reason": "'한국인처럼 먹는 외국인' 문구"
   },
-  "bibimkalguksu": {
-   "sid": "h34674Xa0uA",
-   "verdict": "OK",
-   "reason": "'비빔국수 중 최고' 비교"
-  },
   "chamchissambap": {
    "sid": "b8AdY1RzbJo",
    "verdict": "OK",
    "reason": "'다이어트 식단' 문구"
-  },
-  "bonggolreseupageti": {
-   "sid": "pGhH5kgP8Sc",
-   "verdict": "REVIEW",
-   "reason": "제목 '조개 안 넣어도 봉골레 파스타' — 조개 대신 조개다시다 1포"
   },
   "namulbokeumbap": {
    "sid": "bEfvyMzkXqo",
