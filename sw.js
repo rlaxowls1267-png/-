@@ -147,7 +147,8 @@
 // v89.43: 📈 TOP100 9종 로테이션(12-27) · 상단 대가성 문구 '이 서비스는' · 문구 '유튜브 인기 레시피'
 // v89.44: 🛒 제철 식재료 '상품 보기' — 상세 '싱싱한 것 고르는 법' 아래 카드 (READY 58종 · AFFSDP 직링크)
 // v89.45: 🛒 제철 12월 22/22 완성 — 목록 카드 상품줄 제거(상세만) · 제철 완화 기준(뿌리·잎 채소·과일·비로켓 가격상한) · 12월 11종 추가 (READY 82종)
-const CACHE = "babgap-v89.45";
+// v89.46: 🆕 오늘의 레시피 12/27 신규 식사 9종 발굴·정식 추가 (1,706→1,715종) — 차돌된장술밥·어묵콩나물찜·대패삼겹덮밥·스팸 감자 고추장찌개·소고기 콩나물밥·버섯 샤브 전골·오징어 통찜·차돌된장국수·명란무침
+const CACHE = "babgap-v89.46";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
