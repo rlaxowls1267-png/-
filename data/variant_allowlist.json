@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-28",
- "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거. · 2026-12-28 v89.54: Wave 8 국민 메뉴 복구 139종 중 같은 요리 오탐 14종 approved 등록. · v89.55: Wave 9 숨김 69종 allowlist 정리(approved 6·pending 0 제거). · v89.56: Wave 10 숨김 40종 allowlist 정리(approved 2·pending 0 제거).",
+ "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거. · 2026-12-28 v89.54: Wave 8 국민 메뉴 복구 139종 중 같은 요리 오탐 14종 approved 등록. · v89.55: Wave 9 숨김 69종 allowlist 정리(approved 6·pending 0 제거). · v89.56: Wave 10 숨김 40종 allowlist 정리(approved 2·pending 0 제거). · v89.57: Wave 11 숨김 52종 allowlist 정리(approved 10·pending 0 제거).",
  "approved": {
   "tanghuru": {
    "sid": "923Kr2Tv12E",
@@ -16,11 +16,6 @@
    "sid": "sDAbVXD_Qdg",
    "verdict": "OK",
    "reason": "원래 요리(나시고랭)"
-  },
-  "roltoseuteu": {
-   "sid": "6EFzDoOWkn4",
-   "verdict": "OK",
-   "reason": "'계란말이처럼' 비유"
   },
   "one-pan-toast": {
    "sid": "6EFzDoOWkn4",
@@ -96,11 +91,6 @@
    "sid": "LDOQbkw2SiE",
    "verdict": "OK",
    "reason": "'라면보다' 비유"
-  },
-  "tako": {
-   "sid": "9cfVF7WmpUU",
-   "verdict": "OK",
-   "reason": "'업그레이드' 문구(같은 타코)"
   },
   "dubujeon": {
    "sid": "sSK2zOzKkJc",
@@ -191,11 +181,6 @@
    "sid": "ov-_l2TgC5Y",
    "verdict": "OK",
    "reason": "'고춧가루 대신 00' 팁(같은 김치)"
-  },
-  "baekjongwon-dalgyal-samgi-yt": {
-   "sid": "UyBILPe2S3Y",
-   "verdict": "OK",
-   "reason": "'30년 냉면집 계란 삶는 법' 비유"
   },
   "abokadosaendeuwichi": {
    "sid": "WISG9OzlPws",
@@ -352,16 +337,6 @@
    "verdict": "OK",
    "reason": "'한국인라면' = 한국인+라면"
   },
-  "saengyeoneosaelreodeu": {
-   "sid": "XypSjHB4fzs",
-   "verdict": "OK",
-   "reason": "'고단백 저지방' 문구"
-  },
-  "yeoneosaelreodeu": {
-   "sid": "XypSjHB4fzs",
-   "verdict": "OK",
-   "reason": "'고단백 저지방' 문구"
-  },
   "dubutotmuchim": {
    "sid": "I7pK_Hih9XM",
    "verdict": "OK",
@@ -392,26 +367,6 @@
    "verdict": "OK",
    "reason": "'밥대신' 문구(같은 양배추 샌드위치)"
   },
-  "haruhankki-yangbaechu-sandwich-yt": {
-   "sid": "e7plzhVXfew",
-   "verdict": "OK",
-   "reason": "'밥대신' 문구"
-  },
-  "udongsaelreodeu": {
-   "sid": "OWju6lulXnI",
-   "verdict": "OK",
-   "reason": "'다이어트식단' 해시태그"
-  },
-  "baseukeuchijeukeikeu": {
-   "sid": "GaI-JSQsaaQ",
-   "verdict": "REVIEW",
-   "reason": "제목 '#초코바스크치즈케이크' + 에어프라이어 — 설명란 초콜릿·코코아 추가, 앱 재료(크림치즈·계란·생크림·설탕)에 초코 없음"
-  },
-  "cheonsachaesaelreodeu": {
-   "sid": "eRdxaZ8xEFc",
-   "verdict": "OK",
-   "reason": "'다이어트 레시피' 문구"
-  },
   "dalraeoimuchim": {
    "sid": "I4qurPwEwD4",
    "verdict": "OK",
@@ -426,11 +381,6 @@
    "sid": "JOIHniS7pwc",
    "verdict": "OK",
    "reason": "'다이어트 도시락' 해시태그"
-  },
-  "tteomeokneungogumapija": {
-   "sid": "3Rtjuw4jRNI",
-   "verdict": "REVIEW",
-   "reason": "제목 '떠먹는 고구마피자 전자렌지만 있으면 OK!!' — 조리법 변형(전자레인지)"
   },
   "sangchujeon": {
    "sid": "SUtMlmPMGN4",

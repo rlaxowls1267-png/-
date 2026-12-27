@@ -133,14 +133,6 @@ REVIEW = {
         "sid": "ZSK2wuwhNKA",
         "why": "짧을숏 — 정보·이슈 채널 '백만유튜버가 인정한 한국의 던킨도너츠'"
     },
-    "tako": {
-        "sid": "9cfVF7WmpUU",
-        "why": "과장말고 사장하자 — 사업·컨설팅 채널 '타코 업그레이드 해주는 이원일 셰프'"
-    },
-    "hwinangsie": {
-        "sid": "uxe_l6_lKG8",
-        "why": "혜다다 베이킹 — 다이소 천원 베이킹틀 신상·추천템 소개 중심"
-    },
     "menbosya": {
         "sid": "QN6czAZSycA",
         "why": "노브랜드 공식 채널 — 자사 제품(냉동 새우살) 레시피(브랜드 마케팅)"
@@ -156,10 +148,6 @@ APPROVED = {
     "chijeudeunggalbi": {
         "sid": "qRoqpXeMN94",
         "why": ""
-    },
-    "caesar-salad-yt": {
-        "sid": "KoBx7EEBohM",
-        "why": "백종원의 쿠킹로그 특별방송 레시피"
     },
     "dwenjang": {
         "sid": "0MuBjsG-Jvg",

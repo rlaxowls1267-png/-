@@ -539,7 +539,6 @@ import argparse
 A_OVERRIDES = {
     "haembeogeo": ("MED", "햄버거 세트 준비 제목(감자튀김은 곁들임)"),
     "jeyukdeopbap": ("LOW", "제목에 제육덮밥(이름) 포함 — '제육볶음 달인'은 수식어"),
-    "caesar-salad-yt": ("LOW", "백종원 쿡킹로그 특별방송 멀티 메뉴(시저샐러드 포함)"),
     "ganjangmujorim": ("LOW", "'40년 어묵탕 이모님'은 채널 인물 수식 — 무조림이 본체"),
     "chonggakgimchibokeum": ("MED", "지짐↔볶음 유사 조리법"),
     "jeonbok-sotbap-yt": ("LOW", "'전복죽 3배 농축'은 비유 — 본체는 전복솥밥"),
@@ -556,7 +555,6 @@ A_OVERRIDES = {
     "haetyangpabokeum": ("HIGH", "양파볶음 덮밥 — 볶음→덮밥 형태 변화(유지)"),
 }
 D_OVERRIDES = {
-    "roltoseuteu": ("LOW", "'돌돌 말아보세요' — 롤 토스트(같은 음식)"),
     "gilgeoritteokboki": ("LOW", "'길거리'는 수식어 — 떡볶이 레시피와 같은 음식"),
     "naengmyeonmugimchi": ("LOW", "냉면무절임=냉면무김치(표기 차이)"),
 }
