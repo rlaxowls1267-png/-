@@ -550,7 +550,6 @@ A_OVERRIDES = {
     "kapeureje": ("LOW", "카프레제는 샐러드 계열(동의어적 표현)"),
     "yakgochujangbokeum": ("MED", "약고추장의 활용 예시(김밥) 언급"),
     "sagolramyeon": ("LOW", "사골곰탕+라면 조합 = 사골라면(같은 음식)"),
-    "gyeranbapjeon": ("LOW", "'볶음밥 지겨울 때' 맥락 언급 — 본체 계란밥전"),
     "buchuyangpamuchim": ("LOW", "구이부채살=곁들인 고기 재료명"),
     "ggorigomtang": ("MED", "꼬리찜&곰탕 — 영상이 두 요리 모두 다룸"),
     "kkwarigochuhaembokeum": ("MED", "제목에 다른 요리(소고기미역국) 병기"),
