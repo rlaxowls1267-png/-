@@ -145,7 +145,8 @@
 // v89.41: 🚨 오류 신고 1안 — 상세 하단 '오류 신고' 버튼+푸터 링크 → 바텀시트 접수(POST /api/report) · 목록/상태는 관리자 키 전용 비공개(/api/_reports)
 // v89.42: 🔍 2차 전수점검(MED·의심·보류) 정리 — 교체 49종 + 삭제 9종 → 노출 1,706종
 // v89.43: 📈 TOP100 9종 로테이션(12-27) · 상단 대가성 문구 '이 서비스는' · 문구 '유튜브 인기 레시피'
-const CACHE = "babgap-v89.43";
+// v89.44: 🛒 제철 식재료 '상품 보기' — 목록 카드(시안 A) + 상세 '싱싱한 것 고르는 법' 아래 카드 (READY 58종 · AFFSDP 직링크)
+const CACHE = "babgap-v89.44";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

@@ -472,6 +472,34 @@
 .seablock p:empty{display:none}
 .seasrc{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:#6B7E96}
 .seasrc a{color:#40546C;text-decoration:underline;text-underline-offset:2px}
+/* v89.44: 제철 재료 '상품 보기' — 목록 카드 가격줄(시안 A) + 상세 카드 */
+#seasonHits .seashop{display:flex;align-items:center;gap:5px;margin-top:4px;min-width:0}
+#seasonHits .seashop-txt{flex:1 1 auto;min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;line-height:1.5}
+#seasonHits .seashop-nm{color:var(--ink);font-weight:800}
+#seasonHits .seashop-pr{color:var(--ink);font-weight:900;font-size:13px;letter-spacing:-.3px}
+#seasonHits .seabuy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:23px;
+  padding:0 10px;border-radius:999px;border:1px solid #6FB4FA;
+  background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);color:#0B4FC4;
+  font-size:10.5px;font-weight:800;letter-spacing:-.2px;line-height:1;text-decoration:none;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 6px rgba(30,120,230,.12), inset 0 1px 0 rgba(255,255,255,.70)}
+#seasonHits .seabuy:active{transform:translateY(1px);filter:brightness(.98)}
+#viewSeasonItem .seashopcard{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px 11px 14px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;position:relative;min-width:0;box-sizing:border-box}
+#viewSeasonItem .seashopcard[hidden]{display:none}
+#viewSeasonItem .seashopcard::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#6FB4FA}
+#viewSeasonItem .seashopcard .ss-info{flex:1 1 auto;min-width:0}
+#viewSeasonItem .seashopcard .ss-k{display:block;margin:0 0 2px;font-size:10.5px;font-weight:800;color:#0E5FD6;letter-spacing:-.2px;line-height:1.3}
+#viewSeasonItem .seashopcard .ss-line{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
+#viewSeasonItem .seashopcard .ss-name{font-size:13px;font-weight:900;color:var(--ink);letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#viewSeasonItem .seashopcard .ss-price{flex:0 0 auto;font-size:14px;font-weight:900;color:#0B4FC4;letter-spacing:-.3px}
+#viewSeasonItem .seashopcard .ss-prod{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.45;
+  letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewSeasonItem .seashopcard .ss-buy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:0 14px;border-radius:999px;border:1px solid #6FB4FA;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);
+  color:#0B4FC4;font-size:12px;font-weight:900;letter-spacing:-.2px;line-height:1;text-decoration:none;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 7px rgba(30,120,230,.14), inset 0 1px 0 rgba(255,255,255,.70)}
+#viewSeasonItem .seashopcard .ss-buy:active{transform:translateY(1px);filter:brightness(.98)}
 
 .crow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 .crow:last-of-type{border-bottom:0}
@@ -2383,6 +2411,7 @@ window.logoFail = function(img){
         <div class="seablock s1" id="seaWhyBox" hidden><b>지금이 제철인 이유</b><p id="seaWhy"></p></div>
         <div class="seablock s2" id="seaNutriBox" hidden><b>💪 대표 영양분과 효능</b><p id="seaNutri"></p></div>
         <div class="seablock s3" id="seaTipBox" hidden><b>🛒 싱싱한 것 고르는 법</b><p id="seaTip"></p></div>
+        <div class="seashopcard" id="seaShopCard" hidden></div>
       </div>
       <hr class="dash">
       <div class="rsec" id="seaDishTitle">이 재료로 만드는 요리</div>
@@ -2542,7 +2571,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.43";
+const APP_VER = "babgap-v89.44";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3357,6 +3386,40 @@ function openConvDish(k){
 const SEASON = {data: null, m: 0, now: 0, kind: "전체"};
 const SEA_EMOJI = {"채소": "🥬", "과일": "🍎", "수산물": "🐟"};
 const SEA_KINDS = ["전체", "채소", "과일", "수산물"];
+const SEA_SHOP_LABEL = {"귤": "감귤", "레몬": "생레몬", "키위": "그린키위", "유자": "고흥 유자", "굴": "생굴"};
+function seaShopOk(s){
+  return !!(s && s.url && /^https:\/\/link\.coupang\.com\/re\/AFFSDP\?/.test(s.url) &&
+    s.url.indexOf("lptag=AF0945470") >= 0 && s.url.indexOf("jz0sMaaSBg") < 0 &&
+    Number(s.price) > 0 && s.pack && s.prod);
+}
+function seaShopLabel(name){ return SEA_SHOP_LABEL[name] || String(name || ""); }
+function seaShopLink(s, name, cls){
+  const a = document.createElement("a");
+  a.className = cls || "seabuy";
+  a.href = s.url; a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  a.textContent = "상품 보기 ↗";
+  a.setAttribute("aria-label", (name || "") + " 상품 보기 — 쿠팡");
+  a.setAttribute("data-ck", "season"); a.setAttribute("data-ing", name || "");
+  a.addEventListener("click", e => e.stopPropagation());
+  return a;
+}
+function renderSeaShopCard(name, shop){
+  const bx = $("seaShopCard");
+  if(!bx) return;
+  bx.innerHTML = "";
+  if(!seaShopOk(shop)){ bx.hidden = true; return; }
+  bx.hidden = false;
+  const info = document.createElement("div"); info.className = "ss-info";
+  const k = document.createElement("span"); k.className = "ss-k"; k.textContent = "제철 재료 장보기";
+  const line = document.createElement("div"); line.className = "ss-line";
+  const nm = document.createElement("b"); nm.className = "ss-name";
+  nm.textContent = seaShopLabel(name) + " " + shop.pack;
+  const pr = document.createElement("span"); pr.className = "ss-price"; pr.textContent = won(shop.price);
+  line.appendChild(nm); line.appendChild(pr);
+  const pd = document.createElement("span"); pd.className = "ss-prod"; pd.textContent = shop.prod || "";
+  info.appendChild(k); info.appendChild(line); info.appendChild(pd);
+  bx.appendChild(info); bx.appendChild(seaShopLink(shop, name, "ss-buy"));
+}
 
 function seasonEmoji(cat){ return SEA_EMOJI[cat] || "🥕"; }
 
@@ -3433,9 +3496,23 @@ function seaCard(it){
       '<div class="v2row-price"><span class="tmain">요리 ' + Number(it.n_dish || 0).toLocaleString("ko-KR") + '개</span>' +
         '<span class="tcta">요리 보기 ›</span></div>' +
     '</div>';
+  if(seaShopOk(it.shop)){
+    const s = it.shop;
+    const row = document.createElement("div"); row.className = "seashop";
+    const txt = document.createElement("span"); txt.className = "seashop-txt";
+    const nm = document.createElement("span"); nm.className = "seashop-nm"; nm.textContent = seaShopLabel(it.n);
+    const pr = document.createElement("span"); pr.className = "seashop-pr"; pr.textContent = won(s.price);
+    txt.appendChild(nm); txt.appendChild(document.createTextNode(" " + s.pack + " · ")); txt.appendChild(pr);
+    row.appendChild(txt); row.appendChild(seaShopLink(s, it.n, "seabuy"));
+    b.querySelector(".v2row-body").appendChild(row);
+    b.setAttribute("data-shop", "1");
+  }
   const go = () => openSeasonItem(it.n);
   b.onclick = go;
-  b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
+  b.onkeydown = e => {
+    if(e.target && e.target.closest && e.target.closest("a,button")) return;
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); }
+  };
   return b;
 }
 
@@ -3860,6 +3937,7 @@ async function openSeasonItem(name){
   setBlock("seaWhyBox", "seaWhy", row.why || "");
   setBlock("seaNutriBox", "seaNutri", row.nutri || "");
   setBlock("seaTipBox", "seaTip", row.tip || "");
+  renderSeaShopCard(name, row.shop);
   $("seaDishTitle").textContent = "이 재료로 만드는 요리 " + ((d && d.total) || row.n_dish || 0) + "개";
   const box = $("seaDishes");
   box.innerHTML = "";

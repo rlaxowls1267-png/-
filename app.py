@@ -3185,7 +3185,7 @@ def _season_item(name):
     it = (seasonal_data().get("items") or {}).get(name)
     if not it:
         return None
-    return {
+    out = {
         "n": it.get("n"),
         "cat": it.get("cat"),
         "months": it.get("months") or [],
@@ -3197,6 +3197,104 @@ def _season_item(name):
         "n_dish": it.get("n_dish") or 0,
         "credit": it.get("credit") or {},
     }
+    # v89.44: 제철 재료 '상품 보기' — 검증된 가정용 소분 상품이 있을 때만 shop 을 붙인다.
+    # 없으면 키를 아예 넣지 않는다(임시 링크·추정가·'준비 중' 금지).
+    sh = _season_shop(name)
+    if sh:
+        out["shop"] = sh
+    return out
+
+
+# ── v89.44: 제철 재료 '상품 보기' 검증 (READY 58종만) ─────────────────
+# 2026-12-27 감사(audit_seasonal_110.csv)와 같은 기준:
+#   · coupang_popular 캐시 우선 → 규칙 위반이면 live_prices 대안
+#   · AFFSDP 직링크 + lptag=AF0945470 (공용 메인 링크 jz0sMaaSBg 금지) · 가격 > 0
+#   · kw_hit 이름일치 · household_issues(실제 price·rocket!) 통과 (기존 _pop_ok 는 price=1 이라 쓰지 않는다)
+#   · 표시 규격(pack)이 비면 붙이지 않는다
+_SEASON_SHOP = {"at": 0.0, "map": None}
+
+
+def _season_shop_url_ok(url):
+    u = str(url or "")
+    return (u.startswith("https://link.coupang.com/re/AFFSDP?") and "lptag=AF0945470" in u
+            and "jz0sMaaSBg" not in u)
+
+
+def _season_shop_pack(raw, prod):
+    """표시 규격 — 캐시 pack/pack_g 우선, 없으면 상품명에서 추출. '1000g' → '1kg'."""
+    pk = str(raw.get("pack") or "").strip()
+    pg = raw.get("pack_g")
+    if not pk and pg:
+        try:
+            return _spec_text(float(pg), "g")
+        except Exception:
+            pass
+    if pk:
+        m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l)", pk, re.I)
+        if m:
+            val, unit = float(m.group(1)), m.group(2).lower()
+            amount = val * 1000.0 if unit in ("kg", "l") else val
+            return _spec_text(amount, "ml" if unit in ("ml", "l") else "g")
+        return pk
+    sp = _pop_spec(prod)
+    if sp:
+        return _spec_text(sp[0], sp[1])
+    return ""
+
+
+def _season_shop_candidate(name, raw, source):
+    """후보 하나를 감사 기준으로 검증 — 통과하면 shop dict, 아니면 None."""
+    if not isinstance(raw, dict):
+        return None
+    if not _season_shop_url_ok(raw.get("url")):
+        return None
+    try:
+        price = int(raw.get("price") or 0)
+    except Exception:
+        price = 0
+    if price <= 0:
+        return None
+    prod = str(raw.get("prod") or "").strip()
+    if not prod or not _pop_hit(name, prod):
+        return None
+    hh_prod = prod.replace("1박스", "1개")       # validate 26번과 같은 가정용 표기 정규화
+    if not re.search(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|l)", hh_prod, re.I):
+        hh_prod = (hh_prod + " " + str(raw.get("pack") or "")).strip()
+    try:
+        import coupang_popular as _cp
+        issues = _cp.household_issues(
+            name, hh_prod, price,
+            rocket=(raw.get("rocket") if source == "coupang_popular(API)" else None))
+    except Exception:
+        return None
+    if issues:
+        return None
+    pack = _season_shop_pack(raw, prod)
+    if not pack:
+        return None
+    return {"prod": prod, "pack": pack, "price": price,
+            "url": str(raw.get("url")), "src": source}
+
+
+def _season_shop_map():
+    now = datetime.now(KST).timestamp()
+    if _SEASON_SHOP["map"] is not None and now - _SEASON_SHOP["at"] < 300:
+        return _SEASON_SHOP["map"]
+    live = live_prices()
+    out = {}
+    for nm in (seasonal_data().get("items") or {}):
+        cand = _season_shop_candidate(nm, _popular_of(nm), "coupang_popular(API)")
+        if not cand:
+            cand = _season_shop_candidate(nm, live.get(nm), "live_prices")
+        if cand:
+            out[nm] = cand
+    _SEASON_SHOP["map"] = out
+    _SEASON_SHOP["at"] = now
+    return out
+
+
+def _season_shop(name):
+    return _season_shop_map().get(name)
 
 
 # v71: 제철 식재료 '전체' 탭 표시 순서 — 수산물 → 과일 → 채소 (같은 분류 안은 원래 월별 순서 유지)

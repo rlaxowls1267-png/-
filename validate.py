@@ -909,6 +909,89 @@ def main():
             errors["season"].append("v71: app.py 제철 정렬 순서(수산물→과일→채소) 없음")
         if 'rows.sort(key=lambda r: _SEASON_ORDER.get(r.get("cat"), 9))' not in app_s:
             errors["season"].append("v71: api_seasonal 이 수산물→과일→채소로 정렬하지 않음")
+        # v89.44: 제철 재료 '상품 보기' — 검증된 READY 상품만 shop 으로 내려오는지
+        #   (금지어·공용 링크 jz0sMaaSBg·lptag·가격>0·kw_hit·household_issues 실제 가격/로켓)
+        try:
+            import app as _app44
+            import coupang_popular as _cp44
+            _lp44 = _app44.live_prices()
+
+            def _okurl44(u):
+                u = str(u or "")
+                return (u.startswith("https://link.coupang.com/re/AFFSDP?") and LPTAG in u
+                        and "jz0sMaaSBg" not in u)
+
+            def _hh44(nm, raw, rocket):
+                s = str(raw.get("prod") or "").replace("1박스", "1개")
+                if not re.search(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|l)", s, re.I):
+                    s = (s + " " + str(raw.get("pack") or "")).strip()
+                return _cp44.household_issues(nm, s, int(raw.get("price") or 0), rocket=rocket)
+
+            _exp44 = {}
+            for _nm in sitems:
+                _p = _cp44.lookup(_nm)
+                _lv = _lp44.get(_nm) or {}
+                if (_p and _okurl44(_p.get("url")) and int(_p.get("price") or 0) > 0
+                        and _cp44.kw_hit(_nm, _p.get("prod") or "")
+                        and not _hh44(_nm, _p, _p.get("rocket"))):
+                    _exp44[_nm] = "coupang_popular(API)"
+                elif (_lv.get("price") and _okurl44(_lv.get("url"))
+                        and _cp44.kw_hit(_nm, _lv.get("prod") or "")
+                        and not _hh44(_nm, _lv, None)):
+                    _exp44[_nm] = "live_prices"
+            _got44, _bad44 = {}, []
+            for _nm in sitems:
+                _row = _app44._season_item(_nm) or {}
+                if "shop" not in _row:
+                    continue
+                _sh = _row.get("shop") or {}
+                _got44[_nm] = _sh
+                _url = str(_sh.get("url") or "")
+                _prod = str(_sh.get("prod") or "")
+                _pack = str(_sh.get("pack") or "").strip()
+                _src = _sh.get("src") or ""
+                _raw = (_cp44.lookup(_nm) if _src == "coupang_popular(API)" else (_lp44.get(_nm) or {}))
+                if set(_sh.keys()) != {"prod", "pack", "price", "url", "src"}:
+                    _bad44.append("%s: shop 키 %s" % (_nm, sorted(_sh.keys())))
+                if not _url or "jz0sMaaSBg" in _url or "AFFSDP" not in _url or LPTAG not in _url:
+                    _bad44.append("%s: 상품 링크 규칙 위반 %s" % (_nm, _url[:60]))
+                try:
+                    _pr44 = int(_sh.get("price") or 0)
+                except Exception:
+                    _pr44 = 0
+                if _pr44 <= 0:
+                    _bad44.append("%s: 가격 %r" % (_nm, _sh.get("price")))
+                if not _pack:
+                    _bad44.append("%s: 규격 표시 없음" % _nm)
+                _low44 = _prod.lower().replace("1박스", "1개")
+                if not _prod or any(w.lower() in _low44 for w in _cp44.BAN_WORDS) or any(w in _prod for w in _cp44.FOOD_BULK):
+                    _bad44.append("%s: 금지어/업소용·대용량 상품명 %r" % (_nm, _prod[:50]))
+                if not _cp44.kw_hit(_nm, _prod):
+                    _bad44.append("%s: 재료 이름 불일치 %r" % (_nm, _prod[:50]))
+                if not _raw or _prod != str(_raw.get("prod") or "") or _url != str(_raw.get("url") or "") or _pr44 != int(_raw.get("price") or 0):
+                    _bad44.append("%s: shop 이 검증 후보와 다름(추정가·임시링크 금지)" % _nm)
+                _iss44 = _hh44(_nm, {"prod": _prod, "price": _pr44, "pack": _raw.get("pack") if _raw else ""},
+                               (_raw or {}).get("rocket") if _src == "coupang_popular(API)" else None)
+                if _iss44:
+                    _bad44.append("%s: household_issues %s" % (_nm, _iss44))
+            _extra44 = sorted(set(_got44) - set(_exp44))
+            _miss44 = sorted(set(_exp44) - set(_got44))
+            if _extra44:
+                errors["season"].append("v89.44: 검증 밖 shop 부착 %s" % _extra44[:8])
+            if _miss44:
+                errors["season"].append("v89.44: READY shop 누락 %s" % _miss44[:8])
+            for _b in _bad44[:12]:
+                errors["season"].append("v89.44: " + _b)
+            # 프론트: 목록 카드 .seashop + 상세 '싱싱한 것 고르는 법' 바로 아래(요리 목록 위) 카드
+            for _need44 in ('id="seaShopCard"', 'function renderSeaShopCard', 'function seaShopLink',
+                            'seaShopOk', 'rel = "sponsored nofollow noopener"', 'e.stopPropagation()'):
+                if _need44 not in html_s:
+                    errors["season"].append("index.html 에 v89.44 제철 상품보기 요소 %s 없음" % _need44)
+            if not (html_s.index('id="seaTipBox"') < html_s.index('id="seaShopCard"') < html_s.index('id="seaDishTitle"')):
+                errors["season"].append("v89.44: 제철 상세 상품 카드가 '싱싱한 것 고르는 법' 아래·'이 재료로 만드는 요리' 위에 있지 않음")
+            print("\n[v89.44 제철 상품보기] 검증 shop %d종 (기대 %d종) · 오류 %d" % (len(_got44), len(_exp44), len(_bad44) + len(_extra44) + len(_miss44)))
+        except Exception as _e44:                         # noqa: BLE001
+            errors["season"].append("v89.44 제철 상품보기 검사 실패 %r" % (_e44,))
         print(f"\n[제철] 품목 {len(sitems)}개 · "
               " ".join(f"{m}월 {len(smonths.get(str(m)) or [])}" for m in range(1, 13)))
     except FileNotFoundError:
@@ -954,8 +1037,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.43' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.43 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.44' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.44 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1219,8 +1302,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.43' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.43 이 아님")
+        if 'babgap-v89.44' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.44 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1230,7 +1313,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.43"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.44"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
