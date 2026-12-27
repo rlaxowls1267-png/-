@@ -553,7 +553,6 @@ A_OVERRIDES = {
     "buchuyangpamuchim": ("LOW", "구이부채살=곁들인 고기 재료명"),
     "ggorigomtang": ("MED", "꼬리찜&곰탕 — 영상이 두 요리 모두 다룸"),
     "kkwarigochuhaembokeum": ("MED", "제목에 다른 요리(소고기미역국) 병기"),
-    "cheonggukjang-yt": ("MED", "청국장↔청국장찌개 — 같은 장·찌개 계열"),
     "odeng": ("MED", "오뎅↔오뎅탕 — 어묵 탕 계열"),
     "padal": ("MED", "파닭↔파닭전 — 같은 재료의 전 변형"),
     "haetyangpabokeum": ("HIGH", "양파볶음 덮밥 — 볶음→덮밥 형태 변화(유지)"),

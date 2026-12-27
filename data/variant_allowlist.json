@@ -362,11 +362,6 @@
    "verdict": "OK",
    "reason": "'다이어트' 해시태그(같은 크림리조또)"
   },
-  "jeonjjigae": {
-   "sid": "MHtMo2FmcOw",
-   "verdict": "OK",
-   "reason": "'명절음식 재활용' = 전찌개의 정의"
-  },
   "saeutang": {
    "sid": "GtBlRr5fS-8",
    "verdict": "OK",
@@ -612,11 +607,6 @@
    "verdict": "OK",
    "reason": "'불없이' = 무침의 정의"
   },
-  "gimchimandujeongol": {
-   "sid": "RjzrSEH3QjY",
-   "verdict": "OK",
-   "reason": "'간단한 버전' 같은 요리"
-  },
   "ssosejiyachaebokeum": {
    "sid": "iIRqEfCCj3Y",
    "verdict": "OK",
@@ -701,11 +691,6 @@
    "sid": "RDk3qaz1WtY",
    "verdict": "REVIEW",
    "reason": "'전자레인지로 뚝딱' 조리 도구 표기 — 같은 초코컵케이크(앱 레시피도 전자레인지 조리)"
-  },
-  "marasyanggwo": {
-   "sid": "fSHC1WW-Glg",
-   "verdict": "REVIEW",
-   "reason": "'다이어트 마라샹궈'(저당 마라소스·언두부) — 같은 마라샹궈의 식단 변형. 조리 구성(우삼겹·새우·청경채·대파·고춧가루·마라소스 8단계) 일치"
   },
   "dalkgaseumsalgyeojanaengchae": {
    "sid": "_ynWMgswS0E",

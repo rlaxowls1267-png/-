@@ -45,7 +45,6 @@ KW_GROUPS = {
 #   교체가 끝나면 이 목록에서 지운다(같은 k 에 새 sid 가 붙으면 자동으로 통과).
 DESC_FLAG = {
     # v89.42(2026-12-27): sotbap 교체 완료 → DESC_FLAG 에서 제거
-    "marasyanggwo": {"sid": "a2O0ETFRTOI", "why": "'살 안 찌는 마라샹궈' — 컵누들+두부면+알룰로스(다이어트 변형)"},
     "aepeulpai": {"sid": "VK0vFiKNC_c", "why": "'합법적으로 건강한 애플파이' — 설명란 만두피 10~12장+에어프라이어(앱 재료는 식빵)"},
     "paengibeoseotgui": {"sid": "_20V58cgZxA", "why": "설명란 라이스페이퍼 2장에 싸서 구이(#vegan) — 앱 재료 버터·모차렐라 없음"},
     "gimchigukbap": {"sid": "E9LUA0a7Ft0", "why": "설명란 김치콩나물국밥(갱시기)+떡국떡 1줌 — 앱 재료에 떡국떡 없음(REVIEW)"},
