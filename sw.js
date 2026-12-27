@@ -150,7 +150,8 @@
 // v89.46: 🆕 오늘의 레시피 12/27 신규 식사 9종 발굴·정식 추가 (1,706→1,715종) — 차돌된장술밥·어묵콩나물찜·대패삼겹덮밥·스팸 감자 고추장찌개·소고기 콩나물밥·버섯 샤브 전골·오징어 통찜·차돌된장국수·명란무침
 // v89.48: 🔧 Wave 2 — 쇼츠 설명란 정밀 재검수 17종 교정 · 다른 롱폼 출처 223종 video 정리 · /api/dish 화제영상 이름 fallback 제거
 // v89.47: 🔎 Wave 1 — 쇼츠 설명란 전수 대조 1차 교정 12종(폭탄 계란찜·마늘볶음밥·치즈떡볶이·치커리겉절이·닭봉간장조림·간장무장아찌·스팸김치찌개 3종·국물떡볶이·시래기나물볶음·고추장멸치볶음) 재료·계량·조리순서·원가·칼로리·정보글
-const CACHE = "babgap-v89.48";
+// v89.49: 🔧 Wave 3 — 확정 기준 4종(100만 하한 폐지·viral 쇼츠 기준 통일 / 무수량 재료 '적당량' 0원 / 범위 수량 중간값 원가 / 숨김 35종 유지) · 보류 251종 중 18종 교정 · 된장찌개 소개글 다듬기
+const CACHE = "babgap-v89.49";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

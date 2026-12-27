@@ -39,6 +39,9 @@ def _link_ok(url):
 PARTS = int(os.environ.get("MENU_PARTS", "11"))
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
+# v89.49: 범위 수량(8~10개·1~2큰술) — 표기는 원문 유지, 원가는 중간값 (validate.py 와 같은 규칙)
+RANGE_USE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[~～〜\-–]\s*(\d+(?:\.\d+)?)\s*"
+                          r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
 
 # 꿀팁(tip)·조리순서(steps) 금지 문구 — validate.py 와 같은 기준(영구 규칙)
 BANNED_TEXT = (
@@ -50,7 +53,13 @@ BANNED_RE = (re.compile(r"@\d{4,}"),)
 
 
 def parse_use(use):
-    m = UNIT_RE.search(str(use or ""))
+    s = str(use or "")
+    s0 = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", s)
+    mr = RANGE_USE_RE.search(s0)
+    if mr:
+        a, b = float(mr.group(1)), float(mr.group(2))
+        return (a + b) / 2.0, mr.group(3)
+    m = UNIT_RE.search(s)
     if not m:
         return None
     v = m.group(1)

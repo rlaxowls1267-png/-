@@ -156,6 +156,10 @@ def seasoning_missing(dish):
 
 UNIT_RE = re.compile(r"(\d+(?:\.\d+)?(?:\s*/\s*\d+)?)\s*"
                      r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
+# v89.49: 범위 수량(8~10개·1~2큰술·300~400g) — 중간값 계산용
+RANGE_USE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[~～〜\-–]\s*(\d+(?:\.\d+)?)\s*"
+                          r"(kg|g|ml|L|개|대|공기|컵|큰술|작은술|장|쪽|모|마리|미|알|봉|팩|단|줄|꼬집)")
+VAGUE_USE = "적당량"   # v89.49: 무수량 재료(소금·후추 등) 표기 — 원가 0원 고정
 BANNED_NAMES = {
     "오징어볶임": "오징어볶음", "볶임": "볶음", "찌게": "찌개", "된장찌게": "된장찌개",
     "김치찌게": "김치찌개", "순두부찌게": "순두부찌개", "떡볶기": "떡볶이", "돈까스": "돈가스",
@@ -178,7 +182,15 @@ def man_theme_check(text):
 
 
 def parse_use(use):
-    m = UNIT_RE.search(str(use or ""))
+    # v89.49 (태진님 12-27 19:15 확정 ③): 범위 수량('8~10개'·'1~2큰술')은 표시·데이터 표기는 원문 범위 그대로 두고
+    #   원가 계산은 중간값(9개·1.5큰술)으로 한다. 괄호 주석 안 숫자는 보지 않는다('계란 3개(2~3개)' → 3개).
+    s = str(use or "")
+    s0 = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", s)
+    mr = RANGE_USE_RE.search(s0)
+    if mr:
+        a, b = float(mr.group(1)), float(mr.group(2))
+        return (a + b) / 2.0, mr.group(3)
+    m = UNIT_RE.search(s)
     if not m:
         return None
     v = m.group(1)
@@ -1041,8 +1053,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.48' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.48 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.49' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.49 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1306,8 +1318,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.48' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.48 이 아님")
+        if 'babgap-v89.49' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.49 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1317,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.48"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.49"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1629,12 +1641,33 @@ def main():
                      'autoplay=1&rel=0', '유튜브 앱에서 보기', 'function playDishVideo'):
             if need not in html_v:
                 errors["viral"].append(f"index.html 에 v43 유튜브 플레이어 요소 {need} 없음")
-        # v43: 황금레시피는 한국 요리채널 히트작만 — 100만 조회 미만 테스트 영상·옛 테스트 7선 금지
-        # v89.43: 매일 9종 로테이션으로 새로 진입한 요리(entered 날짜 있음)는 100만 미만도 허용.
-        #   (태진님 12-27 지시로 앱 문구도 '100만+' → '유튜브 인기 레시피'로 정렬. 기존 큐레이션 100선은 100만+ 유지)
-        low_v = [x.get("name") for x in vitems if not x.get("entered") and int(x.get("views") or 0) < 1000000]
-        if low_v:
-            errors["viral"].append(f"100만 조회 미만 영상이 섞임: {low_v}")
+        # v89.49 (태진님 12-27 19:15 확정 ①): 고정 '100만 조회수' 하한 폐지.
+        #   조건 충족(가정용 · 쇼츠 유일 기준 재료/계량/조리순서/꿀팁 완비 · 중복 없음) 영상 중
+        #   조회수 높은 순(views DESC)으로 차례대로 선정한다.
+        #   → viral.json 영상 메타(channel·views·video_url·dur)는 연결된 쇼츠(shorts.json sid) 기준으로 통일돼 있어야 하고,
+        #     로테이션 entered 블록 안은 views DESC(위 블록 검사)다.
+        try:
+            _shv = (json.load(open(os.path.join(DATA, "shorts.json"), encoding="utf-8")) or {}).get("items") or {}
+            _vbad = []
+            for x in vitems:
+                _k = x.get("k")
+                _sh = _shv.get(_k)
+                if not _sh:
+                    continue    # 로테이션 신규 진입(entered 9종)은 shorts.json 밖 — 자기 쇼츠 링크 그대로
+                _sid = str(_sh.get("sid") or "")
+                if str(x.get("video_url") or "") != f"https://www.youtube.com/watch?v={_sid}":
+                    _vbad.append(f"{x.get('name')}({_k}): video_url ≠ 쇼츠 {_sid}")
+                if int(x.get("views") or 0) != int(_sh.get("views") or 0):
+                    _vbad.append(f"{x.get('name')}({_k}): views {x.get('views')} ≠ 쇼츠 {_sh.get('views')}")
+                if str(x.get("channel") or "") != str(_sh.get("channel") or ""):
+                    _vbad.append(f"{x.get('name')}({_k}): channel ≠ 쇼츠 '{_sh.get('channel')}'")
+                _sd = int(_sh.get("dur") or 0)
+                if str(x.get("dur") or "") != f"{_sd // 60}:{_sd % 60:02d}":
+                    _vbad.append(f"{x.get('name')}({_k}): dur {x.get('dur')} ≠ 쇼츠 {_sd // 60}:{_sd % 60:02d}")
+            for _m in _vbad[:8]:
+                errors["viral"].append("쇼츠 기준 불일치: " + _m)
+        except Exception as e:                         # noqa: BLE001
+            errors["viral"].append(f"v89.49 쇼츠 기준 대조 실패 {e!r}")
         old_names = {"쪽파라면", "성시경 양배추 샐러드", "김 계란국수", "쌀알 볶음라면", "무수분 밥솥 백숙", "원팬 간장치킨", "순두부 계란탕"}
         old_hit = [x.get("name") for x in vitems if x.get("name") in old_names]
         if old_hit:
@@ -1940,6 +1973,14 @@ def main():
                 if _d.get("k") not in _qex:
                     continue
                 for _it in (_d.get("items") or []):
+                    if str(_it.get("use") or "").strip() == VAGUE_USE:
+                        # v89.49 (태진님 12-27 19:15 확정 ②): 무수량 재료는 '적당량' 표기 + 원가 0원(gu 0) 고정
+                        if int(_it.get("cost") or 0) != 0 or float(_it.get("gu") or 0) != 0:
+                            _qbad_n += 1
+                            if _qbad_n <= 15:
+                                errors["qty_std"].append(
+                                    f"{_d.get('name')}({_d.get('k')})/{_it.get('n')}: 적당량 재료는 gu 0·cost 0 이어야 함 (gu {_it.get('gu')}, cost {_it.get('cost')})")
+                        continue
                     if _qskip(_it.get("n")) or not _it.get("price"):
                         continue
                     _qchecked += 1
