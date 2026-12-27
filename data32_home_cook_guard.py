@@ -169,10 +169,6 @@ APPROVED = {
         "sid": "0MuBjsG-Jvg",
         "why": "곰쿡 급식대가 된장찌개 — 레시피(#레시피 해시태그)"
     },
-    "dwaeji-bulbaek-yt": {
-        "sid": "2T7BfP1sx9g",
-        "why": "백종원 PAIK JONG WON 기사식당st 돼지불백 레시피"
-    },
     "gamjasaelreodeusaendeuwichi": {
         "sid": "YL8fTA0x4vU",
         "why": "모모키친 대용량 감자샐러드 샌드위치 — 집밥 레시피"
