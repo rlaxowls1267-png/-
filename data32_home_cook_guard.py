@@ -109,17 +109,9 @@ REVIEW = {
         "sid": "BQ88N8Kk_eo",
         "why": "예능내컷 — 냉장고를 부탁해 '최강록 갈치조림 덮밥' 방송 클립"
     },
-    "beikeonjumeokbap": {
-        "sid": "434PwgnCpQg",
-        "why": "애니밥 — '[짱구는못말려] 대왕베이컨주먹밥' 애니 재현(레시피·재료 확인 필요)"
-    },
     "oikkakdugi": {
         "sid": "DvOmi9CsRPI",
         "why": "후다닥공구TV — 오이 20개 대용량 레시피·공구 채널"
-    },
-    "bokeumbap": {
-        "sid": "35lPPixacpw",
-        "why": "딴짓 — 냉장고를 부탁해 '중식 계란 볶음밥' 방송 예능 클립(레시피 장면 포함 여부 확인 필요)"
     },
     "danhobakseupeu": {
         "sid": "xzp3l9g4KWA",
