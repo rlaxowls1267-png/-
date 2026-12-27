@@ -1833,7 +1833,9 @@ def dish_summary(d):
         "image": img_out(d.get("image")),
         "image_t": img_out(d.get("image_t") or _thumb(d.get("image") or "")),
         "desc": desc_of(d.get("k")),
-        "video": ({} if (d.get("video") or {}).get("no_embed") else (d.get("video") or show_of(d))),
+        # v89.48: 다른 채널·다른 레시피의 화제 영상(shows_expanded.json)을 이름 유사성으로 대신 내려주지 않는다.
+        #   영상은 요리 자체의 것(쇼츠 기준 video.url == shorts.sid)만 내려주고, 없으면 빈 값(상세는 쇼츠 카드만).
+        "video": ({} if (d.get("video") or {}).get("no_embed") else (d.get("video") or {})),
     }
 
 
@@ -1860,7 +1862,8 @@ def row_summary(r):
         "image": img_out(r.get("image")),
         "image_t": img_out(r.get("image_t") or _thumb(r.get("image") or "")),
         "desc": desc_of(r.get("k")),
-        "video": ({} if (r.get("video") or {}).get("no_embed") else (r.get("video") or show_of(r))),
+        # v89.48: 이름 기반 화제 영상 fallback 제거 — 요리 자체 video 만
+        "video": ({} if (r.get("video") or {}).get("no_embed") else (r.get("video") or {})),
     }
     _cal = calorie_of(r.get("k"))
     if _cal:
@@ -2571,7 +2574,8 @@ def api_dish():
         "image": img_out(d.get("image")),
         "image_t": img_out(d.get("image_t") or _thumb(d.get("image") or "")),
         "image_from": image_from_out(d),
-        "video": ({} if _noemb_menu else (d.get("video") or show_of(d))),
+        # v89.48: shows_expanded.json 이름 기반 fallback 제거 — 요리 자체 video(쇼츠 sid 일치)만. 없으면 {}
+        "video": ({} if _noemb_menu else (d.get("video") or {})),
         "shorts": shorts_of(k),
         "no_embed": _noemb_menu,
         "hidden": bool(is_hidden(k)),
