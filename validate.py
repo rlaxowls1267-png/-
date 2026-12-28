@@ -228,7 +228,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -1053,7 +1053,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.63' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.64' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v89.63 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1318,7 +1318,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.63' not in sw_v:
+        if 'babgap-v89.64' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v89.63 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.63"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.64"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2583,6 +2583,108 @@ def main():
             errors["report"].append("app.py 오류신고 관리자 키가 쿼리 문자열(?key=)로도 받아들여짐")
     except Exception as e:  # noqa: BLE001
         errors["report"].append(f"v89.41 오류신고 가드 실패 {e!r}")
+
+    # 40) v89.64 — 태진님 「최종 마스터」 390px 리뉴얼 (2026-12-29)
+    try:
+        _h64 = open(INDEX, encoding="utf-8").read()
+        _need64 = [
+            'id="banner64"', 'class="bvideo"', 'id="bcVideo"', 'muted autoplay loop playsinline',
+            'object-position:55% 50%', 'mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%',
+            'class="bslide on" data-i="0"', 'class="bslide" data-i="4"',
+            'id="bMute"', 'id="bDots"', 'id="bDotsN"', '자동재생', '레시피 바로 보기',
+            'id="cat64"', 'id="catTrack"', 'id="catP1"', 'id="catP2"', 'id="swipeInd"', 'class="swipe-ind"',
+            'min-height:162px', 'grid-template-columns:repeat(5,minmax(0,1fr))',
+            'id="topWish"', 'id="topShop"', 'id="topInstall"', 'id="topUtils"',
+            'function master64Card', 'dcard-new', 'dcard-vid', 'dcard-title', 'dcard-check', 'dcard-price',
+            '실측 검증', 'function homeIsJjigaeName', 'HOME.tab === "TOP100"',
+            'if(HOME.tab === "찌개")', 'if(HOME.tab === "국·탕")',
+            'id="d64Hero"', 'id="d64Back"', 'id="d64ShareBtn"', 'id="d64WishSlot"',
+            'id="d64YtPill"', 'id="d64PhotoCnt"', 'id="d64Hi"', 'id="d64Attrs"', 'id="d64Per"',
+            'id="d64Psub"', 'id="d64Ptot"', 'id="d64CoreRow"', 'id="d64Sauces"', 'id="d64Cart"', 'id="d64CoreGo"',
+            '장보기 목록 담기', '핵심 재료 쿠팡가 확인', 'function renderD64Header', 'function renderD64Core',
+            'SHOP_KEY = "bg_shop"', 'function toggleShopList', 'function openShopSheet',
+            'body.v-detail .app{padding-left:0', '#viewDetail .d64-hero{position:relative;height:382px',
+            'const APP_VER = "babgap-v89.64"',
+        ]
+        for _n64 in _need64:
+            if _n64 not in _h64:
+                errors["v8964"].append(f"v89.64 최종 마스터 요소 없음: {_n64}")
+
+        # 3D 아이콘 15종 — 파일 존재 · 투명 PNG→WebP · 1페이지 확정 순서 · 2페이지 5종
+        _icons64 = ["01_new", "10_top100", "jjigae", "guk", "05_bap", "04_myeon", "06_bokkeum", "07_gui", "08_banchan", "09_gan",
+                    "02_season", "convenience", "kit", "news", "all"]
+        try:
+            from PIL import Image as _PIL64
+            for _fn64 in _icons64:
+                _p64 = os.path.join(HERE, "static", "icons", "cat3d", _fn64 + ".webp")
+                if not os.path.isfile(_p64):
+                    errors["v8964"].append(f"3D 아이콘 파일 없음 static/icons/cat3d/{_fn64}.webp")
+                    continue
+                _im64 = _PIL64.open(_p64)
+                if _im64.mode != "RGBA" or _im64.getpixel((0, 0))[3] != 0:
+                    errors["v8964"].append(f"3D 아이콘 투명 배경 아님 {_fn64}.webp mode={_im64.mode}")
+                if _h64.count(f"/static/icons/cat3d/{_fn64}.webp") < 1:
+                    errors["v8964"].append(f"index.html 에 3D 아이콘 {_fn64}.webp 연결 없음")
+        except Exception as _e64:
+            errors["v8964"].append(f"3D 아이콘 검사 실패 {_e64!r}")
+
+        _p1s = _h64.find('id="catP1"'); _p1e = _h64.find('id="catP2"')
+        _p2s = _p1e; _p2e = _h64.find('id="swipeInd"')
+        if not (0 <= _p1s < _p1e <= _p2s < _p2e):
+            errors["v8964"].append("catP1 / catP2 / swipeInd 순서 이상")
+        else:
+            _p1 = _h64[_p1s:_p1e]; _p2 = _h64[_p2s:_p2e]
+            _want1 = ["오늘NEW", "TOP100", "찌개", "국·탕", "밥", "면", "볶음", "구이·찜", "반찬·무침", "간식"]
+            _want2 = ["제철", "편의점 레시피", "주방 필수템", "식재료 뉴스", "전체요리"]
+            _got1 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p1)
+            _got2 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p2)
+            if _got1 != _want1:
+                errors["v8964"].append(f"3D 아이콘 1페이지 순서/라벨 불일치 {_got1}")
+            if _got2 != _want2:
+                errors["v8964"].append(f"3D 아이콘 2페이지 순서/라벨 불일치 {_got2}")
+            for _fn64 in _icons64[:10]:
+                if f"/static/icons/cat3d/{_fn64}.webp" not in _p1:
+                    errors["v8964"].append(f"1페이지에 아이콘 {_fn64}.webp 없음")
+            for _fn64 in _icons64[10:]:
+                if f"/static/icons/cat3d/{_fn64}.webp" not in _p2:
+                    errors["v8964"].append(f"2페이지에 아이콘 {_fn64}.webp 없음")
+
+        # 찌개 / 국·탕 분리 — 데이터 손실 0 (합이 전체와 같아야 함)
+        try:
+            _cat64 = json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")).get("items") or []
+            _jj64 = [x for x in _cat64 if x.get("cat") == "찌개" or re.search(r"찌개|짜글이", str(x.get("name") or ""))]
+            _gk64 = [x for x in _cat64 if x.get("cat") == "국·탕" and not re.search(r"찌개|짜글이", str(x.get("name") or ""))]
+            _ot64 = [x for x in _cat64 if x.get("cat") not in ("찌개", "국·탕")]
+            if len(_jj64) + len(_gk64) + len(_ot64) != len(_cat64):
+                errors["v8964"].append("찌개/국·탕/기타 합이 전체 요리 수와 다름(노출 손실)")
+            if len(_jj64) < 1 or len(_gk64) < 1:
+                errors["v8964"].append(f"찌개/국·탕 분리 결과 이상 찌개 {len(_jj64)} · 국·탕 {len(_gk64)}")
+            if any(x in _gk64 for x in _jj64):
+                errors["v8964"].append("찌개·국탕 중복 요리 있음")
+            print(f"\n[v89.64 최종 마스터] 3D 아이콘 15/15(1페이지 5×2 확정 순서·2페이지 5×1) · 찌개 {len(_jj64)} · 국·탕 {len(_gk64)} · 기타 {len(_ot64)} = 전체 {len(_cat64)}종(손실 0)")
+        except Exception as _e64:
+            errors["v8964"].append(f"찌개/국·탕 분리 검사 실패 {_e64!r}")
+
+        # 가짜 별점·리뷰·할인%·구매수 0건 · 공용 메인 링크는 헤더 바로장보기 1곳만(데이터 0건)
+        for _bad64 in ("별점", "리뷰 수", "구매수", "할인%"):
+            if _bad64 in _h64:
+                errors["v8964"].append(f"가짜 수치 문구 남음: {_bad64}")
+        if _h64.count("link.coupang.com/a/jz0sMaaSBg") != 1 or 'id="topShop" href="https://link.coupang.com/a/jz0sMaaSBg"' not in _h64:
+            errors["v8964"].append(f"jz0sMaaSBg 링크는 헤더 바로장보기 1곳만 허용 (현재 {_h64.count('link.coupang.com/a/jz0sMaaSBg')}건)")
+        for _df64 in ("viral.json",):
+            try:
+                _raw64 = open(os.path.join(DATA, _df64), encoding="utf-8").read()
+                if "jz0sMaaSBg" in _raw64:
+                    errors["v8964"].append(f"{_df64} 에 jz0sMaaSBg 있음")
+            except Exception:
+                pass
+
+        # 오늘의 레시피 개수 정직 표기 — dailyN 실제 개수를 문구에 사용
+        if '"새 요리 " + dailyN + "종"' not in _h64:
+            errors["v8964"].append("오늘의 레시피 배너가 실제 dailyN 개수를 쓰지 않음")
+    except Exception as _e64:
+        errors["v8964"].append(f"v89.64 검사 실패 {_e64!r}")
+
 
     total = {k: len(v) for k, v in errors.items()}
     for k, v in errors.items():

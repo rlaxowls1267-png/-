@@ -2658,13 +2658,47 @@ def _catalog():
         return _CATALOG["data"] or {}
 
 
+_DURS = {"m": 0.0, "d": {}}
+
+
+def _durs_map():
+    """v89.64: 쇼츠 영상 길이(초) — data/shorts.json 의 dur. 카드 우상단 '▶ M:SS' 배지에 쓴다(파일 변경 시 다시 읽음)."""
+    path = os.path.join(DATA_DIR, "data", "shorts.json")
+    try:
+        mt = os.path.getmtime(path)
+        if _DURS["d"] and _DURS["m"] == mt:
+            return _DURS["d"]
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        items = (d or {}).get("items") or {}
+        out = {}
+        if isinstance(items, dict):
+            for k, v in items.items():
+                if isinstance(v, dict):
+                    try:
+                        out[str(k)] = int(v.get("dur") or 0)
+                    except Exception:
+                        pass
+        _DURS.update({"m": mt, "d": out})
+        return out
+    except Exception:
+        return _DURS["d"] or {}
+
+
 @app.get("/api/catalog")
 def api_catalog():
-    """v89.27: 홈 「전체 요리」 — 1,802종 카탈로그(8구분 cat·원가 per·칼로리 kcal·조리시간 cook_min·썸네일 thumb)."""
+    """v89.27: 홈 「전체 요리」 — 노출 카탈로그(8구분 cat·원가 per·칼로리 kcal·조리시간 cook_min·썸네일 thumb).
+    v89.64: 영상 길이 dur(초) 추가 — 홈 카드 우상단 '▶ M:SS' 배지용."""
     d = _catalog()
+    durs = _durs_map()
+    items = []
+    for it in (d.get("items") or []):
+        row = dict(it)
+        row["dur"] = int(durs.get(str(it.get("k")) or "") or it.get("dur") or 0)
+        items.append(row)
     resp = jsonify(updated=d.get("updated") or "", count=int(d.get("count") or 0),
                    cats=d.get("cats") or [], counts=d.get("counts") or {},
-                   items=d.get("items") or [])
+                   items=items)
     resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp
 
@@ -2676,11 +2710,14 @@ def api_daily_recipes():
     cat = _catalog()
     byk = {str(it.get("k")): it for it in (cat.get("items") or [])}
     out, miss = [], []
+    durs = _durs_map()
     for x in (d.get("items") or []):
         k = str((x.get("k") if isinstance(x, dict) else x) or "")
         it = byk.get(k)
         if it:
-            out.append(it)
+            row = dict(it)
+            row["dur"] = int(durs.get(k) or it.get("dur") or 0)
+            out.append(row)
         else:
             miss.append(k)
     date_s = str(d.get("date") or "")
