@@ -2181,12 +2181,12 @@ header.topbar{padding:5px 0 1px}
 .bdots i.on{width:13px;background:#fff}
 .bdots b{font-size:9px;font-weight:800;color:#fff;letter-spacing:.1px;line-height:1;margin-left:1px;font-variant-numeric:tabular-nums}
 
-/* ── 4. 3D 아이콘 탭 (1페이지 5×2 + 2페이지 5×1 스와이프, 높이 고정) ───── */
+/* ── 4. 3D 아이콘 탭 (1페이지 5×2 + 2페이지 3×2 스와이프, 높이 고정 · v89.67 전 탭 추가·간식 2페이지) ───── */
 .cat64{position:relative;margin-top:2px}
 .cat64-view{overflow:hidden}
 .cat64-track{display:flex;width:200%;transition:transform .34s cubic-bezier(.22,.72,.28,1);will-change:transform}
 .cat-page{width:50%;flex:0 0 50%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:2px;padding:4px 12px 0;min-height:162px;align-content:start}
-.cat-page.p2{align-content:center;padding-top:4px}
+.cat-page.p2{align-content:center;padding-top:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .cat64 .cat{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;padding:0;border:0;background:none;font-family:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 .cat64 .cat:active{transform:scale(.94)}
 .cat64 .cat-img{position:relative;width:60px;height:60px;display:flex;align-items:center;justify-content:center}
@@ -2630,12 +2630,12 @@ window.logoFail = function(img){
         <button class="bdots" id="bDots" type="button" aria-label="배너 1 / 5 — 다음 안내 보기"><i class="on"></i><i></i><i></i><i></i><i></i><b id="bDotsN">1/5</b></button>
       </section>
 
-      <!-- v89.64: 3D 아이콘 탭 — 1페이지 5×2(확정 순서) + 2페이지 5×1 스와이프(그리드 높이 162px 고정) -->
+      <!-- v89.67: 3D 아이콘 탭 — 1페이지 5×2(구이·찜 옆 전 · 반찬·무침) + 2페이지 3×2(간식·제철·편의점·주방·뉴스·전체요리) 스와이프(그리드 높이 162px 고정) -->
       <div class="cat64" id="cat64">
         <div class="cat64-view" id="catView">
           <div class="cat64-track" id="catTrack">
-            <div class="cat-page p1" id="catP1"><button class="cat" type="button" data-tab="오늘의 레시피" aria-label="오늘NEW — 오늘의 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/01_new.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill new">오늘NEW</span></button><button class="cat" type="button" data-tab="TOP100" aria-label="TOP100 — 유튜브 인기 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/10_top100.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill top">TOP100</span></button><button class="cat" type="button" data-tab="찌개" aria-label="찌개 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jjigae.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">찌개</span></button><button class="cat" type="button" data-tab="국·탕" aria-label="국·탕 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/guk.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">국·탕</span></button><button class="cat" type="button" data-tab="밥" aria-label="밥 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/05_bap.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">밥</span></button><button class="cat" type="button" data-tab="면" aria-label="면 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/04_myeon.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">면</span></button><button class="cat" type="button" data-tab="볶음" aria-label="볶음 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/06_bokkeum.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">볶음</span></button><button class="cat" type="button" data-tab="구이·찜" aria-label="구이·찜 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/07_gui.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">구이·찜</span></button><button class="cat" type="button" data-tab="반찬·무침" aria-label="반찬·무침 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/08_banchan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">반찬·무침</span></button><button class="cat" type="button" data-tab="간식" aria-label="간식 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/09_gan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">간식</span></button></div>
-            <div class="cat-page p2" id="catP2"><button class="cat" type="button" data-view="season" aria-label="제철 식재료 보기"><span class="cat-img"><img src="/static/icons/cat3d/02_season.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill season">제철</span></button><button class="cat" type="button" data-view="conv" aria-label="편의점 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/convenience.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">편의점 레시피</span></button><button class="cat" type="button" data-view="kit" aria-label="주방 필수템 보기"><span class="cat-img"><img src="/static/icons/cat3d/kit.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">주방 필수템</span></button><button class="cat" type="button" data-view="story" aria-label="식재료 뉴스 보기"><span class="cat-img"><img src="/static/icons/cat3d/news.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">식재료 뉴스</span></button><button class="cat" type="button" data-tab="전체요리" aria-label="전체요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/all.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">전체요리</span></button></div>
+            <div class="cat-page p1" id="catP1"><button class="cat" type="button" data-tab="오늘의 레시피" aria-label="오늘NEW — 오늘의 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/01_new.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill new">오늘NEW</span></button><button class="cat" type="button" data-tab="TOP100" aria-label="TOP100 — 유튜브 인기 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/10_top100.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill top">TOP100</span></button><button class="cat" type="button" data-tab="찌개" aria-label="찌개 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jjigae.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">찌개</span></button><button class="cat" type="button" data-tab="국·탕" aria-label="국·탕 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/guk.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">국·탕</span></button><button class="cat" type="button" data-tab="밥" aria-label="밥 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/05_bap.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">밥</span></button><button class="cat" type="button" data-tab="면" aria-label="면 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/04_myeon.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">면</span></button><button class="cat" type="button" data-tab="볶음" aria-label="볶음 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/06_bokkeum.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">볶음</span></button><button class="cat" type="button" data-tab="구이·찜" aria-label="구이·찜 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/07_gui.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">구이·찜</span></button><button class="cat" type="button" data-tab="전" aria-label="전 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jeon.webp?v=8967" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">전</span></button><button class="cat" type="button" data-tab="반찬·무침" aria-label="반찬·무침 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/08_banchan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">반찬·무침</span></button></div>
+            <div class="cat-page p2" id="catP2"><button class="cat" type="button" data-tab="간식" aria-label="간식 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/09_gan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label">간식</span></button><button class="cat" type="button" data-view="season" aria-label="제철 식재료 보기"><span class="cat-img"><img src="/static/icons/cat3d/02_season.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill season">제철</span></button><button class="cat" type="button" data-view="conv" aria-label="편의점 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/convenience.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">편의점 레시피</span></button><button class="cat" type="button" data-view="kit" aria-label="주방 필수템 보기"><span class="cat-img"><img src="/static/icons/cat3d/kit.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">주방 필수템</span></button><button class="cat" type="button" data-view="story" aria-label="식재료 뉴스 보기"><span class="cat-img"><img src="/static/icons/cat3d/news.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">식재료 뉴스</span></button><button class="cat" type="button" data-tab="전체요리" aria-label="전체요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/all.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">전체요리</span></button></div>
           </div>
         </div>
         <button class="swipe-ind" id="swipeInd" type="button" aria-label="카테고리 2페이지 보기"><span class="trk"><i class="th"></i></span></button>
@@ -3038,7 +3038,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.66";
+const APP_VER = "babgap-v89.67";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3292,7 +3292,7 @@ function hpClose(){
    v89.28: 「전체요리」 탭은 찌개·국·탕·한식 메인 우선(homeAllOrdered) — 개별 구분 탭은 기존 조회수순 그대로. */
 let HOME = {all: [], uniq: [], ordered: [], daily: null, meta: null, viral: null, tab: "오늘의 레시피", limit: 10, sig: "", busy: false};
 const HOME_PAGE = 20;
-const HOME_TABS = ["오늘의 레시피", "전체요리", "밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"];
+const HOME_TABS = ["오늘의 레시피", "전체요리", "밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "전", "반찬·무침", "간식"];
 function homeNoteHtml(updated){
   const dt = String(updated || "").replace(/-/g, ".");
   return "조회수·원가·칼로리는 " + escHtml(dt) + " 기준 · 원가는 쿠팡 최저가 단가<br>칼로리는 농촌진흥청 국가표준식품성분표 100g 기준 · 최신 데이터 · 조회수순";
@@ -3526,12 +3526,23 @@ function drawHomeTabs(){
 function homeIsJjigaeName(it){ return /찌개|짜글이/.test(String((it && it.name) || "")); }
 /* v89.65: 이름이 '탕'으로 끝나는 요리(마라탕·얼큰 계란탕 등)는 찌개가 아니라 국·탕 탭에 보인다 — 두 탭 겹침 0·누락 0 */
 function homeIsTangName(it){ return /탕$/.test(String((it && it.name) || "").trim()); }
+/* v89.67: 전(부침개) 탭 — 부쳐 먹는 진짜 '전'만(이름이 전·부침개·빈대떡·지짐으로 끝남 · 45종).
+   전골 · 전복 · 전분 · 전자레인지/전자렌지 · 전주 · 전찌개 · 메밀전병 · 전통 처럼 '전'이 든 다른 말은 제외.
+   반찬·무침 탭은 전 45종을 빼고 보여 준다 — 찌개/국·탕처럼 두 탭 겹침 0 · 전체요리 밖 누락 0. */
+const HOME_JEON_BAD = /전골|전복|전분|전자레인지|전자렌지|전주|전찌개|전병|전통/;
+function homeIsJeon(it){
+  const nm = String((it && it.name) || "").trim();
+  if(!nm || HOME_JEON_BAD.test(nm)) return false;
+  return /(전|부침개|빈대떡|지짐)$/.test(nm.replace(/\s+/g, ""));
+}
 function homeTabItems(){
   if(HOME.tab === "오늘의 레시피") return (HOME.daily && HOME.daily.items) || [];
   if(HOME.tab === "TOP100") return HOME.viral || [];
   if(HOME.tab === "전체요리") return HOME.ordered || [];
   if(HOME.tab === "찌개") return (HOME.uniq || []).filter(it => (it.cat === "찌개" || homeIsJjigaeName(it)) && !homeIsTangName(it));
   if(HOME.tab === "국·탕") return (HOME.uniq || []).filter(it => (it.cat === "국·탕" || (it.cat === "찌개" && homeIsTangName(it))) && !homeIsJjigaeName(it));
+  if(HOME.tab === "전") return (HOME.uniq || []).filter(homeIsJeon);
+  if(HOME.tab === "반찬·무침") return (HOME.uniq || []).filter(it => it.cat === "반찬·무침" && !homeIsJeon(it));
   return (HOME.uniq || []).filter(it => it.cat === HOME.tab);
 }
 function homeSetTab(tab){

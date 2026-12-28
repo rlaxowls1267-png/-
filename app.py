@@ -2286,6 +2286,21 @@ def _mood_search(q_raw):
             "results": out}
 
 
+# ── v89.67: '전' 단일어 검색 가드 — 부쳐 먹는 진짜 전만 ─────────────────────────────
+# 검색창에 '전' 한 글자만 넣으면 이름·노출 제목에 '전'이 든 요리가 전부 끌려와 전골·전복·전분·
+# 전자레인지·전주·전찌개·메밀전병·전통까지 섞였다. '전' 검색일 때는 이름이 전(부침개·빈대떡·
+# 지짐)으로 끝나는 진짜 전만 돌려준다. '전골'·'전복'처럼 직접 검색하면 기존 검색 그대로 동작한다.
+_JEON_BAD_RE = re.compile(r"전골|전복|전분|전자레인지|전자렌지|전주|전찌개|전병|전통")
+_JEON_END_RE = re.compile(r"(전|부침개|빈대떡|지짐)$")
+
+
+def _is_jeon_dish(name):
+    nm = str(name or "").strip()
+    if not nm or _JEON_BAD_RE.search(nm):
+        return False
+    return bool(_JEON_END_RE.search(re.sub(r"\s+", "", nm)))
+
+
 @app.get("/api/search")
 def api_search():
     q_raw = (request.args.get("q") or "").strip()
@@ -2338,10 +2353,15 @@ def api_search():
                 best = 1
         if best is not None:
             hits.append((best, d))
+    # v89.67: '전' 단일어 검색 — 진짜 부쳐 먹는 전만. 전골·전복·전분·전자레인지·전찌개·메밀전병 등은
+    #   이름·노출 제목에 '전'이 있어도 끌어오지 않는다(전골·전복을 직접 치면 기존 검색 그대로).
+    _jeon_only = (q == "전")
+    if _jeon_only:
+        hits = [(sc, d) for sc, d in hits if _is_jeon_dish(d.get("name"))]
     if hits and not is_ing:
         hits.sort(key=lambda x: (x[0], not x[1].get("has_items", True), len(x[1].get("name") or "")))
         out = []
-        for sc, d in hits[:40]:
+        for sc, d in hits[:(60 if _jeon_only else 40)]:
             row = row_summary(d)
             row["match"] = "이름"
             out.append(row)

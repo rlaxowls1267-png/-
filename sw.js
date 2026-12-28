@@ -168,7 +168,8 @@
 // v89.65: 🍽️ 노출 전체 요리 1,251종에 식욕 당기는 display_title 적용(편의점 제외·원본 name 불변·검색은 name+display_title 둘 다) · 찌개 탭에서 이름이 '탕'인 요리(마라탕·얼큰 계란탕)를 국·탕 탭으로 분리 · 상세 '− N인분 +' 간격 정리
 // v89.66: 🎨 제철·편의점 2열 리뉴얼 통일 — 제철 상세 '이 재료로 만드는 요리'·편의점 꿀조합을 홈 master64Card 2열 큰 카드로 · 제철 목록 스카이 톤 정리 · 버튼 문구 전수 '인기상품 구경하기 ↗' · 유료 육수(코인육수 등) 복구 · 경량 영상 4편 static/reels/
 // v89.49: 🔧 Wave 3 — 확정 기준 4종(100만 하한 폐지·viral 쇼츠 기준 통일 / 무수량 재료 '적당량' 0원 / 범위 수량 중간값 원가 / 숨김 35종 유지) · 보류 251종 중 18종 교정 · 된장찌개 소개글 다듬기
-const CACHE = "babgap-v89.66";
+// v89.67: 🥞 전 전용 탭 추가 — 1페이지 5×2 '구이·찜' 옆에 전(jeon.webp 3D 아이콘) · 간식은 2페이지 맨 앞 3×2 6탭으로 이동 · 전 탭은 진짜 부쳐 먹는 전 45종만(전골·전복·전분·전자레인지·전찌개·메밀전병 제외 · 반찬·무침과 겹침 0) · 검색어 '전' 오탐 제외
+const CACHE = "babgap-v89.67";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
