@@ -1968,6 +1968,52 @@ body.in-detail #readProg{display:block}
 #v2TodayLine{margin:8px 0 0;padding:8px 10px;border-radius:12px;background:#F2F8FF;border:1px solid #BFDCFF;text-align:center;font-size:11.5px;font-weight:800;color:#0B4FC4;letter-spacing:-.2px;line-height:1.2}
 #v2TodayLine b{display:inline-block;margin-right:4px;padding:2px 6px;border-radius:6px;background:#0E5FD6;color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.2px;vertical-align:1px}
 #v2TodayLine[hidden]{display:none}
+/* ══ v89.61: 오늘의 레시피 첫 화면 — A안 토글 별·글로우 + C안 상단 배너(날짜 동적) + A안 카드 하이라이트 (NEW 리본·TODAY 배지 없음) ══ */
+#v2Chips .uchip[data-tab="오늘의 레시피"]{position:relative;z-index:2;animation:bg61ChipGlow 2.2s ease-in-out 0s infinite}
+#v2Chips .uchip[data-tab="오늘의 레시피"] .today-star{display:inline-block;margin-left:3px;font-size:11px;line-height:1;color:#CDE6FF;text-shadow:0 0 6px rgba(190,225,255,.95),0 0 2px #fff;transform-origin:50% 50%;animation:bg61Twinkle 1.5s ease-in-out 0s infinite}
+#v2Chips .uchip[data-tab="오늘의 레시피"][aria-pressed="false"] .today-star{color:#4C8FEA;text-shadow:0 0 5px rgba(120,180,255,.7)}
+@keyframes bg61ChipGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(70,150,255,0),0 4px 12px rgba(14,95,214,.26)}
+  50%{box-shadow:0 0 0 4px rgba(70,150,255,.24),0 6px 20px rgba(36,124,255,.48)}
+}
+@keyframes bg61Twinkle{
+  0%,100%{opacity:.35;transform:scale(.8) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.18) rotate(22deg)}
+}
+#v2Banner{position:relative;overflow:hidden;margin:8px 0 0;padding:8px 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;border:1px solid #0E5FD6;background:linear-gradient(100deg,#1569E0 0%,#0E5FD6 46%,#2E8BFF 100%);box-shadow:0 4px 14px rgba(14,95,214,.28);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+#v2Banner[hidden]{display:none}
+#v2Banner .tb-date{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);font-size:9.5px;font-weight:900;letter-spacing:.1px;white-space:nowrap}
+#v2Banner .tb-txt{white-space:nowrap}
+#v2Banner .tb-txt em{font-style:normal;color:#FFE45C;font-weight:900}
+#v2Banner .tb-sp{position:absolute;font-style:normal;color:#FFE45C;line-height:1;text-shadow:0 0 8px rgba(255,228,92,.85);pointer-events:none}
+#v2Banner .tb-sp1{top:3px;right:10px;font-size:11px;animation:bg61Twinkle 1.4s ease-in-out 0s infinite}
+#v2Banner .tb-sp2{bottom:2px;right:24px;font-size:9px;color:#FFFFFF;animation:bg61Twinkle 1.4s ease-in-out .5s infinite}
+#v2Banner::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:40%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 25%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 75%,rgba(255,255,255,0) 100%);transform:translateX(-140%) skewX(-18deg);pointer-events:none;animation:bg61BannerSweep 2.6s ease-in-out .3s infinite}
+@keyframes bg61BannerSweep{
+  0%{transform:translateX(-140%) skewX(-18deg)}
+  60%,100%{transform:translateX(360%) skewX(-18deg)}
+}
+#v2Grid.is-daily .tile{border-color:#8CC0FF;animation:bg61FadeUp .46s cubic-bezier(.22,.72,.28,1) 0s 1 backwards,bg61CardGlow 3.2s ease-in-out 0s infinite}
+#v2Grid.is-daily .tile:nth-child(1){animation-delay:.04s,.55s}
+#v2Grid.is-daily .tile:nth-child(2){animation-delay:.08s,.55s}
+#v2Grid.is-daily .tile:nth-child(3){animation-delay:.12s,.55s}
+#v2Grid.is-daily .tile:nth-child(4){animation-delay:.16s,.55s}
+#v2Grid.is-daily .tile:nth-child(5){animation-delay:.20s,.55s}
+#v2Grid.is-daily .tile:nth-child(6){animation-delay:.24s,.55s}
+#v2Grid.is-daily .tile:nth-child(7){animation-delay:.28s,.55s}
+#v2Grid.is-daily .tile:nth-child(8){animation-delay:.32s,.55s}
+#v2Grid.is-daily .tile:nth-child(9){animation-delay:.36s,.55s}
+@keyframes bg61FadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bg61CardGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(124,182,255,.30),0 5px 14px rgba(24,108,230,.14),inset 0 1px 0 rgba(255,255,255,.95)}
+  50%{box-shadow:0 0 0 2px rgba(102,170,255,.48),0 0 16px rgba(70,150,255,.30),0 6px 16px rgba(24,108,230,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+}
+@media (prefers-reduced-motion: reduce){
+  #v2Chips .uchip[data-tab="오늘의 레시피"],#v2Chips .uchip[data-tab="오늘의 레시피"] .today-star,#v2Banner::after,#v2Banner .tb-sp,#v2Grid.is-daily .tile{animation:none}
+}
 
 /* ⑥ 인분 스테퍼 (− N인분 +) */
 #viewDetail .rserv{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 0}
@@ -2214,6 +2260,7 @@ window.logoFail = function(img){
             <button class="wishpill empty" id="wishOpen" type="button" aria-label="찜한 요리 목록 열기"><span class="wheart" aria-hidden="true">♥</span>찜한 요리 <b id="wishCnt">0</b></button>
           </div></div>
         <div class="uchips v2tabs" id="v2Chips" role="group" aria-label="요리 구분 탭"></div>
+        <div class="todaybanner" id="v2Banner" hidden><span class="tb-date" id="v2BDate"></span><span class="tb-txt">방금 올라온 <em id="v2BNew">새 요리 9종</em>!</span><span class="tb-sp tb-sp1" aria-hidden="true">✦</span><span class="tb-sp tb-sp2" aria-hidden="true">✧</span></div>
         <p class="todayline" id="v2TodayLine" hidden><b>NEW</b> 매일 오후 3시 새 요리 9종</p>
         <p class="ainote">📸 음식 사진은 AI 생성 이미지 · 누르면 원가·재료·참고 쇼츠 확인</p>
         <div class="v2grid" id="v2Grid"></div>
@@ -2560,7 +2607,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.60";
+const APP_VER = "babgap-v89.61";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -2706,6 +2753,11 @@ function setView(v){
 
 function goHome(){
   setView("home");
+  /* v89.61: 홈으로 복귀하면 오늘의 레시피 3×3 으로 돌아온다 */
+  if(HOME.tab !== "오늘의 레시피"){
+    HOME.tab = "오늘의 레시피"; HOME.limit = 9;
+    if(HOME.sig) drawHome();
+  }
   loadTrending();
   hpClose();
 }
@@ -2803,9 +2855,10 @@ function hpClose(){
 }
 
 /* v89.27: 홈 「전체 요리」 — 노출 1,802종을 8구분 탭(밥·찌개·국·탕·면·볶음·구이·찜·반찬·무침·간식)으로
-   나누고, 윗줄은 「오늘의 레시피」(매일 15:00 새 식사 9종) | 「전체요리」 50:50. 기본 선택은 전체요리.
+   나누고, 윗줄은 「오늘의 레시피」(매일 15:00 새 식사 9종) | 「전체요리」 50:50.
+   v89.61: 기본 선택은 「오늘의 레시피」 — 첫 진입·홈으로 복귀 모두 오늘의 레시피 3×3 이 먼저 보인다(전체요리 등 직접 누른 탭은 그대로 동작).
    v89.28: 「전체요리」 탭은 찌개·국·탕·한식 메인 우선(homeAllOrdered) — 개별 구분 탭은 기존 조회수순 그대로. */
-let HOME = {all: [], uniq: [], ordered: [], daily: null, meta: null, tab: "전체요리", limit: 9, sig: "", busy: false};
+let HOME = {all: [], uniq: [], ordered: [], daily: null, meta: null, tab: "오늘의 레시피", limit: 9, sig: "", busy: false};
 const HOME_PAGE = 27;
 const HOME_TABS = ["오늘의 레시피", "전체요리", "밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"];
 function homeNoteHtml(updated){
@@ -3014,7 +3067,8 @@ function drawHomeTabs(){
   if(!box) return;
   if(box.dataset.ready !== "1"){
     box.innerHTML = HOME_TABS.map((t, i) => '<button type="button" class="uchip' + (i < 2 ? " span2" : "") +
-      '" data-tab="' + escAttr(t) + '" aria-pressed="false">' + escHtml(t) + '</button>').join("");
+      '" data-tab="' + escAttr(t) + '" aria-pressed="false">' + escHtml(t) +
+      (t === "오늘의 레시피" ? '<span class="today-star" aria-hidden="true">✦</span>' : '') + '</button>').join("");
     box.dataset.ready = "1";
     box.querySelectorAll(".uchip").forEach(b => { b.onclick = () => homeSetTab(b.dataset.tab); });
   }
@@ -3036,14 +3090,34 @@ function homeSetTab(tab){
   drawHome();
   if($("v2Box") && $("v2Box").scrollIntoView){ try{ $("v2Box").scrollIntoView({block:"start", behavior:"smooth"}); }catch(_){} }
 }
+function dailyBadgeTxt(){
+  /* v89.61: C안 상단 배너 날짜 — daily_recipes.json 의 badge(서버가 date 로 계산) → 없으면 date 로 직접 */
+  const d = HOME.daily || {};
+  let t = String(d.badge || "").replace("오늘", "").trim();
+  if(!t && d.date){
+    const m = String(d.date).match(/^\d{4}-(\d{2})-(\d{2})$/);
+    if(m){ try{ t = Number(m[1]) + "." + m[2] + " (" + "일월화수목금토"[new Date(d.date + "T00:00:00").getDay()] + ")"; }catch(_){} }
+  }
+  return t;
+}
 function drawHome(){
-  const grid = $("v2Grid"), more = $("v2More"), title = $("v2Title"), day = $("v2Day"), line = $("v2TodayLine");
+  const grid = $("v2Grid"), more = $("v2More"), title = $("v2Title"), day = $("v2Day"), line = $("v2TodayLine"), banner = $("v2Banner");
   if(!grid) return;
   drawHomeTabs();
   const isToday = HOME.tab === "오늘의 레시피";
   if(title) title.innerHTML = isToday ? '오늘의 <span class="gold-h2">레시피</span>' : '전체 <span class="gold-h2">요리</span>';
   if(day){ day.hidden = !isToday; day.textContent = isToday ? ((HOME.daily && HOME.daily.badge) || "") : ""; }
-  if(line){ line.hidden = !isToday; line.innerHTML = '<b>NEW</b> ' + escHtml((HOME.daily && HOME.daily.label) || "매일 오후 3시 새 요리 9종"); }
+  const dailyN = isToday ? ((HOME.daily && HOME.daily.items) || []).length : 0;
+  if(line){ line.hidden = true; line.innerHTML = '<b>NEW</b> ' + escHtml((HOME.daily && HOME.daily.label) || "매일 오후 3시 새 요리 9종"); }
+  if(banner){
+    banner.hidden = !(isToday && dailyN > 0);
+    if(isToday && dailyN > 0){
+      const bd = $("v2BDate"), bn = $("v2BNew");
+      if(bd) bd.textContent = dailyBadgeTxt();
+      if(bn) bn.textContent = "새 요리 " + dailyN + "종";
+    }
+  }
+  grid.classList.toggle("is-daily", isToday);
   const all = homeTabItems();
   const list = isToday ? all.slice(0, 9) : all.slice(0, HOME.limit);
   grid.innerHTML = "";

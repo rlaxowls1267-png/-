@@ -161,8 +161,9 @@
 // v89.58: 🔧 Wave 12 — 구이·찜 241종 무보류 최종 처리(적용 192·숨김 49 → 노출 1,316종 · viral TOP100 2종 교체·2종 승격)
 // v89.59: 🔧 Wave 13 — 반찬·무침 316종 무보류 최종 처리(적용 238·숨김 74 → 노출 1,242종 · viral TOP100 7종 교체·7종 승격)
 // v89.60: 🍽️ 오늘의 레시피 2026-12-28 신규 9종 정식 추가(판메밀·모둠버섯찜·소고기 버섯밥·버섯냄비밥·소고기 산적·냉면김치·바지락해장국·다시마채볶음·감자된장국 → 노출 1,251종)
+// v89.61: ✨ 홈 기본 첫 화면을 「오늘의 레시피」 3×3 으로 고정 + 확정 효과(A안 토글 별·글로우, C안 날짜 배너 「방금 올라온 새 요리 9종!」, A안 카드 하이라이트)
 // v89.49: 🔧 Wave 3 — 확정 기준 4종(100만 하한 폐지·viral 쇼츠 기준 통일 / 무수량 재료 '적당량' 0원 / 범위 수량 중간값 원가 / 숨김 35종 유지) · 보류 251종 중 18종 교정 · 된장찌개 소개글 다듬기
-const CACHE = "babgap-v89.60";
+const CACHE = "babgap-v89.61";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
