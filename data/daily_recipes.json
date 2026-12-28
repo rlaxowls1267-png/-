@@ -1,17 +1,17 @@
 {
- "date": "2026-12-27",
- "updated_at": "2026-12-27T17:40:41+09:00",
+ "date": "2026-12-28",
+ "updated_at": "2026-12-28T15:25:59+09:00",
  "label": "매일 오후 3시 새 요리 9종",
  "rule": "새 요리는 항상 식사·식사대용 — 디저트·음료·빵·간식 제외",
  "items": [
-  "chadol-doenjang-sulbap-yt",
-  "myeongran-muchim-yt",
-  "eomuk-kongnamul-jjim-yt",
-  "meokneun-insaeng-jjimdak-yt",
-  "sogogi-kongnamul-bap-yt",
-  "spam-gamja-gochujang-jjigae-yt",
-  "daepae-samgyeop-deopbap-yt",
-  "chadol-doenjang-guksu-yt",
-  "ojingeo-tongjjim-yt"
+  "pan-memil-yt",
+  "modeum-beoseot-jjim-yt",
+  "sogogi-beoseot-bap-yt",
+  "beoseot-naembi-bap-yt",
+  "sogogi-sanjeok-yt",
+  "naengmyeon-gimchi-yt",
+  "bajirak-haejangguk-yt",
+  "dasimachae-bokkeum-yt",
+  "gamja-doenjangguk-yt"
  ]
 }
