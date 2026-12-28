@@ -228,7 +228,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964", "v8965"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964", "v8965", "v8966"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -812,7 +812,7 @@ def main():
         html2 = open(INDEX, encoding="utf-8").read()
         for need in ('id="viewConv"', 'id="viewConvDetail"', 'id="tabConv"',
                      "편의점 꿀조합", "api/convenience", 'id="convHits"',
-                     "function convBuyLink(it)", ">상품 보기 ↗</a>"):
+                     "function convBuyLink(it)", ">인기상품 구경하기 ↗</a>"):
             if need not in html2:
                 errors["conv"].append(f"index.html 에 {need} 없음")
         # v89.7: 편의점 품목은 요리 상세와 같은 단일 '상품 보기 ↗' 링크(쿠팡 파트너스 인기 상품) — 2버튼(linkBtns) 제거
@@ -1053,7 +1053,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.65' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.66' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v89.63 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1318,7 +1318,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.65' not in sw_v:
+        if 'babgap-v89.66' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v89.63 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.65"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.66"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2116,49 +2116,17 @@ def main():
             "#v2Grid .tile .txt{position:static;display:block;width:100%;margin-top:8px;padding:0;text-align:center;pointer-events:none}",
             "#v2Grid .tile .nm{display:block;width:100%;font-family:'Cafe24Ssurround','Apple SD Gothic Neo',sans-serif;font-weight:700;font-size:var(--fs,14px);line-height:1.22;color:#16325C;letter-spacing:-.35px;transform:none;-webkit-text-stroke:0;paint-order:normal;filter:none;text-shadow:none;text-align:center}",
             "#v2Grid .tile .nm span{display:block;white-space:nowrap;width:max-content;margin:0 auto}",
-            "#convHits .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;padding:8px 4px 9px;border:1.5px solid #D3E6FF;border-radius:18px;background:linear-gradient(180deg,#FFFFFF 0%,#F4FAFF 100%)",
-            "#convHits .tile .ph{position:relative;display:block;width:84px;height:84px;aspect-ratio:auto;flex:0 0 auto;border-radius:50%;margin:0 auto;background:#E6F1FF;overflow:hidden;box-shadow:0 0 0 2px #B7D8FF, 0 4px 10px rgba(24,108,230,.15)}",
-            "#convHits .tile .shade,#convHits .tile .bshade{display:none}",
-            "#convHits .tile .nm{display:block;width:100%;font-family:'Cafe24Ssurround','Apple SD Gothic Neo',sans-serif;font-weight:700;font-size:var(--fs,14px);line-height:1.22;color:#16325C;letter-spacing:-.35px;transform:none;-webkit-text-stroke:0;paint-order:normal;filter:none;text-shadow:none;text-align:center}",
-            "#convHits .cchips{position:static;display:flex;justify-content:center;align-items:center;gap:3px;max-width:100%;margin-top:auto;padding-top:4px;pointer-events:none}",
         ]
         for _n in _tc_need:
             if _n not in html_v:
                 errors["tile_circle"].append(f"v89.10 원형 타일 CSS 없음: {_n[:80]}…")
         _vc = re.search(r"function viralCard\(it\)\{(.*?)\n\}", html_v, re.S)
-        _cc = re.search(r"function convTile\(x\)\{(.*?)\n\}", html_v, re.S)
-        if not _vc:
-            errors["tile_circle"].append("viralCard 함수를 찾지 못함")
-        else:
-            _vs = _vc.group(1)
-            if "const fs = lines.length === 1 ? 15 : 14;" not in _vs:
-                errors["tile_circle"].append("viralCard 이름 기본 크기가 1줄 15·2줄 14가 아님")
-            if "class=\"shade\"" in _vs or "class=\"bshade\"" in _vs:
-                errors["tile_circle"].append("viralCard 에 사진 위 어두운 덮개(.shade)가 남아 있음")
-            if "'<span class=\"txt\"><span class=\"nm\" data-fs=\"' + fs" not in _vs or "</span>'+\n    " + "'<span class=\"txt\">" not in _vs:
-                pass
-            _p_end = _vs.find("</span>' +")
-            _t_st = _vs.find("'<span class=\"txt\">")
-            if not (0 < _p_end < _t_st):
-                errors["tile_circle"].append("viralCard: 이름(.txt)이 사진(.ph) 밖 아래 줄로 분리되지 않음")
-        if not _cc:
-            errors["tile_circle"].append("convTile 함수를 찾지 못함")
-        else:
-            _cs = _cc.group(1)
-            if "const base = one ? 15 : 14;" not in _cs:
-                errors["tile_circle"].append("convTile 이름 기본 크기가 1줄 15·2줄 14가 아님")
-            if "class=\"shade\"" in _cs or "class=\"bshade\"" in _cs:
-                errors["tile_circle"].append("convTile 에 사진 위 어두운 덮개(.shade/.bshade)가 남아 있음")
-            _p_end = _cs.find("\n    '</span>' +")
-            _t_st = _cs.find("'<span class=\"txt\">")
-            _c_st = _cs.find("'<span class=\"cchips\">")
-            if not (0 < _p_end < _t_st < _c_st):
-                errors["tile_circle"].append("convTile: 이름(.txt)·칩(.cchips)이 사진(.ph) 밖 아래로 분리되지 않음")
-        if html_v.count('className = "tile ') != 2:
-            errors["tile_circle"].append(f"v89.10: .tile 을 쓰는 카드가 viralCard·convTile 2곳이 아님({html_v.count('className = \"tile ')}곳)")
+        # v89.66: 편의점 #convHits 는 원형 3열 타일 → 홈 master64Card 2열 큰 카드(dcard)로 교체됨. 남은 .tile 카드는 viralCard 1곳뿐.
+        if html_v.count('className = "tile ') != 1:
+            errors["tile_circle"].append(f"v89.10: .tile 을 쓰는 카드가 viralCard 1곳이 아님({html_v.count('className = \"tile ')}곳)")
         if "seasonHits .tile" in html_v or "querySelectorAll(\".tile\")" in html_v:
             errors["tile_circle"].append("v89.10: 확인되지 않은 다른 .tile 그리드 사용처가 있음")
-        print(f"\n[원형 타일 v89.10] 홈 #v2Grid·편의점 #convHits 원형(84px)+아래 이름(Cafe24Ssurround #16325C) CSS·구조 검사")
+        print(f"\n[원형 타일 v89.10] 홈 #v2Grid 원형(84px)+아래 이름(Cafe24Ssurround #16325C) CSS·구조 검사 (v89.66 편의점은 2열 dcard)")
     except Exception as e:                             # noqa: BLE001
         errors["tile_circle"].append(f"원형 타일 가드 실패 {e!r}")
 
@@ -2600,11 +2568,10 @@ def main():
             'if(HOME.tab === "찌개")', 'if(HOME.tab === "국·탕")',
             'id="d64Hero"', 'id="d64Back"', 'id="d64ShareBtn"', 'id="d64WishSlot"',
             'id="d64YtPill"', 'id="d64PhotoCnt"', 'id="d64Hi"', 'id="d64Attrs"', 'id="d64Per"',
-            'id="d64Psub"', 'id="d64Ptot"', 'id="d64CoreRow"', 'id="d64Sauces"', 'id="d64Cart"', 'id="d64CoreGo"',
-            '장보기 목록 담기', '핵심 재료 쿠팡가 확인', 'function renderD64Header', 'function renderD64Core',
-            'SHOP_KEY = "bg_shop"', 'function toggleShopList', 'function openShopSheet',
+            'id="d64Psub"', 'id="d64Ptot"', 'id="d64CoreRow"', 'id="d64Sauces"', 'id="d64CoreGo"',
+            '핵심 재료 인기상품 구경하기', 'function renderD64Header', 'function renderD64Core',
             'body.v-detail .app{padding-left:0', '#viewDetail .d64-hero{position:relative;height:382px',
-            'const APP_VER = "babgap-v89.65"',
+            'const APP_VER = "babgap-v89.66"',
         ]
         for _n64 in _need64:
             if _n64 not in _h64:
@@ -2760,6 +2727,137 @@ def main():
         print(f"\n[v89.65 display_title] 전체요리 {len(_items65)}종 + TOP100 전용 {len(_x65)}종 · 편의점 0 · 길이 10~24자 · 금지어 0 · 중복 0")
     except Exception as _e65:
         errors["v8965"].append(f"v89.65 검사 실패 {_e65!r}")
+
+
+    # 42) v89.66 — 제철 상세·목록 + 편의점 꿀조합 2열 리뉴얼 통일 (홈 master64Card 스타일 · 데이터 무변경)
+    try:
+        _h66 = open(INDEX, encoding="utf-8").read()
+        _app66 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        _need66 = [
+            'const APP_VER = "babgap-v89.66"',
+            'class="v2grid cards64" id="convHits"', 'class="seadishes cards64" id="seaDishes"',
+            '#seaDishes.cards64, #convHits.cards64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))',
+            '#seaDishes.cards64 .dcard-ph, #convHits.cards64 .dcard-ph{position:relative;display:block;width:100%;aspect-ratio:16/10',
+            'border:1.5px solid #8CC0FF', '#convHits.cards64 .dcard-ph{border-radius:14px}',
+            "#seaDishes.cards64 .dcard-title, #convHits.cards64 .dcard-title{margin-top:6px;font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:14px;line-height:1.26;letter-spacing:-.35px;color:#16325C;min-height:36px;display:-webkit-box;-webkit-line-clamp:2",
+            '#seaDishes.cards64 .dcard-check{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:800;color:var(--accent)',
+            '.seacard64{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #CFE4FA;border-radius:18px',
+            '.seacard64 .sc-ph{position:relative;flex:0 0 auto;display:block;width:106px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1.5px solid #8CC0FF',
+            '.seacard64 .sc-dishes b{font-size:15.5px;font-weight:900;color:#0E5FD6',
+            '.seacard64 .sc-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:28px',
+            'a.textContent = "인기상품 구경하기 ↗";',
+        ]
+        for _n66 in _need66:
+            if _n66 not in _h66:
+                errors["v8966"].append(f"v89.66 요소 없음(index.html): {_n66[:90]}")
+        for _a66 in ('"kcal": (_cal66[0] if _cal66 else 0)', '"views": int(_sh66.get("views") or 0)',
+                     '"dur": int(durs.get(_k66) or _sh66.get("dur") or 0)', '"has_shorts": bool(_sh66)'):
+            if _a66 not in _app66:
+                errors["v8966"].append(f"v89.66 제철 요리 카드 필드 없음(app.py): {_a66}")
+        # 제철 상세 카드 = master64Card 재사용(2줄 display_title·1인분·kcal·조회수·실측 검증·영상 길이) — 가짜 수치 금지
+        _s66a = _h66.find("function seaDishCard(x){"); _s66b = _h66.find("function drawSeaMore(){", _s66a)
+        _sd66 = _h66[_s66a:_s66b] if _s66a >= 0 and _s66b > _s66a else ""
+        if "master64Card(" not in _sd66 or ".display_title" not in _sd66 or "x.per" not in _sd66 or "x.kcal" not in _sd66:
+            errors["v8966"].append("v89.66 seaDishCard 가 master64Card 2열 큰 카드를 쓰지 않음")
+        if "한 그릇 " in _sd66 or "sddesc" in _sd66:
+            errors["v8966"].append("v89.66 seaDishCard 에 옛 3열 카드 문구/클래스가 남음")
+        # 편의점 목록 카드 = 원본 이름 그대로(dcard-title) + 실측 가격/재료/단계 필 배지, display_title 미사용
+        _c66a = _h66.find("function convTile(x){"); _c66b = _h66.find("function drawConv(d){", _c66a)
+        _ct66 = _h66[_c66a:_c66b] if _c66a >= 0 and _c66b > _c66a else ""
+        if not _ct66:
+            errors["v8966"].append("v89.66 convTile 함수를 찾지 못함")
+        else:
+            for _ck66 in ('b.className = "dcard"', 'class="dcard-ph"', 'class="dcard-title"', 'class="dcard-chips"',
+                          'cchip price', 'cchip ing', 'cchip step', 'openConvDish(x.k)'):
+                if _ck66 not in _ct66:
+                    errors["v8966"].append(f"v89.66 convTile 요소 없음: {_ck66}")
+            if 'escHtml(x.name || "")' not in _ct66:
+                errors["v8966"].append("v89.66 convTile 이 원본 이름(x.name)을 제목으로 쓰지 않음")
+            if "display_title" in _ct66:
+                errors["v8966"].append("v89.66 convTile 에 display_title 이 섞임 — 편의점은 원본 제목 유지")
+            if 'className = "tile' in _ct66 or 'class="ph"' in _ct66 or 'cchips' in _ct66:
+                errors["v8966"].append("v89.66 convTile 에 옛 원형 3열 타일 마크업이 남음")
+            if "CONV_PRICE[x.k]" not in _ct66:
+                errors["v8966"].append("v89.66 convTile 가 실측 가격표(CONV_PRICE)만 가격 배지로 쓰지 않음")
+        # 제철 상세 '제철 재료 장보기' 버튼 라벨 = 인기상품 구경하기 ↗ (라이브 상세 카드와 통일) · 목록엔 상품 줄 없음
+        _sl66a = _h66.find("function seaShopLink("); _sl66b = _h66.find("function renderSeaShopCard(", _sl66a)
+        _sl66 = _h66[_sl66a:_sl66b] if _sl66a >= 0 and _sl66b > _sl66a else ""
+        if 'a.textContent = "인기상품 구경하기 ↗";' not in _sl66:
+            errors["v8966"].append("v89.66 제철 장보기 버튼 라벨이 '인기상품 구경하기 ↗' 이 아님")
+        if '상품 보기' in _sl66:
+            errors["v8966"].append("v89.66 제철 장보기 버튼에 옛 '상품 보기' 문구가 남음")
+        _sc66a = _h66.find("function seaCard(it){"); _sc66b = _h66.find("function drawSeasonMonth(){", _sc66a)
+        _sc66 = _h66[_sc66a:_sc66b] if _sc66a >= 0 and _sc66b > _sc66a else ""
+        if 'b.className = "seacard64"' not in _sc66 or '요리 보기 ›' not in _sc66:
+            errors["v8966"].append("v89.66 seaCard 가 seacard64 카드/'요리 보기 ›' 를 쓰지 않음")
+        if 'shop' in _sc66.lower() or '상품 보기' in _sc66:
+            errors["v8966"].append("v89.66 seaCard(목록)에 상품 줄이 남음 — 상세 카드만")
+        # 가짜 별점·리뷰·할인%·구매수 0건 (v89.66 추가 마크업 포함)
+        for _bad66 in ("별점", "리뷰 수", "구매수", "할인%"):
+            if _bad66 in _ct66 or _bad66 in _sc66 or _bad66 in _sd66:
+                errors["v8966"].append(f"v89.66 가짜 수치 문구 남음: {_bad66}")
+        # v89.66 추가 지시: ① 핵심 소스 3종 가로 리스트 ② 전체 재료 목록 확대 ③ '상품 보기' → '인기상품 구경하기' 통일 ④ 하단 장보기 목록 담기 제거·단독 풀폭 CTA
+        for _d66 in ('.d64-sauces .s-mid{min-width:0;display:flex;flex-direction:column;flex:1 1 auto;margin-top:7px}',
+                     '.d64-sauces{display:flex;flex-direction:row;gap:8px;margin:8px 0 0;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;',
+                     'scroll-snap-type:x mandatory', '.d64-sauces .sauce{flex:0 0 auto;width:168px;scroll-snap-align:start;display:flex;flex-direction:column',
+                     '.d64-sauces .s-img{width:100%;height:116px;border-radius:12px',
+                     '.d64-sauces .s-cost{font-size:15px;font-weight:900;color:var(--accent)',
+                     '.d64-sauces .s-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:100%;height:34px',
+                     ".d64-sauces .s-use{font-size:14.5px;font-weight:900;letter-spacing:-.4px;color:#0F172A",
+                     '#viewDetail .receipt .row3{grid-template-columns:68px minmax(0,1fr) auto',
+                     '#viewDetail .receipt .row3 .ith{margin-top:0;width:68px;height:68px;border-radius:12px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:4px;box-sizing:border-box;object-fit:contain',
+                     '#viewDetail .receipt .row .nm{font-size:15px;font-weight:800;letter-spacing:-.35px;color:#0F172A',
+                     '#viewDetail .receipt .row .nm small{margin-top:3px;font-size:12.5px;font-weight:600;color:#475569',
+                     '#viewDetail .receipt .row .won{align-self:start;font-family:inherit;font-size:15.5px;font-weight:900',
+                     '#viewDetail .receipt .row .meta .prod{font-size:12.5px;font-weight:500;color:#475569',
+                     '.d64-ctabar{display:block}', '.d64-ctabar .d64-cta-pri{display:flex;width:100%;flex:1 1 100%;height:52px'):
+            if _d66 not in _h66:
+                errors["v8966"].append(f"v89.66 상세 요소 없음(index.html): {_d66[:80]}")
+        if "'<div class=\"s-mid\">'" not in _h66:
+            errors["v8966"].append("v89.66 renderD64Core 에 핵심 소스 카드 본문(.s-mid)이 없음")
+        _sa66 = _h66[_h66.find('.d64-sauces{'):_h66.find('/* ══ v89.66: 상세 — ② 전체 재료 목록')]
+        if 'display:grid' in _sa66:
+            errors["v8966"].append("v89.66 핵심 소스가 세로 리스트(grid)로 남아 있음 — 가로 스크롤 카드여야 함")
+        if 'overflow-x:auto' not in _sa66 or 'scroll-snap-type:x mandatory' not in _sa66 or 'scrollbar-width:none' not in _sa66:
+            errors["v8966"].append("v89.66 핵심 소스 가로 스크롤(scroll-snap·스크롤바 숨김) CSS 없음")
+        if 'id="d64Cart"' in _h66 or '장보기 목록 담기' in _h66:
+            errors["v8966"].append("v89.66 하단 고정 바에 '장보기 목록 담기' 버튼이 남아 있음")
+        if '<button class="d64-cta-out"' in _h66 or 'd64-cta-out' in _h66:
+            errors["v8966"].append("v89.66 하단 고정 바에 보조 CTA(.d64-cta-out)가 남아 있음")
+        # v89.66 추가 지시: 요리 설명(#dishDesc)은 음식 이름·메타(#dishAttrs) 바로 밑, 핵심 소스·가격보다 위
+        _ia66 = _h66.find('id="d64Attrs"'); _id66 = _h66.find('id="dishDesc"'); _ip66 = _h66.find('class="d64-prow"')
+        if not (0 <= _ia66 < _id66 < _ip66):
+            errors["v8966"].append("v89.66 요리 설명(#dishDesc)이 이름·메타 바로 밑(가격·핵심 소스 위)에 있지 않음")
+        if '#viewDetail .d64-top #dishDesc{margin:7px 0 0;font-size:13.5px;font-weight:500;line-height:1.5;color:#334155' not in _h66:
+            errors["v8966"].append("v89.66 요리 설명 폰트/줄간격 CSS 없음")
+        if '상품 보기' in _h66:
+            errors["v8966"].append(f"v89.66 '상품 보기' 문구가 남아 있음({_h66.count('상품 보기')}곳) — '인기상품 구경하기 ↗' 통일")
+        for _buy66 in ('data-ck="conv"', 'data-ck="tool"'):
+            pass
+        if '인기상품 구경하기 ↗</a>' not in _h66 or '인기상품 구경하기 ' + "' + EXT" not in _h66:
+            errors["v8966"].append("v89.66 상세 재료/소스/편의점/주방 '인기상품 구경하기 ↗' 라벨 없음")
+        # v89.66 문구 전수 교체 — '쿠팡가 확인' 0건 · '인기상품 구경하기' 라벨 전수(주석 제외 텍스트 8곳 이상) · 하단 고정 풀폭 버튼 '핵심 재료 인기상품 구경하기'
+        if '쿠팡가 확인' in _h66:
+            errors["v8966"].append(f"v89.66 '쿠팡가 확인' 옛 문구가 남아 있음({_h66.count('쿠팡가 확인')}곳)")
+        _lab66 = _h66.count('인기상품 구경하기')
+        if _lab66 < 12:
+            errors["v8966"].append(f"v89.66 '인기상품 구경하기' 라벨이 너무 적음({_lab66}곳)")
+        if '핵심 재료 인기상품 구경하기</button>' not in _h66:
+            errors["v8966"].append("v89.66 하단 고정 풀폭 버튼 라벨이 '핵심 재료 인기상품 구경하기' 가 아님")
+        # 긴 라벨(9자) — 168px 가로 스크롤 카드·재료 목록 필 버튼 줄바꿈 금지(nowrap)
+        for _nw66 in ('.d64-sauces .s-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:100%;height:34px;margin-top:7px;padding:0 8px;border-radius:999px;box-sizing:border-box;',
+                      'white-space:nowrap;text-decoration:none;',
+                      '#viewDetail .row .meta .buy{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;font-family:inherit;',
+                      'border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;'):
+            if _nw66 not in _h66:
+                errors["v8966"].append(f"v89.66 긴 라벨 버튼 nowrap CSS 없음: {_nw66[:70]}")
+        # sw.js 캐시 = babgap-v89.66
+        _sw66 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
+        if 'const CACHE = "babgap-v89.66";' not in _sw66:
+            errors["v8966"].append("sw.js CACHE 가 babgap-v89.66 이 아님")
+        print("\n[v89.66 제철·편의점 2열 통일] 제철 상세 master64Card 2열 큰 카드 · 제철 목록 seacard64 · 편의점 원본 제목 2열 dcard · 제철 장보기 '인기상품 구경하기 ↗'")
+    except Exception as _e66:
+        errors["v8966"].append(f"v89.66 검사 실패 {_e66!r}")
 
 
     total = {k: len(v) for k, v in errors.items()}

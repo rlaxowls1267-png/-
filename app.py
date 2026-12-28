@@ -174,18 +174,18 @@ def is_water_free(name):
     n = re.sub(r"\s+", "", str(name or ""))
     return bool(n) and n in WATER_FREE
 
-# ── v89.8: 국물·육수·김치국물도 재료 목록·장보기 합계에서 아예 뺀다 (태진님 12-24 지시) ──
-SOUP_FREE = ("국물", "김치국물", "육수", "코인육수", "육수코인", "육수팩", "다시마육수", "다시마육수팩",
-             "멸치육수", "멸치육수팩", "사골육수", "닭육수", "곰탕육수", "냉면육수", "채소육수", "동치미육수",
-             "가쓰오육수", "표고불린물")
+# ── v89.8: 집에서 공짜로 나오는 국물·김치국물·표고불린물·육수만 재료 목록·장보기 합계에서 뺀다 (태진님 12-24 지시) ──
+# v89.66: 코인육수·멸치육수·다시마육수·사골육수·닭육수·냉면육수·육수팩 등 쿠팡에서 실제로 사는 육수 제품까지
+#         통째로 빠지던 버그 수정 — '…육수' 로 끝나는 이름을 일괄 제외하지 않고 진짜 무료인 이름만 남긴다.
+SOUP_FREE = ("국물", "김치국물", "표고불린물", "육수")
 
 
 def is_soup_free(name):
-    """국물·육수류 — 0원이 아니라 항목 자체를 재료 목록에서 뺀다."""
+    """무료 국물류(국물·김치국물·김칫국물·표고불린물·육수) — 0원이 아니라 항목 자체를 재료 목록에서 뺀다."""
     n = re.sub(r"\s+", "", str(name or ""))
     if not n:
         return False
-    return n in SOUP_FREE or n.endswith("육수") or n.endswith("국물")
+    return n in SOUP_FREE or n.endswith("국물")
 
 # ---- 요리·재료 데이터셋 (recipes/data/) ----
 _DCACHE = {"at": 0.0, "menu": None, "ing": None}
@@ -3468,15 +3468,26 @@ def api_seasonal_dishes():
     main_names = set(it.get("alias") or [name])
     rows.sort(key=lambda r: (0 if main_names & set(r.get("main") or []) else 1,
                              int(r.get("per") or 0) or 10 ** 9))
-    out = [{
-        "k": r.get("k"), "name": r.get("name"), "cat": r.get("idtype") or "",
-        "display_title": str(_display_titles().get(str(r.get("k")) or "") or ""),
-        "image_t": img_out(r.get("image_t") or r.get("image") or ""),
-        "desc": desc_of(r.get("k")),
-        "per": r.get("per") or 0, "steps": r.get("steps") or 0,
-        "main": bool(main_names & set(r.get("main") or [])),
-        "channel": str((r.get("video") or {}).get("channel") or "").strip(),
-    } for r in rows[offset:offset + limit]]
+    durs = _durs_map()
+    out = []
+    for r in rows[offset:offset + limit]:
+        _k66 = str(r.get("k") or "")
+        _sh66 = shorts_of(_k66) or {}
+        _cal66 = calorie_of(_k66)
+        out.append({
+            "k": r.get("k"), "name": r.get("name"), "cat": r.get("idtype") or "",
+            "display_title": str(_display_titles().get(_k66) or ""),
+            "image_t": img_out(r.get("image_t") or r.get("image") or ""),
+            "desc": desc_of(_k66),
+            "per": r.get("per") or 0, "steps": r.get("steps") or 0,
+            "main": bool(main_names & set(r.get("main") or [])),
+            "channel": str((r.get("video") or {}).get("channel") or "").strip(),
+            # v89.66: 홈 master64Card 와 같은 2열 큰 카드 정보(칼로리·조회수·쇼츠 길이·쇼츠 유무)
+            "kcal": (_cal66[0] if _cal66 else 0),
+            "views": int(_sh66.get("views") or 0),
+            "dur": int(durs.get(_k66) or _sh66.get("dur") or 0),
+            "has_shorts": bool(_sh66),
+        })
     srcs = [{"org": s.get("org"), "title": s.get("title"), "url": s.get("url")}
             for s in (it.get("src") or []) if s.get("url")]
     return jsonify(item=_season_item(name), total=len(rows), offset=offset, limit=limit,

@@ -472,7 +472,7 @@
 .seablock p:empty{display:none}
 .seasrc{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:#6B7E96}
 .seasrc a{color:#40546C;text-decoration:underline;text-underline-offset:2px}
-/* v89.44: 제철 재료 '상품 보기' — 상세 카드. v89.45: 목록 카드 상품줄 제거(상세만) */
+/* v89.44: 제철 재료 '인기상품 구경하기' — 상세 카드. v89.45: 목록 카드 상품줄 제거(상세만) */
 #viewSeasonItem .seashopcard{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px 11px 14px;
   background:#fff;border:1px solid var(--line);border-radius:14px;position:relative;min-width:0;box-sizing:border-box}
 #viewSeasonItem .seashopcard[hidden]{display:none}
@@ -1475,7 +1475,7 @@
   .trow .tlink{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#0B4FC4;background:#EAF4FF;border:1px solid #BFDCFF;
     padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.5;text-decoration:none}
   .trow .tlink.alt{color:#0B4FC4;background:#E1F0FF;border-color:#B9E2D4}
-  /* v89.36: 주방 필수템 — 이슈 가전 100종 카드(가격 + 상품 보기 직링크 오른쪽 정렬) */
+  /* v89.36: 주방 필수템 — 이슈 가전 100종 카드(가격 + 인기상품 구경하기 직링크 오른쪽 정렬) */
   #kitList .kprice{font-size:15px;font-weight:900;color:#0B4FC4;letter-spacing:-.3px;white-space:nowrap}
   #kitList .tlink{margin-left:auto}
   #kitList .v2row-th img{background:#fff}
@@ -1588,7 +1588,7 @@
 #cdVideos .ytrow .ytlink{display:inline-flex;align-items:center;height:26px;margin-top:7px;padding:0 10px;border-radius:999px;border:1px solid #B7D8FF;background:#F2F8FF;color:#0B4FC4;font-size:10.5px;font-weight:800;text-decoration:none}
 #cdVideos .ytsecnote{margin:6px 2px 0;font-size:10px;color:var(--sub);font-weight:600;line-height:1.5}
 #cdPriceNote{margin:6px 0 10px;font-size:11.5px;line-height:1.55;color:#0B4FC4;font-weight:700;background:#EEF6FF;border:1px solid #CFE4FF;border-radius:11px;padding:8px 11px;letter-spacing:-.2px;word-break:keep-all}
-/* v89.7: 편의점 품목 단일 '상품 보기 ↗' 버튼 — 요리 상세(#viewDetail .row .meta .buy)와 같은 알약 */
+/* v89.7: 편의점 품목 단일 '인기상품 구경하기 ↗' 버튼 — 요리 상세(#viewDetail .row .meta .buy)와 같은 알약 */
 #viewConvDetail .crow .buy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.2;color:#0B4FC4;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);text-align:center;border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 6px rgba(30,120,230,.12), inset 0 1px 0 rgba(255,255,255,.70);text-shadow:none;transition:none}
 #viewConvDetail .crow .buy:active{transform:translateY(1px);filter:brightness(.98);box-shadow:0 0 1px rgba(20,90,200,.16), 0 1px 3px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.18)}
 
@@ -1879,7 +1879,7 @@
 #viewDetail .sbtn.open:active,#viewDetail .sbtn.open.is-pressed{box-shadow:0 0 1px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.20)}
 #viewDetail .sbtn.open .schev{color:#0D5AD0;transform:rotate(180deg)}
 
-/* ── 상품 보기 ↗ 버튼 (#viewDetail .row .meta .buy) · 4면 완결 하늘 선 · 알약 ── */
+/* ── 인기상품 구경하기 ↗ 버튼 (#viewDetail .row .meta .buy) · 4면 완결 하늘 선 · 알약 ── */
 #viewDetail .row .meta .buy{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;font-family:inherit;
   font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.2;color:#0B4FC4;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);text-align:center;
   border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;
@@ -2327,11 +2327,9 @@ body.v-detail header.topbar{display:none}
 .d64-ctabar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;z-index:45;display:flex;gap:8px;align-items:flex-start;
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,251,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
   border-top:1px solid #D2E7FF;box-shadow:0 -8px 22px rgba(22,75,150,.10)}
-.d64-cta-out{flex:0 0 126px;width:126px;height:50px;border-radius:14px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(14,95,214,.10);white-space:nowrap}
-.d64-cta-out.on{background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);border-color:#6FB4FA;color:var(--acc-dk)}
 .d64-cta-pri{flex:1 1 auto;min-width:0;height:50px;border:0;border-radius:14px;background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 6px 16px rgba(14,95,214,.30);white-space:nowrap}
 .d64-cta-pri svg{width:17px;height:17px;flex:0 0 auto}
-.d64-cta-out:active,.d64-cta-pri:active{transform:translateY(1px)}
+.d64-cta-pri:active{transform:translateY(1px)}
 
 /* 장보기 목록 시트 */
 .shop-sheet-sub{margin:6px 0 10px;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:-.2px;text-align:center}
@@ -2349,7 +2347,6 @@ body.v-detail header.topbar{display:none}
   .brandrow .toplogo,.brandrow #topLogo{height:29px}
   .brandrow #topWish,.brandrow #topShop.toppill.topshop,.brandrow #topInstall{height:28px;padding:0 8px;font-size:9.8px}
   #viewDetail #receipt{padding-left:14px;padding-right:14px}
-  .d64-cta-out{flex-basis:112px;width:112px;font-size:12.5px}
 }
 
 
@@ -2378,6 +2375,105 @@ body.v-detail header.topbar{display:none}
 .bcta{padding:0 9px 0 11px;font-size:10px}
 /* 상세 히어로 아래 시트가 카드 밑으로 스크롤되면 CTA가 겹치지 않게 */
 #viewDetail #receipt{padding-bottom:26px}
+
+/* ══ v89.66: 상세 — ① 핵심 소스 3종 크게 · 가로 스크롤 카드(168px · 2장+다음 카드 살짝 · scroll-snap) ══ */
+.d64-sauces{display:flex;flex-direction:row;gap:8px;margin:8px 0 0;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.d64-sauces::-webkit-scrollbar{display:none}
+.d64-sauces .sauce{flex:0 0 auto;width:168px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;min-width:0;
+  border:1px solid #D2E7FF;border-radius:16px;background:linear-gradient(180deg,#FFFFFF 0%,#F5FAFF 100%);padding:8px 8px 9px;
+  box-shadow:0 4px 14px rgba(22,75,150,.07);text-decoration:none;color:inherit}
+.d64-sauces .s-img{width:100%;height:116px;border-radius:12px;background:#FFFFFF;border:1.5px solid #CFE4FA;display:flex;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;padding:6px;box-shadow:0 2px 8px rgba(24,108,230,.08)}
+.d64-sauces .s-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;display:block}
+.d64-sauces .s-img.empty{font-size:26px;font-weight:900;color:#9DB8DB;padding:0}
+.d64-sauces .s-mid{min-width:0;display:flex;flex-direction:column;flex:1 1 auto;margin-top:7px}
+.d64-sauces .s-use{font-size:14.5px;font-weight:900;letter-spacing:-.4px;color:#0F172A;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.d64-sauces .s-prod{font-size:12.5px;font-weight:500;color:#475569;letter-spacing:-.2px;line-height:1.35;margin-top:2px;min-height:34px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:keep-all}
+.d64-sauces .s-rows{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 4px;margin-top:4px;white-space:nowrap}
+.d64-sauces .s-cost{font-size:15px;font-weight:900;color:var(--accent);letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.d64-sauces .s-pack{font-size:12px;font-weight:600;color:#5E7289;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d64-sauces .s-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:100%;height:34px;margin-top:7px;padding:0 8px;border-radius:999px;box-sizing:border-box;
+  border:1px solid #6FB4FA;background:linear-gradient(180deg,#FFFFFF 0%,#DBEAFF 100%);color:#0B4FC4;font-size:12px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;text-decoration:none;
+  box-shadow:0 1px 2px rgba(20,90,200,.14),0 3px 7px rgba(30,120,230,.14),inset 0 1px 0 rgba(255,255,255,.75)}
+.d64-sauces .s-btn svg{width:10px;height:10px;flex:0 0 auto}
+.d64-sauces .s-btn:active{transform:translateY(1px);filter:brightness(.98)}
+
+/* ══ v89.66: 상세 — ② 전체 재료 목록 가독성 확대(썸네일 68px·글씨 확대·인기상품 구경하기 ↗) ══ */
+#viewDetail .receipt .row3{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0}
+#viewDetail .receipt .row3 .ith{margin-top:0;width:68px;height:68px;border-radius:12px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:4px;box-sizing:border-box;object-fit:contain;box-shadow:0 2px 8px rgba(24,108,230,.08)}
+#viewDetail .receipt .row3 .ith.empty{padding:0;border:1.5px solid #CFE4FA;background:#F2F8FF;font-size:20px;color:#6C8CB5}
+#viewDetail .receipt .row .nm{font-size:15px;font-weight:800;letter-spacing:-.35px;color:#0F172A;line-height:1.25}
+#viewDetail .receipt .row .nm small{margin-top:3px;font-size:12.5px;font-weight:600;color:#475569;letter-spacing:-.2px}
+#viewDetail .receipt .row .won{align-self:start;font-family:inherit;font-size:15.5px;font-weight:900;letter-spacing:-.4px;color:#0F172A;padding-top:1px;font-variant-numeric:tabular-nums}
+#viewDetail .receipt .row .meta{gap:7px;margin-top:6px;align-items:center}
+#viewDetail .receipt .row .meta .prod{font-size:12.5px;font-weight:500;color:#475569;letter-spacing:-.2px;line-height:1.4}
+#viewDetail .receipt .row .meta .prod a{color:#475569;border-bottom:1px dotted #B9CCE2}
+#viewDetail .row .meta .buy{font-size:11.5px;font-weight:800;padding:7px 12px;gap:3px}
+/* v89.66: 요리 설명은 음식 이름·메타 줄 바로 밑에 (13.5px #334155 · line-height 1.5) */
+#viewDetail .d64-top #dishDesc{margin:7px 0 0;font-size:13.5px;font-weight:500;line-height:1.5;color:#334155;letter-spacing:-.25px;word-break:keep-all}
+
+/* ══ v89.66: 상세 하단 고정 바 — 핵심 재료 인기상품 구경하기 단독 풀폭 블루 CTA ══ */
+.d64-ctabar{display:block}
+.d64-ctabar .d64-cta-pri{display:flex;width:100%;flex:1 1 100%;height:52px;border-radius:16px;font-size:15px;letter-spacing:-.45px;gap:7px;
+  background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);box-shadow:0 6px 16px rgba(14,95,214,.30),inset 0 1px 0 rgba(255,255,255,.22)}
+.d64-ctabar .d64-cta-pri svg{width:18px;height:18px}
+
+
+/* ══ v89.66: 제철 상세 '이 재료로 만드는 요리' · 편의점 꿀조합 — v89.64/65 홈 master64Card 2열 큰 카드 통일 ══ */
+#seaDishes.cards64, #convHits.cards64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;width:100%;margin:0;padding:4px 0 0;align-items:start}
+#seaDishes.cards64 .dcard, #convHits.cards64 .dcard{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%;padding:0;border:0;background:none;font-family:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+#seaDishes.cards64 .dcard:active .dcard-ph, #convHits.cards64 .dcard:active .dcard-ph{transform:scale(.985)}
+#seaDishes.cards64 .dcard-ph, #convHits.cards64 .dcard-ph{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:1.5px solid #8CC0FF;background:#EAF4FF;
+  box-shadow:0 0 0 1px rgba(124,182,255,.30),0 5px 14px rgba(24,108,230,.16),0 0 14px rgba(70,150,255,.22),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .12s ease}
+#convHits.cards64 .dcard-ph{border-radius:14px}
+#seaDishes.cards64 .dcard-ph img, #convHits.cards64 .dcard-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#seaDishes.cards64 .dcard-vid, #convHits.cards64 .dcard-vid{position:absolute;top:6px;right:6px;z-index:3;display:inline-flex;align-items:center;gap:2px;height:18px;padding:0 6px 0 5px;border-radius:6px;background:#FF1A1A;color:#fff;font-size:9px;font-weight:800;letter-spacing:-.1px;line-height:1;box-shadow:0 0 0 1.5px #fff,0 2px 5px rgba(220,20,20,.25);font-variant-numeric:tabular-nums}
+#seaDishes.cards64 .dcard-vid svg, #convHits.cards64 .dcard-vid svg{width:8px;height:9px;display:block}
+#seaDishes.cards64 .dcard-vid.dcard-vid-ico, #convHits.cards64 .dcard-vid.dcard-vid-ico{width:21px;height:15px;padding:0;justify-content:center;border-radius:5px}
+#seaDishes.cards64 .dcard-vid.dcard-vid-ico svg, #convHits.cards64 .dcard-vid.dcard-vid-ico svg{width:12px;height:12px}
+#seaDishes.cards64 .dcard-title, #convHits.cards64 .dcard-title{margin-top:6px;font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:14px;line-height:1.26;letter-spacing:-.35px;color:#16325C;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+#seaDishes.cards64 .dcard-price{display:flex;align-items:center;gap:5px;margin-top:3px;white-space:nowrap;line-height:1.1}
+#seaDishes.cards64 .dcard-price small{font-size:10px;font-weight:800;color:var(--sub);letter-spacing:-.3px}
+#seaDishes.cards64 .dcard-price b{font-size:14.5px;font-weight:900;color:var(--accent);letter-spacing:-.55px;font-variant-numeric:tabular-nums}
+#seaDishes.cards64 .tm, #convHits.cards64 .tm{display:inline-flex;align-items:center;gap:1.5px;height:17px;padding:0 5px;border-radius:999px;background:#EAF4FF;border:1px solid #D3E6FF;color:#2E6CB8;font-size:9px;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums;line-height:1}
+#seaDishes.cards64 .tm svg, #convHits.cards64 .tm svg{width:9px;height:10px;flex:0 0 auto}
+#seaDishes.cards64 .dcard-badges, #convHits.cards64 .dcard-badges{display:flex;align-items:center;gap:4px;margin-top:4px;min-height:17px}
+#seaDishes.cards64 .tm.views{background:#FFF2EC;border-color:#FFD3C2;color:var(--coral-ink)}
+#seaDishes.cards64 .dcard-check{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:800;color:var(--accent);letter-spacing:-.2px;white-space:nowrap}
+#seaDishes.cards64 .dcard-check svg{width:11px;height:11px}
+#convHits.cards64 .dcard-chips{display:flex;align-items:center;gap:4px;margin-top:5px;min-height:19px;flex-wrap:nowrap;min-width:0}
+#convHits.cards64 .cchip{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;flex:0 0 auto}
+#convHits.cards64 .cchip.price{background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;box-shadow:0 2px 5px rgba(14,95,214,.28)}
+#convHits.cards64 .cchip.ing{background:#FFFFFF;color:#16233A;border:1px solid #D3E6FF}
+#convHits.cards64 .cchip.step{background:#EAF4FF;color:#0B4FC4;border:1px solid #D3E6FF}
+
+/* v89.66: 제철 식재료 목록 카드 — 스카이 톤·라운드·#8CC0FF 글로우·Pretendard 타이포 */
+#seasonHits{gap:10px}
+.seacard64{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #CFE4FA;border-radius:18px;padding:10px;cursor:pointer;min-width:0;
+  box-shadow:0 3px 12px rgba(24,108,230,.08),0 0 0 1px rgba(124,182,255,.12);transition:transform .12s ease;text-align:left;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif}
+.seacard64:active{transform:scale(.99)}
+.seacard64 .sc-ph{position:relative;flex:0 0 auto;display:block;width:106px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1.5px solid #8CC0FF;background:#EAF4FF;
+  box-shadow:0 0 0 1px rgba(124,182,255,.30),0 4px 12px rgba(24,108,230,.16),0 0 12px rgba(70,150,255,.22)}
+.seacard64 .sc-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.seacard64 .sc-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.seacard64 .sc-top{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
+.seacard64 .sc-badge{flex:0 0 auto;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.2px;line-height:1}
+.seacard64 .sc-badge.season{background:#EAF4FF;border:1px solid #C7E0FF;color:#0B4FC4}
+.seacard64 .sc-badge.cat{background:#EEF4FB;border:1px solid #DCE8F7;color:#4A5E77}
+.seacard64 .sc-label{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;color:#5E7289;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
+.seacard64 .sc-name{display:block;margin-top:1px;font-size:16px;font-weight:900;color:#16233A;letter-spacing:-.5px;line-height:1.24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seacard64 .sc-why{display:block;font-size:11.5px;font-weight:500;color:#5E7289;letter-spacing:-.2px;line-height:1.42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seacard64 .sc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;min-width:0}
+.seacard64 .sc-dishes{font-size:11.5px;font-weight:800;color:#5B6B82;letter-spacing:-.25px;white-space:nowrap}
+.seacard64 .sc-dishes b{font-size:15.5px;font-weight:900;color:#0E5FD6;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:0 1px}
+.seacard64 .sc-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 11px;border-radius:999px;
+  background:linear-gradient(180deg,#EAF4FF 0%,#DBEAFF 100%);border:1px solid #A9D3FF;color:#0B4FC4;font-size:11.5px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 6px rgba(14,95,214,.10)}
+@media (max-width:360px){
+  .seacard64 .sc-ph{width:92px}
+  .seacard64 .sc-cta{padding:0 9px;font-size:11px}
+}
 
 </style>
 </head>
@@ -2633,6 +2729,7 @@ window.logoFail = function(img){
         <div class="d64-hi" id="d64Hi" hidden></div>
         <h2 class="rdish d64-title" id="dishName">요리</h2>
         <div class="d64-attrs" id="d64Attrs"></div>
+        <p class="dishdesc" id="dishDesc" hidden></p>
         <div class="d64-prow">
           <div class="d64-price">
             <div class="d64-pmain"><span class="lbl">1인분 재료비</span><b id="d64Per">0원</b>
@@ -2647,7 +2744,6 @@ window.logoFail = function(img){
         </div>
         <div class="d64-sauces" id="d64Sauces"></div>
       </div>
-      <p class="dishdesc" id="dishDesc" hidden></p>
       <p class="herocredit" id="dishHeroCredit" hidden></p>
       <div class="vidwrap" id="vidWrap" hidden></div>
       <div class="shock" id="shockBanner" hidden></div>
@@ -2667,8 +2763,7 @@ window.logoFail = function(img){
       <p class="reportcap" id="reportCap">잘못된 내용을 알려주시면 바로 고칠게요 · 운영팀만 확인해요</p>
     </section>
     <div class="d64-ctabar" id="d64CtaBar">
-      <button class="d64-cta-out" id="d64Cart" type="button">장보기 목록 담기</button>
-      <button class="d64-cta-pri" id="d64CoreGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8.6h14l-1.3 10.5a1.3 1.3 0 01-1.3 1.1H7.6a1.3 1.3 0 01-1.3-1.1L5 8.6z"/><path d="M8.7 8.6V7.2a3.3 3.3 0 016.6 0v1.4"/></svg>핵심 재료 쿠팡가 확인</button>
+      <button class="d64-cta-pri" id="d64CoreGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8.6h14l-1.3 10.5a1.3 1.3 0 01-1.3 1.1H7.6a1.3 1.3 0 01-1.3-1.1L5 8.6z"/><path d="M8.7 8.6V7.2a3.3 3.3 0 016.6 0v1.4"/></svg>핵심 재료 인기상품 구경하기</button>
     </div>
   </section>
 
@@ -2692,7 +2787,7 @@ window.logoFail = function(img){
     <div class="uchips" id="convCats"></div>
     <p class="hit-note" id="convNote" hidden></p>
     <p class="ainote convgridnote" id="convGridNote">📸 사진은 AI 생성 이미지(1종 CC0) · 가격·재고는 매장과 시점에 따라 달라요</p>
-    <div class="v2grid" id="convHits"></div>
+    <div class="v2grid cards64" id="convHits"></div>
     <p class="none" id="convNone" hidden></p>
     <p class="v2note" id="convGridFoot">가격은 2026년 12월 확인 기준 참고가로 매장·시점에 따라 달라질 수 있어요 · 일부 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다</p>
     <div id="convVideos"></div>
@@ -2787,7 +2882,7 @@ window.logoFail = function(img){
       </div>
       <hr class="dash">
       <div class="rsec" id="seaDishTitle">이 재료로 만드는 요리</div>
-      <div class="seadishes" id="seaDishes"></div>
+      <div class="seadishes cards64" id="seaDishes"></div>
       <button class="seamore" id="seaMore" type="button" hidden>더 보기</button>
       <p class="none" id="seaDishNone" hidden>아직 이 재료를 쓰는 요리가 없어요.</p>
       <p class="seasrc" id="seaSrc"></p>
@@ -2943,7 +3038,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.65";
+const APP_VER = "babgap-v89.66";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3661,47 +3756,26 @@ const CONV_PRICE = {
 const CONV_CC0 = {kongguksu_omakase: 1};
 /* 유튜브 임베드 불가(2026-12-24 oEmbed 403 확인) — 1순위 영상이 이 ID 면 플레이어 없이 텍스트 행만 */
 const CONV_NOEMBED = {vzEJ_kcU11w: 1};
-/* 제목 2줄 분할 (홈 v8 tileLines 와 같은 방식 · 92종 검수값) */
-const CONV_LINES = {"markjeongsik": ["마크정식"], "montecristo": ["몬테크리스토", "샌드위치"], "corncheese_buldak": ["콘치즈", "불닭볶음면"], "corn_cheese": ["콘치즈"], "chicken_kimchi_bap": ["치킨김치", "볶음밥"], "gimbap_jeon": ["김밥전"], "budae_ramen": ["부대찌개", "라면"], "buldakgeti": ["불닭게티"], "carbonara_jjambbong": ["까르보짬뽕"], "ingagayo_sandwich": ["인기가요", "샌드위치"], "buldak_cream_pasta": ["불닭크림", "파스타"], "melon_latte": ["메론뚱바", "라떼"], "samgak_hwasan": ["삼각김밥", "화산볶음밥"], "spam_mayo": ["스팸마요", "덮밥"], "ganjang_egg_bap": ["간장계란밥"], "towel_cake": ["수건", "케이크"], "chamchimayo_deopbap": ["참치마요", "덮밥"], "chamchimayo_chicken": ["참치마요", "치킨덮밥"], "dojima_roll": ["도지마롤"], "chamchimayo_samgak": ["참치마요", "삼각김밥", "(주먹밥)"], "lychee_cider_jelly": ["리치맛 사이다", "젤리"], "kkokkobap": ["꼬꼬밥"], "markjeongsik_wonjo": ["마크정식", "(원조 표방)"], "potato_ramen_pizza": ["감자라면", "피자"], "digestive_choco": ["다이제", "초콜릿"], "oji_cheese_fry": ["오지치즈", "후라이"], "ramyeonppang": ["라면땅"], "microwave_dalgona": ["전자레인지", "달고나"], "microwave_rose_tteokbokki": ["전자레인지", "로제떡볶이"], "cheese_deop_bread": ["치즈덮빵"], "microwave_street_toast": ["전자레인지", "길거리토스트"], "cheese_sundae": ["치즈", "순대"], "sarigomtang_mandu": ["만두", "사리곰탕면"], "tuna_cheese_cracker": ["참치치즈", "크래커"], "kimchi_eomuk_gukbap": ["김치어묵", "국밥"], "oyakodon": ["오야꼬동"], "buche_de_noel": ["부쉬드노엘"], "hongruijen": ["홍루이젠", "샌드위치 재현"], "kimchi_udon": ["김치우동", "(생생우동", "+김치사발면)"], "cream_pie_tiramisu": ["생크림파이", "티라미수"], "ogamja_cheese_fry": ["오감자", "오지치즈후라이"], "chamchi_kimchi_bokkeum": ["편의점표", "참치김치볶음"], "gochu_chamchi_bap": ["고추참치", "볶음밥"], "jjajang_rabokki": ["짜장라볶이"], "omori_budae": ["오모리", "김치찌개 부대찌개"], "egg_meatball": ["달걀", "미트볼"], "chashu_dinamen": ["차슈딘나멘"], "udon_idak": ["우동이닭"], "kaguri": ["카구리"], "chinese_hoppang": ["중화풍", "호빵"], "dosirak_bokkeumbap": ["편의점 도시락", "볶음밥"], "kangdaniel": ["강다니엘", "정식"], "hotbar_egg_pizza": ["핫바", "계란피자"], "honey_burger": ["꿀떡버거"], "buldak_egg_bap": ["불닭", "달걀밥"], "majangmyeon": ["마장면"], "gamdongran": ["감동란"], "samgak_risotto": ["삼각김밥", "크림리조또"], "jjapaguri": ["짜파구리"], "jjambbong_eomuk": ["짬뽕", "어묵탕"], "strawberry_soda": ["딸기우유", "소다"], "egg_sandwich": ["편의점", "에그샌드위치", "(성시경)"], "chamchimayo_buldak": ["참치마요", "+불닭볶음면"], "better_samgak": ["편의점보다", "맛있는 삼각김밥"], "milkys_power": ["밀키파워"], "drink_mix": ["편의점음료", "꿀조합 모음"], "jeyuk_bapburger": ["제육밥버거"], "sarigomtang_sundae": ["사리곰탕", "순대국밥"], "ramen_gangjeong": ["라면강정"], "sarigomtang_tonkotsu": ["사리곰탕", "돈코츠라멘"], "nacho_cheese": ["나초콘치즈"], "chip_canape": ["감자칩", "카나페"], "honey_hotteok_sandwich": ["꿀호떡", "샌드위치"], "egg_tuna_corn_jeon": ["달걀참치", "콘전"], "anbutter_hoppang": ["앙버터호빵"], "rose_cream_chicken": ["로제크림", "치킨"], "gimbap_meatball": ["김밥", "미트볼피자"], "ssanghwa_chicken_juk": ["쌍화탕", "닭죽"], "cola_sawa": ["콜라사와"], "buldak_chimyeon": ["불닭치면"], "eolpabak": ["얼파박"], "hoppang_gratin": ["호빵그라탕"], "chapagetti_egg_fried_rice": ["짜파게티 범벅", "반숙란 볶음밥"], "wangttukkeong_rabokki": ["왕뚜껑", "국물라볶이"], "buldak_cheese_risotto": ["불닭 치즈", "리조또"], "tofu_tiramisu": ["연두부", "티라미수"], "buldak_curry_tteok": ["불닭카레", "떡볶이"], "kongguksu_omakase": ["콩국수", "오마카세"], "yakionigiri_ochazuke": ["야키오니기리", "오차즈케"], "cup_ramen_carbonara": ["컵라면", "까르보나라"], "shinramyun_toowoomba": ["신라면", "투움바 파스타"], "toffeenut_latte": ["토피넛", "라떼"]};
-function convSplitLines(name){
-  const s = String(name || "").trim();
-  if(s.length <= 4) return [s];
-  const toks = s.split(" ");
-  if(toks.length === 1){
-    const h = Math.ceil(s.length / 2);
-    return [s.slice(0, h), s.slice(h)];
-  }
-  let best = null;
-  for(let k = 1; k < toks.length; k++){
-    const a = toks.slice(0, k).join(" "), b = toks.slice(k).join(" ");
-    const sc = Math.max(a.length, b.length);
-    if(best === null || sc < best[0]) best = [sc, [a, b]];
-  }
-  return best ? best[1] : [s];
-}
+/* v89.66: 편의점 꿀조합 카드 — v89.64/65 홈 master64Card 와 같은 2열 큰 라운드 사진 카드.
+   편의점 이름은 원본 제목 그대로(display_title 미적용) 2줄 clamp · 가격/재료/단계 필 배지(실측 가격 있을 때만 표시) */
 function convTile(x){
   const b = document.createElement("button");
   b.type = "button";
-  b.className = "tile is-ready";
+  b.className = "dcard";
   b.setAttribute("data-k", x.k);
   b.setAttribute("aria-label", (x.name || "") + " 조합 보기");
-  const lines_ = CONV_LINES[x.k] || convSplitLines(x.name);
-  const one = lines_.length === 1;
-  const base = one ? 15 : 14;
   const img = bustImg(x.image_t || x.image || "");
   const cc0 = !!CONV_CC0[x.k];
   const pr = CONV_PRICE[x.k] || null;
   const nItems = x.n_items || (x.items || []).length, nSteps = x.n_steps || 0;
-  const nm = lines_.map(t => "<span>" + escHtml(t) + "</span>").join("");
   b.innerHTML =
-    '<span class="ph">' +
+    '<span class="dcard-ph">' +
       (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr((x.name || "") + (cc0 ? " CC0 사진" : " AI 생성 사진")) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' : '') +
     '</span>' +
-    '<span class="txt"><span class="nm" data-fs="' + base + '" style="--fs:' + base + 'px">' + nm + '</span></span>' +
-    '<span class="cchips">' +
-      (pr
-        ? '<span class="cchip price" title="' + escAttr(pr.src) + '">' + escHtml(pr.text) + '</span>'
-        : '<span class="cchip ing">재료 ' + nItems + '</span>') +
+    '<span class="dcard-title">' + escHtml(x.name || "") + '</span>' +
+    '<span class="dcard-chips">' +
+      (pr ? '<span class="cchip price" title="' + escAttr(pr.src) + '">' + escHtml(pr.text) + '</span>' : '') +
+      '<span class="cchip ing">재료 ' + nItems + '</span>' +
       '<span class="cchip step">' + nSteps + '단계</span>' +
     '</span>';
   const go = () => openConvDish(x.k);
@@ -3709,24 +3783,6 @@ function convTile(x){
   b.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
   return b;
 }
-/* 시안과 같은 자동 축소(최소 9px · 홈 fitTileText 와 같은 방식) — v89.10 기준 크기 2줄 14px·1줄 15px */
-function fitConvText(){
-  document.querySelectorAll("#convHits .tile .nm").forEach(function(nm){
-    const base = parseFloat(nm.dataset.fs || "14");
-    nm.style.setProperty("--fs", base + "px");
-    const bx = nm.parentElement;
-    const avail = bx ? bx.clientWidth : 0;
-    if(!avail) return;
-    let widest = 0;
-    nm.querySelectorAll("span").forEach(function(sp){ const w = sp.getBoundingClientRect().width; if(w > widest) widest = w; });
-    if(widest > 0 && widest > avail - 6){
-      const fs = Math.max(9, base * (avail - 6) / widest);
-      nm.style.setProperty("--fs", fs.toFixed(2) + "px");
-    }
-  });
-}
-window.addEventListener("resize", fitConvText);
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitConvText);
 
 function drawConv(d){
   CONV.cats = (d && d.cats) || [];
@@ -3741,7 +3797,6 @@ function drawConv(d){
   box.innerHTML = "";
   list.forEach(x => box.appendChild(convTile(x)));
   box.hidden = !list.length;
-  fitConvText();
   const st = $("convSecTitle");
   if(st){
     if(CONV.q) tabHead(st, "‘" + CONV.q + "’ 조합", CONV.total + "개");
@@ -3797,13 +3852,13 @@ function goConv(){
   loadConv();
 }
 
-/* v89.7: 편의점 품목 쿠팡 링크 — 요리 상세와 같은 단일 '상품 보기 ↗' 버튼.
+/* v89.7: 편의점 품목 쿠팡 링크 — 요리 상세와 같은 단일 '인기상품 구경하기 ↗' 버튼.
    링크는 쿠팡 파트너스 인기 상품(서버가 _popular_of 로 같은 상품으로 맞춘 it.url · 없으면 공식 링크 it.l). */
 function convBuyLink(it){
   /* v89.15: 공용 메인 링크(jz0sMaaSBg) fallback 제거 — 링크가 없으면 버튼을 내리지 않는다 */
   const href = it.url || it.l || "";
   if(!href) return "";
-  return '<a class="buy" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(href) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>';
+  return '<a class="buy" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(href) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>';
 }
 
 function renderConv(d){
@@ -3880,8 +3935,8 @@ function seaShopLink(s, name, cls){
   const a = document.createElement("a");
   a.className = cls || "seabuy";
   a.href = s.url; a.target = "_blank"; a.rel = "sponsored nofollow noopener";
-  a.textContent = "상품 보기 ↗";
-  a.setAttribute("aria-label", (name || "") + " 상품 보기 — 쿠팡");
+  a.textContent = "인기상품 구경하기 ↗";
+  a.setAttribute("aria-label", (name || "") + " 인기상품 구경하기 — 쿠팡");
   a.setAttribute("data-ck", "season"); a.setAttribute("data-ing", name || "");
   a.addEventListener("click", e => e.stopPropagation());
   return a;
@@ -3954,31 +4009,32 @@ function seasonCounts(){
   return c;
 }
 
-/* v71: 제철 카드 — 홈 .v2row 가로형(82px 실사 썸네일 + 제철·분류 배지 + 제철 이유 + 요리 수) */
 function seaFirstSent(t){
   const s = String(t || "").trim();
   const m = s.match(/^[^.?!。]*[.?!。]?/);
   return (m ? m[0] : s).trim();
 }
+/* v89.66: 제철 식재료 목록 카드 — v89.64/65 스카이 톤·라운드·#8CC0FF 글로우·Pretendard 타이포.
+   왼쪽 시원한 4:3 썸네일 + 오른쪽 메타 배지·이름·제철 이유(1줄)·요리 N개 강조·블루 '요리 보기 ›' */
 function seaCard(it){
   const b = document.createElement("div");
-  b.className = "v2row trow";
+  b.className = "seacard64";
   b.setAttribute("role", "button"); b.tabIndex = 0;
   b.setAttribute("aria-label", (it.n || "") + " 제철 요리 보기");
   const why = seaFirstSent(it.why) || (SEASON.m + "월 제철 " + (it.cat || ""));
   b.innerHTML =
-    '<div class="v2row-th">' +
+    '<span class="sc-ph">' +
       '<img loading="lazy" alt="' + escAttr(it.n) + '" src="' + escAttr(it.img) + '" onerror="this.style.visibility=\'hidden\'">' +
-    '</div>' +
-    '<div class="v2row-body">' +
-      '<div class="v2row-top"><span class="tbadge">' + escHtml(SEASON.m + "월 제철") + '</span>' +
-        '<span class="tbadge cat">' + escHtml(it.cat || "") + '</span>' +
-        '<span class="tviews">' + escHtml(it.label || "") + '</span></div>' +
-      '<b class="v2row-name">' + escHtml(it.n) + '</b>' +
-      '<p class="v2row-meta">' + escHtml(why) + '</p>' +
-      '<div class="v2row-price"><span class="tmain">요리 ' + Number(it.n_dish || 0).toLocaleString("ko-KR") + '개</span>' +
-        '<span class="tcta">요리 보기 ›</span></div>' +
-    '</div>';
+    '</span>' +
+    '<span class="sc-body">' +
+      '<span class="sc-top"><span class="sc-badge season">' + escHtml(SEASON.m + "월 제철") + '</span>' +
+        '<span class="sc-badge cat">' + escHtml(it.cat || "") + '</span>' +
+        '<span class="sc-label">' + escHtml(it.label || "") + '</span></span>' +
+      '<b class="sc-name">' + escHtml(it.n) + '</b>' +
+      '<span class="sc-why">' + escHtml(why) + '</span>' +
+      '<span class="sc-foot"><span class="sc-dishes">요리 <b>' + Number(it.n_dish || 0).toLocaleString("ko-KR") + '</b>개</span>' +
+        '<span class="sc-cta">요리 보기 ›</span></span>' +
+    '</span>';
   /* v89.45: 목록 카드에는 상품 줄을 두지 않는다(태진님 IMG_1188 '상품보기는 여기는 없어도돼') — 상세 카드에서만 보여 준다 */
   const go = () => openSeasonItem(it.n);
   b.onclick = go;
@@ -4332,16 +4388,14 @@ async function openStory(idx){
 /* 이 재료로 만드는 요리 — 처음 12개를 보여 주고 '더 보기'로 12개씩 이어 붙인다 */
 let SEA_ITEM = {n: "", total: 0, shown: 0, busy: false};
 
+/* v89.66: 제철 상세 '이 재료로 만드는 요리' — 홈 v89.64/65 master64Card 와 같은 2열 큰 카드
+   (둥근 16:10 사진 + 2줄 clamp display_title + 1인분 원가 + kcal + 조회수 + ✓ 실측 검증 + 영상 길이 배지) */
 function seaDishCard(x){
-  const b = document.createElement("button");
-  b.className = "sd";
-  b.type = "button";
-  b.innerHTML = (safeImg(x.image_t) ? '<img loading="lazy" alt="" src="' + escAttr(safeImg(x.image_t)) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
-    '<b>' + escHtml(x.display_title || x.name) + '</b>' +
-    '<s>' + (x.per ? "한 그릇 " + won(x.per) : escHtml(x.cat || "")) + (x.main ? " · 주재료" : "") + '</s>' +
-    (x.desc ? '<s class="sddesc">' + escHtml(x.desc) + '</s>' : "");
-  b.onclick = () => openDish({k: x.k, name: x.name});
-  return b;
+  return master64Card({
+    k: x.k, name: x.name, display_title: x.display_title,
+    thumb: x.image_t || x.image || "",
+    per: x.per, kcal: x.kcal, views: x.views, dur: x.dur, has_shorts: x.has_shorts
+  }, false);
 }
 
 function drawSeaMore(){
@@ -5760,7 +5814,7 @@ function renderData(d){
       ? '<a href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">' + prodTxt + '</a>'
       : prodTxt;
     const buy = it.url
-      ? '<a class="buy" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>'
+      ? '<a class="buy" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>'
       : "";
     r.innerHTML =
       thumb +
@@ -5981,7 +6035,7 @@ function renderData(d){
       LAST_SHARE.del = _delMid; LAST_SHARE.deliv = d.deliv || [0,0];
     }
   } else {
-    /* v89.18: 배달 비교 대신 '집밥 원가' 카드 + '남은 재료로…' 카드 (재료 목록의 상품 보기 ↗ 로 이어진다) */
+    /* v89.18: 배달 비교 대신 '집밥 원가' 카드 + '남은 재료로…' 카드 (재료 목록의 인기상품 구경하기 ↗ 로 이어진다) */
     if(shock){ shock.hidden = true; shock.innerHTML = ""; }
     if(cmpSlot){ cmpSlot.hidden = true; cmpSlot.innerHTML = ""; }
     if(ndBlock){
@@ -7201,7 +7255,7 @@ const KIT = [
    img:"https://ads-partners.coupang.com/image1/V3MACSG53h9ONVB7V4pEGRQpin_3kPpMxlfwzyU3Nfee9XXSS4bN9kmC2nXToMkRaN55yG2dzKEd3rRxtdxmyXolrBHKLuXjOC4nDY_JxnvhPXP1zGBBZp_0qOvirKVyPu1IHtUVj7GHOacAaMW5ekkoCoDlk7oYwBZ3bHgd9ekJwwMDXZ2u0auzurX5n4bdRFCwqtshpiF28GUbb6wbQFNHZCOqeKwpJjIlFj-GaCRvghLnmNTy4d88zT9w-6CzQQloEhFfrj7dC6u1B_pbiacFo-2fQnylXFuHbskSPQlMqdB5OU4-KPtc9Y2fmrmdUnyzz0yOakL8D1RnH5fuRkG1evJp4clV6CFGhEpt3x80WyRkVCc2nSKxuxdz_zPqPbPhjWY0mOBuvGXg1yO3o769P6CxJuaKU4VtHVHUSJHFJdhuXp_7NGTPAzcEhDeQkWUT_Pr7AUg0KOlC4tDayAFjgudDBc64GNAkUlpL9ggI-KzgVOQIKGP_nKLrhSNKkufV0xosvZibfSUjaf5urci2H7i6bIlkCPxWuuYwsgMdepc7W_z3UaUx2uINmyDLRBC59GJW9yb-"}
 ];
 
-/* v89.36: 주방 필수템 = 이슈 가전 100종 — 카드(번호·분류·이슈 1줄·배송 배지·가격·상품 보기 직링크) */
+/* v89.36: 주방 필수템 = 이슈 가전 100종 — 카드(번호·분류·이슈 1줄·배송 배지·가격·인기상품 구경하기 직링크) */
 function kitCard(x){
   return '<article class="v2row trow">' +
     '<div class="v2row-th"><img loading="lazy" decoding="async" src="' + escAttr(x.img) + '" alt="' + escAttr(x.name) + '">' +
@@ -7212,7 +7266,7 @@ function kitCard(x){
       '<b class="v2row-name">' + escHtml(x.name) + '</b>' +
       '<p class="v2row-meta">' + escHtml(x.point) + '</p>' +
       '<div class="v2row-price"><span class="kprice">' + Number(x.price).toLocaleString("ko-KR") + '원</span>' +
-        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.name) + '" href="' + escAttr(x.url) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>' +
+        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.name) + '" href="' + escAttr(x.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>' +
       '</div>' +
     '</div></article>';
 }
@@ -7486,97 +7540,7 @@ setInterval(() => {                 // 날짜가 바뀌어 12/26 0시를 넘기�
     if(box) box.querySelectorAll(".sauce").forEach((el, i) => { setTimeout(() => { el.classList.remove("is-pulse"); void el.offsetWidth; el.classList.add("is-pulse"); }, i * 90); });
     try{ TRACK.send("ev", {name: "d64_core_go", dish: String((CUR_DISH && CUR_DISH.name) || "").slice(0, 60)}); }catch(_){}
   };
-  const cart = $("d64Cart");
-  if(cart) cart.onclick = () => { toggleShopList(); };
 })();
-
-/* ── v89.64: 장보기 목록(장바구니) — localStorage bg_shop ── */
-const SHOP_KEY = "bg_shop";
-function shopLoad(){
-  try{
-    const raw = localStorage.getItem(SHOP_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr.filter(x => x && typeof x === "object" && x.k) : [];
-  }catch(e){ return []; }
-}
-function shopSave(arr){ try{ localStorage.setItem(SHOP_KEY, JSON.stringify(arr.slice(0, 50))); }catch(e){} }
-function shopHas(k){ k = String(k || ""); return !!k && shopLoad().some(x => x.k === k); }
-function shopPayloadFromDish(d){
-  const items = (d.items || []).map(it => ({
-    n: String(it.n || ""), use: String(it.use || ""), cost: Number(it.cost || 0),
-    price: Number(it.price || 0), pack: String(it.pack || ""), prod: String(it.prod || ""),
-    url: (typeof it.url === "string" && it.url.indexOf("https://") === 0) ? it.url : ""
-  })).filter(x => x.n);
-  return { k: String(d.k || ""), name: String(d.name || ""), per: Number(d.per || 0), servings: Number(d.servings || 2), items: items, at: Date.now() };
-}
-function paintD64Cart(d){
-  const btn = $("d64Cart"); if(!btn) return;
-  const k = String((d && d.k) || (CUR_DISH && CUR_DISH.k) || "");
-  const on = shopHas(k);
-  btn.classList.toggle("on", on);
-  btn.textContent = on ? "장보기 목록 담김 ✓" : "장보기 목록 담기";
-  btn.setAttribute("aria-pressed", on ? "true" : "false");
-}
-function toggleShopList(){
-  const d = CUR_DISH; if(!d || !d.k) return;
-  const k = String(d.k);
-  let arr = shopLoad();
-  if(shopHas(k)){
-    arr = arr.filter(x => x.k !== k);
-    shopSave(arr);
-    footToast("장보기 목록에서 뺐어요");
-  } else {
-    arr = arr.filter(x => x.k !== k);
-    arr.unshift(shopPayloadFromDish(d));
-    shopSave(arr);
-    footToast("장보기 목록에 담았어요 · 재료 " + ((d.items || []).length) + "가지");
-    try{ TRACK.send("ev", {name: "shop_list_add", dish: String(d.name || "").slice(0, 60), n: (d.items || []).length}); }catch(_){}
-  }
-  paintD64Cart(d);
-  if(shopHas(k)) setTimeout(openShopSheet, 180);
-}
-function openShopSheet(){
-  const arr = shopLoad();
-  let sh = $("shopSheet");
-  if(!sh){
-    sh = document.createElement("div");
-    sh.className = "sheet"; sh.id = "shopSheet"; sh.hidden = true;
-    sh.innerHTML = '<div class="sheet-bg" id="shopBg"></div>' +
-      '<div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shopTitle">' +
-        '<div class="sheet-grip"></div>' +
-        '<h3 id="shopTitle" style="text-align:center">장보기 목록</h3>' +
-        '<p class="shop-sheet-sub">담은 요리의 재료와 쿠팡 실측가예요 · 탭해서 쿠팡에서 확인하세요</p>' +
-        '<div class="shop-list" id="shopList"></div>' +
-        '<button class="sheet-btn ghost" id="shopClose" type="button">닫기</button>' +
-      '</div>';
-    document.body.appendChild(sh);
-    $("shopBg").onclick = () => { sh.hidden = true; };
-    $("shopClose").onclick = () => { sh.hidden = true; };
-  }
-  const box = $("shopList");
-  if(!arr.length){ box.innerHTML = '<p style="margin:14px 0;text-align:center;font-size:12.5px;font-weight:700;color:#5B6B82">아직 담은 요리가 없어요.<br>요리 상세에서 <b>장보기 목록 담기</b>를 눌러 보세요.</p>'; }
-  else {
-    box.innerHTML = "";
-    arr.forEach(x => {
-      const d = document.createElement("div"); d.className = "shop-dish"; d.setAttribute("data-k", x.k);
-      let h = '<div class="shop-dish-h"><b>' + escHtml(x.name || x.k) + '</b>' + (x.per ? '<small>1인분 ' + won(x.per) + '</small>' : '') +
-        '<button class="shop-dish-x" type="button" aria-label="' + escAttr((x.name || x.k) + " 장보기 목록에서 빼기") + '">×</button></div>';
-      (x.items || []).forEach(it => {
-        h += '<div class="shop-row"><i>' + escHtml(it.n) + (it.use ? ' <span style="color:#5B6B82;font-weight:600">' + escHtml(it.use) + '</span>' : '') + '</i>' +
-          '<em>' + won(it.cost) + '</em>' + (it.url ? '<a href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">상품 보기 ↗</a>' : '') + '</div>';
-      });
-      d.innerHTML = h;
-      d.querySelector(".shop-dish-x").onclick = () => {
-        shopSave(shopLoad().filter(z => z.k !== x.k));
-        footToast("장보기 목록에서 뺐어요");
-        if(CUR_DISH && CUR_DISH.k === x.k) paintD64Cart(CUR_DISH);
-        openShopSheet();
-      };
-      box.appendChild(d);
-    });
-  }
-  sh.hidden = false;
-}
 
 /* ── v89.64: 상세 최종 마스터 — 히어로 필·실측 메타·가격·핵심 재료 카드 ── */
 const D64_SAUCE_ROOTS = ["소금","설탕","간장","된장","고추장","고춧가루","고추가루","다진마늘","다진 마늘","후추","맛술","식초","물엿","올리고당","굴소스","참치액","액젓","육수","다시다","조미료","소스","깨소금","통깨","참깨","참기름","들기름","들깨가루","식용유","오일","청주","미림","미향","매실청","꿀","조청","시럽","카레","커리","계피","파프리카가루","마늘가루","생강가루","칠리가루","치킨파우더","파슬리가루","마요네즈","케첩","겨자","와사비","알룰로스","에리스리톨"];
@@ -7607,10 +7571,12 @@ function renderD64Core(d){
     const label = it.use ? (String(it.use).indexOf(it.n) >= 0 ? it.use : (it.n + " " + it.use)) : it.n;
     return '<div class="sauce">' +
       '<div class="s-img' + (img ? '' : ' empty') + '">' + (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr(it.n) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'empty\');this.remove()">' : escHtml(String(it.n || "?").slice(0, 1))) + '</div>' +
-      '<div class="s-use">' + escHtml(label) + '</div>' +
-      '<div class="s-prod">' + escHtml(prod) + '</div>' +
-      '<div class="s-rows"><span class="s-cost">' + won(it.cost) + '</span>' + (Number(it.price) > 0 ? '<span class="s-pack">/ 쿠팡 ' + won(it.price) + '</span>' : '') + '</div>' +
-      (url ? '<a class="s-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener sponsored nofollow" data-ck="ing">쿠팡가 확인 ' + EXT + '</a>' : '<span class="s-btn">쿠팡가 확인</span>') +
+      '<div class="s-mid">' +
+        '<div class="s-use">' + escHtml(label) + '</div>' +
+        '<div class="s-prod">' + escHtml(prod) + '</div>' +
+        '<div class="s-rows"><span class="s-cost">' + won(it.cost) + '</span>' + (Number(it.price) > 0 ? '<span class="s-pack">/ 쿠팡 ' + won(it.price) + '</span>' : '') + '</div>' +
+      '</div>' +
+      (url ? '<a class="s-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener sponsored nofollow" data-ck="ing">인기상품 구경하기 ' + EXT + '</a>' : '<span class="s-btn">인기상품 구경하기</span>') +
     '</div>';
   }).join("");
 }
@@ -7657,7 +7623,6 @@ function updateD64Price(){
   if(tot) tot.textContent = '· ' + DET.n + '인 총 ' + won(DET.total || d.total || 0);
   if(ps) ps.textContent = '(' + DET.n + '인 기준 · ' + (d.price_asof || '쿠팡 실측') + ' 쿠팡 실측)';
   if(at){ const e = at.querySelector('.price'); if(e) e.textContent = '1인 ' + won(DET.per || d.per || 0); }
-  paintD64Cart(d);
 }
 setView("home");
 /* 공유 링크(?dish=요리키)로 들어오면 그 요리 상세를 바로 연다 */
