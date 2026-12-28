@@ -1,22 +1,150 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "note": "100위 밖으로 밀려난 레시피 보관함 — 앱 화면에는 표시하지 않음 · rotate_viral.py 가 자동 관리",
  "items": [
   {
-   "k": "gochujapchae-yt",
-   "name": "고추잡채",
-   "cat": "중식",
-   "channel": "이연복의 복주머니",
-   "views": 2452380,
-   "views_txt": "245만",
-   "video_url": "https://www.youtube.com/watch?v=sFLGovdEBr4",
-   "thumb": "/static/viral/gochujapchae-yt.jpg",
-   "ings3": "홍두깨살·피망·표고버섯",
-   "deliv_name": "배달 고추잡채",
-   "dur": "8:21",
-   "archived_on": "2026-12-27",
+   "k": "cheese-tteokbokki-yt",
+   "name": "치즈떡볶이",
+   "cat": "분식",
+   "channel": "육시땡",
+   "views": 2540626,
+   "views_txt": "254만",
+   "video_url": "https://www.youtube.com/watch?v=ks_pKsRnMMs",
+   "thumb": "/static/viral/cheese-tteokbokki-yt.jpg",
+   "ings3": "라이스페이퍼·모짜렐라 치즈",
+   "deliv_name": "배달 치즈떡볶이",
+   "dur": "0:21",
+   "archived_on": "2026-12-29",
    "archived_from_rank": 92,
    "archive_no": 1
+  },
+  {
+   "k": "mandu-pi-apple-pie-yt",
+   "name": "만두피 애플파이",
+   "cat": "디저트·간식",
+   "channel": "킴_과장",
+   "views": 2354348,
+   "views_txt": "235만",
+   "video_url": "https://www.youtube.com/watch?v=VK0vFiKNC_c",
+   "thumb": "/static/viral/mandu-pi-apple-pie-yt.jpg",
+   "ings3": "사과·만두피",
+   "deliv_name": "배달 만두피 애플파이",
+   "dur": "0:13",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 93,
+   "archive_no": 2
+  },
+  {
+   "k": "yoriwangbiryong-kongjaban-yt",
+   "name": "콩자반",
+   "cat": "한식",
+   "channel": "가루씨의 집밥Garussi home cooking",
+   "views": 5123694,
+   "views_txt": "512만",
+   "video_url": "https://www.youtube.com/watch?v=dChK2cPJST8",
+   "thumb": "/static/viral/yoriwangbiryong-kongjaban-yt.jpg",
+   "ings3": "검은콩",
+   "deliv_name": "배달 콩자반",
+   "dur": "0:59",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 94,
+   "archive_no": 3
+  },
+  {
+   "k": "chonggakgimchi-yt",
+   "name": "알타리 총각김치",
+   "cat": "한식",
+   "channel": "엄마의집밥",
+   "views": 4272116,
+   "views_txt": "427만",
+   "video_url": "https://www.youtube.com/watch?v=iBdxBgA64rA",
+   "thumb": "/static/viral/chonggakgimchi-yt.jpg",
+   "ings3": "알타리무",
+   "deliv_name": "배달 알타리 총각김치",
+   "dur": "1:05",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 95,
+   "archive_no": 4
+  },
+  {
+   "k": "haruhankki-paengibeoseotjeon-yt",
+   "name": "팽이버섯전",
+   "cat": "한식",
+   "channel": "보경 Bokyoung",
+   "views": 4011706,
+   "views_txt": "401만",
+   "video_url": "https://www.youtube.com/watch?v=m6XfP4BisYc",
+   "thumb": "/static/viral/haruhankki-paengibeoseotjeon-yt.jpg",
+   "ings3": "팽이버섯·계란",
+   "deliv_name": "배달 팽이버섯전",
+   "dur": "0:24",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 96,
+   "archive_no": 5
+  },
+  {
+   "k": "yoriwangbiryong-maneuljjong-muchim-yt",
+   "name": "마늘쫑무침",
+   "cat": "한식",
+   "channel": "요리남 cook man",
+   "views": 3860384,
+   "views_txt": "386만",
+   "video_url": "https://www.youtube.com/watch?v=Yh2GziA9RCs",
+   "thumb": "/static/viral/yoriwangbiryong-maneuljjong-muchim-yt.jpg",
+   "ings3": "마늘쫑",
+   "deliv_name": "배달 마늘쫑무침",
+   "dur": "0:58",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 97,
+   "archive_no": 6
+  },
+  {
+   "k": "naeng-jeyuk-yt",
+   "name": "냉제육",
+   "cat": "한식",
+   "channel": "꿀팁스쿨",
+   "views": 3076153,
+   "views_txt": "308만",
+   "video_url": "https://www.youtube.com/watch?v=t5vCSMlRh9Q",
+   "thumb": "/static/viral/naeng-jeyuk-yt.jpg",
+   "ings3": "앞다리살",
+   "deliv_name": "배달 냉제육",
+   "dur": "0:52",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 98,
+   "archive_no": 7
+  },
+  {
+   "k": "baekjongwon-aehobakjeon-yt",
+   "name": "애호박전",
+   "cat": "한식",
+   "channel": "일등감의 쉬운 레시피",
+   "views": 2528125,
+   "views_txt": "253만",
+   "video_url": "https://www.youtube.com/watch?v=G6pH-cVeHEY",
+   "thumb": "/static/viral/baekjongwon-aehobakjeon-yt.jpg",
+   "ings3": "애호박",
+   "deliv_name": "배달 애호박전",
+   "dur": "0:19",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 99,
+   "archive_no": 8
+  },
+  {
+   "k": "yoriwangbiryong-miyeokjulgibokeum-yt",
+   "name": "미역줄기볶음",
+   "cat": "한식",
+   "channel": "신나는셰프 김선영",
+   "views": 2407686,
+   "views_txt": "241만",
+   "video_url": "https://www.youtube.com/watch?v=hFiIK8tvlNY",
+   "thumb": "/static/viral/yoriwangbiryong-miyeokjulgibokeum-yt.jpg",
+   "ings3": "미역줄기",
+   "deliv_name": "배달 미역줄기볶음",
+   "dur": "2:52",
+   "archived_on": "2026-12-29",
+   "archived_from_rank": 100,
+   "archive_no": 9
   },
   {
    "k": "maneultangsuyuk-yt",
@@ -32,7 +160,7 @@
    "dur": "14:00",
    "archived_on": "2026-12-27",
    "archived_from_rank": 93,
-   "archive_no": 2
+   "archive_no": 10
   },
   {
    "k": "chilrisaeu-yt",
@@ -48,7 +176,7 @@
    "dur": "8:55",
    "archived_on": "2026-12-27",
    "archived_from_rank": 94,
-   "archive_no": 3
+   "archive_no": 11
   },
   {
    "k": "seodam-tanghuru",
@@ -64,7 +192,7 @@
    "dur": "8:02",
    "archived_on": "2026-12-27",
    "archived_from_rank": 95,
-   "archive_no": 4
+   "archive_no": 12
   },
   {
    "k": "supeulre-omeulret-yt",
@@ -80,7 +208,7 @@
    "dur": "4:26",
    "archived_on": "2026-12-27",
    "archived_from_rank": 96,
-   "archive_no": 5
+   "archive_no": 13
   },
   {
    "k": "seodam-gyul-jelly",
@@ -96,7 +224,7 @@
    "dur": "7:41",
    "archived_on": "2026-12-27",
    "archived_from_rank": 97,
-   "archive_no": 6
+   "archive_no": 14
   },
   {
    "k": "karamel-sikppang-yt",
@@ -112,7 +240,7 @@
    "dur": "3:25",
    "archived_on": "2026-12-27",
    "archived_from_rank": 98,
-   "archive_no": 7
+   "archive_no": 15
   },
   {
    "k": "anneun-gogumamattang-yt",
@@ -128,7 +256,7 @@
    "dur": "12:44",
    "archived_on": "2026-12-27",
    "archived_from_rank": 99,
-   "archive_no": 8
+   "archive_no": 16
   },
   {
    "k": "tiramisu-yt",
@@ -144,7 +272,7 @@
    "dur": "3:27",
    "archived_on": "2026-12-27",
    "archived_from_rank": 100,
-   "archive_no": 9
+   "archive_no": 17
   }
  ]
 }
