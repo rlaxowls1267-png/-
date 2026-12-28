@@ -1053,8 +1053,8 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.58' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
-            errors["kit"].append("sw.js 캐시가 babgap-v89.58 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
+        if 'babgap-v89.59' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+            errors["kit"].append("sw.js 캐시가 babgap-v89.59 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
             errors["kit"].append("app.py 에 /robots.txt 라우트(사이트맵 안내 포함)가 없음")
@@ -1318,8 +1318,8 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.58' not in sw_v:
-            errors["viral"].append("sw.js 캐시가 babgap-v89.58 이 아님")
+        if 'babgap-v89.59' not in sw_v:
+            errors["viral"].append("sw.js 캐시가 babgap-v89.59 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
             errors["viral"].append("v46: 검색창 입력·삭제 중 자동검색(디바운스)이 남아 있음")
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.58"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.59"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2214,7 +2214,8 @@ def main():
         if (_sh26.get("beoteoganjanggyeranbap") or {}).get("sid") != "UpFIpm5OLl8":
             errors["data26"].append("v89.20: 버터간장계란밥 영상이 UpFIpm5OLl8 이 아님")
         _b26 = None
-        _need50 = ("spam-tofu-jjaguri-yt", "kkaennip-jangajji-yt", \
+                    # v89.59: kkaennip-jangajji-yt 은 Wave 13 숨김(깻잎장아찌 롱폼 12:12) — 목록에서 제거
+        _need50 = ("spam-tofu-jjaguri-yt", \
                     # v89.56: dwaeji-bulbaek-yt 은 Wave 10 숨김(롱폼 11:21 스크리닝) — 목록에서 제거
                     # v89.58: gul-bossam-yt 은 Wave 12 숨김(주재료 앞다리살·굴 수량 없음) — 목록에서 제거
                     "xiaolongbao-yt", "ori-jumulleok-yt", "hayashi-rice-yt")
@@ -2245,8 +2246,8 @@ def main():
         _sh27_path = os.path.join(DATA, "shorts.json")
         _sh27_doc = json.load(open(_sh27_path, encoding="utf-8"))
         _sh27 = _sh27_doc.get("items") or {}
-        if _sh27_doc.get("count") != 1316 or len(_sh27) != 1316:
-            errors["data27"].append(f"v89.21: shorts.json count 가 1316 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
+        if _sh27_doc.get("count") != 1242 or len(_sh27) != 1242:
+            errors["data27"].append(f"v89.21: shorts.json count 가 1242 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
         # v89.51: gochujangjjigae 는 Wave 5 교체(DAxEFAT9_3s — 조건 충족 쇼츠로 교체) → 기준 sid 갱신
         _sid27 = {"sikhye": "rM8WNH7cvv8", "gochujangjjigae": "DAxEFAT9_3s",
                   "beoteoganjanggyeranbap": "UpFIpm5OLl8"}
@@ -2255,8 +2256,8 @@ def main():
                 errors["data27"].append(f"v89.21: {_k27} 영상이 {_s27} 이 아님({(_sh27.get(_k27) or {}).get('sid')})")
         # HOLD 44 · SKIP 11 은 건드리지 않는다(대표 키)
         # v89.29: muusaengchae(무우생채)는 동일이름 중복 정리로 노출 제외(shorts.items 제거·visibility hidden) → 대표 키에서 뺀다
-        for _k27, _s27 in (("naengchaejokbal", "IGIXO5kASC0"),
-                           ("yangnyeomchikin", "WNOwv5xibuQ"), ("maneulbbang", "ItEgwauS-iY")):
+        # v89.59: naengchaejokbal 은 Wave 13 숨김(냉채족발 레시피 없음) — 대표 키에서 제거
+        for _k27, _s27 in (("yangnyeomchikin", "WNOwv5xibuQ"), ("maneulbbang", "ItEgwauS-iY")):
             if (_sh27.get(_k27) or {}).get("sid") != _s27:
                 errors["data27"].append(f"v89.21: HOLD/SKIP {_k27} 영상이 유지되지 않음")
         if "jz0sMaaSBg" in open(_sh27_path, encoding="utf-8").read():
@@ -2296,22 +2297,22 @@ def main():
             # v89.56: sogogicheonggyeongchaebokeum 은 Wave 10 숨김(주재료 수량 없음)
             'gimchi': '찌개',
             # v89.57: udongsaelreodeu(우동샐러드)는 Wave 11 간식 무보류 처리에서 숨김(우동면·야채·토핑 수량 없음) — 목록에서 제거
-            'umutgasarimuchim': '무침',
+            # v89.59: umutgasarimuchim 은 Wave 13 숨김 — 목록에서 제거
             'jeonboknaejangjuk': '죽',
             'jeonbokjuk': '죽',
             'chapssaltangsuyuk': '튀김',
             'cheonggyeongchaegeotjeoli': '무침',
-            'cheonggyeongchaenamulmuchim': '무침',
+            # v89.59: cheonggyeongchaenamulmuchim 은 Wave 13 숨김 — 목록에서 제거
             'cheonggyeongchaedoenjangmuchim': '무침',
             'cheonggyeongchaemuchim': '무침',
             'cheonggyeongchaebokeum': '볶음',
             'cheonggyeongchaesaeubokeum': '볶음',
             'cheongyanggochumyeolchibokeum': '볶음',
-            'cheongpomukgimmuchim': '무침',
-            'cheongpomukmuchim': '무침',
+            # v89.59: cheongpomukgimmuchim 은 Wave 13 숨김 — 목록에서 제거
+            # v89.59: cheongpomukmuchim 은 Wave 13 숨김 — 목록에서 제거
             'tangsuyuk': '튀김',
             'tongsamgyeopsalsuyuk': '찜',
-            'pagimchijeon': '전',
+            # v89.59: pagimchijeon 은 Wave 13 숨김 — 목록에서 제거
             'paseutasaelreodeu': '샐러드',
             'haruhankki-ricepaper-gimmari-yt': '튀김',
         }
@@ -2373,8 +2374,8 @@ def main():
             _cats29 = _cat29.get("cats") or []
             if _cats29 != ["밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"]:
                 errors["data29"].append(f"v89.27: catalog 구분 목록 이상 {_cats29}")
-            if len(_it29) != 1316 or len(_sh29) != 1316:
-                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1316 아님)")
+            if len(_it29) != 1242 or len(_sh29) != 1242:
+                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1242 아님)")
             _ks29 = [x.get("k") for x in _it29]
             if len(set(_ks29)) != len(_ks29):
                 errors["data29"].append("v89.27: catalog 중복 k")

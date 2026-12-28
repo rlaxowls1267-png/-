@@ -159,8 +159,9 @@
 // v89.56: 🔧 Wave 10 — 볶음 223종 무보류 최종 처리(적용 172·숨김 40 → 노출 1,417종 · viral TOP100 6종 교체·6종 승격)
 // v89.57: 🔧 Wave 11 — 간식 214종 무보류 최종 처리(적용 162·숨김 52 → 노출 1,365종 · viral TOP100 0종 교체·0종 승격)
 // v89.58: 🔧 Wave 12 — 구이·찜 241종 무보류 최종 처리(적용 192·숨김 49 → 노출 1,316종 · viral TOP100 2종 교체·2종 승격)
+// v89.59: 🔧 Wave 13 — 반찬·무침 316종 무보류 최종 처리(적용 238·숨김 74 → 노출 1,242종 · viral TOP100 7종 교체·7종 승격)
 // v89.49: 🔧 Wave 3 — 확정 기준 4종(100만 하한 폐지·viral 쇼츠 기준 통일 / 무수량 재료 '적당량' 0원 / 범위 수량 중간값 원가 / 숨김 35종 유지) · 보류 251종 중 18종 교정 · 된장찌개 소개글 다듬기
-const CACHE = "babgap-v89.58";
+const CACHE = "babgap-v89.59";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

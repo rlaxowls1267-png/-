@@ -109,10 +109,6 @@ REVIEW = {
         "sid": "BQ88N8Kk_eo",
         "why": "예능내컷 — 냉장고를 부탁해 '최강록 갈치조림 덮밥' 방송 클립"
     },
-    "oikkakdugi": {
-        "sid": "DvOmi9CsRPI",
-        "why": "후다닥공구TV — 오이 20개 대용량 레시피·공구 채널"
-    },
     "danhobakseupeu": {
         "sid": "xzp3l9g4KWA",
         "why": "쇼츠클립 — 강레오 단호박 스프 방송 클립(레시피 소개인지 예능 클립인지 확인 필요)"
@@ -141,10 +137,6 @@ REVIEW = {
 
 #   APPROVED: 패턴에는 걸리지만 사람이 확인한 정상 가정용 레시피
 APPROVED = {
-    "yangjangpi": {
-        "sid": "nSv9efhQ1yE",
-        "why": "K-Food Lab 중식 조리기능사 실습 강의지만 설명란에 양장피 재료·계량 전체 — 집에서 따라 가능"
-    },
     "chijeudeunggalbi": {
         "sid": "qRoqpXeMN94",
         "why": ""
