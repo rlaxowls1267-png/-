@@ -2011,8 +2011,24 @@ body.in-detail #readProg{display:block}
   0%,100%{box-shadow:0 0 0 1px rgba(124,182,255,.30),0 5px 14px rgba(24,108,230,.14),inset 0 1px 0 rgba(255,255,255,.95)}
   50%{box-shadow:0 0 0 2px rgba(102,170,255,.48),0 0 16px rgba(70,150,255,.30),0 6px 16px rgba(24,108,230,.16),inset 0 1px 0 rgba(255,255,255,.95)}
 }
+/* ══ v89.62: 오늘의 레시피 9장 좌상단 코랄 NEW 미니 배지 (B안 스타일 · #v2Grid.is-daily 한정) ══ */
+#v2Grid.is-daily .tile{overflow:hidden}
+#v2Grid.is-daily .tile .tile-new{position:absolute;top:5px;left:5px;z-index:4;display:inline-flex;align-items:center;justify-content:center;height:15px;padding:0 5px;border-radius:6px;background:linear-gradient(180deg,#FF8442 0%,#FF5526 100%);color:#fff;font-family:'Cafe24Ssurround','Pretendard','Apple SD Gothic Neo',sans-serif;font-weight:900;font-size:8.5px;letter-spacing:.35px;line-height:1;box-shadow:0 2px 6px rgba(255,85,38,.42),0 0 0 1.5px #fff;pointer-events:none;animation:bg62NewPop .5s cubic-bezier(.2,1.4,.4,1) 0s 1 both}
+#v2Grid.is-daily .tile:nth-child(1) .tile-new{animation-delay:.05s}
+#v2Grid.is-daily .tile:nth-child(2) .tile-new{animation-delay:.09s}
+#v2Grid.is-daily .tile:nth-child(3) .tile-new{animation-delay:.13s}
+#v2Grid.is-daily .tile:nth-child(4) .tile-new{animation-delay:.17s}
+#v2Grid.is-daily .tile:nth-child(5) .tile-new{animation-delay:.21s}
+#v2Grid.is-daily .tile:nth-child(6) .tile-new{animation-delay:.25s}
+#v2Grid.is-daily .tile:nth-child(7) .tile-new{animation-delay:.29s}
+#v2Grid.is-daily .tile:nth-child(8) .tile-new{animation-delay:.33s}
+#v2Grid.is-daily .tile:nth-child(9) .tile-new{animation-delay:.37s}
+@keyframes bg62NewPop{
+  from{opacity:0;transform:scale(.5)}
+  to{opacity:1;transform:scale(1)}
+}
 @media (prefers-reduced-motion: reduce){
-  #v2Chips .uchip[data-tab="오늘의 레시피"],#v2Chips .uchip[data-tab="오늘의 레시피"] .today-star,#v2Banner::after,#v2Banner .tb-sp,#v2Grid.is-daily .tile{animation:none}
+  #v2Chips .uchip[data-tab="오늘의 레시피"],#v2Chips .uchip[data-tab="오늘의 레시피"] .today-star,#v2Banner::after,#v2Banner .tb-sp,#v2Grid.is-daily .tile,#v2Grid.is-daily .tile .tile-new{animation:none}
 }
 
 /* ⑥ 인분 스테퍼 (− N인분 +) */
@@ -2607,7 +2623,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.61";
+const APP_VER = "babgap-v89.62";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3121,7 +3137,12 @@ function drawHome(){
   const all = homeTabItems();
   const list = isToday ? all.slice(0, 9) : all.slice(0, HOME.limit);
   grid.innerHTML = "";
-  list.forEach(it => grid.appendChild(viralCard(it)));
+  list.forEach(it => {
+    const card = viralCard(it);
+    /* v89.62: 오늘의 레시피(is-daily) 카드에만 좌상단 코랄 NEW 미니 배지 — 다른 탭 카드에는 붙지 않는다 */
+    if(isToday) card.insertAdjacentHTML("afterbegin", '<span class="tile-new" aria-hidden="true">NEW</span>');
+    grid.appendChild(card);
+  });
   fitTileText();
   if(more){
     if(isToday || all.length <= 9){
