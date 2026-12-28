@@ -1821,6 +1821,7 @@ def dish_summary(d):
     return {
         "k": d.get("k"),
         "name": d.get("name"),
+        "display_title": str(_display_titles().get(str(d.get("k")) or "") or ""),
         "cuisine": d.get("cuisine", ""),
         "main": d.get("main", []),
         "servings": serv,
@@ -1850,6 +1851,7 @@ def row_summary(r):
     row = {
         "k": r.get("k"),
         "name": r.get("name"),
+        "display_title": str(_display_titles().get(str(r.get("k")) or "") or ""),
         "cuisine": r.get("cuisine", ""),
         "main": r.get("main", []),
         "servings": serv,
@@ -2319,8 +2321,11 @@ def api_search():
     #    ('떡')보다 별칭 완전일치('상하이버터떡'의 별칭 '버터떡')가 먼저 오게 하려면
     #    첫 일치에서 멈추지 않고 완전일치(0)를 끝까지 찾아야 한다.
     hits = []
+    _dts = _display_titles()
     for d in menu:
-        names = [d.get("name")] + list(d.get("alias") or [])
+        # v89.65: 원본 이름과 노출 제목(display_title) 둘 다로 찾을 수 있게 한다
+        _dt = str(_dts.get(str(d.get("k")) or "") or "")
+        names = [d.get("name")] + ([_dt] if _dt else []) + list(d.get("alias") or [])
         best = None
         for nm in names:
             sn = _squash(nm)
@@ -2623,6 +2628,7 @@ def api_viral():
         row["per"] = per
         row["deliv"] = deliv
         row["deliv_mid"] = mid
+        row["display_title"] = str(_display_titles().get(str(row.get("k")) or "") or "")
         row["save_won"] = gap
         row["save_pct"] = int(round(gap / float(mid) * 100)) if mid else 0
         _cal = calorie_of(row.get("k"))
@@ -2658,6 +2664,34 @@ def _catalog():
         return _CATALOG["data"] or {}
 
 
+_DTITLES = {"data": None, "mtime": 0.0}
+
+
+def _display_titles():
+    """v89.65: data/display_titles.json — 노출 1,251종의 화면 표시 제목(display_title).
+    원본 name 은 바꾸지 않고 카드·상세 제목에만 이 값을 먼저 쓴다. 파일이 바뀌면 mtime 으로 다시 읽는다."""
+    path = os.path.join(DATA_DIR, "data", "display_titles.json")
+    try:
+        mt = os.path.getmtime(path)
+        if _DTITLES["data"] is not None and _DTITLES["mtime"] == mt:
+            return _DTITLES["data"]
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        merged = {}
+        if isinstance(d, dict):
+            main = d.get("items") if isinstance(d.get("items"), dict) else d
+            if isinstance(main, dict):
+                merged.update(main)
+            extra = d.get("top100_extra")
+            if isinstance(extra, dict):
+                for _k, _v in extra.items():
+                    merged.setdefault(str(_k), str(_v))
+        _DTITLES.update({"data": merged, "mtime": mt})
+        return _DTITLES["data"]
+    except Exception:
+        return _DTITLES["data"] or {}
+
+
 _DURS = {"m": 0.0, "d": {}}
 
 
@@ -2691,10 +2725,12 @@ def api_catalog():
     v89.64: 영상 길이 dur(초) 추가 — 홈 카드 우상단 '▶ M:SS' 배지용."""
     d = _catalog()
     durs = _durs_map()
+    titles = _display_titles()
     items = []
     for it in (d.get("items") or []):
         row = dict(it)
         row["dur"] = int(durs.get(str(it.get("k")) or "") or it.get("dur") or 0)
+        row["display_title"] = str(titles.get(str(it.get("k")) or "") or "")
         items.append(row)
     resp = jsonify(updated=d.get("updated") or "", count=int(d.get("count") or 0),
                    cats=d.get("cats") or [], counts=d.get("counts") or {},
@@ -2717,6 +2753,7 @@ def api_daily_recipes():
         if it:
             row = dict(it)
             row["dur"] = int(durs.get(k) or it.get("dur") or 0)
+            row["display_title"] = str((_display_titles().get(k) or ""))
             out.append(row)
         else:
             miss.append(k)
@@ -3433,6 +3470,7 @@ def api_seasonal_dishes():
                              int(r.get("per") or 0) or 10 ** 9))
     out = [{
         "k": r.get("k"), "name": r.get("name"), "cat": r.get("idtype") or "",
+        "display_title": str(_display_titles().get(str(r.get("k")) or "") or ""),
         "image_t": img_out(r.get("image_t") or r.get("image") or ""),
         "desc": desc_of(r.get("k")),
         "per": r.get("per") or 0, "steps": r.get("steps") or 0,
@@ -3493,6 +3531,7 @@ def api_stories():
                 continue
             seen.add(str(r.get("k")))
             dishes.append({"k": r.get("k"), "name": r.get("name"),
+                           "display_title": str(_display_titles().get(str(r.get("k")) or "") or ""),
                            "image_t": img_out(r.get("image_t") or r.get("image") or ""),
                            "desc": desc_of(r.get("k")),
                            "per": r.get("per") or 0,

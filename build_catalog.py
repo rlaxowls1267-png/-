@@ -100,9 +100,13 @@ FALLBACK = "반찬·무침"
 
 
 def classify(name, idtype):
+    nm = str(name or "")
+    # v89.65: 이름이 '탕'으로 끝나는 국물 요리(마라탕·얼큰 계란탕 등)는 찌개가 아니라 국·탕 탭으로 보낸다.
+    #        (찌개 탭에 이름이 '탕'인 요리가 섞여 있던 것을 깔끔히 분리 — 노출 1,251종 중복 0·손실 0)
+    if nm.endswith("탕") and idtype in ("찌개", "국·찌개"):
+        return "국·탕", "exact:탕"
     if idtype in ID2CAT:
         return ID2CAT[idtype], "idtype"
-    nm = str(name or "")
     if nm in EXACT:
         return EXACT[nm], "exact"
     for cat, kws in RULES:

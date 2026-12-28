@@ -2356,11 +2356,14 @@ body.v-detail header.topbar{display:none}
 /* v89.64 보정 — 상세 첫 화면에 히어로·핵심 재료 카드·듀얼 CTA가 모두 들어오게 */
 .affbar p{padding:6px 14px;font-size:12px;line-height:1.36}
 #viewDetail .d64-hero{height:clamp(320px, 43vh, 382px)}
+/* v89.65: '1인분 재료비' 줄과 '− N인분 +' 스테퍼가 닿지 않게 같은 줄에 나란히 배치하고, 실측 기준 줄은 그 아래 전체 폭으로 분리 */
 .d64-prow{position:relative;margin-top:8px}
 .d64-prow .d64-price{margin-top:0;width:100%}
-.d64-prow .d64-pmain{min-height:28px;padding-right:112px}
-.d64-prow .d64-psub{margin-top:5px;overflow:visible}
-.d64-servrow{position:absolute;right:0;top:-2px;margin-top:0}
+.d64-prow .d64-pmain{min-height:34px;padding-right:0;display:flex;align-items:center;gap:6px}
+.d64-prow .d64-pmain .lbl{flex:0 0 auto}
+.d64-prow .d64-pmain b{flex:0 0 auto}
+.d64-prow .d64-psub{margin-top:8px;overflow:visible;white-space:normal;flex-wrap:wrap;row-gap:1px}
+.d64-servrow{position:static;right:auto;top:auto;margin-top:0;margin-left:auto;flex:0 0 auto;display:flex;align-items:center}
 .d64-servrow .servstep{transform:scale(.84);transform-origin:right center;margin-right:-2px}
 #viewDetail .rdish.d64-title{margin-top:6px}
 .d64-attrs{margin-top:6px}
@@ -2632,10 +2635,11 @@ window.logoFail = function(img){
         <div class="d64-attrs" id="d64Attrs"></div>
         <div class="d64-prow">
           <div class="d64-price">
-            <div class="d64-pmain"><span class="lbl">1인분 재료비</span><b id="d64Per">0원</b></div>
+            <div class="d64-pmain"><span class="lbl">1인분 재료비</span><b id="d64Per">0원</b>
+              <div class="d64-servrow"><span class="rserv" hidden><span id="serv">2인분 기준</span></span><div id="servStepSlot"></div></div>
+            </div>
             <div class="d64-psub"><span id="d64Psub"></span><span class="tot" id="d64Ptot"></span></div>
           </div>
-          <div class="d64-servrow"><span class="rserv" hidden><span id="serv">2인분 기준</span></span><div id="servStepSlot"></div></div>
         </div>
         <div class="d64-secrow" id="d64CoreRow" hidden>
           <div class="d64-st">한 끗을 내는 핵심 재료 <span class="sub" id="d64CoreSub"></span></div>
@@ -2939,7 +2943,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.64";
+const APP_VER = "babgap-v89.65";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3422,15 +3426,17 @@ function drawHomeTabs(){
 }
 /* v89.64: 찌개 / 국·탕 분리 — 기존 데이터(cat)를 깨지 않고 이름·태그의 찌개 키워드까지 함께 거른다.
    · 찌개 = cat === "찌개"(찌개·짜글이 태그로 분류된 78종) + 이름에 '찌개'가 든 다른 구분 요리
-   · 국·탕 = cat === "국·탕" 중 이름에 '찌개'가 없는 요리(현재 53종 전부)
+   · 국·탕 = cat === "국·탕" 중 이름에 '찌개'가 없는 요리(현재 55종 · 이름이 '탕'인 마라탕·얼큰 계란탕 포함)
    → 두 탭은 겹치지 않고, 전체요리(1,251종) 밖으로 빠지는 요리 0건. */
 function homeIsJjigaeName(it){ return /찌개|짜글이/.test(String((it && it.name) || "")); }
+/* v89.65: 이름이 '탕'으로 끝나는 요리(마라탕·얼큰 계란탕 등)는 찌개가 아니라 국·탕 탭에 보인다 — 두 탭 겹침 0·누락 0 */
+function homeIsTangName(it){ return /탕$/.test(String((it && it.name) || "").trim()); }
 function homeTabItems(){
   if(HOME.tab === "오늘의 레시피") return (HOME.daily && HOME.daily.items) || [];
   if(HOME.tab === "TOP100") return HOME.viral || [];
   if(HOME.tab === "전체요리") return HOME.ordered || [];
-  if(HOME.tab === "찌개") return (HOME.uniq || []).filter(it => it.cat === "찌개" || homeIsJjigaeName(it));
-  if(HOME.tab === "국·탕") return (HOME.uniq || []).filter(it => it.cat === "국·탕" && !homeIsJjigaeName(it));
+  if(HOME.tab === "찌개") return (HOME.uniq || []).filter(it => (it.cat === "찌개" || homeIsJjigaeName(it)) && !homeIsTangName(it));
+  if(HOME.tab === "국·탕") return (HOME.uniq || []).filter(it => (it.cat === "국·탕" || (it.cat === "찌개" && homeIsTangName(it))) && !homeIsJjigaeName(it));
   return (HOME.uniq || []).filter(it => it.cat === HOME.tab);
 }
 function homeSetTab(tab){
@@ -3480,6 +3486,7 @@ function master64Card(it, isToday){
   art.className = "dcard";
   art.setAttribute("data-k", it.k);
   art.setAttribute("aria-label", (it.name || "") + " 레시피 보기");
+  const titleTxt = String(it.display_title || it.name || "");
   const img = bustImg(it.thumb || it.image_t || it.image || "");
   const hasSh = (it.has_shorts !== undefined) ? !!it.has_shorts : !!(it.video_url || it.shorts);
   const dTxt = homeCardDur(it);
@@ -3494,7 +3501,7 @@ function master64Card(it, isToday){
       (isToday ? '<span class="dcard-new" aria-hidden="true">NEW</span>' : "") +
       vidBadge +
     '</span>' +
-    '<span class="dcard-title">' + escHtml(it.name || "") + '</span>' +
+    '<span class="dcard-title">' + escHtml(titleTxt) + '</span>' +
     '<span class="dcard-price"><small>1인분</small><b>' + won(it.per) + '</b>' +
       (kcal ? '<span class="tm">' + D64_FLAME_S + kcal.toLocaleString("ko-KR") + ' kcal</span>' : "") +
     '</span>' +
@@ -4283,7 +4290,7 @@ async function openStory(idx){
     b.innerHTML = (safeImg(x.image_t)
       ? '<img loading="lazy" alt="" src="' + escAttr(safeImg(x.image_t)) + '" onerror="this.style.visibility=\'hidden\'">'
       : '<img alt="">') +
-      "<b>" + escHtml(x.name) + (x.new ? '<span class="newb">NEW</span>' : "") + "</b><s>" +
+      "<b>" + escHtml(x.display_title || x.name) + (x.new ? '<span class="newb">NEW</span>' : "") + "</b><s>" +
       (x.per ? "한 그릇 " + won(x.per) : "") + "</s>" +
       (x.desc ? '<s class="sddesc">' + escHtml(x.desc) + '</s>' : "");
     b.onclick = () => openDish({k: x.k, name: x.name});
@@ -4330,7 +4337,7 @@ function seaDishCard(x){
   b.className = "sd";
   b.type = "button";
   b.innerHTML = (safeImg(x.image_t) ? '<img loading="lazy" alt="" src="' + escAttr(safeImg(x.image_t)) + '" onerror="this.style.visibility=\'hidden\'">' : '<img alt="">') +
-    '<b>' + escHtml(x.name) + '</b>' +
+    '<b>' + escHtml(x.display_title || x.name) + '</b>' +
     '<s>' + (x.per ? "한 그릇 " + won(x.per) : escHtml(x.cat || "")) + (x.main ? " · 주재료" : "") + '</s>' +
     (x.desc ? '<s class="sddesc">' + escHtml(x.desc) + '</s>' : "");
   b.onclick = () => openDish({k: x.k, name: x.name});
@@ -4472,7 +4479,7 @@ function hitCard(x){
           '<span class="empty" hidden>사진 준비 중</span>'
         : '<span class="empty">사진 준비 중</span>') + only +
     '</div>' +
-    '<div class="tx"><b class="hitname">' + escHtml(x.name) + '</b><s class="hitmeta">' + escHtml(meta.join(" · ")) + '</s>' +
+    '<div class="tx"><b class="hitname">' + escHtml(x.display_title || x.name) + '</b><s class="hitmeta">' + escHtml(meta.join(" · ")) + '</s>' +
     (x.desc ? '<s class="hitdesc">' + escHtml(x.desc) + '</s>' : '') +
     '<p class="hitrow"><span class="hitprice">' + escHtml(price) + '</span>' + kc + '</p></div>';
   b.onclick = () => openDish(x);
@@ -5720,7 +5727,7 @@ function shockInnerHtml(d){
 /* ---------- 요리 상세 (데이터셋) ---------- */
 function renderData(d){
   $("receipt").hidden = false;
-  $("dishName").textContent = d.name;
+  $("dishName").textContent = d.display_title || d.name;
   const _dd = $("dishDesc");
   if(_dd){ const _dt = d.desc_detail || d.desc || ""; _dd.textContent = _dt; _dd.hidden = !_dt; }
   const serv = d.servings || 2;
@@ -6181,14 +6188,15 @@ async function shareCard(){
     if(share.cost) bits.push((share.serv || LAST_DISH.servings || 2) + "인분 재료비 " + fmtWon(share.cost));
     if(per) bits.push("한 그릇 " + fmtWon(per));
     if(DELIV_UI && del && per && del > per) bits.push("배달 " + fmtWon(del) + "보다 " + fmtWon(del - per) + " 아껴요");
-    const text = (LAST_DISH.name || "") + (bits.length ? " — " + bits.join(" · ") : "") + " · 밥값";
+    const shareTitle = LAST_DISH.display_title || LAST_DISH.name || "";
+    const text = shareTitle + (bits.length ? " — " + bits.join(" · ") : "") + " · 밥값";
     const dk = String((LAST_DISH && LAST_DISH.k) || (new URLSearchParams(location.search).get("dish") || "")).trim();
     const url = dk ? shareDishUrl(dk) : shareHomeUrl();   // v70: ?dish=키&v=v70 — 상세 주소에 현재 버전 쿼리를 자동으로 붙인다
     TRACK.send("ev", {name: "share_card", dish: (LAST_DISH && LAST_DISH.name) || ""});
     TRACK.flush();
     if(navigator.share){
       try{
-        await navigator.share({title: "밥값 · " + (LAST_DISH.name || ""), text: text, url: url});
+        await navigator.share({title: "밥값 · " + shareTitle, text: text, url: url});
         return;
       }catch(e){
         if(e && e.name === "AbortError") return;   // 사용자가 공유 시트를 그냥 닫은 경우

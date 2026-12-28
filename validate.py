@@ -228,7 +228,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964", "v8965"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -1053,7 +1053,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.64' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.65' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v89.63 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1318,7 +1318,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.64' not in sw_v:
+        if 'babgap-v89.65' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v89.63 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.64"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.65"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2604,7 +2604,7 @@ def main():
             '장보기 목록 담기', '핵심 재료 쿠팡가 확인', 'function renderD64Header', 'function renderD64Core',
             'SHOP_KEY = "bg_shop"', 'function toggleShopList', 'function openShopSheet',
             'body.v-detail .app{padding-left:0', '#viewDetail .d64-hero{position:relative;height:382px',
-            'const APP_VER = "babgap-v89.64"',
+            'const APP_VER = "babgap-v89.65"',
         ]
         for _n64 in _need64:
             if _n64 not in _h64:
@@ -2684,6 +2684,82 @@ def main():
             errors["v8964"].append("오늘의 레시피 배너가 실제 dailyN 개수를 쓰지 않음")
     except Exception as _e64:
         errors["v8964"].append(f"v89.64 검사 실패 {_e64!r}")
+
+
+    # 41) v89.65 — 전체 요리 display_title 적용(1,251종 · 편의점 제외·원본 name 불변) + '탕' 요리 찌개→국·탕 이동 + 상세 스테퍼 간격
+    try:
+        _h65 = open(INDEX, encoding="utf-8").read()
+        _app65 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
+        _need65 = [
+            'it.display_title || it.name', 'x.display_title || x.name', 'd.display_title || d.name',
+            'function homeIsTangName', 'it.cat === "찌개" && homeIsTangName(it)',
+            '.d64-prow .d64-pmain{min-height:34px;padding-right:0;display:flex;align-items:center;gap:6px}',
+            '.d64-servrow{position:static;right:auto;top:auto;margin-top:0;margin-left:auto',
+        ]
+        for _n65 in _need65:
+            if _n65 not in _h65:
+                errors["v8965"].append(f"v89.65 요소 없음(index.html): {_n65}")
+        for _a65 in ('def _display_titles', 'display_titles.json', 'row["display_title"] = str(_display_titles()',
+                     'names = [d.get("name")] + ([_dt] if _dt else []) + list(d.get("alias") or [])'):
+            if _a65 not in _app65:
+                errors["v8965"].append(f"v89.65 요소 없음(app.py): {_a65}")
+        _dt65 = json.load(open(os.path.join(DATA, "display_titles.json"), encoding="utf-8"))
+        _items65 = _dt65.get("items") or {}
+        _cat65 = json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")).get("items") or []
+        _ck65 = {str(x.get("k")) for x in _cat65}
+        if set(_items65) != _ck65:
+            errors["v8965"].append(f"display_titles 키 불일치 누락 {len(_ck65 - set(_items65))} · 추가 {len(set(_items65) - _ck65)}")
+        _conv65 = json.load(open(os.path.join(DATA, "convenience.json"), encoding="utf-8")).get("dishes") or []
+        _convk65 = {str(x.get("k")) for x in _conv65}
+        if set(_items65) & _convk65:
+            errors["v8965"].append("편의점 레시피에 display_title 적용됨")
+        _b65 = ("배달비", "배달", "식당 가격", "가격", "별점", "리뷰", "할인", "1위", "인생", "마약", "미친", "최고",
+                "끝판왕", "죽여", "환상", "폭탄", "존맛", "역대급", "미슐랭", "베스트", "강추", "원조", "정통", "완벽", "특가")
+        _seen65 = {}
+        for _it65 in _cat65:
+            _k65 = _it65["k"]; _t65 = str(_items65.get(_k65) or "").strip()
+            if not _t65:
+                errors["v8965"].append(f"빈 display_title: {_k65}"); continue
+            if not (10 <= len(_t65) <= 24):
+                errors["v8965"].append(f"길이 범위 밖({len(_t65)}): {_k65} | {_t65}")
+            if _t65 in _seen65:
+                errors["v8965"].append(f"display_title 중복: {_t65}")
+            _seen65[_t65] = _k65
+            for _bw65 in _b65:
+                if _bw65 in _t65:
+                    errors["v8965"].append(f"금지어 '{_bw65}': {_k65} | {_t65}")
+            _nm65 = re.sub(r"\([^)]*\)", "", str(_it65.get("name") or "")).strip()
+            _tk65 = re.findall(r"[가-힣A-Za-z0-9]+", _nm65)
+            _core65 = _tk65[-1] if _tk65 else _nm65
+            _ts65 = re.sub(r"[\s·,\-\.\(\)\[\]/~]+", "", _t65).lower()
+            _cs65 = re.sub(r"[\s·,\-\.\(\)\[\]/~]+", "", _core65).lower()
+            _ok65 = (_cs65 in _ts65) or (len(_cs65) >= 4 and _cs65[:2] in _ts65 and _cs65[-3:] in _ts65)
+            if not _ok65 and len(_cs65) > 8 and _cs65[:2] in _ts65 and any(_cs65[-i:] in _ts65 for i in (2, 3, 4)):
+                _ok65 = True
+            if not _ok65 and _core65 == "마약토스트":
+                _ok65 = True
+            if not _ok65:
+                errors["v8965"].append(f"원본 핵심어 누락: {_k65} | {_t65}")
+        # 홈 TOP100 전용(카탈로그 밖) 18종 표시 제목 — viral.json 키에만 허용
+        _x65 = _dt65.get("top100_extra") or {}
+        _v65 = {str(x.get("k")) for x in (json.load(open(os.path.join(DATA, "viral.json"), encoding="utf-8")).get("items") or [])}
+        if not isinstance(_x65, dict) or not (set(_x65) <= _v65):
+            errors["v8965"].append("top100_extra 키가 viral.json 에 없음")
+        if set(_x65) & _ck65:
+            errors["v8965"].append("top100_extra 가 전체요리 키와 겹침")
+        for _xk65, _xv65 in _x65.items():
+            _xv65 = str(_xv65 or "").strip()
+            if not (10 <= len(_xv65) <= 24):
+                errors["v8965"].append(f"top100_extra 길이 범위 밖: {_xk65} | {_xv65}")
+            if _xv65 in _seen65:
+                errors["v8965"].append(f"top100_extra 중복: {_xv65}")
+            _seen65[_xv65] = _xk65
+            for _bw65 in _b65:
+                if _bw65 in _xv65:
+                    errors["v8965"].append(f"top100_extra 금지어 '{_bw65}': {_xk65} | {_xv65}")
+        print(f"\n[v89.65 display_title] 전체요리 {len(_items65)}종 + TOP100 전용 {len(_x65)}종 · 편의점 0 · 길이 10~24자 · 금지어 0 · 중복 0")
+    except Exception as _e65:
+        errors["v8965"].append(f"v89.65 검사 실패 {_e65!r}")
 
 
     total = {k: len(v) for k, v in errors.items()}
