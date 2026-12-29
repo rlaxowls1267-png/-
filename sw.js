@@ -173,7 +173,8 @@
 // v89.69: 🧾 상세 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄(상품가격 → 그램수/용량 → 소분금액) · 가로 100% 높이 44px '인기상품 구경하기 ↗' 와이드 버튼 · 하단 고정 CTA(핵심 재료 인기상품 구경하기) 제거
 // v89.70: 🧺 홈 2페이지 제철바구니 — 초록 알약 '제철' → 라탄 바구니 3D 아이콘(season_basket.webp) + 네이비 라벨 '제철바구니' + 블루 얇은 언더라인(2px·22px·#1769FF) · 상단 탭·안내 라벨도 제철바구니로 통일
 // v89.71: 🍽️ 오늘의 레시피 2026-12-29 신규 10종 정식 추가(애호박양배추전·얼큰계란국수·양념마늘소고기·참치계란볶음밥·만두당면국·매콤참치계란밥·갈릭버터새우덮밥·시오콘부무조림·닭전골·닭다리살덮밥 → 노출 1,261종 · 매일 오후 3시 새 요리 10종) · 카드뉴스 캐러셀 4장 static/reels/daily_20261229_s1~s4.jpg
-const CACHE = "babgap-v89.71";
+// v89.72: ✨ 상세 「한 끗을 내는 핵심 재료」 카드 — 1안(은은한 쉬머 3.6초 빛 스침) + 2안(블루 오로라 테두리 글로우 3.2초 회전) 조합 · #d64Sauces 카드 전용 · scroll-padding 18px 스냅 보정
+const CACHE = "babgap-v89.72";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

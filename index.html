@@ -2398,6 +2398,22 @@ body.v-detail header.topbar{display:none}
 .d64-sauces .s-btn svg{width:10px;height:10px;flex:0 0 auto}
 .d64-sauces .s-btn:active{transform:translateY(1px);filter:brightness(.98)}
 
+/* ══ v89.72: 상세 「한 끗을 내는 핵심 재료」 카드 — 1안(은은한 쉬머 3.6초 빛 스침) + 2안(블루 오로라 테두리 글로우 3.2초 회전) 조합 (#d64Sauces 카드 전용) ══ */
+#d64Sauces{padding:16px 18px 18px !important;margin:-6px -18px 0 !important;scroll-padding:0 18px !important;}
+#d64Sauces .sauce{box-sizing:border-box;position:relative;animation:fxAuroraPulse 2.6s ease-in-out infinite;}
+#d64Sauces .sauce:nth-child(2){animation-delay:.3s;}
+@property --fxang{syntax:'<angle>';inherits:false;initial-value:0deg;}
+#d64Sauces .sauce::before{content:"";position:absolute;inset:-2.5px;border-radius:18.5px;padding:2.6px;z-index:6;pointer-events:none;background:conic-gradient(from var(--fxang),#1769FF 0deg,#57A8FF 55deg,#DCEEFF 120deg,#1769FF 190deg,#4C9BFF 270deg,#1769FF 330deg,#1769FF 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 2px rgba(23,105,255,.7));animation:fxAuroraSpin 3.2s linear infinite;}
+@keyframes fxAuroraSpin{to{--fxang:360deg;}}
+@keyframes fxAuroraPulse{0%,100%{box-shadow:0 0 0 1px rgba(23,105,255,.24),0 3px 8px rgba(23,105,255,.22),0 0 8px rgba(23,105,255,.26);}50%{box-shadow:0 0 0 1px rgba(23,105,255,.55),0 5px 10px rgba(23,105,255,.36),0 0 11px rgba(23,105,255,.52);}}
+#d64Sauces .fx-sheen{position:absolute;inset:0;border-radius:15px;overflow:hidden;pointer-events:none;z-index:5;}
+#d64Sauces .fx-sheen::after{content:"";position:absolute;top:-40%;left:0;width:34%;height:180%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(150,205,255,.20) 26%,rgba(255,255,255,.68) 44%,#ffffff 50%,rgba(255,255,255,.68) 56%,rgba(150,205,255,.20) 74%,rgba(255,255,255,0) 100%);transform:translateX(-170%) rotate(20deg);transform-origin:50% 50%;filter:blur(.7px);animation:fxSheen 3.6s cubic-bezier(.45,.05,.35,1) infinite;}
+#d64Sauces .sauce:nth-child(2) .fx-sheen::after{animation-delay:.22s;}
+#d64Sauces .sauce:nth-child(3) .fx-sheen::after{animation-delay:.44s;}
+@keyframes fxSheen{0%{transform:translateX(-170%) rotate(20deg);}36%{transform:translateX(340%) rotate(20deg);}100%{transform:translateX(340%) rotate(20deg);}}
+@media (max-width:360px){#d64Sauces{margin-left:-14px !important;margin-right:-14px !important;padding-left:14px !important;padding-right:14px !important;scroll-padding:0 14px !important;}}
+@media (prefers-reduced-motion:reduce){#d64Sauces .sauce{animation:none !important;box-shadow:0 0 0 1.5px rgba(23,105,255,.55),0 4px 10px rgba(23,105,255,.20) !important;}#d64Sauces .sauce::before{animation:none !important;--fxang:210deg;}#d64Sauces .fx-sheen{display:none;}}
+
 /* ══ v89.66: 상세 — ② 전체 재료 목록 가독성 확대(썸네일 68px·글씨 확대·인기상품 구경하기 ↗) ══ */
 #viewDetail .receipt .row3{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0}
 #viewDetail .receipt .row3 .ith{margin-top:0;width:68px;height:68px;border-radius:12px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:4px;box-sizing:border-box;object-fit:contain;box-shadow:0 2px 8px rgba(24,108,230,.08)}
@@ -3050,7 +3066,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.71";
+const APP_VER = "babgap-v89.72";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -7611,6 +7627,7 @@ function renderD64Core(d){
         '<div class="s-rows"><span class="s-cost">' + won(it.cost) + '</span>' + (Number(it.price) > 0 ? '<span class="s-pack">/ 쿠팡 ' + won(it.price) + '</span>' : '') + '</div>' +
       '</div>' +
       (url ? '<a class="s-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener sponsored nofollow" data-ck="ing">인기상품 구경하기 ' + EXT + '</a>' : '<span class="s-btn">인기상품 구경하기</span>') +
+      '<span class="fx-sheen" aria-hidden="true"></span>' +
     '</div>';
   }).join("");
 }
