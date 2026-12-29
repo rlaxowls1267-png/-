@@ -4,6 +4,21 @@
  "items": [
   {
    "rank": 1,
+   "k": "eolkeun-mandu-haejangguk-yt",
+   "name": "얼큰 만두해장국",
+   "cat": "한식",
+   "channel": "밥상차려주는남자",
+   "views": 1283089,
+   "views_txt": "128만",
+   "video_url": "https://www.youtube.com/watch?v=GwNcVoTzhCo",
+   "thumb": "/static/viral/eolkeun-mandu-haejangguk-yt.jpg",
+   "ings3": "냉동만두·김치·당면",
+   "deliv_name": "배달 얼큰 만두해장국",
+   "dur": "10:58",
+   "entered": "2026-12-30"
+  },
+  {
+   "rank": 2,
    "k": "dongji-patjuk-yt",
    "name": "동지팥죽",
    "cat": "한식",
@@ -18,7 +33,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 2,
+   "rank": 3,
    "k": "kkomak-muchim-yt",
    "name": "꼬막무침",
    "cat": "한식",
@@ -33,7 +48,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 3,
+   "rank": 4,
    "k": "gim-gyeran-guk-yt",
    "name": "김계란국",
    "cat": "한식",
@@ -48,7 +63,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 4,
+   "rank": 5,
    "k": "sogogi-deulkkae-myeokguk-yt",
    "name": "소고기 들깨 미역국",
    "cat": "한식",
@@ -63,7 +78,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 5,
+   "rank": 6,
    "k": "ulmyeon-yt",
    "name": "울면",
    "cat": "중식",
@@ -78,7 +93,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 6,
+   "rank": 7,
    "k": "yangnyeom-saeujang-yt",
    "name": "양념 새우장",
    "cat": "한식",
@@ -93,7 +108,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 7,
+   "rank": 8,
    "k": "moksal-chapsteak-yt",
    "name": "목살 찹스테이크",
    "cat": "양식",
@@ -108,7 +123,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 8,
+   "rank": 9,
    "k": "dubu-baechu-mari-yt",
    "name": "두부 배추말이",
    "cat": "한식",
@@ -123,7 +138,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 9,
+   "rank": 10,
    "k": "makgeolli-sulppang-yt",
    "name": "막걸리 술빵",
    "cat": "디저트·간식",
@@ -138,7 +153,7 @@
    "entered": "2026-12-30"
   },
   {
-   "rank": 10,
+   "rank": 11,
    "k": "albaechu-deulkkae-muchim-yt",
    "name": "알배추 들깨무침",
    "cat": "한식",
@@ -153,7 +168,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 11,
+   "rank": 12,
    "k": "jeonjareinji-choco-cake-yt",
    "name": "전자레인지 초코케이크",
    "cat": "디저트·간식",
@@ -168,7 +183,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 12,
+   "rank": 13,
    "k": "dakdari-jumulleok-yt",
    "name": "닭다리주물럭",
    "cat": "한식",
@@ -183,7 +198,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 13,
+   "rank": 14,
    "k": "dakdari-ganjang-chicken-yt",
    "name": "닭다리 간장치킨",
    "cat": "한식",
@@ -198,7 +213,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 14,
+   "rank": 15,
    "k": "ppalgan-eomuk-kkochi-yt",
    "name": "빨간 어묵꼬치",
    "cat": "한식",
@@ -213,7 +228,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 15,
+   "rank": 16,
    "k": "chamchi-sundubu-jjigae-yt",
    "name": "참치 순두부찌개",
    "cat": "한식",
@@ -228,7 +243,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "k": "daepae-kimchi-bibim-guksu-yt",
    "name": "대패삼겹 김치비빔국수",
    "cat": "분식",
@@ -243,7 +258,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 17,
+   "rank": 18,
    "k": "saewoo-jjim-yt",
    "name": "초간단 새우찜",
    "cat": "한식",
@@ -258,7 +273,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 18,
+   "rank": 19,
    "k": "maecom-cream-udong-yt",
    "name": "매콤 크림우동",
    "cat": "양식",
@@ -273,7 +288,7 @@
    "entered": "2026-12-29"
   },
   {
-   "rank": 19,
+   "rank": 20,
    "k": "minari-yubu-gimbap-yt",
    "name": "미나리 유부김밥",
    "cat": "분식",
@@ -288,7 +303,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 20,
+   "rank": 21,
    "k": "mubeoseot-sotbap-yt",
    "name": "무버섯 솥밥",
    "cat": "한식",
@@ -303,7 +318,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 21,
+   "rank": 22,
    "k": "carbogetti-yt",
    "name": "까르보게티",
    "cat": "분식",
@@ -318,7 +333,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 22,
+   "rank": 23,
    "k": "albaechu-doenjang-muchim-yt",
    "name": "알배추 된장무침",
    "cat": "한식",
@@ -333,7 +348,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 23,
+   "rank": 24,
    "k": "goguma-pija-yt",
    "name": "에어프라이어 고구마피자",
    "cat": "디저트·간식",
@@ -348,7 +363,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 24,
+   "rank": 25,
    "k": "byeongarikong-baechujeon-yt",
    "name": "병아리콩 배추전",
    "cat": "한식",
@@ -363,7 +378,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 25,
+   "rank": 26,
    "k": "baechu-naengchae-yt",
    "name": "배추 냉채",
    "cat": "한식",
@@ -378,7 +393,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 26,
+   "rank": 27,
    "k": "beurokoli-goguma-saelreodeu-yt",
    "name": "브로콜리 고구마 샐러드",
    "cat": "양식",
@@ -393,7 +408,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 27,
+   "rank": 28,
    "k": "chamchi-jjim-yt",
    "name": "참치찜",
    "cat": "한식",
@@ -408,7 +423,7 @@
    "entered": "2026-12-27"
   },
   {
-   "rank": 28,
+   "rank": 29,
    "k": "pagaegang-yt",
    "name": "파개장",
    "cat": "한식",
@@ -422,7 +437,7 @@
    "dur": "0:37"
   },
   {
-   "rank": 29,
+   "rank": 30,
    "k": "spicy-pork-ribs",
    "name": "매콤 등갈비찜",
    "cat": "한식",
@@ -436,7 +451,7 @@
    "dur": "1:07"
   },
   {
-   "rank": 30,
+   "rank": 31,
    "k": "spicy-egg-soup",
    "name": "얼큰 계란탕",
    "cat": "한식",
@@ -450,7 +465,7 @@
    "dur": "0:53"
   },
   {
-   "rank": 31,
+   "rank": 32,
    "k": "kkwarigochujorim-yt",
    "name": "간장 꽈리고추조림",
    "cat": "한식",
@@ -464,7 +479,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 32,
+   "rank": 33,
    "k": "one-pan-toast",
    "name": "초간단 원팬토스트",
    "cat": "양식",
@@ -478,7 +493,7 @@
    "dur": "0:12"
   },
   {
-   "rank": 33,
+   "rank": 34,
    "k": "gamjajeon-yt",
    "name": "쫄깃 감자전",
    "cat": "한식",
@@ -492,7 +507,7 @@
    "dur": "0:37"
   },
   {
-   "rank": 34,
+   "rank": 35,
    "k": "myeolchijorim-yt",
    "name": "매콤 멸치조림",
    "cat": "한식",
@@ -506,7 +521,7 @@
    "dur": "0:47"
   },
   {
-   "rank": 35,
+   "rank": 36,
    "k": "egg-rice-bowl",
    "name": "초간단 계란덮밥",
    "cat": "한식",
@@ -520,7 +535,7 @@
    "dur": "0:30"
   },
   {
-   "rank": 36,
+   "rank": 37,
    "k": "deulgireum-makguksu-pasta-yt",
    "name": "들기름 막국수 파스타",
    "cat": "양식",
@@ -534,7 +549,7 @@
    "dur": "0:55"
   },
   {
-   "rank": 37,
+   "rank": 38,
    "k": "kkwarigochujjim-yt",
    "name": "찹쌀 꽈리고추찜",
    "cat": "한식",
@@ -548,7 +563,7 @@
    "dur": "0:46"
   },
   {
-   "rank": 38,
+   "rank": 39,
    "k": "meokneun-insaeng-jjimdak-yt",
    "name": "찜닭",
    "cat": "한식",
@@ -562,7 +577,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 39,
+   "rank": 40,
    "k": "yeolmumulgimchi-yt",
    "name": "시원한 열무물김치",
    "cat": "한식",
@@ -576,7 +591,7 @@
    "dur": "1:00"
   },
   {
-   "rank": 40,
+   "rank": 41,
    "k": "paengibeoseotmatsaljeon-yt",
    "name": "팽이버섯 맛살전",
    "cat": "한식",
@@ -590,7 +605,7 @@
    "dur": "0:24"
   },
   {
-   "rank": 41,
+   "rank": 42,
    "k": "buchujeon-yt",
    "name": "바삭 부추전",
    "cat": "한식",
@@ -604,7 +619,7 @@
    "dur": "0:41"
   },
   {
-   "rank": 42,
+   "rank": 43,
    "k": "capellini-gukmul-pasta-yt",
    "name": "카펠리니 국물 파스타",
    "cat": "양식",
@@ -618,7 +633,7 @@
    "dur": "0:28"
   },
   {
-   "rank": 43,
+   "rank": 44,
    "k": "cookunnyne-gamjachae-cheesejeon",
    "name": "감자채 치즈전",
    "cat": "한식",
@@ -632,7 +647,7 @@
    "dur": "0:18"
   },
   {
-   "rank": 44,
+   "rank": 45,
    "k": "bomb-steamed-egg",
    "name": "폭탄 계란찜 (황금 비율)",
    "cat": "한식",
@@ -646,7 +661,7 @@
    "dur": "0:37"
   },
   {
-   "rank": 45,
+   "rank": 46,
    "k": "dalgyaljangjorim-yt",
    "name": "달걀 장조림",
    "cat": "한식",
@@ -660,7 +675,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 46,
+   "rank": 47,
    "k": "hanguk-sijang-tteokboki-yt",
    "name": "한국 시장 떡볶이",
    "cat": "분식",
@@ -674,7 +689,7 @@
    "dur": "0:41"
   },
   {
-   "rank": 47,
+   "rank": 48,
    "k": "snackbar-tteokbokki",
    "name": "진짜 분식집 떡볶이",
    "cat": "분식",
@@ -688,7 +703,7 @@
    "dur": "0:41"
   },
   {
-   "rank": 48,
+   "rank": 49,
    "k": "lagalbi-yt",
    "name": "간장 LA갈비",
    "cat": "한식",
@@ -702,7 +717,7 @@
    "dur": "0:56"
   },
   {
-   "rank": 49,
+   "rank": 50,
    "k": "geotjeoligimchi-yt",
    "name": "알배추 겉절이",
    "cat": "한식",
@@ -716,7 +731,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 50,
+   "rank": 51,
    "k": "bukeo-muchim-yt",
    "name": "북어채 무침",
    "cat": "한식",
@@ -730,7 +745,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 51,
+   "rank": 52,
    "k": "gyeran-jang-guksu-yt",
    "name": "계란장국수",
    "cat": "한식",
@@ -744,7 +759,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 52,
+   "rank": 53,
    "k": "dwitdarisalkare-yt",
    "name": "돼지 뒷다리살 카레",
    "cat": "양식",
@@ -758,7 +773,7 @@
    "dur": "0:57"
   },
   {
-   "rank": 53,
+   "rank": 54,
    "k": "crispy-kimchi-pancake",
    "name": "바삭바삭 김치전",
    "cat": "한식",
@@ -772,7 +787,7 @@
    "dur": "0:24"
   },
   {
-   "rank": 54,
+   "rank": 55,
    "k": "buldak-cream-gomtang-yt",
    "name": "불닭크림곰탕",
    "cat": "한식",
@@ -786,7 +801,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 55,
+   "rank": 56,
    "k": "tomato-egg-ramen-yt",
    "name": "토마토달걀라면",
    "cat": "한식",
@@ -800,7 +815,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 56,
+   "rank": 57,
    "k": "egg-in-hell-yt",
    "name": "에그인헬",
    "cat": "양식",
@@ -814,7 +829,7 @@
    "dur": "0:16"
   },
   {
-   "rank": 57,
+   "rank": 58,
    "k": "crystal-noodle",
    "name": "크리스탈 누들",
    "cat": "양식",
@@ -828,7 +843,7 @@
    "dur": "0:43"
   },
   {
-   "rank": 58,
+   "rank": 59,
    "k": "kimchi-ramen-yt",
    "name": "김치라면",
    "cat": "한식",
@@ -842,7 +857,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 59,
+   "rank": 60,
    "k": "doenjang-guksu-yt",
    "name": "된장국수",
    "cat": "한식",
@@ -856,7 +871,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 60,
+   "rank": 61,
    "k": "so-galbijjim-yt",
    "name": "소갈비 버섯찜",
    "cat": "한식",
@@ -870,7 +885,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 61,
+   "rank": 62,
    "k": "shrimp-garlic-fried-rice-yt",
    "name": "새우마늘볶음밥",
    "cat": "한식",
@@ -884,7 +899,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 62,
+   "rank": 63,
    "k": "tteokmanduguk-yt",
    "name": "떡만둣국",
    "cat": "한식",
@@ -898,7 +913,7 @@
    "dur": "0:23"
   },
   {
-   "rank": 63,
+   "rank": 64,
    "k": "suyuk-yt",
    "name": "삼겹살 통수육",
    "cat": "한식",
@@ -912,7 +927,7 @@
    "dur": "0:29"
   },
   {
-   "rank": 64,
+   "rank": 65,
    "k": "dakgalbi-yt",
    "name": "매콤 닭갈비 볶음",
    "cat": "한식",
@@ -926,7 +941,7 @@
    "dur": "0:26"
   },
   {
-   "rank": 65,
+   "rank": 66,
    "k": "huraideuchikin-yt",
    "name": "바삭 후라이드치킨",
    "cat": "한식",
@@ -940,7 +955,7 @@
    "dur": "0:49"
   },
   {
-   "rank": 66,
+   "rank": 67,
    "k": "sogogimiyeokguk-yt",
    "name": "소고기 미역국",
    "cat": "한식",
@@ -954,7 +969,7 @@
    "dur": "0:36"
   },
   {
-   "rank": 67,
+   "rank": 68,
    "k": "cream-bbang-yt",
    "name": "크림빵",
    "cat": "디저트·간식",
@@ -968,7 +983,7 @@
    "dur": "1:00"
   },
   {
-   "rank": 68,
+   "rank": 69,
    "k": "baekjongwon-gamjaseupeu-yt",
    "name": "감자스프",
    "cat": "디저트·간식",
@@ -982,7 +997,7 @@
    "dur": "0:59"
   },
   {
-   "rank": 69,
+   "rank": 70,
    "k": "eomuk-kongnamul-jjim-yt",
    "name": "어묵콩나물찜",
    "cat": "한식",
@@ -996,7 +1011,7 @@
    "dur": "0:32"
   },
   {
-   "rank": 70,
+   "rank": 71,
    "k": "kimjinsun-musaengchae",
    "name": "반찬가게 무생채",
    "cat": "한식",
@@ -1010,7 +1025,7 @@
    "dur": "2:38"
   },
   {
-   "rank": 71,
+   "rank": 72,
    "k": "ori-jumulleok-yt",
    "name": "오리주물럭",
    "cat": "한식",
@@ -1024,7 +1039,7 @@
    "dur": "0:34"
   },
   {
-   "rank": 72,
+   "rank": 73,
    "k": "ganjangtteokboki-yt",
    "name": "간장 떡볶이",
    "cat": "분식",
@@ -1038,7 +1053,7 @@
    "dur": "0:18"
   },
   {
-   "rank": 73,
+   "rank": 74,
    "k": "microwave-danhobak-bbang-yt",
    "name": "전자레인지 단호박빵",
    "cat": "디저트·간식",
@@ -1052,7 +1067,7 @@
    "dur": "0:20"
   },
   {
-   "rank": 74,
+   "rank": 75,
    "k": "dubujorim-yt",
    "name": "매콤 두부조림",
    "cat": "한식",
@@ -1066,7 +1081,7 @@
    "dur": "0:33"
   },
   {
-   "rank": 75,
+   "rank": 76,
    "k": "spam-gamja-gochujang-jjigae-yt",
    "name": "스팸 감자 고추장찌개",
    "cat": "한식",
@@ -1080,7 +1095,7 @@
    "dur": "0:42"
   },
   {
-   "rank": 76,
+   "rank": 77,
    "k": "bulmatjjamppongramyeon-yt",
    "name": "불맛 짬뽕라면",
    "cat": "분식",
@@ -1094,7 +1109,7 @@
    "dur": "0:51"
   },
   {
-   "rank": 77,
+   "rank": 78,
    "k": "chamchi-albap-yt",
    "name": "참치알밥",
    "cat": "한식",
@@ -1108,7 +1123,7 @@
    "dur": "0:16"
   },
   {
-   "rank": 78,
+   "rank": 79,
    "k": "junghwajeyukmyeon-yt",
    "name": "중화 제육면",
    "cat": "중식",
@@ -1122,7 +1137,7 @@
    "dur": "0:55"
   },
   {
-   "rank": 79,
+   "rank": 80,
    "k": "daepae-samgyeop-deopbap-yt",
    "name": "대패삼겹덮밥",
    "cat": "한식",
@@ -1136,7 +1151,7 @@
    "dur": "0:29"
   },
   {
-   "rank": 80,
+   "rank": 81,
    "k": "kongnamulmuchim-yt",
    "name": "아삭 콩나물무침",
    "cat": "한식",
@@ -1150,7 +1165,7 @@
    "dur": "0:22"
   },
   {
-   "rank": 81,
+   "rank": 82,
    "k": "yangbaechumulgimchi-yt",
    "name": "양배추 물김치",
    "cat": "한식",
@@ -1164,7 +1179,7 @@
    "dur": "1:03"
   },
   {
-   "rank": 82,
+   "rank": 83,
    "k": "haneun-chikin-seuteikeu-yt",
    "name": "치킨 스테이크",
    "cat": "양식",
@@ -1178,7 +1193,7 @@
    "dur": "0:29"
   },
   {
-   "rank": 83,
+   "rank": 84,
    "k": "sobulgogi-yt",
    "name": "간장 소불고기",
    "cat": "한식",
@@ -1192,7 +1207,7 @@
    "dur": "1:56"
   },
   {
-   "rank": 84,
+   "rank": 85,
    "k": "daeparamyeon-yt",
    "name": "대파라면",
    "cat": "분식",
@@ -1206,7 +1221,7 @@
    "dur": "0:30"
   },
   {
-   "rank": 85,
+   "rank": 86,
    "k": "baekjongwon-japchae-yt",
    "name": "잡채",
    "cat": "분식",
@@ -1220,7 +1235,7 @@
    "dur": "0:53"
   },
   {
-   "rank": 86,
+   "rank": 87,
    "k": "japchae-yt",
    "name": "불지 않는 실패 없는 잡채",
    "cat": "한식",
@@ -1234,7 +1249,7 @@
    "dur": "0:53"
   },
   {
-   "rank": 87,
+   "rank": 88,
    "k": "ssulman-bokkeun-haetang-ramyeon",
    "name": "볶아 끓이는 해장라면",
    "cat": "분식",
@@ -1248,7 +1263,7 @@
    "dur": "0:41"
   },
   {
-   "rank": 88,
+   "rank": 89,
    "k": "gimchijjigae-yt",
    "name": "돼지고기 김치찌개",
    "cat": "한식",
@@ -1262,7 +1277,7 @@
    "dur": "0:57"
   },
   {
-   "rank": 89,
+   "rank": 90,
    "k": "chamchikimchijjigae-yt",
    "name": "참치김치찌개",
    "cat": "한식",
@@ -1276,7 +1291,7 @@
    "dur": "0:17"
   },
   {
-   "rank": 90,
+   "rank": 91,
    "k": "bulgogi-pasta-yt",
    "name": "불고기파스타",
    "cat": "양식",
@@ -1290,7 +1305,7 @@
    "dur": "0:00"
   },
   {
-   "rank": 91,
+   "rank": 92,
    "k": "baekjongwon-gochujangjjigae-yt",
    "name": "삼겹살 고추장찌개",
    "cat": "한식",
@@ -1304,7 +1319,7 @@
    "dur": "1:00"
   },
   {
-   "rank": 92,
+   "rank": 93,
    "k": "dongtaejjigae-yt",
    "name": "얼큰 동태찌개",
    "cat": "한식",
@@ -1318,7 +1333,7 @@
    "dur": "0:45"
   },
   {
-   "rank": 93,
+   "rank": 94,
    "k": "baekjongwon-miyeoknaengguk-yt",
    "name": "미역냉국",
    "cat": "한식",
@@ -1332,7 +1347,7 @@
    "dur": "0:58"
   },
   {
-   "rank": 94,
+   "rank": 95,
    "k": "yoriwangbiryong-oinaengguk-yt",
    "name": "경상도 오이냉국",
    "cat": "한식",
@@ -1346,7 +1361,7 @@
    "dur": "1:01"
   },
   {
-   "rank": 95,
+   "rank": 96,
    "k": "baekjongwon-jangkalguksu-yt",
    "name": "장칼국수",
    "cat": "한식",
@@ -1360,7 +1375,7 @@
    "dur": "0:18"
   },
   {
-   "rank": 96,
+   "rank": 97,
    "k": "sundubujjigae-yt",
    "name": "돼지고기 순두부찌개",
    "cat": "한식",
@@ -1374,7 +1389,7 @@
    "dur": "0:57"
   },
   {
-   "rank": 97,
+   "rank": 98,
    "k": "dakkalguksu-yt",
    "name": "닭칼국수",
    "cat": "한식",
@@ -1388,7 +1403,7 @@
    "dur": "0:24"
   },
   {
-   "rank": 98,
+   "rank": 99,
    "k": "bijijjigae-yt",
    "name": "비지찌개",
    "cat": "한식",
@@ -1402,7 +1417,7 @@
    "dur": "0:51"
   },
   {
-   "rank": 99,
+   "rank": 100,
    "k": "gochujangjjigae-yt",
    "name": "돼지고기 고추장찌개",
    "cat": "한식",
@@ -1414,20 +1429,6 @@
    "ings3": "앞다리살",
    "deliv_name": "배달 돼지고기 고추장찌개",
    "dur": "0:33"
-  },
-  {
-   "rank": 100,
-   "k": "haruhankki-dalgyaljuk-yt",
-   "name": "달걀죽",
-   "cat": "한식",
-   "channel": "귤 까먹는 소리",
-   "views": 3213446,
-   "views_txt": "321만",
-   "video_url": "https://www.youtube.com/watch?v=5EHNZJX0OgU",
-   "thumb": "/static/viral/haruhankki-dalgyaljuk-yt.jpg",
-   "ings3": "쌀밥·계란",
-   "deliv_name": "배달 달걀죽",
-   "dur": "0:48"
   }
  ],
  "rotation": {
@@ -1435,15 +1436,7 @@
   "limit": 100,
   "last_rotated": "2026-12-30",
   "new_keys": [
-   "dongji-patjuk-yt",
-   "kkomak-muchim-yt",
-   "gim-gyeran-guk-yt",
-   "sogogi-deulkkae-myeokguk-yt",
-   "ulmyeon-yt",
-   "yangnyeom-saeujang-yt",
-   "moksal-chapsteak-yt",
-   "dubu-baechu-mari-yt",
-   "makgeolli-sulppang-yt"
+   "eolkeun-mandu-haejangguk-yt"
   ]
  }
 }

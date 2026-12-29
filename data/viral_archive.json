@@ -3,6 +3,22 @@
  "note": "100위 밖으로 밀려난 레시피 보관함 — 앱 화면에는 표시하지 않음 · rotate_viral.py 가 자동 관리",
  "items": [
   {
+   "k": "haruhankki-dalgyaljuk-yt",
+   "name": "달걀죽",
+   "cat": "한식",
+   "channel": "귤 까먹는 소리",
+   "views": 3213446,
+   "views_txt": "321만",
+   "video_url": "https://www.youtube.com/watch?v=5EHNZJX0OgU",
+   "thumb": "/static/viral/haruhankki-dalgyaljuk-yt.jpg",
+   "ings3": "쌀밥·계란",
+   "deliv_name": "배달 달걀죽",
+   "dur": "0:48",
+   "archived_on": "2026-12-30",
+   "archived_from_rank": 100,
+   "archive_no": 1
+  },
+  {
    "k": "jeonbok-sotbap-yt",
    "name": "전복솥밥",
    "cat": "한식",
@@ -16,7 +32,7 @@
    "dur": "1:00",
    "archived_on": "2026-12-30",
    "archived_from_rank": 92,
-   "archive_no": 1
+   "archive_no": 2
   },
   {
    "k": "hayashi-rice-yt",
@@ -32,7 +48,7 @@
    "dur": "0:26",
    "archived_on": "2026-12-30",
    "archived_from_rank": 93,
-   "archive_no": 2
+   "archive_no": 3
   },
   {
    "k": "baekjongwon-guundalgyalkaredeopbap-yt",
@@ -48,7 +64,7 @@
    "dur": "0:26",
    "archived_on": "2026-12-30",
    "archived_from_rank": 94,
-   "archive_no": 3
+   "archive_no": 4
   },
   {
    "k": "yoriwangbiryong-gaji-bokkeum-yt",
@@ -64,7 +80,7 @@
    "dur": "0:49",
    "archived_on": "2026-12-30",
    "archived_from_rank": 95,
-   "archive_no": 4
+   "archive_no": 5
   },
   {
    "k": "haruhankki-sosejiyachae-bokkeum-yt",
@@ -80,7 +96,7 @@
    "dur": "0:24",
    "archived_on": "2026-12-30",
    "archived_from_rank": 96,
-   "archive_no": 5
+   "archive_no": 6
   },
   {
    "k": "gochujapchae-yt",
@@ -96,7 +112,7 @@
    "dur": "1:01",
    "archived_on": "2026-12-30",
    "archived_from_rank": 97,
-   "archive_no": 6
+   "archive_no": 7
   },
   {
    "k": "myeongran-butter-gui-yt",
@@ -112,7 +128,7 @@
    "dur": "0:37",
    "archived_on": "2026-12-30",
    "archived_from_rank": 98,
-   "archive_no": 7
+   "archive_no": 8
   },
   {
    "k": "chadol-doenjang-guksu-yt",
@@ -128,7 +144,7 @@
    "dur": "0:27",
    "archived_on": "2026-12-30",
    "archived_from_rank": 99,
-   "archive_no": 8
+   "archive_no": 9
   },
   {
    "k": "gaji-bap-yangnyeomjang-yt",
@@ -144,7 +160,7 @@
    "dur": "0:47",
    "archived_on": "2026-12-30",
    "archived_from_rank": 100,
-   "archive_no": 9
+   "archive_no": 10
   },
   {
    "k": "cheese-tteokbokki-yt",
@@ -160,7 +176,7 @@
    "dur": "0:21",
    "archived_on": "2026-12-29",
    "archived_from_rank": 92,
-   "archive_no": 10
+   "archive_no": 11
   },
   {
    "k": "mandu-pi-apple-pie-yt",
@@ -176,7 +192,7 @@
    "dur": "0:13",
    "archived_on": "2026-12-29",
    "archived_from_rank": 93,
-   "archive_no": 11
+   "archive_no": 12
   },
   {
    "k": "yoriwangbiryong-kongjaban-yt",
@@ -192,7 +208,7 @@
    "dur": "0:59",
    "archived_on": "2026-12-29",
    "archived_from_rank": 94,
-   "archive_no": 12
+   "archive_no": 13
   },
   {
    "k": "chonggakgimchi-yt",
@@ -208,7 +224,7 @@
    "dur": "1:05",
    "archived_on": "2026-12-29",
    "archived_from_rank": 95,
-   "archive_no": 13
+   "archive_no": 14
   },
   {
    "k": "haruhankki-paengibeoseotjeon-yt",
@@ -224,7 +240,7 @@
    "dur": "0:24",
    "archived_on": "2026-12-29",
    "archived_from_rank": 96,
-   "archive_no": 14
+   "archive_no": 15
   },
   {
    "k": "yoriwangbiryong-maneuljjong-muchim-yt",
@@ -240,7 +256,7 @@
    "dur": "0:58",
    "archived_on": "2026-12-29",
    "archived_from_rank": 97,
-   "archive_no": 15
+   "archive_no": 16
   },
   {
    "k": "naeng-jeyuk-yt",
@@ -256,7 +272,7 @@
    "dur": "0:52",
    "archived_on": "2026-12-29",
    "archived_from_rank": 98,
-   "archive_no": 16
+   "archive_no": 17
   },
   {
    "k": "baekjongwon-aehobakjeon-yt",
@@ -272,7 +288,7 @@
    "dur": "0:19",
    "archived_on": "2026-12-29",
    "archived_from_rank": 99,
-   "archive_no": 17
+   "archive_no": 18
   },
   {
    "k": "yoriwangbiryong-miyeokjulgibokeum-yt",
@@ -288,7 +304,7 @@
    "dur": "2:52",
    "archived_on": "2026-12-29",
    "archived_from_rank": 100,
-   "archive_no": 18
+   "archive_no": 19
   },
   {
    "k": "maneultangsuyuk-yt",
@@ -304,7 +320,7 @@
    "dur": "14:00",
    "archived_on": "2026-12-27",
    "archived_from_rank": 93,
-   "archive_no": 19
+   "archive_no": 20
   },
   {
    "k": "chilrisaeu-yt",
@@ -320,7 +336,7 @@
    "dur": "8:55",
    "archived_on": "2026-12-27",
    "archived_from_rank": 94,
-   "archive_no": 20
+   "archive_no": 21
   },
   {
    "k": "seodam-tanghuru",
@@ -336,7 +352,7 @@
    "dur": "8:02",
    "archived_on": "2026-12-27",
    "archived_from_rank": 95,
-   "archive_no": 21
+   "archive_no": 22
   },
   {
    "k": "supeulre-omeulret-yt",
@@ -352,7 +368,7 @@
    "dur": "4:26",
    "archived_on": "2026-12-27",
    "archived_from_rank": 96,
-   "archive_no": 22
+   "archive_no": 23
   },
   {
    "k": "seodam-gyul-jelly",
@@ -368,7 +384,7 @@
    "dur": "7:41",
    "archived_on": "2026-12-27",
    "archived_from_rank": 97,
-   "archive_no": 23
+   "archive_no": 24
   },
   {
    "k": "karamel-sikppang-yt",
@@ -384,7 +400,7 @@
    "dur": "3:25",
    "archived_on": "2026-12-27",
    "archived_from_rank": 98,
-   "archive_no": 24
+   "archive_no": 25
   },
   {
    "k": "anneun-gogumamattang-yt",
@@ -400,7 +416,7 @@
    "dur": "12:44",
    "archived_on": "2026-12-27",
    "archived_from_rank": 99,
-   "archive_no": 25
+   "archive_no": 26
   },
   {
    "k": "tiramisu-yt",
@@ -416,7 +432,7 @@
    "dur": "3:27",
    "archived_on": "2026-12-27",
    "archived_from_rank": 100,
-   "archive_no": 26
+   "archive_no": 27
   }
  ]
 }
