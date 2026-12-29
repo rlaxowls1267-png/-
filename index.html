@@ -82,7 +82,7 @@
   .brandrow{display:flex;align-items:center;gap:8px;height:30px}
   .brand{border:0;background:none;padding:0;font-size:16px;font-weight:900;letter-spacing:-.7px;color:var(--ink);cursor:pointer}
   .brandtag{margin:0;font-size:10.5px;font-weight:800;color:#0B4FC4;letter-spacing:-.1px}
-  /* 상단 탭 4개(제철 식재료·편의점 레시피·식재료 뉴스·주방 필수템) — 390px에서도 잘리지 않게 균등 4칸 */
+  /* 상단 탭 4개(제철바구니·편의점 레시피·식재료 뉴스·주방 필수템) — 390px에서도 잘리지 않게 균등 4칸 */
   .utils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px -4px 0;min-width:0}
   .util{
     border:1px solid var(--line);background:#fff;color:#5B6B82;border-radius:999px;
@@ -2194,9 +2194,11 @@ header.topbar{padding:5px 0 1px}
 .cat64 .cat-label{display:flex;align-items:center;justify-content:center;height:18px;font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:11.5px;color:#16325C;letter-spacing:-.3px;line-height:1;white-space:nowrap}
 .cat64 .cat-label.pill{padding:0 8px;border-radius:999px;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-size:9.5px;font-weight:900;letter-spacing:-.1px;color:#fff}
 .cat64 .cat-label.pill.new{background:linear-gradient(180deg,#FF8442 0%,#FF5526 100%);box-shadow:0 2px 6px rgba(255,85,38,.42), 0 0 0 1.5px #fff}
-.cat64 .cat-label.pill.season{background:linear-gradient(180deg,#2CC46E 0%,#149B50 100%);box-shadow:0 2px 6px rgba(20,155,80,.36), 0 0 0 1.5px #fff}
 .cat64 .cat-label.pill.top{background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);box-shadow:0 3px 8px rgba(14,95,214,.28), 0 0 0 1.5px #fff}
 .cat64 .cat-label.long{font-size:10px;letter-spacing:-.5px}
+/* v89.70: 제철바구니 — 초록 알약 제거 · 다른 탭과 같은 네이비(#16325C) Cafe24Ssurround + 블루 얇은 언더라인(2px·22px·#1769FF)만 포인트 */
+.cat64 .cat-label.pt-blue{position:relative}
+.cat64 .cat-label.pt-blue::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:22px;height:2px;border-radius:999px;background:#1769FF}
 .cat64 .cat.is-on .cat-label:not(.pill){color:#0E5FD6}
 .swipe-ind{display:flex;justify-content:center;padding:4px 0 0;border:0;background:none;width:100%;cursor:pointer}
 .swipe-ind .trk{position:relative;display:block;width:46px;height:4px;border-radius:999px;background:#D5E6FA}
@@ -2582,7 +2584,7 @@ window.logoFail = function(img){
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
     <nav class="utils" id="topUtils" aria-label="화면 바로가기">
-      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철 식재료"><span>제철 식재료</span></button>
+      <button class="util" id="tabSeason" type="button" aria-selected="false" aria-label="제철바구니"><span>제철바구니</span></button>
       <button class="util" id="tabConv" type="button" aria-selected="false" aria-label="편의점 레시피"><span>편의점 레시피</span></button>
       <button class="util" id="tabStory" type="button" aria-selected="false" aria-label="식재료 뉴스"><span>식재료 뉴스</span></button>
       <button class="util" id="tabKit" type="button" aria-selected="false" aria-label="주방 필수템"><span>주방 필수템</span></button>
@@ -2643,12 +2645,12 @@ window.logoFail = function(img){
         <button class="bdots" id="bDots" type="button" aria-label="배너 1 / 5 — 다음 안내 보기"><i class="on"></i><i></i><i></i><i></i><i></i><b id="bDotsN">1/5</b></button>
       </section>
 
-      <!-- v89.67: 3D 아이콘 탭 — 1페이지 5×2(구이·찜 옆 전 · 반찬·무침) + 2페이지 3×2(간식·제철·편의점·주방·뉴스·전체요리) 스와이프(그리드 높이 162px 고정) -->
+      <!-- v89.67: 3D 아이콘 탭 — 1페이지 5×2(구이·찜 옆 전 · 반찬·무침) + 2페이지 3×2(간식·제철바구니·편의점·주방·뉴스·전체요리) 스와이프(그리드 높이 162px 고정) · v89.70 제철바구니 3D 아이콘 -->
       <div class="cat64" id="cat64">
         <div class="cat64-view" id="catView">
           <div class="cat64-track" id="catTrack">
             <div class="cat-page p1" id="catP1"><button class="cat" type="button" data-tab="오늘의 레시피" aria-label="오늘NEW — 오늘의 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/01_new.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill new">오늘NEW</span></button><button class="cat" type="button" data-tab="TOP100" aria-label="TOP100 — 유튜브 인기 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/10_top100.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill top">TOP100</span></button><button class="cat" type="button" data-tab="찌개" aria-label="찌개 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jjigae.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">찌개</span></button><button class="cat" type="button" data-tab="국·탕" aria-label="국·탕 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/guk.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">국·탕</span></button><button class="cat" type="button" data-tab="밥" aria-label="밥 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/05_bap.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">밥</span></button><button class="cat" type="button" data-tab="면" aria-label="면 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/04_myeon.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">면</span></button><button class="cat" type="button" data-tab="볶음" aria-label="볶음 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/06_bokkeum.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">볶음</span></button><button class="cat" type="button" data-tab="구이·찜" aria-label="구이·찜 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/07_gui.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">구이·찜</span></button><button class="cat" type="button" data-tab="전" aria-label="전 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jeon.webp?v=8967" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">전</span></button><button class="cat" type="button" data-tab="반찬·무침" aria-label="반찬·무침 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/08_banchan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">반찬·무침</span></button></div>
-            <div class="cat-page p2" id="catP2"><button class="cat" type="button" data-tab="간식" aria-label="간식 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/09_gan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label">간식</span></button><button class="cat" type="button" data-view="season" aria-label="제철 식재료 보기"><span class="cat-img"><img src="/static/icons/cat3d/02_season.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill season">제철</span></button><button class="cat" type="button" data-view="conv" aria-label="편의점 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/convenience.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">편의점 레시피</span></button><button class="cat" type="button" data-view="kit" aria-label="주방 필수템 보기"><span class="cat-img"><img src="/static/icons/cat3d/kit.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">주방 필수템</span></button><button class="cat" type="button" data-view="story" aria-label="식재료 뉴스 보기"><span class="cat-img"><img src="/static/icons/cat3d/news.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">식재료 뉴스</span></button><button class="cat" type="button" data-tab="전체요리" aria-label="전체요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/all.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">전체요리</span></button></div>
+            <div class="cat-page p2" id="catP2"><button class="cat" type="button" data-tab="간식" aria-label="간식 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/09_gan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label">간식</span></button><button class="cat" type="button" data-view="season" aria-label="제철바구니 보기"><span class="cat-img"><img src="/static/icons/cat3d/season_basket.webp?v=8970" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pt-blue">제철바구니</span></button><button class="cat" type="button" data-view="conv" aria-label="편의점 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/convenience.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">편의점 레시피</span></button><button class="cat" type="button" data-view="kit" aria-label="주방 필수템 보기"><span class="cat-img"><img src="/static/icons/cat3d/kit.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">주방 필수템</span></button><button class="cat" type="button" data-view="story" aria-label="식재료 뉴스 보기"><span class="cat-img"><img src="/static/icons/cat3d/news.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">식재료 뉴스</span></button><button class="cat" type="button" data-tab="전체요리" aria-label="전체요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/all.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">전체요리</span></button></div>
           </div>
         </div>
         <button class="swipe-ind" id="swipeInd" type="button" aria-label="카테고리 2페이지 보기"><span class="trk"><i class="th"></i></span></button>
@@ -2852,7 +2854,7 @@ window.logoFail = function(img){
 
   <!-- 제철 식재료 (12개월) · v71 홈 B안 통일 -->
   <section class="view" id="viewSeason" hidden>
-    <div class="v2carousel tabcar" id="carSeason" data-tab="season" aria-label="제철 식재료 안내 배너">
+    <div class="v2carousel tabcar" id="carSeason" data-tab="season" aria-label="제철바구니 안내 배너">
       <div class="v2slides">
         <div class="v2slide"><img src="/static/banners/t1_01_fourseason.jpg?v=73" alt="사계절 제철 총정리 — 지금이 가장 맛있는 철" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
         <div class="v2slide"><img src="/static/banners/t1_02_veg.jpg?v=73" alt="제철 채소 — 아삭하고 달큰한" loading="eager" decoding="async" onerror="bannerFail(this)"></div>
@@ -3048,7 +3050,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.69";
+const APP_VER = "babgap-v89.70";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -6614,7 +6616,7 @@ wishRefresh();
     about: {t: "서비스 소개", h: `
       <p><b>밥값</b>은 같은 요리를 집에서 해 먹을 때 드는 재료비와 1인분 원가를 보여 주는 서비스입니다.</p>
       <p>요리 이름이나 재료를 입력하면 2인분 기준 계량과 조리 순서, 재료별 최저가 상품과 판매량이 많은 상품 링크, 남은 재료로 만들 수 있는 다른 요리를 한 화면에 정리해 보여 드립니다.</p>
-      <p>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 화면을 함께 제공하며, 회원가입 없이 무료로 이용할 수 있습니다.</p>
+      <p>제철바구니, 편의점 레시피, 식재료 뉴스, 주방 필수템 화면을 함께 제공하며, 회원가입 없이 무료로 이용할 수 있습니다.</p>
       <p>오늘 한 끼 집밥 값을 직접 확인해 보세요.</p>`},
     basis: {t: "레시피 기준", h: `
       <p>레시피는 <b>유튜브 인기 요리 영상</b>과 직접 조사해 정리한 레시피 자료를 바탕으로 작성했습니다.</p>
@@ -6638,7 +6640,7 @@ wishRefresh();
       <h4>1. 서비스 내용</h4>
       <ul>
         <li>요리 검색, 2인분 기준 계량과 조리 순서, 재료별 상품 링크</li>
-        <li>제철 식재료, 편의점 레시피, 식재료 뉴스, 주방 필수템 정보</li>
+        <li>제철바구니, 편의점 레시피, 식재료 뉴스, 주방 필수템 정보</li>
       </ul>
       <p>서비스는 회원가입 없이 무료로 제공되며, 운영상 필요에 따라 내용을 변경하거나 일부 기능을 중단할 수 있습니다.</p>
       <h4>2. 문의</h4>

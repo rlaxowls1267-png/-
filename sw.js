@@ -171,7 +171,8 @@
 // v89.67: 🥞 전 전용 탭 추가 — 1페이지 5×2 '구이·찜' 옆에 전(jeon.webp 3D 아이콘) · 간식은 2페이지 맨 앞 3×2 6탭으로 이동 · 전 탭은 진짜 부쳐 먹는 전 45종만(전골·전복·전분·전자레인지·전찌개·메밀전병 제외 · 반찬·무침과 겹침 0) · 검색어 '전' 오탐 제외
 // v89.68: ✨ 상세 「한 끗을 내는 핵심 재료」 섹션 헤더 — 1안 시안(16px ExtraBold 800 · '한 끗을 내는' #122648 + '핵심 재료' #1769FF) · 배지·소스/3종 꼬리표 제거 · 나머지 변경 없음
 // v89.69: 🧾 상세 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄(상품가격 → 그램수/용량 → 소분금액) · 가로 100% 높이 44px '인기상품 구경하기 ↗' 와이드 버튼 · 하단 고정 CTA(핵심 재료 인기상품 구경하기) 제거
-const CACHE = "babgap-v89.69";
+// v89.70: 🧺 홈 2페이지 제철바구니 — 초록 알약 '제철' → 라탄 바구니 3D 아이콘(season_basket.webp) + 네이비 라벨 '제철바구니' + 블루 얇은 언더라인(2px·22px·#1769FF) · 상단 탭·안내 라벨도 제철바구니로 통일
+const CACHE = "babgap-v89.70";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
