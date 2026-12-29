@@ -99,6 +99,16 @@ EXTRA_WORDS = """치즈 버터 우유 크림 계란 달걀 소고기 돼지고�
 
 ING_WORDS = sorted(set(EXTRA_WORDS), key=len, reverse=True)
 
+# v89.71: 2026-12-29 카드뉴스 시안(cards_v5·carousel_4slides)에서 확정한 표시 제목 3종은 예외로 허용한다.
+#   - 길이 10자 미만 2종: 참치계란볶음밥(7자) · 갈릭버터 새우덮밥(9자)
+#   - 원본명 변형 1종: 만두·당면 얼큰 한 그릇 (원본명 '만두당면국'의 '국'이 '한 그릇'으로 바뀜)
+#   나머지 1,258종은 종전 기준(10~24자·원본 핵심어 포함) 그대로.
+APPROVED_TITLES = {
+    "chamchi-gyran-bokkeumbap-yt": "참치계란볶음밥",
+    "galrik-beoteo-saeu-deopbap-yt": "갈릭버터 새우덮밥",
+    "mandu-dangmyeon-guk-yt": "만두·당면 얼큰 한 그릇",
+}
+
 
 def sq(s):
     return re.sub(r"[\s·,\-\.\(\)\[\]/~]+", "", str(s or "")).lower()
@@ -195,7 +205,7 @@ def _check_rows(rows, titles, seen, errs, lens):
         lens.append(len(t))
         if len(t) > 24:
             errs.append("길이>24(%d) %s | %s" % (len(t), k, t))
-        if len(t) < 10:
+        if len(t) < 10 and APPROVED_TITLES.get(k) != t:
             errs.append("길이<10(%d) %s | %s" % (len(t), k, t))
         if t in seen:
             errs.append("제목 중복: %s | %s == %s" % (t, k, seen[t]))
@@ -203,7 +213,7 @@ def _check_rows(rows, titles, seen, errs, lens):
         for b in BANNED:
             if b in t:
                 errs.append("금지어 '%s': %s | %s" % (b, k, t))
-        if not core_ok(d, t):
+        if not core_ok(d, t) and APPROVED_TITLES.get(k) != t:
             errs.append("원본 핵심어 누락: %s | %s" % (k, t))
         for w in d["words"]:
             if len(w) >= 2 and w in t and not has_ev(d["evs"], w):

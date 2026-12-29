@@ -1053,7 +1053,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.70' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.71' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v89.63 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1318,7 +1318,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.70' not in sw_v:
+        if 'babgap-v89.71' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v89.63 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.70"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.71"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -1912,6 +1912,14 @@ def main():
                     _low = str(_it.get("prod") or "").lower().replace("1박스", "1개")
                     for _w in _ban26:
                         if _w.lower() in _low:
+                            # v89.71: 판매자가 제목에 '대용량' 키워드만 붙인 소분 상품 허용 — 실제 규격(pack_g)이 500g 이하이면 가정용 소분으로 본다.
+                            #   (예: 시오콘부 130g 10,400원 — '쿠라콘 시오콘부 130g 시오곤부 대용량 일본 염장다시마', 실제 130g)
+                            if _w == "대용량":
+                                try:
+                                    if 0 < float(_it.get("pack_g") or 0) <= 500:
+                                        continue
+                                except Exception:
+                                    pass
                             _bad26_items += 1
                             if _bad26_items <= 12:
                                 errors["household"].append(f"{_d.get('name')}({_d.get('k')})/{_it.get('n')}: '{_w}' {str(_it.get('prod'))[:50]}")
@@ -2214,8 +2222,8 @@ def main():
         _sh27_path = os.path.join(DATA, "shorts.json")
         _sh27_doc = json.load(open(_sh27_path, encoding="utf-8"))
         _sh27 = _sh27_doc.get("items") or {}
-        if _sh27_doc.get("count") != 1251 or len(_sh27) != 1251:
-            errors["data27"].append(f"v89.21: shorts.json count 가 1251 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
+        if _sh27_doc.get("count") != 1261 or len(_sh27) != 1261:
+            errors["data27"].append(f"v89.21: shorts.json count 가 1261 가 아님({_sh27_doc.get('count')}/{len(_sh27)})")
         # v89.51: gochujangjjigae 는 Wave 5 교체(DAxEFAT9_3s — 조건 충족 쇼츠로 교체) → 기준 sid 갱신
         _sid27 = {"sikhye": "rM8WNH7cvv8", "gochujangjjigae": "DAxEFAT9_3s",
                   "beoteoganjanggyeranbap": "UpFIpm5OLl8"}
@@ -2342,8 +2350,8 @@ def main():
             _cats29 = _cat29.get("cats") or []
             if _cats29 != ["밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "반찬·무침", "간식"]:
                 errors["data29"].append(f"v89.27: catalog 구분 목록 이상 {_cats29}")
-            if len(_it29) != 1251 or len(_sh29) != 1251:
-                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1251 아님)")
+            if len(_it29) != 1261 or len(_sh29) != 1261:
+                errors["data29"].append(f"v89.27: catalog {len(_it29)}종 · shorts {len(_sh29)}종 (1261 아님)")
             _ks29 = [x.get("k") for x in _it29]
             if len(set(_ks29)) != len(_ks29):
                 errors["data29"].append("v89.27: catalog 중복 k")
@@ -2365,8 +2373,8 @@ def main():
         else:
             _dd29 = json.load(open(_dp29, encoding="utf-8"))
             _dk29 = [_x.get("k") if isinstance(_x, dict) else _x for _x in (_dd29.get("items") or [])]
-            if len(_dk29) != 9 or len(set(_dk29)) != 9:
-                errors["data29"].append(f"v89.27: daily_recipes items {len(_dk29)}개 (정확히 9종이어야 함)")
+            if len(_dk29) != 10 or len(set(_dk29)) != 10:
+                errors["data29"].append(f"v89.27: daily_recipes items {len(_dk29)}개 (정확히 10종이어야 함 — 12-28 23:53 10종 규칙)")
             if not _dd29.get("date") or not _dd29.get("updated_at") or not _dd29.get("label"):
                 errors["data29"].append("v89.27: daily_recipes date/updated_at/label 누락")
             _miss29 = [k for k in _dk29 if k not in _sh29]
@@ -2379,7 +2387,7 @@ def main():
         for _need29 in ('@app.get("/api/catalog")', '@app.get("/api/daily_recipes")', 'def api_catalog', 'def api_daily_recipes'):
             if _need29 not in _app29:
                 errors["data29"].append(f"v89.27: app.py 에 {_need29} 없음")
-        print("\n[v89.27 데이터] catalog.json 1,706종 8구분(빈 구분 0) + daily_recipes.json 9종 + /api/catalog·/api/daily_recipes 확인")
+        print("\n[v89.27 데이터] catalog.json 1,706종 8구분(빈 구분 0) + daily_recipes.json 10종 + /api/catalog·/api/daily_recipes 확인")
     except Exception as e:                             # noqa: BLE001
         errors["data29"].append(f"v89.27 데이터 가드 실패 {e!r}")
 
@@ -2571,7 +2579,7 @@ def main():
             'id="d64Psub"', 'id="d64Ptot"', 'id="d64CoreRow"', 'id="d64Sauces"',
             'function renderD64Header', 'function renderD64Core',
             'body.v-detail .app{padding-left:0', '#viewDetail .d64-hero{position:relative;height:382px',
-            'const APP_VER = "babgap-v89.70"',
+            'const APP_VER = "babgap-v89.71"',
         ]
         for _n64 in _need64:
             if _n64 not in _h64:
@@ -2687,7 +2695,12 @@ def main():
             _k65 = _it65["k"]; _t65 = str(_items65.get(_k65) or "").strip()
             if not _t65:
                 errors["v8965"].append(f"빈 display_title: {_k65}"); continue
-            if not (10 <= len(_t65) <= 24):
+            # v89.71: 2026-12-29 카드뉴스 시안(cards_v5·carousel_4slides)에서 확정한 표시 제목 3종만 예외 —
+            #        짧은 제목 2종(참치계란볶음밥 7자·갈릭버터 새우덮밥 9자)과 원본명 변형 1종(만두·당면 얼큰 한 그릇).
+            _exc65 = {"chamchi-gyran-bokkeumbap-yt": "참치계란볶음밥",
+                      "galrik-beoteo-saeu-deopbap-yt": "갈릭버터 새우덮밥",
+                      "mandu-dangmyeon-guk-yt": "만두·당면 얼큰 한 그릇"}
+            if not (10 <= len(_t65) <= 24) and _exc65.get(_k65) != _t65:
                 errors["v8965"].append(f"길이 범위 밖({len(_t65)}): {_k65} | {_t65}")
             if _t65 in _seen65:
                 errors["v8965"].append(f"display_title 중복: {_t65}")
@@ -2705,7 +2718,7 @@ def main():
                 _ok65 = True
             if not _ok65 and _core65 == "마약토스트":
                 _ok65 = True
-            if not _ok65:
+            if not _ok65 and _exc65.get(_k65) != _t65:
                 errors["v8965"].append(f"원본 핵심어 누락: {_k65} | {_t65}")
         # 홈 TOP100 전용(카탈로그 밖) 18종 표시 제목 — viral.json 키에만 허용
         _x65 = _dt65.get("top100_extra") or {}
@@ -2734,7 +2747,7 @@ def main():
         _h66 = open(INDEX, encoding="utf-8").read()
         _app66 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
         _need66 = [
-            'const APP_VER = "babgap-v89.70"',
+            'const APP_VER = "babgap-v89.71"',
             'class="v2grid cards64" id="convHits"', 'class="seadishes cards64" id="seaDishes"',
             '#seaDishes.cards64, #convHits.cards64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))',
             '#seaDishes.cards64 .dcard-ph, #convHits.cards64 .dcard-ph{position:relative;display:block;width:100%;aspect-ratio:16/10',
@@ -2848,9 +2861,9 @@ def main():
                       'border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;'):
             if _nw66 not in _h66:
                 errors["v8966"].append(f"v89.66 긴 라벨 버튼 nowrap CSS 없음: {_nw66[:70]}")
-        # sw.js 캐시 = babgap-v89.70
+        # sw.js 캐시 = babgap-v89.71
         _sw66 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'const CACHE = "babgap-v89.70";' not in _sw66:
+        if 'const CACHE = "babgap-v89.71";' not in _sw66:
             errors["v8966"].append("sw.js CACHE 가 babgap-v89.68 이 아님")
         print("\n[v89.66 제철·편의점 2열 통일] 제철 상세 master64Card 2열 큰 카드 · 제철 목록 seacard64 · 편의점 원본 제목 2열 dcard · 제철 장보기 '인기상품 구경하기 ↗'")
     except Exception as _e66:
@@ -2863,7 +2876,7 @@ def main():
         _app67 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
         _sw67 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need67 = [
-            'const APP_VER = "babgap-v89.70"',
+            'const APP_VER = "babgap-v89.71"',
             'data-tab="전" aria-label="전 요리 보기"',
             'src="/static/icons/cat3d/jeon.webp?v=8967"',
             '.cat-page.p2{align-content:center;padding-top:4px;grid-template-columns:repeat(3,minmax(0,1fr))}',
@@ -2876,7 +2889,7 @@ def main():
         for _n67 in _need67:
             if _n67 not in _h67:
                 errors["v8967"].append(f"v89.67 요소 없음(index.html): {_n67[:90]}")
-        if 'const CACHE = "babgap-v89.70";' not in _sw67:
+        if 'const CACHE = "babgap-v89.71";' not in _sw67:
             errors["v8967"].append("sw.js CACHE 가 babgap-v89.68 이 아님")
         # 3D 아이콘 jeon.webp — 256×256 RGBA · 투명 배경(모서리 알파 0) · 기존 cat3d 아이콘과 같은 규격
         try:
@@ -2910,18 +2923,18 @@ def main():
             _tab267 = re.findall(r'data-(?:tab|view)="([^"]+)"', _p267)
             if len(_tab267) != 6 or _tab267[0] != "간식":
                 errors["v8967"].append(f"2페이지 탭 순서 이상 {_tab267}")
-        # 전 분류 — 이름이 전(부침개·빈대떡·지짐)으로 끝나는 진짜 전 45종만 · 전골·전복·전분·전자·전주·전찌개·전병·전통 0건
+        # 전 분류 — 이름이 전(부침개·빈대떡·지짐)으로 끝나는 진짜 전 46종만(12-29 애호박양배추전 +1) · 전골·전복·전분·전자·전주·전찌개·전병·전통 0건
         _cat67 = json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")).get("items") or []
         _badre67 = re.compile(r"전골|전복|전분|전자레인지|전자렌지|전주|전찌개|전병|전통")
         _jeon67 = [x for x in _cat67 if not _badre67.search(str(x.get("name") or ""))
                    and re.search(r"(전|부침개|빈대떡|지짐)$", re.sub(r"\s+", "", str(x.get("name") or "")))]
-        if len(_jeon67) != 45:
-            errors["v8967"].append(f"전 분류 {len(_jeon67)}종 (진짜 전 45종이어야 함)")
+        if len(_jeon67) != 46:
+            errors["v8967"].append(f"전 분류 {len(_jeon67)}종 (진짜 전 46종이어야 함 — 12-29 신규 애호박양배추전 +1)")
         if any(_badre67.search(str(x.get("name") or "")) for x in _jeon67):
             errors["v8967"].append("전 분류에 전골·전복·전분 등 비(非)-전 혼입")
         if any(str(x.get("cat")) != "반찬·무침" for x in _jeon67):
             errors["v8967"].append("전 45종이 반찬·무침(cat) 밖에 섞임 — 반찬·무침에서 빼고 전 탭으로 옮기는 규칙 확인")
-        # 9개 구분 탭(찌개·국·탕·전·반찬·무침 분리 후) 합집합 = 전체 1,251종 · 겹침 0 · 누락 0
+        # 9개 구분 탭(찌개·국·탕·전·반찬·무침 분리 후) 합집합 = 전체 1,261종 · 겹침 0 · 누락 0
         _j67k = {x["k"] for x in _jeon67}
         _tcnt67 = {}
         for x in _cat67:
@@ -2938,9 +2951,9 @@ def main():
             else:
                 t67 = c67
             _tcnt67[t67] = _tcnt67.get(t67, 0) + 1
-        if sum(_tcnt67.values()) != len(_cat67) or len(_cat67) != 1251:
+        if sum(_tcnt67.values()) != len(_cat67) or len(_cat67) != 1261:
             errors["v8967"].append(f"9구분 탭 합 {sum(_tcnt67.values())} ≠ 전체 {len(_cat67)}종")
-        if _tcnt67.get("전", 0) != 45 or _tcnt67.get("반찬·무침", 0) != 198:
+        if _tcnt67.get("전", 0) != 46 or _tcnt67.get("반찬·무침", 0) != 198:
             errors["v8967"].append(f"전·반찬·무침 탭 수 이상 전 {_tcnt67.get('전', 0)} · 반찬·무침 {_tcnt67.get('반찬·무침', 0)}")
         for _c67 in ("밥", "찌개", "국·탕", "면", "볶음", "구이·찜", "전", "반찬·무침", "간식"):
             if _tcnt67.get(_c67, 0) < 1:
@@ -2962,7 +2975,7 @@ def main():
         _h68 = open(INDEX, encoding="utf-8").read()
         _sw68 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need68 = [
-            'const APP_VER = "babgap-v89.70"',
+            'const APP_VER = "babgap-v89.71"',
             '<div class="d64-st"><span class="a">한 끗을 내는</span><span class="b">핵심 재료</span></div>',
             '.d64-secrow .d64-st{font-size:16px;font-weight:800;letter-spacing:-.55px;display:flex;align-items:center;gap:5px;white-space:nowrap}',
             '.d64-secrow .d64-st .a{color:#122648}',
@@ -2973,7 +2986,7 @@ def main():
         for _n68 in _need68:
             if _n68 not in _h68:
                 errors["v8968"].append(f"v89.68 요소 없음(index.html): {_n68[:90]}")
-        if 'const CACHE = "babgap-v89.70";' not in _sw68:
+        if 'const CACHE = "babgap-v89.71";' not in _sw68:
             errors["v8968"].append("sw.js CACHE 가 babgap-v89.68 이 아님")
         # 헤더 구간(d64CoreRow ~ d64Sauces)에 배지·'소스/3종' 꼬리표가 없어야 한다
         _seg68s = _h68.find('id="d64CoreRow"'); _seg68e = _h68.find('id="d64Sauces"', _seg68s)
@@ -3002,7 +3015,7 @@ def main():
         _h69 = open(INDEX, encoding="utf-8").read()
         _sw69 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need69 = [
-            'const APP_VER = "babgap-v89.70"',
+            'const APP_VER = "babgap-v89.71"',
             '/* ══ v89.69: 상세 재료 목록 2안',
             '#viewDetail .receipt .row3{display:grid;grid-template-columns:98px minmax(0,1fr);gap:13px 14px;align-items:center;padding:18px 0}',
             '#viewDetail .receipt .row3 .ith{grid-column:1;grid-row:1;margin-top:0;width:98px;height:98px;border-radius:20px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:6px;box-sizing:border-box;object-fit:contain;box-shadow:0 3px 10px rgba(24,108,230,.10)}',
@@ -3024,8 +3037,8 @@ def main():
         for _n69 in _need69:
             if _n69 not in _h69:
                 errors["v8969"].append(f"v89.69 요소 없음(index.html): {_n69[:90]}")
-        if 'const CACHE = "babgap-v89.70";' not in _sw69:
-            errors["v8969"].append("sw.js CACHE 가 babgap-v89.70 이 아님")
+        if 'const CACHE = "babgap-v89.71";' not in _sw69:
+            errors["v8969"].append("sw.js CACHE 가 babgap-v89.71 이 아님")
         # 하단 고정 CTA 완전 제거 — HTML·CSS·JS 어디에도 남지 않는다
         for _gone69 in ('d64CtaBar', 'd64CoreGo', 'd64-ctabar', 'd64-cta-pri', '핵심 재료 인기상품 구경하기', 'd64_core_go'):
             if _gone69 in _h69:
@@ -3055,7 +3068,7 @@ def main():
         _h70 = open(INDEX, encoding="utf-8").read()
         _sw70 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need70 = [
-            'const APP_VER = "babgap-v89.70"',
+            'const APP_VER = "babgap-v89.71"',
             '/* v89.70: 제철바구니 — 초록 알약 제거 · 다른 탭과 같은 네이비(#16325C) Cafe24Ssurround + 블루 얇은 언더라인(2px·22px·#1769FF)만 포인트 */',
             '.cat64 .cat-label.pt-blue{position:relative}',
             '.cat64 .cat-label.pt-blue::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:22px;height:2px;border-radius:999px;background:#1769FF}',
@@ -3070,8 +3083,8 @@ def main():
         for _n70 in _need70:
             if _n70 not in _h70:
                 errors["v8970"].append(f"v89.70 요소 없음(index.html): {_n70[:90]}")
-        if 'const CACHE = "babgap-v89.70";' not in _sw70:
-            errors["v8970"].append("sw.js CACHE 가 babgap-v89.70 이 아님")
+        if 'const CACHE = "babgap-v89.71";' not in _sw70:
+            errors["v8970"].append("sw.js CACHE 가 babgap-v89.71 이 아님")
         # 초록 알약·옛 아이콘·옛 탭 이름 잔재 0
         for _gone70 in ('pill season', '.cat-label.pill.season', '02_season.webp', '>제철</span>', 'aria-label="제철 식재료', '>제철 식재료<', '#2CC46E', '#149B50'):
             if _gone70 in _h70:

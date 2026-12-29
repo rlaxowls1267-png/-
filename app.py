@@ -2688,7 +2688,7 @@ _DTITLES = {"data": None, "mtime": 0.0}
 
 
 def _display_titles():
-    """v89.65: data/display_titles.json — 노출 1,251종의 화면 표시 제목(display_title).
+    """v89.65: data/display_titles.json — 노출 1,261종의 화면 표시 제목(display_title).
     원본 name 은 바꾸지 않고 카드·상세 제목에만 이 값을 먼저 쓴다. 파일이 바뀌면 mtime 으로 다시 읽는다."""
     path = os.path.join(DATA_DIR, "data", "display_titles.json")
     try:
@@ -2786,7 +2786,7 @@ def api_daily_recipes():
     except Exception:
         pass
     resp = jsonify(date=date_s, updated_at=d.get("updated_at") or "",
-                   label=d.get("label") or "매일 오후 3시 새 요리 9종", badge=badge,
+                   label=d.get("label") or "매일 오후 3시 새 요리 10종", badge=badge,
                    items=out, count=len(out), missing=miss)
     resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp

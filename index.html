@@ -2677,8 +2677,8 @@ window.logoFail = function(img){
           </div>
           <button class="sec-more" id="v2MoreTop" type="button">더보기 <svg viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L7.5 7l-6 5.5"/></svg></button></div>
         <div class="uchips v2tabs" id="v2Chips" role="group" aria-label="요리 구분 탭"></div>
-        <div class="todaybanner" id="v2Banner" hidden><span class="tb-date" id="v2BDate"></span><span class="tb-txt">방금 올라온 <em id="v2BNew">새 요리 9종</em>!</span><span class="tb-sp tb-sp1" aria-hidden="true">✦</span><span class="tb-sp tb-sp2" aria-hidden="true">✧</span></div>
-        <p class="todayline" id="v2TodayLine" hidden><b>NEW</b> 매일 오후 3시 새 요리 9종</p>
+        <div class="todaybanner" id="v2Banner" hidden><span class="tb-date" id="v2BDate"></span><span class="tb-txt">방금 올라온 <em id="v2BNew">새 요리 10종</em>!</span><span class="tb-sp tb-sp1" aria-hidden="true">✦</span><span class="tb-sp tb-sp2" aria-hidden="true">✧</span></div>
+        <p class="todayline" id="v2TodayLine" hidden><b>NEW</b> 매일 오후 3시 새 요리 10종</p>
         <p class="ainote">📸 음식 사진은 AI 생성 이미지 · 누르면 원가·재료·참고 쇼츠 확인</p>
         <div class="v2grid cards64" id="v2Grid"></div>
         <button class="v2more" id="v2More" type="button">전체요리 더 보기 <span aria-hidden="true">›</span></button>
@@ -3050,7 +3050,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.70";
+const APP_VER = "babgap-v89.71";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3644,7 +3644,7 @@ function drawHome(){
   }
   if(day){ day.hidden = !isToday; day.textContent = isToday ? ((HOME.daily && HOME.daily.badge) || "") : ""; }
   const dailyN = isToday ? ((HOME.daily && HOME.daily.items) || []).length : 0;
-  if(line){ line.hidden = true; line.innerHTML = '<b>NEW</b> ' + escHtml((HOME.daily && HOME.daily.label) || "매일 오후 3시 새 요리 9종"); }
+  if(line){ line.hidden = true; line.innerHTML = '<b>NEW</b> ' + escHtml((HOME.daily && HOME.daily.label) || "매일 오후 3시 새 요리 10종"); }
   if(banner){
     banner.hidden = !(isToday && dailyN > 0);
     if(isToday && dailyN > 0){

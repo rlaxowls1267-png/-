@@ -1,8 +1,8 @@
 {
- "version": "babgap-v89.65",
+ "version": "babgap-v89.71",
  "updated": "2026-12-29",
- "count": 1251,
- "note": "노출 전체요리 1,251종(편의점 레시피 제외)의 카드·상세 표시 제목. 원본 name 은 검색·링크·내부 매칭용으로 그대로 보존하며, 화면 제목은 이 display_title 을 먼저 쓴다. top100_extra 는 홈 TOP100 탭에만 뜨는 18종(전체요리 카탈로그 1,251종 밖)의 표시 제목이다.",
+ "count": 1261,
+ "note": "노출 전체요리 1,261종(편의점 레시피 제외)의 카드·상세 표시 제목. 원본 name 은 검색·링크·내부 매칭용으로 그대로 보존하며, 화면 제목은 이 display_title 을 먼저 쓴다. top100_extra 는 홈 TOP100 탭에만 뜨는 18종(전체요리 카탈로그 1,261종 밖)의 표시 제목이다.",
  "items": {
   "puding": "달콤 부드러운 우유 푸딩",
   "tiramisu": "마스카포네 치즈 티라미수",
@@ -1254,7 +1254,17 @@
   "wangmandu": "참기름 돼지고기 왕만두",
   "chamgireum-dalgyalramyeon-yt": "참기름 대파 달걀라면",
   "buchudalgyalbokeum": "부추 듬뿍 달걀볶음",
-  "jeyukdeopbap": "앞다리살 듬뿍 제육덮밥"
+  "jeyukdeopbap": "앞다리살 듬뿍 제육덮밥",
+  "aehopak-yangbaechu-jeon-yt": "채 썬 애호박·양배추 전",
+  "eolkeun-gyran-guksu-yt": "얼큰한 원팬 계란국수",
+  "yangnyeom-maneul-sogogi-yt": "마늘 듬뿍 양념소고기",
+  "chamchi-gyran-bokkeumbap-yt": "참치계란볶음밥",
+  "mandu-dangmyeon-guk-yt": "만두·당면 얼큰 한 그릇",
+  "maecom-chamchi-gyran-bap-yt": "5분 매콤참치계란밥",
+  "galrik-beoteo-saeu-deopbap-yt": "갈릭버터 새우덮밥",
+  "siokonbu-mujorim-yt": "푹 조린 시오콘부 무조림",
+  "dak-jeongol-yt": "불향 닭다리살 닭전골",
+  "dakdari-sal-deopbap-yt": "버터 간장 닭다리살 덮밥"
  },
  "top100_extra": {
   "albaechu-deulkkae-muchim-yt": "아삭 고소한 알배추 들깨무침",
