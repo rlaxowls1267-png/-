@@ -228,7 +228,7 @@ def main():
                               "link", "tools", "name", "sub", "photo", "ing_photo", "price_sane", "price_rule",
                               "pwa", "shows", "copy", "conv", "season", "kit", "community", "docs", "viral", "banned",
                               "seasoning_steps", "water", "household", "qty_std", "match", "tile_circle", "bc_rate",
-                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964", "v8965", "v8966", "v8967", "v8968", "v8969", "v8970", "v8972"]}
+                              "header", "wish", "data26", "data27", "unit_density", "data28", "data29", "data30", "dupe_name", "data31", "data32", "data33", "report", "v8964", "v8965", "v8966", "v8967", "v8968", "v8969", "v8970", "v8972", "v8973"]}
     for _g in ings:
         if _g.get("cp") and not _link_ok(_g.get("cp")):
             errors["link"].append(f"재료사전 {_g.get('n')}: {str(_g.get('cp'))[:70]}")
@@ -999,12 +999,12 @@ def main():
                 errors["season"].append("v89.45: 제철 상세 상품 카드가 '싱싱한 것 고르는 법' 아래·'이 재료로 만드는 요리' 위에 있지 않음")
             if '#seasonHits .seashop' in html_s or '#seasonHits .seabuy' in html_s:
                 errors["season"].append("v89.45: 제철 목록 카드용 상품 CSS(.seashop/.seabuy)가 남아 있음")
-            if 'function seaCard(it){' in html_s and 'function drawSeasonMonth(' in html_s:
-                _sc45 = html_s[html_s.index('function seaCard(it){'):html_s.index('function drawSeasonMonth(')]
+            if 'function seaBigCard(it){' in html_s and 'function drawSeasonMonth(' in html_s:
+                _sc45 = html_s[html_s.index('function seaBigCard(it){'):html_s.index('function drawSeasonMonth(')]
                 if 'shop' in _sc45.lower() or '상품 보기' in _sc45 or 'seashop' in _sc45.lower():
-                    errors["season"].append("v89.45: 제철 목록 카드(seaCard)에 상품 줄이 남아 있음 — 상세 카드만")
-                if '요리 보기 ›' not in _sc45:
-                    errors["season"].append("v89.45: 제철 목록 카드에 '요리 보기 ›' 줄이 없음")
+                    errors["season"].append("v89.45: 제철 목록 카드(seaBigCard)에 상품 줄이 남아 있음 — 상세 카드만")
+                if '요리 보기 ' not in _sc45:
+                    errors["season"].append("v89.45: 제철 목록 카드에 '요리 보기' 줄이 없음")
             print("\n[v89.45 제철 상품보기] 검증 shop %d종 (기대 %d종) · 오류 %d" % (len(_got44), len(_exp44), len(_bad44) + len(_extra44) + len(_miss44)))
         except Exception as _e44:                         # noqa: BLE001
             errors["season"].append("v89.45 제철 상품보기 검사 실패 %r" % (_e44,))
@@ -1053,7 +1053,7 @@ def main():
                 errors["kit"].append(f"{_lg} 파일 없음")
         if 'class="garland"' in html_k or ".garland{" in html_k:
             errors["kit"].append("상단 등불 가랜드(.garland)가 아직 남아 있음")
-        if 'babgap-v89.72' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
+        if 'babgap-v89.73' not in sw_src_k or '/babgap-sign-xmas.webp' not in sw_src_k:
             errors["kit"].append("sw.js 캐시가 babgap-v89.63 이 아니거나 크리스마스 간판이 캐시 목록에 없음")
         # v32: 검색 등록 — robots.txt·sitemap.xml 라우트와 서비스워커 통과
         if '@app.get("/robots.txt")' not in app_src or 'Sitemap: %s/sitemap.xml' not in app_src:
@@ -1155,7 +1155,7 @@ def main():
         _kcats = re.search(r"const KIT_CATS = (\[.*?\]);", html_k)
         if not _kcats or len(re.findall(r'\["[a-z]+", "[^"]+"\]', _kcats.group(1))) != 10:
             errors["kit"].append("v89.36: 주방 필수템 KIT_CATS 카테고리 칩 10개가 아님")
-        if '주방 필수템 · 이슈 가전 100가지' not in html_k or '쿠팡 실제가 · 2026-12-26 기준' not in html_k:
+        if 'id="kitSecTitle">주방 필수템</b>' not in html_k or '쿠팡 실제가 · 2026-12-26 기준' not in html_k:
             errors["kit"].append("v89.36: 주방 필수템 제목/기준일 안내가 없음")
         if ("www.coupang.com" in html_k or html_k.count("link.coupang.com/a/jz0sMaaSBg") != 1
                 or 'id="topShop" href="https://link.coupang.com/a/jz0sMaaSBg"' not in html_k):
@@ -1318,7 +1318,7 @@ def main():
             errors["viral"].append("상세 재료 줄에 최저가상품/판매많은상품 버튼 삽입 코드가 남아 있음")
         if '/api/viral' not in app_v or 'def api_viral' not in app_v:
             errors["viral"].append("app.py 에 /api/viral 없음")
-        if 'babgap-v89.72' not in sw_v:
+        if 'babgap-v89.73' not in sw_v:
             errors["viral"].append("sw.js 캐시가 babgap-v89.63 이 아님")
         # v46: 검색은 '검색' 버튼·Enter 로만 — 입력·삭제 중 자동검색 제거, ✕ 지우기 버튼, 버전 자동 갱신
         if 'sTimer' in html_v or 'runSearch($("qTop").value, false)' in html_v:
@@ -1329,7 +1329,7 @@ def main():
                      '("searchForm").onsubmit', '("searchTopForm").onsubmit'):
             if need not in html_v:
                 errors["viral"].append(f"v46: index.html 에 검색 요소 {need} 없음")
-        for need in ('const APP_VER = "babgap-v89.72"', '/api/_version', 'caches.keys()',
+        for need in ('const APP_VER = "babgap-v89.73"', '/api/_version', 'caches.keys()',
                      'getRegistrations', 'reloaded_for_', 'location.replace(location.href)'):
             if need not in html_v:
                 errors["viral"].append(f"v46: 버전 자동 갱신 요소 {need} 없음")
@@ -2579,7 +2579,7 @@ def main():
             'id="d64Psub"', 'id="d64Ptot"', 'id="d64CoreRow"', 'id="d64Sauces"',
             'function renderD64Header', 'function renderD64Core',
             'body.v-detail .app{padding-left:0', '#viewDetail .d64-hero{position:relative;height:382px',
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
         ]
         for _n64 in _need64:
             if _n64 not in _h64:
@@ -2609,18 +2609,20 @@ def main():
             errors["v8964"].append("catP1 / catP2 / swipeInd 순서 이상")
         else:
             _p1 = _h64[_p1s:_p1e]; _p2 = _h64[_p2s:_p2e]
-            _want1 = ["오늘NEW", "TOP100", "찌개", "국·탕", "밥", "면", "볶음", "구이·찜", "전", "반찬·무침"]
-            _want2 = ["간식", "제철바구니", "편의점 레시피", "주방 필수템", "식재료 뉴스", "전체요리"]
+            _want1 = ["오늘NEW", "TOP100", "전체요리", "제철바구니", "찌개", "국·탕", "밥", "면", "볶음", "구이·찜"]
+            _want2 = ["전", "반찬·무침", "간식", "편의점 레시피", "주방 필수템", "식재료 뉴스"]
             _got1 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p1)
             _got2 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p2)
             if _got1 != _want1:
                 errors["v8964"].append(f"3D 아이콘 1페이지 순서/라벨 불일치 {_got1}")
             if _got2 != _want2:
                 errors["v8964"].append(f"3D 아이콘 2페이지 순서/라벨 불일치 {_got2}")
-            for _fn64 in _icons64[:10]:
+            _p1icons64 = ["01_new", "10_top100", "all", "season_basket", "jjigae", "guk", "05_bap", "04_myeon", "06_bokkeum", "07_gui"]
+            _p2icons64 = ["jeon", "08_banchan", "09_gan", "convenience", "kit", "news"]
+            for _fn64 in _p1icons64:
                 if f"/static/icons/cat3d/{_fn64}.webp" not in _p1:
                     errors["v8964"].append(f"1페이지에 아이콘 {_fn64}.webp 없음")
-            for _fn64 in _icons64[10:]:
+            for _fn64 in _p2icons64:
                 if f"/static/icons/cat3d/{_fn64}.webp" not in _p2:
                     errors["v8964"].append(f"2페이지에 아이콘 {_fn64}.webp 없음")
 
@@ -2747,17 +2749,17 @@ def main():
         _h66 = open(INDEX, encoding="utf-8").read()
         _app66 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
         _need66 = [
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
             'class="v2grid cards64" id="convHits"', 'class="seadishes cards64" id="seaDishes"',
             '#seaDishes.cards64, #convHits.cards64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))',
             '#seaDishes.cards64 .dcard-ph, #convHits.cards64 .dcard-ph{position:relative;display:block;width:100%;aspect-ratio:16/10',
             'border:1.5px solid #8CC0FF', '#convHits.cards64 .dcard-ph{border-radius:14px}',
             "#seaDishes.cards64 .dcard-title, #convHits.cards64 .dcard-title{margin-top:6px;font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:14px;line-height:1.26;letter-spacing:-.35px;color:#16325C;min-height:36px;display:-webkit-box;-webkit-line-clamp:2",
             '#seaDishes.cards64 .dcard-check{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:800;color:var(--accent)',
-            '.seacard64{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #CFE4FA;border-radius:18px',
-            '.seacard64 .sc-ph{position:relative;flex:0 0 auto;display:block;width:106px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1.5px solid #8CC0FF',
-            '.seacard64 .sc-dishes b{font-size:15.5px;font-weight:900;color:#0E5FD6',
-            '.seacard64 .sc-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:28px',
+            '.seabig{display:flex;flex-direction:column;align-items:stretch;min-width:0;cursor:pointer;text-align:left;',
+            '.seabig .sb-ph{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;',
+            '.seabig .sb-chip.dish{background:#FFF2EC;border:1px solid #FFD3C2;color:#C43A15}',
+            '.seabig .sb-cta{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:4px;height:32px;border-radius:11px;',
             'a.textContent = "인기상품 구경하기 ↗";',
         ]
         for _n66 in _need66:
@@ -2799,12 +2801,12 @@ def main():
             errors["v8966"].append("v89.66 제철 장보기 버튼 라벨이 '인기상품 구경하기 ↗' 이 아님")
         if '상품 보기' in _sl66:
             errors["v8966"].append("v89.66 제철 장보기 버튼에 옛 '상품 보기' 문구가 남음")
-        _sc66a = _h66.find("function seaCard(it){"); _sc66b = _h66.find("function drawSeasonMonth(){", _sc66a)
+        _sc66a = _h66.find("function seaBigCard(it){"); _sc66b = _h66.find("function drawSeasonMonth(){", _sc66a)
         _sc66 = _h66[_sc66a:_sc66b] if _sc66a >= 0 and _sc66b > _sc66a else ""
-        if 'b.className = "seacard64"' not in _sc66 or '요리 보기 ›' not in _sc66:
-            errors["v8966"].append("v89.66 seaCard 가 seacard64 카드/'요리 보기 ›' 를 쓰지 않음")
+        if 'b.className = "seabig"' not in _sc66 or '요리 보기 ' not in _sc66:
+            errors["v8966"].append("v89.66 seaBigCard 가 seabig 카드/'요리 보기' 를 쓰지 않음")
         if 'shop' in _sc66.lower() or '상품 보기' in _sc66:
-            errors["v8966"].append("v89.66 seaCard(목록)에 상품 줄이 남음 — 상세 카드만")
+            errors["v8966"].append("v89.66 seaBigCard(목록)에 상품 줄이 남음 — 상세 카드만")
         # 가짜 별점·리뷰·할인%·구매수 0건 (v89.66 추가 마크업 포함)
         for _bad66 in ("별점", "리뷰 수", "구매수", "할인%"):
             if _bad66 in _ct66 or _bad66 in _sc66 or _bad66 in _sd66:
@@ -2861,9 +2863,9 @@ def main():
                       'border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;'):
             if _nw66 not in _h66:
                 errors["v8966"].append(f"v89.66 긴 라벨 버튼 nowrap CSS 없음: {_nw66[:70]}")
-        # sw.js 캐시 = babgap-v89.72
+        # sw.js 캐시 = babgap-v89.73
         _sw66 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
-        if 'const CACHE = "babgap-v89.72";' not in _sw66:
+        if 'const CACHE = "babgap-v89.73";' not in _sw66:
             errors["v8966"].append("sw.js CACHE 가 babgap-v89.68 이 아님")
         print("\n[v89.66 제철·편의점 2열 통일] 제철 상세 master64Card 2열 큰 카드 · 제철 목록 seacard64 · 편의점 원본 제목 2열 dcard · 제철 장보기 '인기상품 구경하기 ↗'")
     except Exception as _e66:
@@ -2876,7 +2878,7 @@ def main():
         _app67 = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
         _sw67 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need67 = [
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
             'data-tab="전" aria-label="전 요리 보기"',
             'src="/static/icons/cat3d/jeon.webp?v=8967"',
             '.cat-page.p2{align-content:center;padding-top:4px;grid-template-columns:repeat(3,minmax(0,1fr))}',
@@ -2889,7 +2891,7 @@ def main():
         for _n67 in _need67:
             if _n67 not in _h67:
                 errors["v8967"].append(f"v89.67 요소 없음(index.html): {_n67[:90]}")
-        if 'const CACHE = "babgap-v89.72";' not in _sw67:
+        if 'const CACHE = "babgap-v89.73";' not in _sw67:
             errors["v8967"].append("sw.js CACHE 가 babgap-v89.68 이 아님")
         # 3D 아이콘 jeon.webp — 256×256 RGBA · 투명 배경(모서리 알파 0) · 기존 cat3d 아이콘과 같은 규격
         try:
@@ -2909,8 +2911,8 @@ def main():
             errors["v8967"].append("catP1 / catP2 / swipeInd 순서 이상")
         else:
             _p167 = _h67[_p1s67:_p2s67]; _p267 = _h67[_p2s67:_p2e67]
-            _want167 = ["오늘NEW", "TOP100", "찌개", "국·탕", "밥", "면", "볶음", "구이·찜", "전", "반찬·무침"]
-            _want267 = ["간식", "제철바구니", "편의점 레시피", "주방 필수템", "식재료 뉴스", "전체요리"]
+            _want167 = ["오늘NEW", "TOP100", "전체요리", "제철바구니", "찌개", "국·탕", "밥", "면", "볶음", "구이·찜"]
+            _want267 = ["전", "반찬·무침", "간식", "편의점 레시피", "주방 필수템", "식재료 뉴스"]
             _got167 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p167)
             _got267 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p267)
             if _got167 != _want167:
@@ -2918,10 +2920,10 @@ def main():
             if _got267 != _want267:
                 errors["v8967"].append(f"2페이지 순서/라벨 불일치 {_got267}")
             _tab67 = re.findall(r'data-(?:tab|view)="([^"]+)"', _p167)
-            if len(_tab67) != 10 or _tab67[7] != "구이·찜" or _tab67[8] != "전" or _tab67[9] != "반찬·무침":
+            if len(_tab67) != 10 or _tab67[2] != "전체요리" or _tab67[3] != "season" or _tab67[9] != "구이·찜":
                 errors["v8967"].append(f"1페이지 탭 순서 이상 {_tab67}")
             _tab267 = re.findall(r'data-(?:tab|view)="([^"]+)"', _p267)
-            if len(_tab267) != 6 or _tab267[0] != "간식":
+            if len(_tab267) != 6 or _tab267[0] != "전" or _tab267[1] != "반찬·무침" or _tab267[2] != "간식":
                 errors["v8967"].append(f"2페이지 탭 순서 이상 {_tab267}")
         # 전 분류 — 이름이 전(부침개·빈대떡·지짐)으로 끝나는 진짜 전 46종만(12-29 애호박양배추전 +1) · 전골·전복·전분·전자·전주·전찌개·전병·전통 0건
         _cat67 = json.load(open(os.path.join(DATA, "catalog.json"), encoding="utf-8")).get("items") or []
@@ -2975,7 +2977,7 @@ def main():
         _h68 = open(INDEX, encoding="utf-8").read()
         _sw68 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need68 = [
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
             '<div class="d64-st"><span class="a">한 끗을 내는</span><span class="b">핵심 재료</span></div>',
             '.d64-secrow .d64-st{font-size:16px;font-weight:800;letter-spacing:-.55px;display:flex;align-items:center;gap:5px;white-space:nowrap}',
             '.d64-secrow .d64-st .a{color:#122648}',
@@ -2986,7 +2988,7 @@ def main():
         for _n68 in _need68:
             if _n68 not in _h68:
                 errors["v8968"].append(f"v89.68 요소 없음(index.html): {_n68[:90]}")
-        if 'const CACHE = "babgap-v89.72";' not in _sw68:
+        if 'const CACHE = "babgap-v89.73";' not in _sw68:
             errors["v8968"].append("sw.js CACHE 가 babgap-v89.68 이 아님")
         # 헤더 구간(d64CoreRow ~ d64Sauces)에 배지·'소스/3종' 꼬리표가 없어야 한다
         _seg68s = _h68.find('id="d64CoreRow"'); _seg68e = _h68.find('id="d64Sauces"', _seg68s)
@@ -3015,7 +3017,7 @@ def main():
         _h69 = open(INDEX, encoding="utf-8").read()
         _sw69 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need69 = [
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
             '/* ══ v89.69: 상세 재료 목록 2안',
             '#viewDetail .receipt .row3{display:grid;grid-template-columns:98px minmax(0,1fr);gap:13px 14px;align-items:center;padding:18px 0}',
             '#viewDetail .receipt .row3 .ith{grid-column:1;grid-row:1;margin-top:0;width:98px;height:98px;border-radius:20px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:6px;box-sizing:border-box;object-fit:contain;box-shadow:0 3px 10px rgba(24,108,230,.10)}',
@@ -3037,8 +3039,8 @@ def main():
         for _n69 in _need69:
             if _n69 not in _h69:
                 errors["v8969"].append(f"v89.69 요소 없음(index.html): {_n69[:90]}")
-        if 'const CACHE = "babgap-v89.72";' not in _sw69:
-            errors["v8969"].append("sw.js CACHE 가 babgap-v89.72 이 아님")
+        if 'const CACHE = "babgap-v89.73";' not in _sw69:
+            errors["v8969"].append("sw.js CACHE 가 babgap-v89.73 이 아님")
         # 하단 고정 CTA 완전 제거 — HTML·CSS·JS 어디에도 남지 않는다
         for _gone69 in ('d64CtaBar', 'd64CoreGo', 'd64-ctabar', 'd64-cta-pri', '핵심 재료 인기상품 구경하기', 'd64_core_go'):
             if _gone69 in _h69:
@@ -3068,7 +3070,7 @@ def main():
         _h70 = open(INDEX, encoding="utf-8").read()
         _sw70 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need70 = [
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
             '/* v89.70: 제철바구니 — 초록 알약 제거 · 다른 탭과 같은 네이비(#16325C) Cafe24Ssurround + 블루 얇은 언더라인(2px·22px·#1769FF)만 포인트 */',
             '.cat64 .cat-label.pt-blue{position:relative}',
             '.cat64 .cat-label.pt-blue::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:22px;height:2px;border-radius:999px;background:#1769FF}',
@@ -3083,22 +3085,22 @@ def main():
         for _n70 in _need70:
             if _n70 not in _h70:
                 errors["v8970"].append(f"v89.70 요소 없음(index.html): {_n70[:90]}")
-        if 'const CACHE = "babgap-v89.72";' not in _sw70:
-            errors["v8970"].append("sw.js CACHE 가 babgap-v89.72 이 아님")
+        if 'const CACHE = "babgap-v89.73";' not in _sw70:
+            errors["v8970"].append("sw.js CACHE 가 babgap-v89.73 이 아님")
         # 초록 알약·옛 아이콘·옛 탭 이름 잔재 0
         for _gone70 in ('pill season', '.cat-label.pill.season', '02_season.webp', '>제철</span>', 'aria-label="제철 식재료', '>제철 식재료<', '#2CC46E', '#149B50'):
             if _gone70 in _h70:
                 errors["v8970"].append(f"v89.70 초록 알약/옛 제철 탭 잔재: {_gone70}")
-        # 2페이지 두 번째 탭이 제철바구니(3안 아이콘·네이비 라벨·언더라인)이고 나머지 5탭 순서 유지
-        _p2s70 = _h70.find('id="catP2"'); _p2e70 = _h70.find('id="swipeInd"', _p2s70)
-        _p270 = _h70[_p2s70:_p2e70] if 0 <= _p2s70 < _p2e70 else ""
-        _want270 = ["간식", "제철바구니", "편의점 레시피", "주방 필수템", "식재료 뉴스", "전체요리"]
-        _got270 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p270)
-        if _got270 != _want270:
-            errors["v8970"].append(f"2페이지 순서/라벨 불일치 {_got270}")
-        _btn70 = re.findall(r'<button class="cat"[^>]*>.*?</button>', _p270)
-        if len(_btn70) != 6 or 'data-view="season"' not in _btn70[1] or 'season_basket.webp' not in _btn70[1]:
-            errors["v8970"].append("2페이지 두 번째 탭이 제철바구니(data-view=season · season_basket.webp)가 아님")
+        # v89.73: 제철바구니 탭은 1페이지 4번째(TOP100 → 전체요리 → 제철바구니) — 3안 아이콘·네이비 라벨·언더라인 유지
+        _p1s70 = _h70.find('id="catP1"'); _p1e70 = _h70.find('id="catP2"', _p1s70)
+        _p170 = _h70[_p1s70:_p1e70] if 0 <= _p1s70 < _p1e70 else ""
+        _want170 = ["오늘NEW", "TOP100", "전체요리", "제철바구니", "찌개", "국·탕", "밥", "면", "볶음", "구이·찜"]
+        _got170 = re.findall(r'<span class="cat-label[^"]*">([^<]+)</span>', _p170)
+        if _got170 != _want170:
+            errors["v8970"].append(f"1페이지 순서/라벨 불일치 {_got170}")
+        _btn70 = re.findall(r'<button class="cat"[^>]*>.*?</button>', _p170)
+        if len(_btn70) != 10 or 'data-view="season"' not in _btn70[3] or 'season_basket.webp' not in _btn70[3]:
+            errors["v8970"].append("1페이지 4번째 탭이 제철바구니(data-view=season · season_basket.webp)가 아님")
         # 앱 내부 다른 곳에서도 탭명을 '제철바구니'로 일관되게 (상단 4탭 버튼 라벨·aria)
         _nav70 = re.search(r'<nav class="utils" id="topUtils".*?</nav>', _h70, re.S)
         if not _nav70 or '>제철바구니<' not in _nav70.group(0) or _nav70.group(0).count('class="util"') != 4:
@@ -3142,7 +3144,7 @@ def main():
         _h72 = open(INDEX, encoding="utf-8").read()
         _sw72 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
         _need72 = [
-            'const APP_VER = "babgap-v89.72"',
+            'const APP_VER = "babgap-v89.73"',
             '/* ══ v89.72: 상세 「한 끗을 내는 핵심 재료」 카드',
             '#d64Sauces{padding:16px 18px 18px !important;margin:-6px -18px 0 !important;scroll-padding:0 18px !important;}',
             '@property --fxang{syntax:\'<angle>\';inherits:false;initial-value:0deg;}',
@@ -3161,8 +3163,8 @@ def main():
         for _n72 in _need72:
             if _n72 not in _h72:
                 errors["v8972"].append(f"v89.72 요소 없음(index.html): {_n72[:90]}")
-        if 'const CACHE = "babgap-v89.72";' not in _sw72:
-            errors["v8972"].append("sw.js CACHE 가 babgap-v89.72 이 아님")
+        if 'const CACHE = "babgap-v89.73";' not in _sw72:
+            errors["v8972"].append("sw.js CACHE 가 babgap-v89.73 이 아님")
         # 1안·2안 효과는 #d64Sauces 핵심 재료 카드 전용 — 일반 재료 목록·홈 카드·다른 섹션에는 붙지 않는다
         _cnt72 = _h72.count("fx-sheen")
         if _cnt72 != 6:
@@ -3172,6 +3174,83 @@ def main():
         print("\n[v89.72 핵심 재료 카드 효과] 1안 은은한 쉬머(3.6초·카드별 0/.22/.44s) + 2안 블루 오로라 회전 링(3.2초·2.6px)·숨쉬는 글로우(2.6초) · #d64Sauces 카드 전용 · padding 16/18/18 · margin -6/-18 · scroll-padding 18px 스냅 보정 · prefers-reduced-motion 대응")
     except Exception as _e72:
         errors["v8972"].append(f"v89.72 검사 실패 {_e72!r}")
+
+
+    # 48) v89.73 — 3D 슬림 내부 탭 4화면 · 제철식재료 2열 빅 카드 · 홈 카드 간격(22→4px) · 홈 탭 순서 · 섹션 헤더 4곳 통일
+    try:
+        _h73 = open(INDEX, encoding="utf-8").read()
+        _sw73 = open(os.path.join(HERE, "sw.js"), encoding="utf-8").read()
+        _need73 = [
+            'const APP_VER = "babgap-v89.73"',
+            '#viewHome #v2Grid.cards64 .dcard-title{min-height:0}',
+            '.uchips.vtabs{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr))',
+            '.uchips.vtabs .vtab .vic{width:44px;height:44px',
+            '.uchips.vtabs .vtab .vic img{width:44px;height:44px',
+            '.uchips.vtabs .vtab.on .vlb::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);',
+            'width:20px;height:2px;border-radius:999px;background:#1769FF}',
+            '.uchips.vtabs.pager .vt-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;',
+            '.vt-ind .trk{position:relative;display:block;width:46px;height:4px;border-radius:999px;background:#D5E6FA}',
+            '#seasonSec .umonth{margin-left:auto;width:74px;height:32px;',
+            '#seasonSec #seasonSecSub{display:none !important}',
+            '#seasonHits.sea64{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;',
+            'const TAB3D = {',
+            '"conv_all", "conv_ramen", "conv_kimbap", "conv_meal", "conv_snack", "conv_dessert", "conv_sandwich", "conv_new"',
+            '"kit_all", "kit_airfryer", "kit_disposer", "kit_cafe", "kit_cook", "kit_blender", "kit_dish", "kit_grill", "kit_multi", "kit_vacuum", "kit_smart"',
+            '"news_all", "news_store", "news_pick", "news_prep", "news_thaw", "news_blood", "news_wash"',
+            '"season_all", "season_veg", "season_fruit", "season_seafood"',
+            'const KIT_PAGE2 = ["multi", "vacuum", "smart"];',
+            'function vtabBtn(label, cnt, slug, opt){',
+            'function vtabFit(box){',
+            'function drawKitChips(){',
+            'function seaBigCard(it){',
+            'return "/static/icons/tab3d/" + (slug || "kit_all") + ".webp";',
+            'id="convSecTitle">편의점 꿀조합</b>',
+            'id="kitSecTitle">주방 필수템</b>',
+            'id="storySecTitle">요리상식</b>',
+            'id="seasonSecTitle">제철식재료</b>',
+            'if(CONV.q) secTitle(st, "‘" + CONV.q + "’ 검색 결과");',
+            'else secTitle(st, "편의점 꿀조합");',
+            'secTitle(st, "제철식재료");',
+            'KIT_CAT === "전체" ? "주방 필수템" : "주방 필수템 · " + kitCatLabel(KIT_CAT)',
+            'STORY.tag === "전체" ? "요리상식" : "요리상식 · " + STORY.tag',
+        ]
+        for _n73 in _need73:
+            if _n73 not in _h73:
+                errors["v8973"].append(f"v89.73 요소 없음(index.html): {_n73[:90]}")
+        if 'const CACHE = "babgap-v89.73";' not in _sw73:
+            errors["v8973"].append("sw.js CACHE 가 babgap-v89.73 이 아님")
+        # 헤더 개수·부가어 잔재 0 · 옛 제철 1열 리스트 카드 잔재 0
+        for _gone73 in ('주방 필수템 · 이슈 가전 100가지', '6대 주제 요리상식', '편의점 꿀조합 79가지', '12월 제철 재료 18가지', '12월 제철 재료 22가지', '.seacard64{', 'function seaCard(it){'):
+            if _gone73 in _h73:
+                errors["v8973"].append(f"v89.73 옛 헤더/옛 제철 카드 잔재: {_gone73}")
+        # 3D 슬림 탭 아이콘 30종 — static/icons/tab3d/<slug>.webp · 256×256 RGBA · 모서리 투명 · 불투명 비율 0.2~0.7
+        try:
+            from PIL import Image as _PIL73
+            import numpy as _np73
+            _slugs73 = ["season_all", "season_veg", "season_fruit", "season_seafood",
+                        "conv_all", "conv_ramen", "conv_kimbap", "conv_meal", "conv_snack", "conv_dessert", "conv_sandwich", "conv_new",
+                        "kit_all", "kit_airfryer", "kit_disposer", "kit_cafe", "kit_cook", "kit_blender", "kit_dish", "kit_grill", "kit_multi", "kit_vacuum", "kit_smart",
+                        "news_all", "news_store", "news_pick", "news_prep", "news_thaw", "news_blood", "news_wash"]
+            for _sg73 in _slugs73:
+                _fp73 = os.path.join(HERE, "static", "icons", "tab3d", _sg73 + ".webp")
+                if not os.path.isfile(_fp73):
+                    errors["v8973"].append(f"3D 탭 아이콘 파일 없음 static/icons/tab3d/{_sg73}.webp")
+                    continue
+                _im73 = _PIL73.open(_fp73)
+                if _im73.size != (256, 256) or _im73.mode != "RGBA":
+                    errors["v8973"].append(f"3D 탭 아이콘 규격 이상 {_sg73}.webp size={_im73.size} mode={_im73.mode}")
+                    continue
+                _a73 = _np73.array(_im73.convert("RGBA"))[..., 3]
+                if int(_a73[0, 0]) != 0 or int(_a73[0, -1]) != 0 or int(_a73[-1, 0]) != 0 or int(_a73[-1, -1]) != 0:
+                    errors["v8973"].append(f"3D 탭 아이콘 모서리 알파가 0이 아님(투명 배경 아님) {_sg73}.webp")
+                _op73 = float((_a73 > 200).mean())
+                if not (0.20 <= _op73 <= 0.70):
+                    errors["v8973"].append(f"3D 탭 아이콘 불투명 비율 이상 {_sg73}.webp {_op73:.3f}")
+        except Exception as _e73i:
+            errors["v8973"].append(f"3D 탭 아이콘 검사 실패 {_e73i!r}")
+        print("\n[v89.73 3D 슬림 내부 탭] 제철 4·편의점 8·주방 11(4×2 2페이지 스와이프+인디케이터)·요리상식 7(4+3 가운데) · 44px 아이콘·68px 타일 · 제철 2열 빅 카드 · 홈 카드 간격 22→4px · 홈 탭 순서 · 헤더 4곳 통일")
+    except Exception as _e73:
+        errors["v8973"].append(f"v89.73 검사 실패 {_e73!r}")
 
 
     total = {k: len(v) for k, v in errors.items()}

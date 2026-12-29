@@ -2457,33 +2457,6 @@ body.v-detail header.topbar{display:none}
 #convHits.cards64 .cchip.ing{background:#FFFFFF;color:#16233A;border:1px solid #D3E6FF}
 #convHits.cards64 .cchip.step{background:#EAF4FF;color:#0B4FC4;border:1px solid #D3E6FF}
 
-/* v89.66: 제철 식재료 목록 카드 — 스카이 톤·라운드·#8CC0FF 글로우·Pretendard 타이포 */
-#seasonHits{gap:10px}
-.seacard64{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #CFE4FA;border-radius:18px;padding:10px;cursor:pointer;min-width:0;
-  box-shadow:0 3px 12px rgba(24,108,230,.08),0 0 0 1px rgba(124,182,255,.12);transition:transform .12s ease;text-align:left;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif}
-.seacard64:active{transform:scale(.99)}
-.seacard64 .sc-ph{position:relative;flex:0 0 auto;display:block;width:106px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1.5px solid #8CC0FF;background:#EAF4FF;
-  box-shadow:0 0 0 1px rgba(124,182,255,.30),0 4px 12px rgba(24,108,230,.16),0 0 12px rgba(70,150,255,.22)}
-.seacard64 .sc-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.seacard64 .sc-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.seacard64 .sc-top{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
-.seacard64 .sc-badge{flex:0 0 auto;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:-.2px;line-height:1}
-.seacard64 .sc-badge.season{background:#EAF4FF;border:1px solid #C7E0FF;color:#0B4FC4}
-.seacard64 .sc-badge.cat{background:#EEF4FB;border:1px solid #DCE8F7;color:#4A5E77}
-.seacard64 .sc-label{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;font-weight:700;color:#5E7289;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
-.seacard64 .sc-name{display:block;margin-top:1px;font-size:16px;font-weight:900;color:#16233A;letter-spacing:-.5px;line-height:1.24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seacard64 .sc-why{display:block;font-size:11.5px;font-weight:500;color:#5E7289;letter-spacing:-.2px;line-height:1.42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seacard64 .sc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:5px;min-width:0}
-.seacard64 .sc-dishes{font-size:11.5px;font-weight:800;color:#5B6B82;letter-spacing:-.25px;white-space:nowrap}
-.seacard64 .sc-dishes b{font-size:15.5px;font-weight:900;color:#0E5FD6;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:0 1px}
-.seacard64 .sc-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 11px;border-radius:999px;
-  background:linear-gradient(180deg,#EAF4FF 0%,#DBEAFF 100%);border:1px solid #A9D3FF;color:#0B4FC4;font-size:11.5px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 6px rgba(14,95,214,.10)}
-@media (max-width:360px){
-  .seacard64 .sc-ph{width:92px}
-  .seacard64 .sc-cta{padding:0 9px;font-size:11px}
-}
-
 /* ══ v89.69: 상세 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄(상품가격 → 그램수/용량 → 소분금액) · 와이드 버튼 · 하단 고정 CTA 제거 ══ */
 #viewDetail .receipt .row3{display:grid;grid-template-columns:98px minmax(0,1fr);gap:13px 14px;align-items:center;padding:18px 0}
 #viewDetail .receipt .row3 .ith{grid-column:1;grid-row:1;margin-top:0;width:98px;height:98px;border-radius:20px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:6px;box-sizing:border-box;object-fit:contain;box-shadow:0 3px 10px rgba(24,108,230,.10)}
@@ -2505,6 +2478,91 @@ body.v-detail header.topbar{display:none}
 #viewDetail .seasonwrap{margin:10px 0 2px;padding:12px 12px 8px;border-radius:18px}
 #viewDetail .seasonwrap .seasonlabel{margin:2px 6px 2px;font-size:13px}
 #viewDetail .pricebasis{margin-top:10px;font-size:11.5px}
+
+/* ══ v89.73: 홈 2열 카드 간격 — 1줄 제목 아래 빈 줄 제거(22px→4px · 2줄 제목 변화 없음) + 4개 특화 화면 내부 탭 3D 슬림 세로형 + 제철 2열 빅 카드 ══ */
+#viewHome #v2Grid.cards64 .dcard-title{min-height:0}
+
+/* ══ v89.73: 슬림 2줄 내부 탭 (44px 아이콘 · 68px 타일 · 라벨 옆 작은 개수 · 최대 2줄) ══════════ */
+.uchips.vtabs{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 0;
+  margin:4px 0 1px;padding:0;overflow:visible !important;align-items:start;
+  -webkit-mask-image:none !important;mask-image:none !important}
+.uchips.vtabs.v12{grid-template-columns:repeat(24,minmax(0,1fr))}
+.uchips.vtabs.v12 .vtab{grid-column:span 6}
+.uchips.vtabs.v12 .vtab.cfirst{grid-column:4 / span 6}
+.uchips.vtabs .vtab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  min-width:0;height:auto;padding:3px 0 5px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;
+  gap:0;font-family:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;
+  transition:transform .1s ease}
+.uchips.vtabs .vtab:active{transform:scale(.95)}
+.uchips.vtabs .vtab .vic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.uchips.vtabs .vtab .vic img{width:44px;height:44px;display:block;object-fit:contain;
+  filter:drop-shadow(0 2px 2px rgba(22,75,150,.18));pointer-events:none}
+.uchips.vtabs .vtab .vlb{position:relative;display:block;width:100%;height:15px;line-height:15px;margin-top:1px;
+  text-align:center;font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:11.5px;
+  color:#122648;letter-spacing:-.4px;white-space:nowrap}
+.uchips.vtabs .vtab .vlb .vtx{display:inline;font:inherit;letter-spacing:inherit}
+.uchips.vtabs .vtab .vlb .vct{display:inline;margin-left:2px;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;
+  font-size:8px;font-weight:800;color:#6C8AB6;letter-spacing:-.1px;line-height:1;font-variant-numeric:tabular-nums}
+.uchips.vtabs .vtab.on .vlb{color:#0E5FD6}
+.uchips.vtabs .vtab.on .vlb::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);
+  width:20px;height:2px;border-radius:999px;background:#1769FF}
+.uchips.vtabs .vtab.on .vct{color:#0E5FD6}
+
+/* 주방 필수템: 4×2 2페이지 가로 스와이프 + 홈 swipe-ind 와 같은 작은 인디케이터 */
+.uchips.vtabs.pager{display:block !important}
+.uchips.vtabs.pager .vt-track{display:flex;width:100%;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.uchips.vtabs.pager .vt-track::-webkit-scrollbar{display:none}
+.uchips.vtabs.pager .vt-page{flex:0 0 100%;width:100%;display:grid;align-items:start;
+  scroll-snap-align:start;scroll-snap-stop:always}
+.uchips.vtabs.pager .vt-page.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.uchips.vtabs.pager .vt-page.g12{grid-template-columns:repeat(24,minmax(0,1fr))}
+.uchips.vtabs.pager .vt-page.g12 .vtab{grid-column:span 6}
+.uchips.vtabs.pager .vt-page.g12 .vtab.cfirst{grid-column:4 / span 6}
+.vt-ind{display:flex;align-items:center;justify-content:center;width:100%;padding:3px 0 0;border:0;background:none;cursor:pointer}
+.vt-ind .trk{position:relative;display:block;width:46px;height:4px;border-radius:999px;background:#D5E6FA}
+.vt-ind .th{position:absolute;left:0;top:0;width:24px;height:4px;border-radius:999px;
+  background:linear-gradient(90deg,#2E8BFF 0%,#0E5FD6 100%);box-shadow:0 1px 3px rgba(14,95,214,.35);
+  transition:right .25s ease,left .25s ease}
+.vt-ind.r .th{left:auto;right:0}
+
+/* 제철식재료: 월 셀렉트를 섹션 헤더 오른쪽으로 (재렌더해도 사라지지 않게 #seasonChips 밖 #seasonSec 안에 둔다) */
+#seasonSec{gap:6px}
+#seasonSec #seasonSecSub{display:none !important}
+#seasonSec .umonth{margin-left:auto;width:74px;height:32px;border-radius:999px;border:1.3px solid #BFDCFF;
+  background:#F2F8FF;color:#0E5FD6;font-family:Pretendard,'Apple SD Gothic Neo',sans-serif;font-size:12px;font-weight:800;
+  letter-spacing:-.3px;box-shadow:0 2px 6px rgba(22,75,150,.05)}
+#seasonSec .umonth select{padding:0 24px 0 13px}
+#seasonSec .umonth .car{right:11px;font-size:9px;opacity:.9}
+
+/* ══ v89.73: 제철바구니 2열 빅 카드 (16:10 제철 실사 + 12월 제철/분류 필 + 재료명 + 제철·요리 칩 + 요리 보기 ›) ══ */
+#seasonHits.sea64{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:15px 10px !important;width:100%;margin:0;padding:1px 0 0;align-items:start}
+.seabig{display:flex;flex-direction:column;align-items:stretch;min-width:0;cursor:pointer;text-align:left;
+  font-family:Pretendard,'Apple SD Gothic Neo',sans-serif}
+.seabig .sb-ph{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
+  border:1.5px solid #8CC0FF;background:#EAF4FF;
+  box-shadow:0 0 0 1px rgba(124,182,255,.30),0 5px 14px rgba(24,108,230,.16),0 0 14px rgba(70,150,255,.22),inset 0 1px 0 rgba(255,255,255,.95)}
+.seabig .sb-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.seabig .sb-badge{position:absolute;top:6px;left:6px;z-index:3;display:inline-flex;align-items:center;justify-content:center;
+  height:18px;padding:0 6px;border-radius:7px;background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;
+  font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.1px;line-height:1;
+  box-shadow:0 2px 6px rgba(14,95,214,.34),0 0 0 1.5px #fff;pointer-events:none}
+.seabig .sb-cat{position:absolute;top:6px;right:6px;z-index:3;display:inline-flex;align-items:center;justify-content:center;
+  height:18px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.95);color:#16509F;font-size:9.5px;font-weight:800;
+  letter-spacing:-.2px;line-height:1;box-shadow:0 2px 5px rgba(22,75,150,.18),0 0 0 1.5px rgba(255,255,255,.9);pointer-events:none}
+.seabig .sb-name{margin-top:7px;font-family:'Cafe24Ssurround','Pretendard',sans-serif;font-weight:700;font-size:17px;
+  line-height:1.2;letter-spacing:-.4px;color:#16325C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seabig .sb-chips{display:flex;align-items:center;gap:4px;margin-top:5px;min-width:0;flex-wrap:nowrap;overflow:hidden}
+.seabig .sb-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:19px;padding:0 6px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seabig .sb-chip.term{background:#EAF4FF;border:1px solid #C7E0FF;color:#0B4FC4}
+.seabig .sb-chip.dish{background:#FFF2EC;border:1px solid #FFD3C2;color:#C43A15}
+.seabig .sb-chip.dish b{font-weight:900;font-size:10.5px;letter-spacing:-.3px}
+.seabig .sb-cta{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:4px;height:32px;border-radius:11px;
+  background:linear-gradient(180deg,#EAF4FF 0%,#D7E9FF 100%);border:1px solid #A9D3FF;color:#0B4FC4;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 6px rgba(14,95,214,.10);white-space:nowrap}
+.seabig .sb-cta svg{width:6px;height:9px;display:block}
 
 </style>
 </head>
@@ -2661,12 +2719,12 @@ window.logoFail = function(img){
         <button class="bdots" id="bDots" type="button" aria-label="배너 1 / 5 — 다음 안내 보기"><i class="on"></i><i></i><i></i><i></i><i></i><b id="bDotsN">1/5</b></button>
       </section>
 
-      <!-- v89.67: 3D 아이콘 탭 — 1페이지 5×2(구이·찜 옆 전 · 반찬·무침) + 2페이지 3×2(간식·제철바구니·편의점·주방·뉴스·전체요리) 스와이프(그리드 높이 162px 고정) · v89.70 제철바구니 3D 아이콘 -->
+      <!-- v89.73: 3D 아이콘 탭 — 1페이지 5×2(오늘NEW·TOP100·전체요리·제철바구니·찌개 / 국·탕·밥·면·볶음·구이·찜) + 2페이지 3×2(전·반찬·무침·간식 / 편의점 레시피·주방 필수템·식재료 뉴스) 스와이프(그리드 높이 162px 고정) -->
       <div class="cat64" id="cat64">
         <div class="cat64-view" id="catView">
           <div class="cat64-track" id="catTrack">
-            <div class="cat-page p1" id="catP1"><button class="cat" type="button" data-tab="오늘의 레시피" aria-label="오늘NEW — 오늘의 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/01_new.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill new">오늘NEW</span></button><button class="cat" type="button" data-tab="TOP100" aria-label="TOP100 — 유튜브 인기 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/10_top100.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill top">TOP100</span></button><button class="cat" type="button" data-tab="찌개" aria-label="찌개 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jjigae.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">찌개</span></button><button class="cat" type="button" data-tab="국·탕" aria-label="국·탕 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/guk.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">국·탕</span></button><button class="cat" type="button" data-tab="밥" aria-label="밥 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/05_bap.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">밥</span></button><button class="cat" type="button" data-tab="면" aria-label="면 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/04_myeon.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">면</span></button><button class="cat" type="button" data-tab="볶음" aria-label="볶음 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/06_bokkeum.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">볶음</span></button><button class="cat" type="button" data-tab="구이·찜" aria-label="구이·찜 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/07_gui.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">구이·찜</span></button><button class="cat" type="button" data-tab="전" aria-label="전 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jeon.webp?v=8967" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">전</span></button><button class="cat" type="button" data-tab="반찬·무침" aria-label="반찬·무침 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/08_banchan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">반찬·무침</span></button></div>
-            <div class="cat-page p2" id="catP2"><button class="cat" type="button" data-tab="간식" aria-label="간식 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/09_gan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label">간식</span></button><button class="cat" type="button" data-view="season" aria-label="제철바구니 보기"><span class="cat-img"><img src="/static/icons/cat3d/season_basket.webp?v=8970" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pt-blue">제철바구니</span></button><button class="cat" type="button" data-view="conv" aria-label="편의점 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/convenience.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">편의점 레시피</span></button><button class="cat" type="button" data-view="kit" aria-label="주방 필수템 보기"><span class="cat-img"><img src="/static/icons/cat3d/kit.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">주방 필수템</span></button><button class="cat" type="button" data-view="story" aria-label="식재료 뉴스 보기"><span class="cat-img"><img src="/static/icons/cat3d/news.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">식재료 뉴스</span></button><button class="cat" type="button" data-tab="전체요리" aria-label="전체요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/all.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">전체요리</span></button></div>
+            <div class="cat-page p1" id="catP1"><button class="cat" type="button" data-tab="오늘의 레시피" aria-label="오늘NEW — 오늘의 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/01_new.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill new">오늘NEW</span></button><button class="cat" type="button" data-tab="TOP100" aria-label="TOP100 — 유튜브 인기 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/10_top100.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pill top">TOP100</span></button><button class="cat" type="button" data-tab="전체요리" aria-label="전체요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/all.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">전체요리</span></button><button class="cat" type="button" data-view="season" aria-label="제철바구니 보기"><span class="cat-img"><img src="/static/icons/cat3d/season_basket.webp?v=8970" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label pt-blue">제철바구니</span></button><button class="cat" type="button" data-tab="찌개" aria-label="찌개 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jjigae.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">찌개</span></button><button class="cat" type="button" data-tab="국·탕" aria-label="국·탕 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/guk.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">국·탕</span></button><button class="cat" type="button" data-tab="밥" aria-label="밥 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/05_bap.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">밥</span></button><button class="cat" type="button" data-tab="면" aria-label="면 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/04_myeon.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">면</span></button><button class="cat" type="button" data-tab="볶음" aria-label="볶음 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/06_bokkeum.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">볶음</span></button><button class="cat" type="button" data-tab="구이·찜" aria-label="구이·찜 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/07_gui.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">구이·찜</span></button></div>
+            <div class="cat-page p2" id="catP2"><button class="cat" type="button" data-tab="전" aria-label="전 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/jeon.webp?v=8967" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">전</span></button><button class="cat" type="button" data-tab="반찬·무침" aria-label="반찬·무침 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/08_banchan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label ">반찬·무침</span></button><button class="cat" type="button" data-tab="간식" aria-label="간식 요리 보기"><span class="cat-img"><img src="/static/icons/cat3d/09_gan.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label">간식</span></button><button class="cat" type="button" data-view="conv" aria-label="편의점 레시피 보기"><span class="cat-img"><img src="/static/icons/cat3d/convenience.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">편의점 레시피</span></button><button class="cat" type="button" data-view="kit" aria-label="주방 필수템 보기"><span class="cat-img"><img src="/static/icons/cat3d/kit.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">주방 필수템</span></button><button class="cat" type="button" data-view="story" aria-label="식재료 뉴스 보기"><span class="cat-img"><img src="/static/icons/cat3d/news.webp?v=8964" alt="" width="60" height="60" loading="eager" decoding="async"></span><span class="cat-label long">식재료 뉴스</span></button></div>
           </div>
         </div>
         <button class="swipe-ind" id="swipeInd" type="button" aria-label="카테고리 2페이지 보기"><span class="trk"><i class="th"></i></span></button>
@@ -2811,7 +2869,7 @@ window.logoFail = function(img){
       <input id="cq" type="search" inputmode="search" placeholder="편의점 조합 검색 · 짜파구리" aria-label="편의점 꿀조합 검색">
       <button type="submit">검색</button>
     </form>
-    <div class="usec" id="convSec"><b id="convSecTitle">편의점 꿀조합 79가지</b><span class="v2when" id="convSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
+    <div class="usec" id="convSec"><b id="convSecTitle">편의점 꿀조합</b><span class="v2when" id="convSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
     <div class="uchips" id="convCats"></div>
     <p class="hit-note" id="convNote" hidden></p>
     <p class="ainote convgridnote" id="convGridNote">📸 사진은 AI 생성 이미지(1종 CC0) · 가격·재고는 매장과 시점에 따라 달라요</p>
@@ -2862,7 +2920,7 @@ window.logoFail = function(img){
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
-    <div class="usec" id="kitSec"><b id="kitSecTitle">주방 필수템 · 이슈 가전 100가지</b><span class="v2when" id="kitSecSub"><span class="dot" aria-hidden="true"></span>쿠팡 실제가 · 2026-12-26 기준</span></div>
+    <div class="usec" id="kitSec"><b id="kitSecTitle">주방 필수템</b><span class="v2when" id="kitSecSub"><span class="dot" aria-hidden="true"></span>쿠팡 실제가 · 2026-12-26 기준</span></div>
     <div class="uchips scroll" id="kitChips" role="group" aria-label="주방 필수템 카테고리 필터"><button class="uchip on" type="button" data-cat="전체" aria-pressed="true">전체 <b>100</b></button></div>
     <div class="v2grid" id="kitList"></div>
     <p class="unote" id="kitNote">가격·재고는 쿠팡에서 확인해 주세요. 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -2880,7 +2938,7 @@ window.logoFail = function(img){
       </div>
       <div class="v2dots"><button class="v2dot-b on" type="button" aria-label="배너 1"></button><button class="v2dot-b" type="button" aria-label="배너 2"></button><button class="v2dot-b" type="button" aria-label="배너 3"></button><button class="v2dot-b" type="button" aria-label="배너 4"></button><button class="v2dot-b" type="button" aria-label="배너 5"></button></div>
     </div>
-    <div class="usec" id="seasonSec"><b id="seasonSecTitle">12월 제철 재료 18가지</b><span class="v2when" id="seasonSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 분류순</span></div>
+    <div class="usec" id="seasonSec"><b id="seasonSecTitle">제철식재료</b><span class="v2when" id="seasonSecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 분류순</span></div>
     <div class="uchips" id="seasonChips"></div>
     <div class="v2grid" id="seasonHits"></div>
     <p class="none" id="seasonNone" hidden></p>
@@ -2934,7 +2992,7 @@ window.logoFail = function(img){
       <button type="submit" class="stbtn st-go" id="storyGo">검색</button>
       <button type="button" class="stbtn st-clr" id="storyQClear" aria-label="검색어 초기화" disabled>초기화</button>
     </form>
-    <div class="usec" id="storySec"><b id="storySecTitle">6대 주제 요리상식</b><span class="v2when" id="storySecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
+    <div class="usec" id="storySec"><b id="storySecTitle">요리상식</b><span class="v2when" id="storySecSub"><span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순</span></div>
     <div class="uchips" id="storyChips"></div>
     <div class="v2grid" id="storyList"></div>
     <p class="none" id="storyNone" hidden>이야기를 불러오는 중이에요.</p>
@@ -3066,7 +3124,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.72";
+const APP_VER = "babgap-v89.73";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3209,6 +3267,8 @@ function setView(v){
   if(prevView !== v && window.__tabCar && window.__tabCar[v] && window.__tabCar[v].reset) window.__tabCar[v].reset();
   window.scrollTo(0, 0);
   try{ document.documentElement.scrollLeft = 0; document.body.scrollLeft = 0; if(window.scrollX) window.scrollTo(0, 0); }catch(e){}
+  /* v89.73: 숨겨진 동안 그린 3D 내부 탭이 보이면 라벨 핏을 다시 맞춘다 */
+  try{ requestAnimationFrame(() => { if(typeof vtabRefitAll === "function") vtabRefitAll(); }); }catch(e){}
 }
 
 function goHome(){
@@ -3526,6 +3586,8 @@ function tabHead(el, prefix, countTxt, suffix){
   if(!el) return;
   el.innerHTML = escHtml(prefix) + ' <em>' + escHtml(countTxt) + '</em>' + escHtml(suffix || "");
 }
+/* v89.73: 4개 특화 화면(주방 필수템·편의점 꿀조합·요리상식·제철식재료) 섹션 헤더 — 개수·부가어 없이 제목만 */
+function secTitle(el, txt){ if(!el) return; el.textContent = txt; }
 function drawHomeTabs(){
   const box = $("v2Chips");
   if(!box) return;
@@ -3767,17 +3829,76 @@ function markChipScroll(){
 }
 window.addEventListener("resize", markChipScroll);
 
+/* ══ v89.73: 4개 특화 화면(제철식재료·편의점 꿀조합·주방 필수템·요리상식) 내부 탭 — 무테두리 3D 슬림 세로형 ══ */
+const TAB3D = {
+  conv: ["conv_all", "conv_ramen", "conv_kimbap", "conv_meal", "conv_snack", "conv_dessert", "conv_sandwich", "conv_new"],
+  kit: ["kit_all", "kit_airfryer", "kit_disposer", "kit_cafe", "kit_cook", "kit_blender", "kit_dish", "kit_grill", "kit_multi", "kit_vacuum", "kit_smart"],
+  news: ["news_all", "news_store", "news_pick", "news_prep", "news_thaw", "news_blood", "news_wash"],
+  season: ["season_all", "season_veg", "season_fruit", "season_seafood"]
+};
+const KIT_PAGE2 = ["multi", "vacuum", "smart"];   /* 주방 필수템 2페이지(3종) 항목 */
+function tab3dUrl(slug){ return "/static/icons/tab3d/" + (slug || "kit_all") + ".webp"; }
+/* 무테두리 타일 1개: 44px 3D 아이콘 + 라벨 + 라벨 옆 작은 개수 */
+function vtabBtn(label, cnt, slug, opt){
+  opt = opt || {};
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "vtab" + (opt.on ? " on" : "") + (opt.cls ? " " + opt.cls : "");
+  if(opt.key) b.dataset[opt.key] = opt.val;
+  b.setAttribute("aria-pressed", opt.on ? "true" : "false");
+  b.innerHTML = '<span class="vic"><img src="' + tab3dUrl(slug) + '" alt="" width="44" height="44" loading="eager" decoding="async"></span>' +
+    '<span class="vlb"><span class="vtx">' + escHtml(String(label)) + '</span>' +
+    (cnt === "" || cnt == null ? '' : '<span class="vct">' + escHtml(String(cnt)) + '</span>') + '</span>';
+  return b;
+}
+/* 라벨 자동 핏 — 라벨+개수 10.75px 까지 축소, 그래도 넘치면 개수를 숨기고 라벨만 11.5→8.5px */
+function vtabFit(box){
+  if(!box) return;
+  if(box.offsetParent === null){ box.dataset.vtfit = "0"; return; }   /* 화면이 숨겨져 있으면 보일 때 다시 핏한다 */
+  const tiles = Array.prototype.slice.call(box.querySelectorAll(".vtab"));
+  tiles.forEach(t => {
+    const tx = t.querySelector(".vtx"), ct = t.querySelector(".vct");
+    if(!tx) return;
+    const max = t.getBoundingClientRect().width - 5;
+    if(!(max > 0)) return;
+    if(ct) ct.style.display = "";
+    const ctW = ct ? (ct.getBoundingClientRect().width + 2) : 0;
+    let fs = 11.5, guard = 0;
+    tx.style.fontSize = fs + "px";
+    while((tx.getBoundingClientRect().width + ctW) > max && fs > 10.75 && guard < 20){
+      fs -= 0.25; tx.style.fontSize = fs.toFixed(2) + "px"; guard++;
+    }
+    if(ct && (tx.getBoundingClientRect().width + ctW) > max + 0.5){
+      ct.style.display = "none";
+      fs = 11.5; tx.style.fontSize = "11.5px"; guard = 0;
+      while(tx.getBoundingClientRect().width > max && fs > 8.5 && guard < 40){
+        fs -= 0.25; tx.style.fontSize = fs.toFixed(2) + "px"; guard++;
+      }
+    }
+  });
+  box.dataset.vtfit = "1";
+}
+function vtabRefitAll(){
+  ["seasonChips", "convCats", "kitChips", "storyChips"].forEach(id => {
+    const b = $(id);
+    if(b && b.classList && b.classList.contains("vtabs") && b.offsetParent !== null) vtabFit(b);
+  });
+}
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try{ vtabRefitAll(); }catch(e){} });
+window.addEventListener("resize", () => { vtabRefitAll(); });
+
 function drawConvCats(){
   const box = $("convCats");
   if(!box) return;
   const cats = [{n: "전체", e: "", count: CONV.totalAll || 0}].concat(CONV.cats || []);
-  box.innerHTML = cats.map(c =>
-    '<button class="uchip' + (CONV.cat === c.n ? ' on' : '') + '" type="button" data-cat="' + escAttr(c.n) + '" aria-pressed="' + (CONV.cat === c.n ? "true" : "false") + '">' +
-    (c.e ? c.e + ' ' : '') + escHtml(c.n) + ' <b>' + (c.count || 0) + '</b></button>').join("");
-  box.querySelectorAll("[data-cat]").forEach(b => {
+  box.className = "uchips vtabs";
+  box.innerHTML = "";
+  cats.forEach((c, i) => {
+    const b = vtabBtn(c.n, c.count || 0, TAB3D.conv[i] || "conv_all", {on: CONV.cat === c.n, key: "cat", val: c.n});
     b.onclick = () => { CONV.cat = b.dataset.cat; drawConvCats(); loadConv(); };
+    box.appendChild(b);
   });
-  markChipScroll();
+  vtabFit(box);
 }
 
 /* v89.7: 편의점 3열 그리드 타일 — 홈 v8 viralCard·#v2Grid .tile 과 같은 구조(사진 + Jalnan 제목 + 하단 칩) */
@@ -3838,9 +3959,9 @@ function drawConv(d){
   box.hidden = !list.length;
   const st = $("convSecTitle");
   if(st){
-    if(CONV.q) tabHead(st, "‘" + CONV.q + "’ 조합", CONV.total + "개");
-    else if(CONV.cat !== "전체") tabHead(st, CONV.cat + " 조합", CONV.total + "개");
-    else tabHead(st, "편의점 꿀조합", CONV.total + "가지");
+    if(CONV.q) secTitle(st, "‘" + CONV.q + "’ 검색 결과");
+    else if(CONV.cat !== "전체") secTitle(st, "편의점 꿀조합 · " + CONV.cat);
+    else secTitle(st, "편의점 꿀조합");
   }
   const note = $("convNote");
   if(note){ note.hidden = true; note.textContent = ""; }
@@ -4020,22 +4141,27 @@ function drawSeasonChips(){
   if(!box) return;
   const d = SEASON.data || {};
   const months = d.months || [];
+  /* v89.73: 월 셀렉트(12월 ▾)는 #seasonChips 밖 #seasonSec 헤더 오른쪽에 둔다 — 탭 재렌더 시 사라지지 않게 */
+  const sec = $("seasonSec");
+  if(sec){
+    let mo = sec.querySelector(".umonth");
+    if(!mo){ mo = document.createElement("span"); mo.className = "umonth"; sec.appendChild(mo); }
+    mo.innerHTML = '<select id="seasonMonthSel" aria-label="제철 월 선택">' +
+      months.map(x => '<option value="' + x.m + '"' + (x.m === SEASON.m ? " selected" : "") + '>' +
+        x.m + '월' + '</option>').join("") +
+      '</select><span class="car" aria-hidden="true">▾</span>';
+    const sel = $("seasonMonthSel");
+    if(sel) sel.onchange = () => { SEASON.m = Number(sel.value); SEASON.kind = "전체"; drawSeasonChips(); drawSeasonMonth(); };
+  }
   const c = seasonCounts();
-  let h = '<span class="umonth"><select id="seasonMonthSel" aria-label="제철 월 선택">' +
-    months.map(x => '<option value="' + x.m + '"' + (x.m === SEASON.m ? " selected" : "") + '>' +
-      x.m + '월' + '</option>').join("") +
-    '</select><span class="car" aria-hidden="true">▾</span></span>';
-  SEA_KINDS.forEach(k => {
-    h += '<button class="uchip' + (SEASON.kind === k ? " on" : "") + '" type="button" data-k="' + k + '" aria-pressed="' + (SEASON.kind === k) + '">' +
-      k + ' <b>' + c[k] + '</b></button>';
-  });
-  box.innerHTML = h;
-  const sel = $("seasonMonthSel");
-  if(sel) sel.onchange = () => { SEASON.m = Number(sel.value); SEASON.kind = "전체"; drawSeasonChips(); drawSeasonMonth(); };
-  box.querySelectorAll("[data-k]").forEach(b => {
+  box.className = "uchips vtabs";
+  box.innerHTML = "";
+  SEA_KINDS.forEach((k, i) => {
+    const b = vtabBtn(k, c[k], TAB3D.season[i] || "season_all", {on: SEASON.kind === k, key: "k", val: k});
     b.onclick = () => { SEASON.kind = b.dataset.k; drawSeasonChips(); drawSeasonMonth(); };
+    box.appendChild(b);
   });
-  markChipScroll();
+  vtabFit(box);
 }
 
 function seasonCounts(){
@@ -4053,28 +4179,24 @@ function seaFirstSent(t){
   const m = s.match(/^[^.?!。]*[.?!。]?/);
   return (m ? m[0] : s).trim();
 }
-/* v89.66: 제철 식재료 목록 카드 — v89.64/65 스카이 톤·라운드·#8CC0FF 글로우·Pretendard 타이포.
-   왼쪽 시원한 4:3 썸네일 + 오른쪽 메타 배지·이름·제철 이유(1줄)·요리 N개 강조·블루 '요리 보기 ›' */
-function seaCard(it){
-  const b = document.createElement("div");
-  b.className = "seacard64";
+/* v89.73: 제철바구니 2열 빅 카드 — 16:10 제철 실사 + '12월 제철'/분류 필 + 재료명 + '제철 12·1월'·'요리 N개' 칩 + '요리 보기 ›'.
+   v89.45: 목록 카드에는 상품 줄을 두지 않는다(상품 줄은 상세 카드에서만) */
+function seaBigCard(it){
+  const b = document.createElement("article");
+  b.className = "seabig";
   b.setAttribute("role", "button"); b.tabIndex = 0;
   b.setAttribute("aria-label", (it.n || "") + " 제철 요리 보기");
-  const why = seaFirstSent(it.why) || (SEASON.m + "월 제철 " + (it.cat || ""));
+  const arrow = '<svg viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5L7.5 7l-6 5.5"/></svg>';
   b.innerHTML =
-    '<span class="sc-ph">' +
-      '<img loading="lazy" alt="' + escAttr(it.n) + '" src="' + escAttr(it.img) + '" onerror="this.style.visibility=\'hidden\'">' +
+    '<span class="sb-ph"><img loading="lazy" decoding="async" alt="' + escAttr(it.n) + '" src="' + escAttr(it.img) + '" onerror="this.style.visibility=\'hidden\'">' +
+      '<span class="sb-badge">' + escHtml(SEASON.m + "월 제철") + '</span>' +
+      '<span class="sb-cat">' + escHtml(it.cat || "") + '</span></span>' +
+    '<b class="sb-name">' + escHtml(it.n) + '</b>' +
+    '<span class="sb-chips">' +
+      '<span class="sb-chip term">제철 ' + escHtml(it.label || "") + '</span>' +
+      '<span class="sb-chip dish">요리 <b>' + Number(it.n_dish || 0).toLocaleString("ko-KR") + '</b>개</span>' +
     '</span>' +
-    '<span class="sc-body">' +
-      '<span class="sc-top"><span class="sc-badge season">' + escHtml(SEASON.m + "월 제철") + '</span>' +
-        '<span class="sc-badge cat">' + escHtml(it.cat || "") + '</span>' +
-        '<span class="sc-label">' + escHtml(it.label || "") + '</span></span>' +
-      '<b class="sc-name">' + escHtml(it.n) + '</b>' +
-      '<span class="sc-why">' + escHtml(why) + '</span>' +
-      '<span class="sc-foot"><span class="sc-dishes">요리 <b>' + Number(it.n_dish || 0).toLocaleString("ko-KR") + '</b>개</span>' +
-        '<span class="sc-cta">요리 보기 ›</span></span>' +
-    '</span>';
-  /* v89.45: 목록 카드에는 상품 줄을 두지 않는다(태진님 IMG_1188 '상품보기는 여기는 없어도돼') — 상세 카드에서만 보여 준다 */
+    '<span class="sb-cta">요리 보기 ' + arrow + '</span>';
   const go = () => openSeasonItem(it.n);
   b.onclick = go;
   b.onkeydown = e => {
@@ -4090,8 +4212,9 @@ function drawSeasonMonth(){
   const all = mm.items || [];
   const shown = SEASON.kind === "전체" ? all : all.filter(it => it.cat === SEASON.kind);
   const box = $("seasonHits");
+  box.className = "v2grid cards64 sea64";
   box.innerHTML = "";
-  shown.forEach(it => box.appendChild(seaCard(it)));
+  shown.forEach(it => box.appendChild(seaBigCard(it)));
   box.hidden = !shown.length;
   const none = $("seasonNone");
   none.hidden = !!shown.length;
@@ -4100,8 +4223,8 @@ function drawSeasonMonth(){
     : "이 달은 자료를 확인 중이에요.";
   const st = $("seasonSecTitle");
   if(st){
-    if(SEASON.kind === "전체") tabHead(st, SEASON.m + "월 제철 재료", all.length + "가지");
-    else tabHead(st, SEASON.m + "월 제철 " + SEASON.kind, shown.length + "가지");
+    if(SEASON.kind === "전체") secTitle(st, "제철식재료");
+    else secTitle(st, "제철식재료 · " + SEASON.kind);
   }
   if($("seasonSrc")) $("seasonSrc").textContent = "제철 월·품목은 농촌진흥청 농사로·농식품부·해양수산부 자료에서 그 달에 꼽힌 것만 모았어요 · 확인일 " + (d.at || "");
 }
@@ -4140,15 +4263,17 @@ function drawStoryChips(items){
   const ts = stTokens(STORY.q);
   const base = ts.length ? yts.filter(s => stMatches(s, ts)) : yts;
   const cnt = t => base.filter(s => s.tag === t).length;
-  let h = '<button class="uchip' + (STORY.tag === "전체" ? " on" : "") + '" type="button" data-tag="전체" aria-pressed="' + (STORY.tag === "전체") + '">전체 <b>' + base.length + '</b></button>';
-  STORY_TOPICS.forEach(t => {
-    h += '<button class="uchip' + (STORY.tag === t ? " on" : "") + '" type="button" data-tag="' + escAttr(t) + '" aria-pressed="' + (STORY.tag === t) + '">' + escHtml(t) + ' <b>' + cnt(t) + '</b></button>';
-  });
-  box.innerHTML = h;
-  box.querySelectorAll("[data-tag]").forEach(b => {
+  /* v89.73: 7종 = 4 + 3(가운데 정렬) 2줄 — 5번째(해동)부터 24열 트랙 가운데 정렬 */
+  const tags = ["전체"].concat(STORY_TOPICS);
+  box.className = "uchips vtabs v12";
+  box.innerHTML = "";
+  tags.forEach((t, i) => {
+    const b = vtabBtn(t, t === "전체" ? base.length : cnt(t), TAB3D.news[i] || "news_all",
+      {on: STORY.tag === t, key: "tag", val: t, cls: i === 4 ? "cfirst" : ""});
     b.onclick = () => { STORY.tag = b.dataset.tag; drawStoryList(); };
+    box.appendChild(b);
   });
-  markChipScroll();
+  vtabFit(box);
 }
 
 /* v71: 식재료 뉴스 카드 — 홈 .v2row 가로형(대표 재료 실사 사진/유튜브 썸네일 + 주제·조회수 배지 + 제목·요약) */
@@ -4263,7 +4388,7 @@ async function drawStoryList(){
       if(!none.hidden) none.textContent = "‘" + q + "’ 검색 결과가 없어요. 다른 식재료나 주제어로 검색해 보세요.";
     }
     const n = hit.length;
-    if($("storySecTitle")) tabHead($("storySecTitle"), "‘" + q + "’ 검색 결과", n + "편");
+    if($("storySecTitle")) secTitle($("storySecTitle"), "‘" + q + "’ 검색 결과");
     if($("storySecSub")) $("storySecSub").innerHTML = '<span class="dot" aria-hidden="true"></span>' + escHtml((tag === "전체" ? "전체 " + yts.length + "편 중 " : tag + " 중 ") + n + "편");
     return;
   }
@@ -4282,7 +4407,7 @@ async function drawStoryList(){
   STORY.order = mainIdx.concat(oldIdx);
   $("storyNone").hidden = !!main.length;
   if(!main.length) $("storyNone").textContent = yts.length ? "이 주제의 이야기는 아직 없어요." : "이야기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";
-  if($("storySecTitle")) tabHead($("storySecTitle"), STORY.tag === "전체" ? "6대 주제 요리상식" : STORY.tag + " 이야기", main.length + "편");
+  if($("storySecTitle")) secTitle($("storySecTitle"), STORY.tag === "전체" ? "요리상식" : "요리상식 · " + STORY.tag);
   if($("storySecSub")) $("storySecSub").innerHTML = '<span class="dot" aria-hidden="true"></span>최신 데이터 · 조회수순';
 }
 
@@ -7335,31 +7460,61 @@ const KIT_CATS = [["airfryer", "에어프라이어·오븐"], ["disposer", "음�
 let KIT_CAT = "전체";
 function kitCatLabel(c){ const f = KIT_CATS.filter(x => x[0] === c)[0]; return f ? f[1] : ""; }
 function kitCatCount(c){ return c === "전체" ? KIT.length : KIT.filter(x => x.cat === c).length; }
+/* v89.73: 주방 필수템 내부 탭 — 4×2 2페이지(8 + 3 가운데 정렬) 가로 스와이프 + 홈 스타일 인디케이터 */
+function drawKitChips(){
+  const box = $("kitChips");
+  if(!box) return;
+  const items = [{cat: "전체", label: "전체", cnt: KIT.length}].concat(KIT_CATS.map(c => ({cat: c[0], label: c[1], cnt: kitCatCount(c[0])})));
+  const per = 8, pages = Math.ceil(items.length / per);
+  const track = document.createElement("div"); track.className = "vt-track";
+  for(let p = 0; p < pages; p++){
+    const slice = items.slice(p * per, (p + 1) * per);
+    const centered = slice.length < 4;
+    const pageEl = document.createElement("div");
+    pageEl.className = "vt-page " + (centered ? "g12" : "g4");
+    slice.forEach((it, j) => {
+      const b = vtabBtn(it.label, it.cnt, TAB3D.kit[p * per + j] || "kit_all",
+        {on: KIT_CAT === it.cat, key: "cat", val: it.cat, cls: (centered && j === 0) ? "cfirst" : ""});
+      b.onclick = () => { if(KIT_CAT === it.cat) return; KIT_CAT = it.cat; drawKit(); };
+      pageEl.appendChild(b);
+    });
+    track.appendChild(pageEl);
+  }
+  box.className = "uchips vtabs pager";
+  box.innerHTML = "";
+  box.appendChild(track);
+  let ind = null;
+  if(pages > 1){
+    ind = document.createElement("button");
+    ind.type = "button"; ind.className = "vt-ind";
+    ind.setAttribute("aria-label", "주방 필수템 카테고리 2페이지 보기");
+    ind.innerHTML = '<span class="trk"><i class="th"></i></span>';
+    box.appendChild(ind);
+  }
+  const sync = () => {
+    if(!ind) return;
+    const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    ind.classList.toggle("r", idx > 0); ind.dataset.page = String(idx);
+  };
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), {passive: true});
+  if(ind) ind.addEventListener("click", () => {
+    const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    track.scrollTo({left: ((idx + 1) % pages) * track.clientWidth, behavior: "smooth"});
+  });
+  /* KIT_CAT 이 2페이지 항목이면 그 페이지로 시작한다 */
+  if(KIT_PAGE2.indexOf(KIT_CAT) !== -1 && pages > 1) track.scrollLeft = track.clientWidth;
+  sync();
+  vtabFit(box);
+}
+
 function drawKit(){
   const box = $("kitList");
   if(!box) return;
   const rows = KIT.filter(x => KIT_CAT === "전체" || x.cat === KIT_CAT);
   box.innerHTML = rows.map(x => kitCard(x)).join("");
   box.dataset.done = "1";
-  tabHead($("kitSecTitle"), KIT_CAT === "전체" ? "주방 필수템 · 이슈 가전" : "주방 필수템 · " + kitCatLabel(KIT_CAT), rows.length + "가지");
-  const chips = $("kitChips");
-  if(chips){
-    chips.innerHTML = "";
-    const all = document.createElement("button");
-    all.type = "button"; all.className = "uchip" + (KIT_CAT === "전체" ? " on" : "");
-    all.dataset.cat = "전체"; all.setAttribute("aria-pressed", KIT_CAT === "전체" ? "true" : "false");
-    all.innerHTML = '전체 <b>' + KIT.length + '</b>';
-    all.onclick = () => { if(KIT_CAT === "전체") return; KIT_CAT = "전체"; drawKit(); };
-    chips.appendChild(all);
-    KIT_CATS.forEach(c => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "uchip" + (KIT_CAT === c[0] ? " on" : "");
-      b.dataset.cat = c[0]; b.setAttribute("aria-pressed", KIT_CAT === c[0] ? "true" : "false");
-      b.innerHTML = escHtml(c[1]) + ' <b>' + kitCatCount(c[0]) + '</b>';
-      b.onclick = () => { if(KIT_CAT === c[0]) return; KIT_CAT = c[0]; drawKit(); };
-      chips.appendChild(b);
-    });
-  }
+  secTitle($("kitSecTitle"), KIT_CAT === "전체" ? "주방 필수템" : "주방 필수템 · " + kitCatLabel(KIT_CAT));
+  drawKitChips();
   markChipScroll();
 }
 
