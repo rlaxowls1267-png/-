@@ -3292,6 +3292,9 @@ def _season_item(name):
         "why": it.get("why") or "",
         "nutri": it.get("nutri") or "",
         "tip": it.get("tip") or "",
+        "keep": it.get("keep") or "",
+        "trim": it.get("trim") or "",
+        "region": it.get("region") or "",
         "n_dish": it.get("n_dish") or 0,
         "credit": it.get("credit") or {},
     }
