@@ -2247,7 +2247,8 @@ header.topbar{padding:5px 0 1px}
 #v2Carousel[hidden]{display:none !important}
 
 /* ── 6. 상세 — 45% 히어로 · 실측 메타 · 핵심 재료 카드 · 하단 고정 듀얼 CTA ── */
-body.v-detail .app{padding-left:0;padding-right:0;padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+/* v89.69: 하단 고정 CTA 바 제거 — 하단 안전영역만 남긴다 */
+body.v-detail .app{padding-left:0;padding-right:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 body.v-detail header.topbar{display:none}
 #viewDetail .backrow{display:none}
 #viewDetail .d64-hero{position:relative;height:382px;width:100%;overflow:hidden;background:#E6F1FF}
@@ -2326,12 +2327,6 @@ body.v-detail header.topbar{display:none}
 #viewDetail .inghead{margin-top:14px}
 #viewDetail .d64-top + .dishdesc,.d64-top + .herocredit{margin-top:10px}
 
-.d64-ctabar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;z-index:45;display:flex;gap:8px;align-items:flex-start;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,251,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
-  border-top:1px solid #D2E7FF;box-shadow:0 -8px 22px rgba(22,75,150,.10)}
-.d64-cta-pri{flex:1 1 auto;min-width:0;height:50px;border:0;border-radius:14px;background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 6px 16px rgba(14,95,214,.30);white-space:nowrap}
-.d64-cta-pri svg{width:17px;height:17px;flex:0 0 auto}
-.d64-cta-pri:active{transform:translateY(1px)}
 
 /* 장보기 목록 시트 */
 .shop-sheet-sub{margin:6px 0 10px;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:-.2px;text-align:center}
@@ -2415,12 +2410,6 @@ body.v-detail header.topbar{display:none}
 /* v89.66: 요리 설명은 음식 이름·메타 줄 바로 밑에 (13.5px #334155 · line-height 1.5) */
 #viewDetail .d64-top #dishDesc{margin:7px 0 0;font-size:13.5px;font-weight:500;line-height:1.5;color:#334155;letter-spacing:-.25px;word-break:keep-all}
 
-/* ══ v89.66: 상세 하단 고정 바 — 핵심 재료 인기상품 구경하기 단독 풀폭 블루 CTA ══ */
-.d64-ctabar{display:block}
-.d64-ctabar .d64-cta-pri{display:flex;width:100%;flex:1 1 100%;height:52px;border-radius:16px;font-size:15px;letter-spacing:-.45px;gap:7px;
-  background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);box-shadow:0 6px 16px rgba(14,95,214,.30),inset 0 1px 0 rgba(255,255,255,.22)}
-.d64-ctabar .d64-cta-pri svg{width:18px;height:18px}
-
 
 /* ══ v89.66: 제철 상세 '이 재료로 만드는 요리' · 편의점 꿀조합 — v89.64/65 홈 master64Card 2열 큰 카드 통일 ══ */
 #seaDishes.cards64, #convHits.cards64{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;width:100%;margin:0;padding:4px 0 0;align-items:start}
@@ -2476,6 +2465,28 @@ body.v-detail header.topbar{display:none}
   .seacard64 .sc-ph{width:92px}
   .seacard64 .sc-cta{padding:0 9px;font-size:11px}
 }
+
+/* ══ v89.69: 상세 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄(상품가격 → 그램수/용량 → 소분금액) · 와이드 버튼 · 하단 고정 CTA 제거 ══ */
+#viewDetail .receipt .row3{display:grid;grid-template-columns:98px minmax(0,1fr);gap:13px 14px;align-items:center;padding:18px 0}
+#viewDetail .receipt .row3 .ith{grid-column:1;grid-row:1;margin-top:0;width:98px;height:98px;border-radius:20px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:6px;box-sizing:border-box;object-fit:contain;box-shadow:0 3px 10px rgba(24,108,230,.10)}
+#viewDetail .receipt .row3 .ith.empty{padding:0;font-size:30px;background:#F2F8FF}
+#viewDetail .receipt .row .s2info{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column}
+#viewDetail .receipt .row .s2info .nm{font-size:18px;font-weight:800;letter-spacing:-.45px;line-height:1.2;color:#0F172A}
+#viewDetail .receipt .row .s2info .nm small{margin-top:3px;font-size:14px;font-weight:600;color:#475569;letter-spacing:-.2px}
+#viewDetail .receipt .row .s2price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;row-gap:2px;margin-top:5px;min-width:0;white-space:nowrap}
+#viewDetail .receipt .row .s2price .s2prod{font-family:inherit;font-size:17.5px;font-weight:800;letter-spacing:-.45px;line-height:1.2;color:#0F172A;text-decoration:none;font-variant-numeric:tabular-nums}
+#viewDetail .receipt .row .s2price a.s2prod{border-bottom:0}
+#viewDetail .receipt .row .s2price .s2pack{font-size:13.5px;font-weight:600;letter-spacing:-.2px;line-height:1.2;color:#5E7289}
+#viewDetail .receipt .row .s2price .s2sep{font-size:12px;font-weight:700;color:#9DB2CC;line-height:1.2}
+#viewDetail .receipt .row .s2price .won{align-self:baseline;padding:0;text-align:left;font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.45px;line-height:1.2;color:#1769FF;white-space:nowrap;font-variant-numeric:tabular-nums}
+#viewDetail .receipt .row .meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:0}
+#viewDetail .receipt .row .meta .buy{flex:1 1 100%;width:100%;height:44px;margin-left:0;padding:0 12px;gap:5px;justify-content:center;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-.35px;line-height:1;white-space:nowrap}
+#viewDetail .receipt .row .meta .cutwrap{margin-top:0}
+#viewDetail #moreIng.sbtn{height:54px;margin:12px 0 4px;border-radius:16px;font-size:15px;letter-spacing:-.45px}
+#viewDetail #moreIng .sico{font-size:18px}
+#viewDetail .seasonwrap{margin:10px 0 2px;padding:12px 12px 8px;border-radius:18px}
+#viewDetail .seasonwrap .seasonlabel{margin:2px 6px 2px;font-size:13px}
+#viewDetail .pricebasis{margin-top:10px;font-size:11.5px}
 
 </style>
 </head>
@@ -2764,9 +2775,6 @@ window.logoFail = function(img){
       <button class="reportbtn" id="reportBtn" type="button" aria-label="이 레시피의 오류 신고"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.5A1.8 1.8 0 0 0 3.4 21.2h17.2a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>오류 신고</span></button>
       <p class="reportcap" id="reportCap">잘못된 내용을 알려주시면 바로 고칠게요 · 운영팀만 확인해요</p>
     </section>
-    <div class="d64-ctabar" id="d64CtaBar">
-      <button class="d64-cta-pri" id="d64CoreGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8.6h14l-1.3 10.5a1.3 1.3 0 01-1.3 1.1H7.6a1.3 1.3 0 01-1.3-1.1L5 8.6z"/><path d="M8.7 8.6V7.2a3.3 3.3 0 016.6 0v1.4"/></svg>핵심 재료 인기상품 구경하기</button>
-    </div>
   </section>
 
   <!-- 편의점 꿀조합 (일반 요리와 별도) · v71 홈 B안 통일 -->
@@ -3040,7 +3048,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.68";
+const APP_VER = "babgap-v89.69";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -5822,18 +5830,35 @@ function renderData(d){
       ? '<img class="ith" alt="" loading="lazy" src="' + cands[0].img + '" data-i="0" data-cands="' + escAttr(JSON.stringify(cands)) + '"' +
         ' onerror="babgapImgFail(this)">'
       : '<div class="ith empty">' + escHtml(String(it.n || "").slice(0, 1)) + '</div>';
-    const prodTxt = (it.pack || "") + (it.price ? (it.pack ? " · " : "") + won(it.price) : "");
-    const prodHtml = (it.url && prodTxt)
-      ? '<a href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">' + prodTxt + '</a>'
-      : prodTxt;
+    /* v89.69: 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄 · 가격 줄은 상품가격 → 그램수/용량 → 소분금액 순서 */
+    const _free = isFreeIng(it.n);
+    const _hasPrice = Number(it.price) > 0;
+    const _prodPrice = _hasPrice
+      ? (it.url
+          ? '<a class="s2prod" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">' + won(it.price) + '</a>'
+          : '<span class="s2prod">' + won(it.price) + '</span>')
+      : "";
+    const _prodPack = it.pack ? '<span class="s2pack">' + escHtml(it.pack) + '</span>' : "";
+    const _prodWon = (!_free && _hasPrice)
+      ? '<span class="won" data-pre="소분 " data-suf="원">소분 ' + won(c) + '</span>'
+      : "";
+    const _pParts = [];
+    if(_prodPrice) _pParts.push(_prodPrice);
+    if(_prodPack) _pParts.push(_prodPack);
+    if(_prodWon) _pParts.push(_prodWon);
+    const priceLine = _pParts.length ? '<div class="s2price">' + _pParts.join('<span class="s2sep">·</span>') + '</div>' : "";
     const buy = it.url
       ? '<a class="buy" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>'
       : "";
+    const cutHtml = cutBox(it.prod || it.n);
+    const metaHtml = (buy || cutHtml) ? '<div class="meta">' + buy + cutHtml + '</div>' : "";
     r.innerHTML =
       thumb +
-      '<div class="nm">' + escHtml(it.n) + '<small>' + useTxt(it) + '<span class="usex" hidden></span>' + (it.est ? '<em>어림값</em>' : '') + '</small></div>' +
-      '<div class="won"' + (hasCost ? ' data-suf="원"' : '') + '>' + (isFreeIng(it.n) ? "" : (it.price ? won(c) : "-")) + '</div>' +
-      '<div class="meta"><span class="prod">' + prodHtml + '</span>' + buy + cutBox(it.prod || it.n) + '</div>';
+      '<div class="s2info">' +
+        '<div class="nm">' + escHtml(it.n) + '<small>' + useTxt(it) + '<span class="usex" hidden></span>' + (it.est ? '<em>어림값</em>' : '') + '</small></div>' +
+        priceLine +
+      '</div>' +
+      metaHtml;
     rows.appendChild(r);
     /* v89.9: 재료 줄 금액은 스크롤 대기(0원) 없이 바로 실제 금액으로 표시 — 인분 변경 시 이 값에서 굴러간다 */
     const _w = r.querySelector(".won"); if(_w && hasCost) _w._num = Number(it.cost);
@@ -6215,11 +6240,14 @@ function babgapImgFail(img){
     img.setAttribute("data-cands", JSON.stringify(cands));
     img.src = cands[i].img;
     if(row){
-      const a = row.querySelector(".prod a");
+      /* v89.69: 상품가격(.s2prod)과 그램수(.s2pack)가 따로 표시된다 — 후보 상품으로 같이 바꾼다 */
+      const a = row.querySelector(".s2prod");
       if(a){
-        if(cands[i].url) a.href = cands[i].url;
-        a.textContent = (cands[i].pack || "") + (cands[i].price ? (cands[i].pack ? " · " : "") + fmtWon(cands[i].price) : "");
+        if(a.tagName === "A" && cands[i].url) a.href = cands[i].url;
+        a.textContent = cands[i].price ? fmtWon(cands[i].price) : (cands[i].pack || "");
       }
+      const pk = row.querySelector(".s2pack");
+      if(pk && cands[i].pack) pk.textContent = cands[i].pack;
     }
     return;
   }
@@ -6929,7 +6957,7 @@ function trackCoupangClick(a){
     } else if(!ck){
       if(a.classList.contains("cut")) ck = "cut";
       else if(a.classList.contains("buy")) ck = "reuse";
-      else if(a.closest(".prod")) ck = "prod";
+      else if(a.closest(".prod") || a.closest(".s2prod")) ck = "prod";
       else ck = "other";
     }
     if(!ing && ck !== "conv" && ck !== "tool") ing = q || "";
@@ -7539,20 +7567,13 @@ setInterval(() => {                 // 날짜가 바뀌어 12/26 0시를 넘기�
     window.addEventListener("resize", fitCat);
   }
 
-  /* ③ 상세 — 뒤로 / 공유 / 핵심 재료 전체 이동 / 듀얼 CTA */
+  /* ③ 상세 — 뒤로 / 공유 / 핵심 재료 전체 이동 (v89.69 하단 고정 CTA 제거) */
   const back = $("d64Back");
   if(back) back.onclick = () => { if(LAST_HITS && LAST_HITS.length) setView("results"); else goHome(); };
   const shb = $("d64ShareBtn");
   if(shb) shb.onclick = () => { try{ shareCard(); }catch(_){} };
   const all = $("d64All");
   if(all) all.onclick = () => { const t = $("ingHead"); if(t && t.scrollIntoView) t.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"start"}); };
-  const coreGo = $("d64CoreGo");
-  if(coreGo) coreGo.onclick = () => {
-    const row = $("d64CoreRow"), box = $("d64Sauces");
-    if(box && box.scrollIntoView) box.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"center"});
-    if(box) box.querySelectorAll(".sauce").forEach((el, i) => { setTimeout(() => { el.classList.remove("is-pulse"); void el.offsetWidth; el.classList.add("is-pulse"); }, i * 90); });
-    try{ TRACK.send("ev", {name: "d64_core_go", dish: String((CUR_DISH && CUR_DISH.name) || "").slice(0, 60)}); }catch(_){}
-  };
 })();
 
 /* ── v89.64: 상세 최종 마스터 — 히어로 필·실측 메타·가격·핵심 재료 카드 ── */
