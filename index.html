@@ -2414,6 +2414,13 @@ body.v-detail header.topbar{display:none}
 @media (max-width:360px){#d64Sauces{margin-left:-14px !important;margin-right:-14px !important;padding-left:14px !important;padding-right:14px !important;scroll-padding:0 14px !important;}}
 @media (prefers-reduced-motion:reduce){#d64Sauces .sauce{animation:none !important;box-shadow:0 0 0 1.5px rgba(23,105,255,.55),0 4px 10px rgba(23,105,255,.20) !important;}#d64Sauces .sauce::before{animation:none !important;--fxang:210deg;}#d64Sauces .fx-sheen{display:none;}}
 
+/* ══ v89.75: 「요리의핵심」 카드 상단 중앙 알약 배지 (확정 시안 그대로) — 배지↔타이틀 14px 여백 · 카드 높이·가격·버튼 변화 0 ══ */
+#d64CoreRow .d64-st{font-size:14.5px;letter-spacing:-.5px;gap:5px;}
+#d64CoreRow .d64-all{font-size:11px;}
+#d64Sauces{padding-top:30px !important;margin:-6px -18px 0 !important;}
+#d64Sauces .sauce .core-badge{position:absolute;z-index:9;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 10px;border-radius:999px;background:linear-gradient(90deg,#1769FF 0%,#3E9BFF 100%);color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;box-shadow:0 0 0 2px #F4F9FF,0 4px 9px rgba(23,105,255,.34),inset 0 1px 0 rgba(255,255,255,.30);}
+@media (max-width:360px){#d64Sauces .sauce .core-badge{font-size:10.5px;padding:0 8px;}}
+
 /* ══ v89.66: 상세 — ② 전체 재료 목록 가독성 확대(썸네일 68px·글씨 확대·인기상품 구경하기 ↗) ══ */
 #viewDetail .receipt .row3{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0}
 #viewDetail .receipt .row3 .ith{margin-top:0;width:68px;height:68px;border-radius:12px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:4px;box-sizing:border-box;object-fit:contain;box-shadow:0 2px 8px rgba(24,108,230,.08)}
@@ -3143,7 +3150,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.74";
+const APP_VER = "babgap-v89.75";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -7780,15 +7787,19 @@ setInterval(() => {                 // 날짜가 바뀌어 12/26 0시를 넘기�
 })();
 
 /* ── v89.64: 상세 최종 마스터 — 히어로 필·실측 메타·가격·핵심 재료 카드 ── */
-const D64_SAUCE_ROOTS = ["소금","설탕","간장","된장","고추장","고춧가루","고추가루","다진마늘","다진 마늘","후추","맛술","식초","물엿","올리고당","굴소스","참치액","액젓","육수","다시다","조미료","소스","깨소금","통깨","참깨","참기름","들기름","들깨가루","식용유","오일","청주","미림","미향","매실청","꿀","조청","시럽","카레","커리","계피","파프리카가루","마늘가루","생강가루","칠리가루","치킨파우더","파슬리가루","마요네즈","케첩","겨자","와사비","알룰로스","에리스리톨"];
-function d64IsSauce(n){ n = String(n || ""); for(let i = 0; i < D64_SAUCE_ROOTS.length; i++){ if(n.indexOf(D64_SAUCE_ROOTS[i]) >= 0) return true; } return /(기름|오일|유)$/.test(n); }
+/* v89.75: 「요리의핵심」 — 옛 단가순 규칙 폐지 · 서버 core_tips.json(d.core.ids) 순서대로 최대 3장 + 카드별 배지 라벨 */
 function d64CorePick(d){
-  const items = (d.items || []).filter(it => it && it.n && Number(it.price) > 0 && !/^(물|생수|얼음)$/.test(it.n));
-  const byCost = (a, b) => (Number(b.cost) || 0) - (Number(a.cost) || 0);
-  const sauces = items.filter(it => d64IsSauce(it.n)).sort(byCost);
-  const plates = items.filter(it => !d64IsSauce(it.n)).sort(byCost);
-  const chosen = sauces.concat(plates).slice(0, 3);
-  return items.filter(it => chosen.indexOf(it) >= 0);   /* 뽑은 3종은 원래 재료 순서대로 */
+  const c = (d && d.core) || {};
+  const ids = Array.isArray(c.ids) ? c.ids : [];
+  const badges = Array.isArray(c.badges) ? c.badges : [];
+  const by = {};
+  (d.items || []).forEach(it => { if(it && it.n && Number(it.price) > 0 && !/^(물|생수|얼음)$/.test(it.n) && !by[it.n]) by[it.n] = it; });
+  const out = [];
+  for(let i = 0; i < ids.length && out.length < 3; i++){
+    const it = by[ids[i]];
+    if(it) out.push({ it: it, badge: String(badges[i] || "") });
+  }
+  return out;
 }
 function renderD64Core(d){
   const box = $("d64Sauces"), row = $("d64CoreRow"), all = $("d64All");
@@ -7799,12 +7810,14 @@ function renderD64Core(d){
   if(!core.length){ if(row) row.hidden = true; box.innerHTML = ""; return; }
   if(row) row.hidden = false;
   const EXT = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5l-5 5"/></svg>';
-  box.innerHTML = core.map(it => {
+  box.innerHTML = core.map(c => {
+    const it = c.it;
     const img = it.img || ((it.cands && it.cands[0]) ? it.cands[0].img : "") || "";
     const url = it.url || "";
     const prod = (it.prod || "").replace(/^\[[^\]]*\]\s*/, "").replace(/\s+/g, " ").trim();
     const label = it.use ? (String(it.use).indexOf(it.n) >= 0 ? it.use : (it.n + " " + it.use)) : it.n;
-    return '<div class="sauce">' +
+    return '<div class="sauce" data-core="' + escAttr(it.n) + '">' +
+      (c.badge ? '<span class="core-badge">' + escHtml(c.badge) + '</span>' : '') +
       '<div class="s-img' + (img ? '' : ' empty') + '">' + (img ? '<img src="' + escAttr(img) + '" alt="' + escAttr(it.n) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'empty\');this.remove()">' : escHtml(String(it.n || "?").slice(0, 1))) + '</div>' +
       '<div class="s-mid">' +
         '<div class="s-use">' + escHtml(label) + '</div>' +

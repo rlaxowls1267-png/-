@@ -2602,6 +2602,7 @@ def api_dish():
         # v89.48: shows_expanded.json 이름 기반 fallback 제거 — 요리 자체 video(쇼츠 sid 일치)만. 없으면 {}
         "video": ({} if _noemb_menu else (d.get("video") or {})),
         "shorts": shorts_of(k),
+        "core": core_map().get(k) or {},
         "no_embed": _noemb_menu,
         "hidden": bool(is_hidden(k)),
         "est": d.get("est", 0),
@@ -2710,6 +2711,26 @@ def _display_titles():
         return _DTITLES["data"]
     except Exception:
         return _DTITLES["data"] or {}
+
+
+_CORE = {"data": None, "mtime": 0.0}
+
+
+def core_map():
+    """v89.75: data/core_tips.json — 「요리의핵심」 배지 재료(요리별 ids·badges·tier).
+    꿀팁 근거 1순위(A안 147종) → 특수 한 끗 소스 2순위(B1 396종) → 없으면 빈 dict(섹션 숨김). 파일이 바뀌면 mtime 으로 다시 읽는다."""
+    path = os.path.join(DATA_DIR, "data", "core_tips.json")
+    try:
+        mt = os.path.getmtime(path)
+        if _CORE["data"] is not None and _CORE["mtime"] == mt:
+            return _CORE["data"]
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        dishes = d.get("dishes") if isinstance(d, dict) else None
+        _CORE.update({"data": dishes if isinstance(dishes, dict) else {}, "mtime": mt})
+        return _CORE["data"]
+    except Exception:
+        return _CORE["data"] or {}
 
 
 _DURS = {"m": 0.0, "d": {}}
