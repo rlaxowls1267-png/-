@@ -2842,6 +2842,16 @@ def api_daily_recipes():
     return resp
 
 
+@app.get("/api/gift_sets")
+def api_gift_sets():
+    """v89.84: 연말연초 선물세트 — data/gift_sets.json 을 그대로 내려준다.
+    링크·상품은 이 JSON 만 고치면 코드 수정·재배포 없이 라이브에 반영된다(매 요청 파일을 읽음)."""
+    d = _read_json("gift_sets.json") or {}
+    resp = jsonify(d)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return resp
+
+
 PANTRY = {"소금", "설탕", "후추", "식용유", "올리브오일", "간장", "물", "참기름", "다진마늘",
           "마늘", "대파", "고춧가루", "고추장", "된장", "맛술", "전분", "버터", "우유"}
 

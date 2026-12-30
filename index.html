@@ -1494,6 +1494,74 @@
   .bc-stage{margin:2px 0 8px;text-align:center}
   .bc-video{display:block;width:100%;max-width:560px;height:auto;aspect-ratio:720/406;margin:0 auto;border-radius:16px;background:#fff;filter:brightness(1.02);pointer-events:none;-webkit-user-drag:none}
   @media(prefers-reduced-motion:reduce){.bc-video{display:none}}
+
+  /* ═══════ v89.84: 연말연초 선물세트 — 홈 진입 배너 + viewGift 단일 화면(필터 탭 없음) ═══════ */
+  /* 선물세트 뷰에서는 3사 통합 화면이라 전역 쿠팡 배너 대신 섹션별 각사 대가성 문구를 노출(홈은 라이브 그대로) */
+  body.gv-tabview #affBar{display:none!important}
+  #gvEntry{display:flex;align-items:center;gap:9px;margin:8px 0 0;padding:8px 10px 8px 8px;border-radius:18px;
+    border:1.5px solid #CFE2FF;text-decoration:none;color:inherit;position:relative;overflow:hidden;cursor:pointer;
+    background:radial-gradient(120% 190% at 100% 0%, #FFE7A0 0%, rgba(255,231,160,0) 58%), linear-gradient(135deg,#FFFFFF 0%,#EAF3FF 100%);
+    box-shadow:0 7px 18px rgba(24,108,230,.11)}
+  #gvEntry .gve-art{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#FFF9E0 0%,#FFEDB6 100%);box-shadow:inset 0 0 0 1px rgba(255,198,52,.38)}
+  #gvEntry .gve-art img{display:block;width:32px;height:32px;object-fit:contain}
+  #gvEntry .gve-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  #gvEntry .gve-tx b{display:block;font-size:14px;font-weight:900;letter-spacing:-.55px;color:#16233A;line-height:1.25;white-space:nowrap}
+  #gvEntry .gve-tx span{display:block;font-size:9.5px;font-weight:600;color:#5B6B82;letter-spacing:-.22px;line-height:1.3;white-space:nowrap}
+  #gvEntry .gve-go{flex:0 0 auto;display:inline-flex;align-items:center;height:28px;padding:0 10px 0 11px;border-radius:999px;
+    background:linear-gradient(180deg,#1569E0 0%,#0E5FD6 100%);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:-.3px;
+    white-space:nowrap;line-height:1;box-shadow:0 4px 10px rgba(14,95,214,.28)}
+  #viewGift{padding-top:6px;padding-bottom:28px}
+  #viewGift .gv-load{margin:18px 0 8px;text-align:center;font-size:12px;font-weight:700;color:#61748B}
+  #viewGift .gv-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:7px 11px 7px 14px;border-radius:18px;border:1.5px solid #CFE2FF;
+    background:radial-gradient(130% 170% at 100% 0%, #FFE9A6 0%, rgba(255,233,166,0) 58%), linear-gradient(180deg,#FFFFFF 0%,#EEF6FF 100%);
+    box-shadow:0 6px 16px rgba(24,108,230,.09)}
+  #viewGift .gv-hero-tx{min-width:0}
+  #viewGift .gv-hero h1{margin:0;font-size:19px;font-weight:900;letter-spacing:-.85px;color:#16233A;line-height:1.2;white-space:nowrap}
+  #viewGift .gv-hero p{margin:2px 0 0;font-size:10.5px;font-weight:600;color:#5B6B82;letter-spacing:-.25px;line-height:1.3;white-space:nowrap}
+  #viewGift .gv-hero-art{flex:0 0 auto;width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(180,120,0,.20))}
+  #viewGift .gv-usec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 4px}
+  #viewGift .gv-usec b{font-size:15.5px;font-weight:900;letter-spacing:-.6px;color:#16233A;line-height:1.3;white-space:nowrap}
+  #viewGift .gv-usec .v2when{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#5B6B82;letter-spacing:-.2px;white-space:nowrap}
+  #viewGift .gv-usec .v2when .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#0E5FD6;flex:0 0 auto}
+  #viewGift .gv-smpl{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#EAF4FF;color:#0B4FC4;
+    font-size:9.5px;font-weight:800;letter-spacing:-.2px;line-height:1;white-space:nowrap;flex:0 0 auto}
+  #viewGift .gv-card{display:block;margin-top:6px;padding:6px 10px 5px;border-radius:15px;text-decoration:none;color:inherit;
+    border:1px solid #C6DDFB;background:linear-gradient(135deg,#FFFFFF 0%,#EEF4FF 100%);box-shadow:0 3px 10px rgba(24,108,230,.06)}
+  #viewGift .gv-card.fresh{border-color:#C4EAD3;background:linear-gradient(135deg,#FFFFFF 0%,#EEFAF2 100%)}
+  #viewGift .gv-card.cp{border-color:#FFD3C4;background:linear-gradient(135deg,#FFFFFF 0%,#FFF1EA 100%)}
+  #viewGift .gv-card.kakao{border-color:#F3E08A;background:linear-gradient(135deg,#FFFFFF 0%,#FFFBEA 100%)}
+  #viewGift .gv-crow{display:flex;align-items:center;gap:8px;min-width:0}
+  #viewGift .gv-tile{flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-size:17px;line-height:1;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(22,75,150,.10), 0 2px 5px rgba(22,75,150,.08)}
+  #viewGift .gv-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0}
+  #viewGift .gv-name{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.5px;color:#16233A;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #viewGift .gv-sub{display:block;font-size:9.5px;font-weight:600;color:#61748B;letter-spacing:-.2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #viewGift .gv-cta{flex:0 0 auto;display:inline-flex;align-items:center;height:27px;padding:0 9px;border-radius:9px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.35px;color:#fff;white-space:nowrap;line-height:1}
+  #viewGift .gv-card[data-ch="toss"] .gv-cta{background:#3182F6;box-shadow:0 2px 6px rgba(49,130,246,.28)}
+  #viewGift .gv-card[data-ch="coupang"] .gv-cta{background:#E8452E;box-shadow:0 2px 6px rgba(232,69,46,.26)}
+  #viewGift .gv-card[data-ch="kakao"] .gv-cta{background:#FEE500;color:#3C1E1E;box-shadow:0 2px 6px rgba(224,190,0,.28)}
+  #viewGift .gv-note{margin:3px 0 0;font-size:8.5px;line-height:1.38;color:#6B7C93;font-weight:600;letter-spacing:-.2px}
+  #viewGift .gv-note b,#viewGift .gv-disc b{display:inline-block;margin-right:3px;padding:0 4px;border-radius:4px;background:#E1EEFF;color:#0B4FC4;
+    font-size:8px;font-weight:900;line-height:1.5;vertical-align:1px}
+  #viewGift .gv-disc{margin:0 2px 4px;font-size:8.5px;line-height:1.38;color:#6B7C93;font-weight:600;letter-spacing:-.2px}
+  #viewGift .gv-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  #viewGift .gv-kcard{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #D9E8FA;border-radius:14px;overflow:hidden;
+    text-decoration:none;color:inherit;box-shadow:0 3px 10px rgba(24,108,230,.07)}
+  #viewGift .gv-kth{position:relative;height:72px;background:#F1F7FF}
+  #viewGift .gv-kth img{display:block;width:100%;height:100%;object-fit:cover}
+  #viewGift .gv-ktag{position:absolute;right:6px;top:6px;display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:6px;
+    background:#FFF1BF;color:#7A5600;font-size:8.5px;font-weight:900;letter-spacing:-.2px;line-height:1}
+  #viewGift .gv-kbody{display:flex;flex-direction:column;padding:5px 8px 6px;flex:1}
+  #viewGift .gv-kname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;
+    font-size:12px;font-weight:800;color:#16233A;letter-spacing:-.35px;line-height:1.25}
+  #viewGift .gv-kprice{margin-top:1px;font-size:9.5px;font-weight:600;color:#7A8CA3;letter-spacing:-.15px;line-height:1.3}
+  #viewGift .gv-kcta{margin-top:3px;display:flex;align-items:center;justify-content:center;height:25px;border-radius:8px;
+    background:#FEE500;color:#3C1E1E;font-size:10.5px;font-weight:900;letter-spacing:-.3px;line-height:1}
+  #viewGift .gv-kfoot{margin:4px 2px 0;font-size:8.5px;line-height:1.5;color:#7A8CA3;font-weight:600;text-align:center;letter-spacing:-.2px}
+  #viewGift .gv-end{margin:6px 2px 0;font-size:9px;line-height:1.5;color:#8195AD;font-weight:600;text-align:center;letter-spacing:-.2px}
 </style>
 <style>
 /* ══ preview-shorts v3 전용 오버라이드 (라이브 CSS 위에 덧붙임) ══ */
@@ -2737,6 +2805,13 @@ window.logoFail = function(img){
         <button class="swipe-ind" id="swipeInd" type="button" aria-label="카테고리 2페이지 보기"><span class="trk"><i class="th"></i></span></button>
       </div>
 
+      <!-- v89.84: 연말연초 선물세트 진입 배너 — cat64 바로 아래, 오늘의 레시피 위 · 탭하면 viewGift -->
+      <a id="gvEntry" href="#gift" aria-label="연말연초 선물세트 — 쿠팡·토스·카카오 선물 한곳에 모았어요. 보러가기">
+        <span class="gve-art"><img src="/static/icons/cat3d/01_new.webp" alt="" width="32" height="32" loading="eager" decoding="async"></span>
+        <span class="gve-tx"><b>연말연초 선물세트</b><span>쿠팡·토스·카카오 선물 한곳에 모았어요</span></span>
+        <span class="gve-go">보러가기 ›</span>
+      </a>
+
       <!-- 이전 홈 배너 캐러셀(이미지 5종) — v89.64부터는 위 banner64가 화면에 보이고, 여기는 숨김 원본으로만 보존 -->
       <section class="v2carousel" id="v2Carousel" hidden aria-hidden="true">
         <div class="v2slides" id="v2Slides">
@@ -2931,6 +3006,11 @@ window.logoFail = function(img){
     <div class="uchips scroll" id="kitChips" role="group" aria-label="주방 필수템 카테고리 필터"><button class="uchip on" type="button" data-cat="전체" aria-pressed="true">전체 <b>100</b></button></div>
     <div class="v2grid" id="kitList"></div>
     <p class="unote" id="kitNote">가격·재고는 쿠팡에서 확인해 주세요. 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <!-- 연말연초 선물세트 (3사 통합 · v89.84 단일 화면 · 필터 탭 없음 · 내용은 data/gift_sets.json) -->
+  <section class="view" id="viewGift" hidden aria-label="연말연초 선물세트">
+    <div id="giftBody"></div>
   </section>
 
   <!-- 제철 식재료 (12개월) · v71 홈 B안 통일 -->
@@ -3134,7 +3214,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.83";
+const APP_VER = "babgap-v89.84";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3256,7 +3336,9 @@ function setView(v){
   if($("viewSeason")) $("viewSeason").hidden = v !== "season";
   if($("viewSeasonItem")) $("viewSeasonItem").hidden = v !== "seasonitem";
   if($("viewKit")) $("viewKit").hidden = v !== "kit";
+  if($("viewGift")) $("viewGift").hidden = v !== "gift";
   document.body.classList.toggle("v-detail", v === "detail");
+  document.body.classList.toggle("gv-tabview", v === "gift");
   $("tabStory").setAttribute("aria-selected", String(v === "story" || v === "storyitem"));
   if($("tabSeason")) $("tabSeason").setAttribute("aria-selected", String(v === "season" || v === "seasonitem"));
   if($("tabConv")) $("tabConv").setAttribute("aria-selected", String(v === "conv" || v === "convdetail"));
@@ -3264,8 +3346,10 @@ function setView(v){
   /* v72: 4개 탭 화면에서만 상단바 '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 */
   const _tabv = (v === "season" || v === "conv" || v === "story" || v === "kit");
   const _topHome = $("topHome"); if(_topHome) _topHome.hidden = !_tabv;
+  if(v === "gift" && _topHome) _topHome.hidden = false;   /* v89.84: 선물세트 뷰도 하위 화면 — '‹ 홈으로' 필 표시 */
   const _brandTag = $("brandTag");
   if(_brandTag){ if(_tabv) _brandTag.setAttribute("hidden", ""); else if(xmasOn()) _brandTag.removeAttribute("hidden"); }
+  if(v === "gift" && _brandTag) _brandTag.setAttribute("hidden", "");
   try { sessionStorage.setItem("view", v); } catch(e){}
   if(v !== "home") hpClose();
   /* 상세 화면을 떠나면 주소의 dish 파라미터를 지운다(상세 화면 주소는 ?dish=요리키) */
@@ -7612,6 +7696,79 @@ function xmasApply(){
   }
 
 }
+
+/* ---------- v89.84: 연말연초 선물세트 (단일 화면 · data/gift_sets.json) ---------- */
+/* 링크·상품·문구는 data/gift_sets.json 에서 온다 — JSON 만 고치면 코드 수정·재배포 없이 반영된다 */
+let GIFT_SEQ = 0;
+function giftLive(x){
+  return !!(x && x.enabled !== false && typeof x.url === "string" && /^https?:\/\//.test(x.url));
+}
+function giftShortcutCard(x){
+  const cls = "gv-card " + ((x.style === "fresh" || x.style === "cp" || x.style === "kakao") ? x.style : "deals");
+  const note = (x.note || []).map(escHtml).join("<br>");
+  return '<a class="' + cls + '" data-ch="' + escAttr(x.ch || "") + '" href="' + escAttr(x.url) + '" target="_blank" rel="noopener sponsored nofollow">' +
+    '<div class="gv-crow">' +
+      '<span class="gv-tile" aria-hidden="true">' + escHtml(x.tile || "🎁") + '</span>' +
+      '<span class="gv-tx"><b class="gv-name">' + escHtml(x.title || "") + '</b><span class="gv-sub">' + escHtml(x.sub || "") + '</span></span>' +
+      (x.cta ? '<span class="gv-cta">' + escHtml(x.cta) + '</span>' : '') +
+    '</div>' +
+    (note ? '<p class="gv-note"><b>광고</b> ' + note + '</p>' : '') +
+  '</a>';
+}
+function giftKakaoCard(x, d){
+  const img = escAttr(x.img || "");
+  const tag = x.tag ? '<span class="gv-ktag">' + escHtml(x.tag) + '</span>' : '';
+  return '<a class="gv-kcard" href="' + escAttr(x.url) + '" target="_blank" rel="noopener sponsored nofollow">' +
+    '<div class="gv-kth">' + (img ? '<img alt="" loading="lazy" src="' + img + '">' : '') + tag + '</div>' +
+    '<div class="gv-kbody"><b class="gv-kname">' + escHtml(x.title || "") + '</b>' +
+    '<span class="gv-kprice">' + escHtml(x.price_text || d.kakao_price_text || "") + '</span>' +
+    '<span class="gv-kcta">' + escHtml(x.cta || d.kakao_cta || "선물하기에서 보기 ↗") + '</span></div>' +
+  '</a>';
+}
+function drawGift(d){
+  const box = $("giftBody"); if(!box) return;
+  d = d || {};
+  const hero = d.hero || {};
+  const icon = escAttr(hero.icon || "/static/icons/cat3d/01_new.webp");
+  let html = '<div class="gv-hero">' +
+    '<div class="gv-hero-tx"><h1>' + escHtml(hero.title || "연말연초 선물세트") + '</h1>' +
+    '<p>' + escHtml(hero.sub || "") + '</p></div>' +
+    '<img class="gv-hero-art" src="' + icon + '" alt="" width="42" height="42">' +
+  '</div>';
+  const shorts = (d.shortcuts || []).filter(giftLive);
+  if(shorts.length){
+    html += '<div class="gv-sec" id="gvSecShort">' +
+      '<div class="gv-usec"><b>' + escHtml(d.shortcuts_title || "") + '</b>' +
+      (d.shortcuts_sub ? '<span class="v2when"><span class="dot" aria-hidden="true"></span>' + escHtml(d.shortcuts_sub) + '</span>' : '') +
+      '</div>' + shorts.map(giftShortcutCard).join("") + '</div>';
+  }
+  const kk = (d.kakao_best || []).filter(giftLive);
+  if(kk.length){
+    const knote = (d.kakao_note || []).map(escHtml).join("<br>");
+    html += '<div class="gv-sec" id="gvSecKakao">' +
+      '<div class="gv-usec"><b>' + escHtml(d.kakao_title || "") + '</b>' +
+      (d.kakao_badge ? '<span class="gv-smpl">' + escHtml(String(d.kakao_badge).replace("{n}", kk.length)) + '</span>' : '') +
+      '</div>' +
+      (knote ? '<p class="gv-disc"><b>광고</b> ' + knote + '</p>' : '') +
+      '<div class="gv-grid">' + kk.map(x => giftKakaoCard(x, d)).join("") + '</div>' +
+      '</div>';
+  }
+  if(d.footer_note) html += '<p class="gv-end">' + escHtml(d.footer_note) + '</p>';
+  box.innerHTML = html;
+  box.dataset.done = "1";
+}
+function openGift(){
+  TRACK.send("ev", {name: "gift_open"});
+  setView("gift");
+  const box = $("giftBody");
+  if(box && !box.dataset.done) box.innerHTML = '<p class="gv-load">선물세트를 불러오는 중이에요…</p>';
+  const seq = ++GIFT_SEQ;
+  fetch("api/gift_sets?notrack=1&t=" + Date.now(), {cache: "no-store"})
+    .then(r => r.json())
+    .then(d => { if(seq === GIFT_SEQ) drawGift(d); })
+    .catch(() => { if(seq === GIFT_SEQ && box && !box.dataset.done) box.innerHTML = '<p class="gv-load">선물세트를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'; });
+}
+(function(){ const gv = $("gvEntry"); if(gv) gv.addEventListener("click", (e) => { e.preventDefault(); openGift(); }); })();
 
 /* ---------- 시작 ---------- */
 loadTrending();
