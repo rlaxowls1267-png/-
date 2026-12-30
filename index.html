@@ -3134,7 +3134,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.81";
+const APP_VER = "babgap-v89.82";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -3184,18 +3184,25 @@ const TRACK = (() => {
   let sid = "";
   try { sid = sessionStorage.getItem(SKEY) || ""; } catch(e){}
   if(!sid){ sid = rnd(); try { sessionStorage.setItem(SKEY, sid); } catch(e){} }
-  /* 유입 경로: 세션 첫 진입 때의 Referer·utm_source·ref 를 한 번만 읽어 세션 내내 유지 */
+  /* 유입 경로: 세션 첫 진입 때의 Referer·utm_source·ref 를 읽어 세션 내내 유지
+     v89.82: 주소에 utm_source·ref 가 새로 붙어 들어오면(같은 탭 재유입 포함) 그 값으로 갱신한다.
+     utm_source·ref 가 둘 다 없으면 기존 값을 유지하고, 같은 값이면 처음 Referer 를 그대로 둔다. */
   const SRKEY = "bg_src";
   function firstSource(){
+    let saved = null;
     try {
-      const saved = sessionStorage.getItem(SRKEY);
-      if(saved){ const o = JSON.parse(saved); if(o && typeof o === "object") return o; }
+      const o = JSON.parse(sessionStorage.getItem(SRKEY) || "null");
+      if(o && typeof o === "object") saved = o;
     } catch(e){}
     const qs = new URLSearchParams(location.search);
+    const u = String(qs.get("utm_source") || "").slice(0, 80);
+    const p = String(qs.get("ref") || "").slice(0, 120);
+    if(saved && !u && !p) return saved;
+    if(saved && String(saved.u || "") === u && String(saved.p || "") === p) return saved;
     const raw = {
       r: String(document.referrer || "").slice(0, 300),
-      u: String(qs.get("utm_source") || "").slice(0, 80),
-      p: String(qs.get("ref") || "").slice(0, 120)
+      u: u,
+      p: p
     };
     try { sessionStorage.setItem(SRKEY, JSON.stringify(raw)); } catch(e){}
     return raw;

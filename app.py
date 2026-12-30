@@ -881,6 +881,16 @@ def _an_clean(s, n=60):
 
 _AN_SRC_DIRECT = "직접 접속"
 
+# v89.82: utm_source 별칭표 — utm_source 가 있으면 Referer 보다 먼저 이 표로 채널을 정한다.
+#   (인스타·틱톡 인앱 브라우저는 Referer 를 지우고 들어오므로 utm_source 가 유일한 단서인 경우가 많다)
+_AN_UTM_ALIASES = {
+    "threads": "스레드", "thread": "스레드",
+    "instagram": "인스타그램", "ig": "인스타그램", "insta": "인스타그램",
+    "youtube": "유튜브", "yt": "유튜브", "shorts": "유튜브",
+    "tiktok": "틱톡", "tt": "틱톡",
+    "blog": "블로그", "naver": "블로그", "tistory": "블로그",
+}
+
 
 def _an_src_token(s, n=48):
     t = re.sub(r"[^0-9a-z._-]+", "", str(s or "").strip().lower())
@@ -934,6 +944,10 @@ def _an_src_from_host(host):
         return "스레드"
     if _dom("youtube.com") or _dom("youtu.be"):
         return "유튜브"
+    if _dom("tiktok.com"):
+        return "틱톡"
+    if _dom("tistory.com"):
+        return "블로그"
     if _dom("naver.com"):
         return "네이버"
     if "kakao" in h:
@@ -941,12 +955,19 @@ def _an_src_from_host(host):
     if h == "google" or h.startswith("google.") or ".google." in h:
         return "구글"
     # 앱 스킴 주소(android-app://com.instagram.android 등)
+    # Threads 앱(com.instagram.barcelona)은 'instagram' 이 들어 있어 인스타보다 먼저 봐야 한다.
+    if "barcelona" in h:
+        return "스레드"
     if "instagram" in h:
         return "인스타그램"
     if "threads" in h:
         return "스레드"
     if "youtu" in h:
         return "유튜브"
+    if "tiktok" in h or "musically" in h:
+        return "틱톡"
+    if "tistory" in h:
+        return "블로그"
     if "naver" in h:
         return "네이버"
     return ""
@@ -959,10 +980,14 @@ def _an_src_from_token(tok):
     t2 = t[4:] if t.startswith("www.") else t
     if t2 in ("ig", "insta", "instagram") or "instagram" in t2:
         return "인스타그램"
-    if "threads" in t2:
+    if t2 in ("threads", "thread") or "threads" in t2:
         return "스레드"
-    if t2 in ("yt", "youtube") or "youtube" in t2 or "youtu.be" in t2:
+    if t2 in ("yt", "youtube", "shorts") or "youtube" in t2 or "youtu.be" in t2:
         return "유튜브"
+    if t2 in ("tt", "tiktok") or "tiktok" in t2 or "musically" in t2:
+        return "틱톡"
+    if t2 in ("blog", "tistory") or "tistory" in t2:
+        return "블로그"
     if "naver" in t2:
         return "네이버"
     if "kakao" in t2:
@@ -976,6 +1001,9 @@ def _an_classify_source(ref="", utm="", refp="", req_host=""):
     """유입 경로를 채널 이름으로 분류한다.
     utm_source → ref 파라미터 → Referer 순서로 보고, 알려진 채널이 없으면
     첫 번째 외부 값(utm/ref 문자열 또는 호스트명)을 채널로, 아무것도 없으면 '직접 접속'.
+    v89.82: utm_source 는 별칭표(_AN_UTM_ALIASES)로 먼저 판정하고(예: utm_source=tt → 틱톡,
+    utm_source=shorts → 유튜브, utm_source=naver → 블로그), 모르는 영문 값은
+    _an_src_token 으로 소문자·특수문자 제거·48자 제한해 그대로 채널명으로 남긴다.
     """
     fallback = ""
     for kind, raw in (("utm", utm), ("refp", refp), ("ref", ref)):
@@ -992,13 +1020,14 @@ def _an_classify_source(ref="", utm="", refp="", req_host=""):
             if not fallback:
                 fallback = h[4:] if h.startswith("www.") else h
             continue
+        tok = _an_src_token(raw)
+        if kind == "utm" and tok in _AN_UTM_ALIASES:
+            return _AN_UTM_ALIASES[tok]
         hit = _an_src_from_token(raw)
         if hit:
             return hit
-        if not fallback:
-            tok = _an_src_token(raw)
-            if tok:
-                fallback = tok
+        if not fallback and tok:
+            fallback = tok
     return fallback[:48] or _AN_SRC_DIRECT
 
 
