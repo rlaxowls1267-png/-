@@ -184,7 +184,8 @@
 // v89.80: 💡 100만+ 54종 설명란 한끗·조리 포인트 tip 반영(48종) · 요리의핵심 A 11종(13장) 승격 → 210종·606종 노출 · 영문·이모지 덤프 11키 정리 · 튀김만두(twigimmandu) 숨김(대체 쇼츠 없음) → 1,288종
 // v89.81: 💡 100만 미만 101종 설명란 한끗·조리 포인트 tip 반영 · 요리의핵심 A 16종(19장) 승격 → 226종·622종 노출 · 고위험 중복 sid 14그룹 18키 연결 해제 · hidden 대체 쇼츠 없음(무리한 추정 연결 안 함)
 // v89.82: 📈 유입 측정 구멍 막기 — tiktok.com(www·m·vm·vt) → 틱톡 매핑 · utm_source 별칭표 우선 인식(threads/thread·instagram/ig/insta·youtube/yt/shorts·tiktok/tt·blog/naver/tistory) · 모르는 영문 utm_source sanitize 저장 · 같은 탭 재유입 시 utm_source 우선
-const CACHE = "babgap-v89.82";
+// v89.83: 🍽️ 오늘의 레시피 2026-12-30 신규 10종 정식 추가(전자레인지순두부그라탕·브로콜리두부찜·담요만두·표고소고기무밥·가지조림·봄동해물누룽지탕·소세지계란볶음밥·햄치즈양배추전·불닭참치마요김밥·알배추그라탕 → 노출 1,271종 · 매일 오후 3시 새 요리 10종)
+const CACHE = "babgap-v89.83";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
