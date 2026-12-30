@@ -521,6 +521,16 @@
    "sid": "z1ND9MKCQsQ",
    "verdict": "OK",
    "reason": "'다이어트 두부구이' 링크 문구 — 조리법은 된장참깨 소스 두부구이 그대로(변형 아님)"
+  },
+  "gyeran-gim-guksu-yt": {
+   "sid": "eQXXDZ_Ew7w",
+   "verdict": "OK",
+   "reason": "'김+계란+소면=김국수' 제목 문구 — 소면은 이 요리의 주재료 그대로(대체·변형 아님)"
+  },
+  "maneuljjong-bokkeum-gochujang-yt": {
+   "sid": "pFJOfrnuBbc",
+   "verdict": "OK",
+   "reason": "제목 해시태그 #다이어트 — 조리법은 일반 마늘쫑볶음고추장 그대로(변형 아님)"
   }
  },
  "pending": {}
