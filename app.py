@@ -2792,18 +2792,24 @@ def _durs_map():
 @app.get("/api/catalog")
 def api_catalog():
     """v89.27: 홈 「전체 요리」 — 노출 카탈로그(8구분 cat·원가 per·칼로리 kcal·조리시간 cook_min·썸네일 thumb).
-    v89.64: 영상 길이 dur(초) 추가 — 홈 카드 우상단 '▶ M:SS' 배지용."""
+    v89.64: 영상 길이 dur(초) 추가 — 홈 카드 우상단 '▶ M:SS' 배지용.
+    v89.86: visibility.json hidden 요리는 카탈로그에서도 뺀다(검색과 같은 기준 · count·counts 도 노출분 기준)."""
     d = _catalog()
     durs = _durs_map()
     titles = _display_titles()
     items = []
+    cnt = {}
     for it in (d.get("items") or []):
+        if is_hidden(it.get("k")):
+            continue
         row = dict(it)
         row["dur"] = int(durs.get(str(it.get("k")) or "") or it.get("dur") or 0)
         row["display_title"] = str(titles.get(str(it.get("k")) or "") or "")
         items.append(row)
-    resp = jsonify(updated=d.get("updated") or "", count=int(d.get("count") or 0),
-                   cats=d.get("cats") or [], counts=d.get("counts") or {},
+        cnt[row.get("cat")] = cnt.get(row.get("cat"), 0) + 1
+    cats = d.get("cats") or []
+    resp = jsonify(updated=d.get("updated") or "", count=len(items),
+                   cats=cats, counts={c: int(cnt.get(c, 0)) for c in cats},
                    items=items)
     resp.headers["Cache-Control"] = "no-cache, must-revalidate"
     return resp
