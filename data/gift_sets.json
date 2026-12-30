@@ -44,12 +44,12 @@
    "id": "coupang-gift",
    "ch": "coupang",
    "style": "cp",
-   "enabled": false,
+   "enabled": true,
    "tile": "🎁",
    "title": "쿠팡 연말연초·설 선물세트",
    "sub": "설 선물 기획전·베스트 모음",
    "cta": "쿠팡 선물관 바로가기 ↗",
-   "url": "",
+   "url": "https://link.coupang.com/a/jTYD8HDa6m",
    "note": [
     "이 서비스는 쿠팡 파트너스 활동의 일환으로,",
     "이에 따른 일정액의 수수료를 제공받습니다."
@@ -60,10 +60,51 @@
  "kakao_badge": "",
  "kakao_note": [
   "이 포스팅은 선물하기 큐레이터 활동의 일환으로,",
-  "주문 발생 시 일정액의 수수료를 제공 받습니다."
+  "주문 발생 시 일정액의 수수료를 제공받습니다."
  ],
  "kakao_price_text": "가격은 선물하기에서 확인",
  "kakao_cta": "선물하기에서 보기 ↗",
- "kakao_best": [],
+ "kakao_best": [
+  {
+   "id": "kakao-iberico",
+   "tag": "설날",
+   "title": "\"더 맛있는 구성\" 케이미트 이베리코 모둠 600g (항정살+목살+갈비살, 각200g)(+이베리코 목살 200g 증정)",
+   "img": "/static/gift/kakao_1.jpg",
+   "url": "https://gift-link.kakao.com/c/thlQLEuS",
+   "price_text": "가격은 선물하기에서 확인",
+   "cta": "선물하기에서 보기 ↗",
+   "enabled": true
+  },
+  {
+   "id": "kakao-strawberry",
+   "tag": "설날",
+   "title": "국내 최고급 품종, 프리미엄 우수산지 금실 딸기 750g이상(24-35과/특품)",
+   "img": "/static/gift/kakao_2.jpg",
+   "url": "https://gift-link.kakao.com/c/iOHzEB0X",
+   "price_text": "가격은 선물하기에서 확인",
+   "cta": "선물하기에서 보기 ↗",
+   "enabled": true
+  },
+  {
+   "id": "kakao-hanwoo",
+   "tag": "설날",
+   "title": "한우맘 1++등급 한우 구이3종400g(등심200g+차돌150g+살치50g)",
+   "img": "/static/gift/kakao_3.jpg",
+   "url": "https://gift-link.kakao.com/c/lElXPMgr",
+   "price_text": "가격은 선물하기에서 확인",
+   "cta": "선물하기에서 보기 ↗",
+   "enabled": true
+  },
+  {
+   "id": "kakao-vitamin",
+   "tag": "선물",
+   "title": "뉴트리포유 듀얼+ 이뮨 종합 멀티비타민&미네랄 7입+2입 선물 - 선물하기 단독 에디션",
+   "img": "/static/gift/kakao_4.jpg",
+   "url": "https://gift-link.kakao.com/c/3cm1OKgw",
+   "price_text": "가격은 선물하기에서 확인",
+   "cta": "선물하기에서 보기 ↗",
+   "enabled": true
+  }
+ ],
  "footer_note": "가격·재고·행사 조건은 각 채널 기획전에서 확인하세요"
 }
