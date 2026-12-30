@@ -1,6 +1,6 @@
 {
  "version": "babgap-v89.71",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "count": 1261,
  "note": "노출 전체요리 1,261종(편의점 레시피 제외)의 카드·상세 표시 제목. 원본 name 은 검색·링크·내부 매칭용으로 그대로 보존하며, 화면 제목은 이 display_title 을 먼저 쓴다. top100_extra 는 홈 TOP100 탭에만 뜨는 18종(전체요리 카탈로그 1,261종 밖)의 표시 제목이다.",
  "items": {
@@ -32,7 +32,7 @@
   "daeparamyeon-yt": "대파 듬뿍 매콤 대파라면",
   "donkkaseu": "바삭한 양념 돈까스",
   "minarijeon": "바삭 노릇 미나리전",
-  "baekjongwon-doenjangjjigae-yt": "대패삼겹살 듬뿍 구수한 된장찌개",
+  "baekjongwon-doenjangjjigae-yt": "급식대가 들기름 볶은 된장찌개",
   "dwenjang": "멸치육수 구수한 된장찌개",
   "sundubujjigae": "애호박 듬뿍 얼큰 순두부찌개",
   "kalguksu": "쪽파 듬뿍 얼큰한 칼국수",
