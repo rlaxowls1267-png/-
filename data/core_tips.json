@@ -1,29 +1,29 @@
 {
- "version": "babgap-v89.89",
- "generated_at": "2026-12-31T00:01:11+09:00",
- "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛) + v89.80: 100만+ 54종 설명란 한끗 tip 반영 · A 11종(13장) 승격 · twigimmandu 숨김 + v89.81: 100만 미만 101종 설명란 한끗 tip 반영 · A 16종(19장) 승격 · 고위험 중복 sid 14그룹 18키 연결 해제 + v89.82: 유입 측정 구멍 막기(채널 분류만 변경 — core_tips 내용 변경 없음) + v89.84: 연말연초 선물세트 화면 추가(data/gift_sets.json — core_tips 내용 변경 없음) + v89.85: 선물세트 특가 CTA 3종 고정폭 124px 칼정렬 · 좌측 이모지 → 3D 아이콘 교체(icon_img — core_tips 내용 변경 없음) + v89.87: 신규 요리 100종 1차 Wave 25종(신규 찌개3·국탕3·면4·밥3·볶음3·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,185 · core 647 + v89.88: 신규 요리 100종 2차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,210 · core 672 + v89.89: 신규 요리 100종 3차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,235 · core 697",
+ "version": "babgap-v89.90",
+ "generated_at": "2026-12-31T00:32:28+09:00",
+ "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛) + v89.80: 100만+ 54종 설명란 한끗 tip 반영 · A 11종(13장) 승격 · twigimmandu 숨김 + v89.81: 100만 미만 101종 설명란 한끗 tip 반영 · A 16종(19장) 승격 · 고위험 중복 sid 14그룹 18키 연결 해제 + v89.82: 유입 측정 구멍 막기(채널 분류만 변경 — core_tips 내용 변경 없음) + v89.84: 연말연초 선물세트 화면 추가(data/gift_sets.json — core_tips 내용 변경 없음) + v89.85: 선물세트 특가 CTA 3종 고정폭 124px 칼정렬 · 좌측 이모지 → 3D 아이콘 교체(icon_img — core_tips 내용 변경 없음) + v89.87: 신규 요리 100종 1차 Wave 25종(신규 찌개3·국탕3·면4·밥3·볶음3·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,185 · core 647 + v89.88: 신규 요리 100종 2차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,210 · core 672 + v89.89: 신규 요리 100종 3차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,235 · core 697 + v89.90: 신규 요리 100종 4차(최종) Wave 25종(찌개3·국탕7·면2·밥3·볶음1·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 13·B1 12) 신규 배정 → 노출 1,260 · core 722 (누적 100/100 완성)",
  "label_rules": {
   "A": "꿀팁 기능성 카테고리 → 잡내잡기(odor_removal) · 부드럽게(tenderize) · 바삭함/식감(texture_crisp) · 감칠맛(umami_flavor) · 윤기/단짠/산뜻함(gloss_balance)",
   "B1": "1순위 0개 요리 · 특수 한 끗 소스 10종(굴소스·참치액·쯔유·액젓·치킨스톡·시오콘부·피시소스·트러플오일·발사믹·땅콩버터) 최대 2장 → 한끗소스",
   "prefix": "요리의핵심 - "
  },
  "counts": {
-  "visible_total": 1235,
-  "shown": 697,
-  "A": 268,
-  "B1": 429,
+  "visible_total": 1260,
+  "shown": 722,
+  "A": 281,
+  "B1": 441,
   "hidden": 538,
-  "cards_A": 339,
-  "cards_B1": 471,
+  "cards_A": 365,
+  "cards_B1": 483,
   "label_cards": {
-   "한끗소스": 471,
-   "감칠맛": 120,
-   "부드럽게": 29,
+   "한끗소스": 483,
+   "감칠맛": 130,
+   "부드럽게": 32,
    "산뜻함": 7,
-   "식감": 63,
-   "잡내잡기": 65,
-   "윤기": 25,
-   "바삭함": 22,
+   "식감": 73,
+   "잡내잡기": 66,
+   "윤기": 26,
+   "바삭함": 23,
    "단짠": 8
   }
  },
@@ -1105,6 +1105,18 @@
     "b1_sauce"
    ]
   },
+  "chadol-jjambbongbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "chadolbakisukjubokeum": {
    "tier": "B1",
    "ids": [
@@ -1345,6 +1357,18 @@
     "umami_flavor"
    ]
   },
+  "cheongpomuk-muchim-yt": {
+   "tier": "B1",
+   "ids": [
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "cheongyanggochumyeolchibokeum": {
    "tier": "A",
    "ids": [
@@ -1523,6 +1547,21 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "daegu-tang-yt": {
+   "tier": "A",
+   "ids": [
+    "대구",
+    "미더덕"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
    ]
   },
   "daepa-chicken-udon-yt": {
@@ -2050,6 +2089,18 @@
     "umami_flavor"
    ]
   },
+  "deulkkae-awukguk-yt": {
+   "tier": "B1",
+   "ids": [
+    "들깨가루"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "deulkkae-kalguksu-recipe-yt": {
    "tier": "A",
    "ids": [
@@ -2141,6 +2192,18 @@
    "tier": "B1",
    "ids": [
     "땅콩버터"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "doenjang-godeungeo-mujorim-yt": {
+   "tier": "B1",
+   "ids": [
+    "된장"
    ],
    "badges": [
     "요리의핵심 - 한끗소스"
@@ -2501,6 +2564,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dwaeji-gukbap-yt": {
+   "tier": "A",
+   "ids": [
+    "대패삼겹살",
+    "사골육수"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "tenderize",
+    "umami_flavor"
    ]
   },
   "dwaejideunggalbigimchijjim": {
@@ -3604,6 +3682,36 @@
     "b1_sauce"
    ]
   },
+  "gisa-kkongchi-kimchi-jjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "꽁치통조림",
+    "생강"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
+  "gisa-ojingeo-jjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "오징어",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "gochu-twigim-yt": {
    "tier": "A",
    "ids": [
@@ -3887,6 +3995,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "gul-tteokguk-yt": {
+   "tier": "A",
+   "ids": [
+    "굴",
+    "떡국떡"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
    ]
   },
   "gulguk": {
@@ -4195,6 +4318,21 @@
     "umami_flavor"
    ]
   },
+  "hanip-saeu-buchujeon-yt": {
+   "tier": "A",
+   "ids": [
+    "새우",
+    "부추"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "hanrasanbokeumbap": {
    "tier": "B1",
    "ids": [
@@ -4280,6 +4418,21 @@
    "tags": [
     "umami_flavor",
     "umami_flavor"
+   ]
+  },
+  "honghap-ggotgetang-yt": {
+   "tier": "A",
+   "ids": [
+    "꽃게",
+    "홍합"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
    ]
   },
   "honghaptang-recipe-yt": {
@@ -4388,6 +4541,18 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "imyeonsu-jorim-yt": {
+   "tier": "B1",
+   "ids": [
+    "진간장"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "janchiguksu": {
@@ -4573,6 +4738,21 @@
     "b1_sauce"
    ]
   },
+  "jjambbongbap-yt": {
+   "tier": "A",
+   "ids": [
+    "백합",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "jjamppongguk": {
    "tier": "B1",
    "ids": [
@@ -4673,6 +4853,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "jongikeop-gyeranbbang-yt": {
+   "tier": "A",
+   "ids": [
+    "생크림",
+    "아몬드가루"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "tenderize",
+    "gloss_balance"
    ]
   },
   "juksunbokeum": {
@@ -4862,6 +5057,18 @@
    "tier": "B1",
    "ids": [
     "액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "kkaennip-kongnamul-muchim-yt": {
+   "tier": "B1",
+   "ids": [
+    "홍게간장"
    ],
    "badges": [
     "요리의핵심 - 한끗소스"
@@ -5521,6 +5728,21 @@
     "b1_sauce"
    ]
   },
+  "maneuljjong-soboro-yt": {
+   "tier": "A",
+   "ids": [
+    "마늘쫑",
+    "다진소고기"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "maneuljjong-sogogi-bokkeum-yt": {
    "tier": "B1",
    "ids": [
@@ -5843,6 +6065,18 @@
    "tier": "B1",
    "ids": [
     "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "miso-daegu-gui-yt": {
+   "tier": "B1",
+   "ids": [
+    "미소된장"
    ],
    "badges": [
     "요리의핵심 - 한끗소스"
@@ -6193,6 +6427,21 @@
     "b1_sauce"
    ]
   },
+  "myeolchi-sujebi-yt": {
+   "tier": "A",
+   "ids": [
+    "밀가루",
+    "감자"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "texture_crisp",
+    "tenderize"
+   ]
+  },
   "myeolchikalguksu": {
    "tier": "B1",
    "ids": [
@@ -6491,6 +6740,18 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "oi-kimchimari-guksu-yt": {
+   "tier": "B1",
+   "ids": [
+    "냉면육수"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "oigimchi": {
@@ -6934,6 +7195,18 @@
     "b1_sauce"
    ]
   },
+  "ramyeon-mandu-jeongol-yt": {
+   "tier": "B1",
+   "ids": [
+    "라면"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "rice-paper-kimchi-mandu-yt": {
    "tier": "B1",
    "ids": [
@@ -7058,6 +7331,18 @@
    "tags": [
     "umami_flavor",
     "tenderize"
+   ]
+  },
+  "saeu-jjim-yt": {
+   "tier": "B1",
+   "ids": [
+    "미림"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "saeubuchujeon": {
@@ -7261,6 +7546,18 @@
    ],
    "tags": [
     "b1_sauce",
+    "b1_sauce"
+   ]
+  },
+  "sijang-kkoma-gimbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "겨자"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
     "b1_sauce"
    ]
   },
@@ -7688,6 +7985,21 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "ssalgaru-gochu-twigim-yt": {
+   "tier": "A",
+   "ids": [
+    "쌀튀김가루",
+    "오이고추"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
    ]
   },
   "ssamjangjjigae": {
@@ -8140,6 +8452,33 @@
     "요리의핵심 - 식감"
    ],
    "tags": [
+    "texture_crisp"
+   ]
+  },
+  "ugeoji-doenjangguk-yt": {
+   "tier": "B1",
+   "ids": [
+    "국간장"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "ureong-doenjang-jjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "우렁이살",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
     "texture_crisp"
    ]
   },

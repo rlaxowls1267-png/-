@@ -172,7 +172,7 @@ def main():
     assert not unknown, "알 수 없는 구분: %s" % unknown[:5]
     empty = [c for c in CATS if counts.get(c, 0) == 0]
     assert not empty, "빈 구분: %s" % empty
-    assert sum(counts.values()) == len(rows) == 1346, (sum(counts.values()), len(rows))
+    assert sum(counts.values()) == len(rows) == 1371, (sum(counts.values()), len(rows))
 
     out = {
         "updated": str(shorts_doc.get("updated") or ""),

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거. · 2026-12-28 v89.54: Wave 8 국민 메뉴 복구 139종 중 같은 요리 오탐 14종 approved 등록. · v89.55: Wave 9 숨김 69종 allowlist 정리(approved 6·pending 0 제거). · v89.56: Wave 10 숨김 40종 allowlist 정리(approved 2·pending 0 제거). · v89.57: Wave 11 숨김 52종 allowlist 정리(approved 10·pending 0 제거). · v89.58: Wave 12 숨김 49종 allowlist 정리(approved 3·pending 0 제거). · v89.59: Wave 13 숨김 74종 allowlist 정리(approved 7·pending 0 제거). · 2026-12-30 v89.83: 오늘의 레시피 신규 10종 중 제목에 식사대용·비유 표현(대신)이 있는 3종 approved 등록.",
  "approved": {
   "tanghuru": {
@@ -531,6 +531,31 @@
    "sid": "pFJOfrnuBbc",
    "verdict": "OK",
    "reason": "제목 해시태그 #다이어트 — 조리법은 일반 마늘쫑볶음고추장 그대로(변형 아님)"
+  },
+  "jongikeop-gyeranbbang-yt": {
+   "sid": "D19VeuhUyok",
+   "verdict": "OK",
+   "reason": "제목 해시태그 #저탄수 #혈당 #저탄고지 — 조리법은 달걀·생크림·아몬드가루·모짜렐라 종이컵 계란빵 그대로(대체·변형 아님)"
+  },
+  "dwaeji-gukbap-yt": {
+   "sid": "W0UpmsuiU6A",
+   "verdict": "OK",
+   "reason": "'라면만큼 쉬운 돼지국밥' 제목 문구 — 사골육수·대패삼겹살·다대기 돼지국밥 그대로(라면 재료 없음, 변형 아님)"
+  },
+  "ugeoji-doenjangguk-yt": {
+   "sid": "rsuMhbxM9sQ",
+   "verdict": "OK",
+   "reason": "'김장 후 배추 겉잎 활용' 제목 문구 — 우거지된장국 일반 조리법 그대로(변형 아님)"
+  },
+  "gul-tteokguk-yt": {
+   "sid": "ldxic8A8yLk",
+   "verdict": "OK",
+   "reason": "'코스트코 굴로 만든 초간단 굴떡국' 문구 — 굴은 주재료 그대로이고 일반 굴떡국 조리법(대체·변형 아님)"
+  },
+  "gisa-kkongchi-kimchi-jjigae-yt": {
+   "sid": "DtP_fCzouBQ",
+   "verdict": "OK",
+   "reason": "제목 '통조림 국물째 부으면 안 돼요' 문구 — '통조림'의 '조림'이 형태어로 오탐된 것. 요리는 꽁치 김치찌개(찌개) 그대로(변형 아님)"
   }
  },
  "pending": {}
