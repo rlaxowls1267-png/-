@@ -1,26 +1,26 @@
 {
- "version": "babgap-v89.79",
- "generated_at": "2026-12-30T13:30:00+09:00",
- "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛)",
+ "version": "babgap-v89.80",
+ "generated_at": "2026-12-30T13:28:52+09:00",
+ "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛) + v89.80: 100만+ 54종 설명란 한끗 tip 반영 · A 11종(13장) 승격 · twigimmandu 숨김",
  "label_rules": {
   "A": "꿀팁 기능성 카테고리 → 잡내잡기(odor_removal) · 부드럽게(tenderize) · 바삭함/식감(texture_crisp) · 감칠맛(umami_flavor) · 윤기/단짠/산뜻함(gloss_balance)",
   "B1": "1순위 0개 요리 · 특수 한 끗 소스 10종(굴소스·참치액·쯔유·액젓·치킨스톡·시오콘부·피시소스·트러플오일·발사믹·땅콩버터) 최대 2장 → 한끗소스",
   "prefix": "요리의핵심 - "
  },
  "counts": {
-  "visible_total": 1289,
-  "shown": 595,
-  "A": 199,
+  "visible_total": 1288,
+  "shown": 606,
+  "A": 210,
   "B1": 396,
-  "hidden": 694,
-  "cards_A": 229,
+  "hidden": 682,
+  "cards_A": 242,
   "cards_B1": 432,
   "label_cards": {
-   "감칠맛": 86,
-   "잡내잡기": 55,
-   "바삭함": 16,
-   "부드럽게": 18,
-   "식감": 33,
+   "감칠맛": 89,
+   "잡내잡기": 60,
+   "바삭함": 17,
+   "부드럽게": 19,
+   "식감": 36,
    "윤기": 13,
    "단짠": 4,
    "산뜻함": 4,
@@ -1501,6 +1501,18 @@
     "odor_removal"
    ]
   },
+  "dalgomtang": {
+   "tier": "A",
+   "ids": [
+    "닭다리살"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
   "dalgyaldeopbap": {
    "tier": "B1",
    "ids": [
@@ -1930,6 +1942,30 @@
     "odor_removal"
    ]
   },
+  "dongtaejjigae": {
+   "tier": "A",
+   "ids": [
+    "청주"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
+  "dongtaejjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "청주"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
   "dorajibokeum": {
    "tier": "A",
    "ids": [
@@ -1976,6 +2012,18 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dubujeon": {
+   "tier": "A",
+   "ids": [
+    "새우젓"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
    ]
   },
   "dubujjigae": {
@@ -2695,6 +2743,18 @@
     "b1_sauce"
    ]
   },
+  "ganjangmujorim": {
+   "tier": "A",
+   "ids": [
+    "쌀"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
   "ganjangsaeujang": {
    "tier": "B1",
    "ids": [
@@ -2866,6 +2926,21 @@
     "b1_sauce"
    ]
   },
+  "gilgeoritteokboki": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "다시마"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "gim-gyeran-guk-yt": {
    "tier": "A",
    "ids": [
@@ -2990,6 +3065,18 @@
    "tags": [
     "b1_sauce",
     "b1_sauce"
+   ]
+  },
+  "gimjangajji": {
+   "tier": "A",
+   "ids": [
+    "김"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
    ]
   },
   "gimmuchim": {
@@ -4411,6 +4498,21 @@
     "umami_flavor"
    ]
   },
+  "kongnamuljapchae": {
+   "tier": "A",
+   "ids": [
+    "당면",
+    "콩나물"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "kongnamulmuguk": {
    "tier": "B1",
    "ids": [
@@ -4799,6 +4901,18 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "mayoramyeon": {
+   "tier": "A",
+   "ids": [
+    "참치캔"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "mechurialbeoseotjangjorim": {
@@ -6832,6 +6946,18 @@
     "gloss_balance"
    ]
   },
+  "ueongjorim": {
+   "tier": "A",
+   "ids": [
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "ureongdoenjangjjigae": {
    "tier": "A",
    "ids": [
@@ -7100,6 +7226,18 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "yeoneogui": {
+   "tier": "A",
+   "ids": [
+    "연어"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
    ]
   },
   "yeongeunjorim": {
