@@ -182,7 +182,8 @@
 // v89.78: 🧭 상단 '바로장보기' 삭제(찜·홈 화면에 추가 우측 정렬 유지) · 상세 재료 줄 '인기상품 바로가기 ↗' 슬림 가로 버튼(32px·12.5px·radius 10px)
 // v89.79: 🍲 급식대가 된장찌개(0MuBjsG-Jvg) 영상 기준 전면 복구(참치액젓·동전육수·들기름·애호박·두부) · TOP15 영상↔본문 불일치 교정 · 중복·오연결 쇼츠 5건 연결 해제 · 요리의핵심 A 51종(55장) 추가 → 198종·594종 노출
 // v89.80: 💡 100만+ 54종 설명란 한끗·조리 포인트 tip 반영(48종) · 요리의핵심 A 11종(13장) 승격 → 210종·606종 노출 · 영문·이모지 덤프 11키 정리 · 튀김만두(twigimmandu) 숨김(대체 쇼츠 없음) → 1,288종
-const CACHE = "babgap-v89.80";
+// v89.81: 💡 100만 미만 101종 설명란 한끗·조리 포인트 tip 반영 · 요리의핵심 A 16종(19장) 승격 → 226종·622종 노출 · 고위험 중복 sid 14그룹 18키 연결 해제 · hidden 대체 쇼츠 없음(무리한 추정 연결 안 함)
+const CACHE = "babgap-v89.81";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
