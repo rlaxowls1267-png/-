@@ -1,5 +1,5 @@
 {
- "version": "babgap-v89.90",
+ "version": "babgap-v89.91",
  "generated_at": "2026-12-31T00:32:28+09:00",
  "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛) + v89.80: 100만+ 54종 설명란 한끗 tip 반영 · A 11종(13장) 승격 · twigimmandu 숨김 + v89.81: 100만 미만 101종 설명란 한끗 tip 반영 · A 16종(19장) 승격 · 고위험 중복 sid 14그룹 18키 연결 해제 + v89.82: 유입 측정 구멍 막기(채널 분류만 변경 — core_tips 내용 변경 없음) + v89.84: 연말연초 선물세트 화면 추가(data/gift_sets.json — core_tips 내용 변경 없음) + v89.85: 선물세트 특가 CTA 3종 고정폭 124px 칼정렬 · 좌측 이모지 → 3D 아이콘 교체(icon_img — core_tips 내용 변경 없음) + v89.87: 신규 요리 100종 1차 Wave 25종(신규 찌개3·국탕3·면4·밥3·볶음3·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,185 · core 647 + v89.88: 신규 요리 100종 2차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,210 · core 672 + v89.89: 신규 요리 100종 3차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,235 · core 697 + v89.90: 신규 요리 100종 4차(최종) Wave 25종(찌개3·국탕7·면2·밥3·볶음1·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 13·B1 12) 신규 배정 → 노출 1,260 · core 722 (누적 100/100 완성)",
  "label_rules": {
@@ -8,11 +8,11 @@
   "prefix": "요리의핵심 - "
  },
  "counts": {
-  "visible_total": 1260,
+  "visible_total": 1269,
   "shown": 722,
   "A": 281,
   "B1": 441,
-  "hidden": 538,
+  "hidden": 547,
   "cards_A": 365,
   "cards_B1": 483,
   "label_cards": {

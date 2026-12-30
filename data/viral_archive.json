@@ -1,7 +1,151 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "note": "100위 밖으로 밀려난 레시피 보관함 — 앱 화면에는 표시하지 않음 · rotate_viral.py 가 자동 관리",
  "items": [
+  {
+   "k": "sundubujjigae-yt",
+   "name": "돼지고기 순두부찌개",
+   "cat": "한식",
+   "channel": "효식당 HYO's kitchen",
+   "views": 530192,
+   "views_txt": "53만",
+   "video_url": "https://www.youtube.com/watch?v=Cauh9kR63-o",
+   "thumb": "/static/viral/sundubujjigae-yt.jpg",
+   "ings3": "순두부",
+   "deliv_name": "배달 돼지고기 순두부찌개",
+   "dur": "0:57",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 92,
+   "archive_no": 1
+  },
+  {
+   "k": "dakkalguksu-yt",
+   "name": "닭칼국수",
+   "cat": "한식",
+   "channel": "체리밀 Cherrymeal",
+   "views": 507478,
+   "views_txt": "51만",
+   "video_url": "https://www.youtube.com/watch?v=v1pYVDRjffk",
+   "thumb": "/static/viral/dakkalguksu-yt.jpg",
+   "ings3": "닭고기·칼국수면",
+   "deliv_name": "배달 닭칼국수",
+   "dur": "0:24",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 93,
+   "archive_no": 2
+  },
+  {
+   "k": "bijijjigae-yt",
+   "name": "비지찌개",
+   "cat": "한식",
+   "channel": "김진옥요리가좋다",
+   "views": 485221,
+   "views_txt": "49만",
+   "video_url": "https://www.youtube.com/watch?v=lST3ySkvtng",
+   "thumb": "/static/viral/bijijjigae-yt.jpg",
+   "ings3": "콩비지·돼지고기",
+   "deliv_name": "배달 비지찌개",
+   "dur": "0:51",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 94,
+   "archive_no": 3
+  },
+  {
+   "k": "gochujangjjigae-yt",
+   "name": "돼지고기 고추장찌개",
+   "cat": "한식",
+   "channel": "오메추 : 오늘의 메뉴를 추천합니다",
+   "views": 356074,
+   "views_txt": "36만",
+   "video_url": "https://www.youtube.com/watch?v=2URElpJC8KU",
+   "thumb": "/static/viral/gochujangjjigae-yt.jpg",
+   "ings3": "앞다리살",
+   "deliv_name": "배달 돼지고기 고추장찌개",
+   "dur": "0:33",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 95,
+   "archive_no": 4
+  },
+  {
+   "k": "yoriwangbiryong-kongjaban-yt",
+   "name": "콩자반",
+   "cat": "한식",
+   "channel": "가루씨의 집밥Garussi home cooking",
+   "views": 5123694,
+   "views_txt": "512만",
+   "video_url": "https://www.youtube.com/watch?v=dChK2cPJST8",
+   "thumb": "/static/viral/yoriwangbiryong-kongjaban-yt.jpg",
+   "ings3": "검은콩",
+   "deliv_name": "배달 콩자반",
+   "dur": "0:59",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 96,
+   "archive_no": 5
+  },
+  {
+   "k": "chonggakgimchi-yt",
+   "name": "알타리 총각김치",
+   "cat": "한식",
+   "channel": "엄마의집밥",
+   "views": 4272116,
+   "views_txt": "427만",
+   "video_url": "https://www.youtube.com/watch?v=iBdxBgA64rA",
+   "thumb": "/static/viral/chonggakgimchi-yt.jpg",
+   "ings3": "알타리무",
+   "deliv_name": "배달 알타리 총각김치",
+   "dur": "1:05",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 97,
+   "archive_no": 6
+  },
+  {
+   "k": "yoriwangbiryong-maneuljjong-muchim-yt",
+   "name": "마늘쫑무침",
+   "cat": "한식",
+   "channel": "요리남 cook man",
+   "views": 3860384,
+   "views_txt": "386만",
+   "video_url": "https://www.youtube.com/watch?v=Yh2GziA9RCs",
+   "thumb": "/static/viral/yoriwangbiryong-maneuljjong-muchim-yt.jpg",
+   "ings3": "마늘쫑",
+   "deliv_name": "배달 마늘쫑무침",
+   "dur": "0:58",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 98,
+   "archive_no": 7
+  },
+  {
+   "k": "haruhankki-dalgyaljuk-yt",
+   "name": "달걀죽",
+   "cat": "한식",
+   "channel": "귤 까먹는 소리",
+   "views": 3213446,
+   "views_txt": "321만",
+   "video_url": "https://www.youtube.com/watch?v=5EHNZJX0OgU",
+   "thumb": "/static/viral/haruhankki-dalgyaljuk-yt.jpg",
+   "ings3": "쌀밥·계란",
+   "deliv_name": "배달 달걀죽",
+   "dur": "0:48",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 99,
+   "archive_no": 8
+  },
+  {
+   "k": "naeng-jeyuk-yt",
+   "name": "냉제육",
+   "cat": "한식",
+   "channel": "꿀팁스쿨",
+   "views": 3076153,
+   "views_txt": "308만",
+   "video_url": "https://www.youtube.com/watch?v=t5vCSMlRh9Q",
+   "thumb": "/static/viral/naeng-jeyuk-yt.jpg",
+   "ings3": "앞다리살",
+   "deliv_name": "배달 냉제육",
+   "dur": "0:52",
+   "archived_on": "2026-12-31",
+   "archived_from_rank": 100,
+   "archive_no": 9
+  },
   {
    "k": "jeonbok-sotbap-yt",
    "name": "전복솥밥",
@@ -16,7 +160,7 @@
    "dur": "1:00",
    "archived_on": "2026-12-30",
    "archived_from_rank": 92,
-   "archive_no": 1
+   "archive_no": 10
   },
   {
    "k": "hayashi-rice-yt",
@@ -32,7 +176,7 @@
    "dur": "0:26",
    "archived_on": "2026-12-30",
    "archived_from_rank": 93,
-   "archive_no": 2
+   "archive_no": 11
   },
   {
    "k": "baekjongwon-guundalgyalkaredeopbap-yt",
@@ -48,7 +192,7 @@
    "dur": "0:26",
    "archived_on": "2026-12-30",
    "archived_from_rank": 94,
-   "archive_no": 3
+   "archive_no": 12
   },
   {
    "k": "yoriwangbiryong-gaji-bokkeum-yt",
@@ -64,7 +208,7 @@
    "dur": "0:49",
    "archived_on": "2026-12-30",
    "archived_from_rank": 95,
-   "archive_no": 4
+   "archive_no": 13
   },
   {
    "k": "haruhankki-sosejiyachae-bokkeum-yt",
@@ -80,7 +224,7 @@
    "dur": "0:24",
    "archived_on": "2026-12-30",
    "archived_from_rank": 96,
-   "archive_no": 5
+   "archive_no": 14
   },
   {
    "k": "gochujapchae-yt",
@@ -96,7 +240,7 @@
    "dur": "1:01",
    "archived_on": "2026-12-30",
    "archived_from_rank": 97,
-   "archive_no": 6
+   "archive_no": 15
   },
   {
    "k": "myeongran-butter-gui-yt",
@@ -112,7 +256,7 @@
    "dur": "0:37",
    "archived_on": "2026-12-30",
    "archived_from_rank": 98,
-   "archive_no": 7
+   "archive_no": 16
   },
   {
    "k": "chadol-doenjang-guksu-yt",
@@ -128,7 +272,7 @@
    "dur": "0:27",
    "archived_on": "2026-12-30",
    "archived_from_rank": 99,
-   "archive_no": 8
+   "archive_no": 17
   },
   {
    "k": "gaji-bap-yangnyeomjang-yt",
@@ -144,7 +288,7 @@
    "dur": "0:47",
    "archived_on": "2026-12-30",
    "archived_from_rank": 100,
-   "archive_no": 9
+   "archive_no": 18
   },
   {
    "k": "cheese-tteokbokki-yt",
@@ -160,7 +304,7 @@
    "dur": "0:21",
    "archived_on": "2026-12-29",
    "archived_from_rank": 92,
-   "archive_no": 10
+   "archive_no": 19
   },
   {
    "k": "mandu-pi-apple-pie-yt",
@@ -176,7 +320,7 @@
    "dur": "0:13",
    "archived_on": "2026-12-29",
    "archived_from_rank": 93,
-   "archive_no": 11
+   "archive_no": 20
   },
   {
    "k": "haruhankki-paengibeoseotjeon-yt",
@@ -192,7 +336,7 @@
    "dur": "0:24",
    "archived_on": "2026-12-29",
    "archived_from_rank": 96,
-   "archive_no": 12
+   "archive_no": 21
   },
   {
    "k": "baekjongwon-aehobakjeon-yt",
@@ -208,7 +352,7 @@
    "dur": "0:19",
    "archived_on": "2026-12-29",
    "archived_from_rank": 99,
-   "archive_no": 13
+   "archive_no": 22
   },
   {
    "k": "yoriwangbiryong-miyeokjulgibokeum-yt",
@@ -224,7 +368,7 @@
    "dur": "2:52",
    "archived_on": "2026-12-29",
    "archived_from_rank": 100,
-   "archive_no": 14
+   "archive_no": 23
   },
   {
    "k": "maneultangsuyuk-yt",
@@ -240,7 +384,7 @@
    "dur": "14:00",
    "archived_on": "2026-12-27",
    "archived_from_rank": 93,
-   "archive_no": 15
+   "archive_no": 24
   },
   {
    "k": "chilrisaeu-yt",
@@ -256,7 +400,7 @@
    "dur": "8:55",
    "archived_on": "2026-12-27",
    "archived_from_rank": 94,
-   "archive_no": 16
+   "archive_no": 25
   },
   {
    "k": "seodam-tanghuru",
@@ -272,7 +416,7 @@
    "dur": "8:02",
    "archived_on": "2026-12-27",
    "archived_from_rank": 95,
-   "archive_no": 17
+   "archive_no": 26
   },
   {
    "k": "supeulre-omeulret-yt",
@@ -288,7 +432,7 @@
    "dur": "4:26",
    "archived_on": "2026-12-27",
    "archived_from_rank": 96,
-   "archive_no": 18
+   "archive_no": 27
   },
   {
    "k": "seodam-gyul-jelly",
@@ -304,7 +448,7 @@
    "dur": "7:41",
    "archived_on": "2026-12-27",
    "archived_from_rank": 97,
-   "archive_no": 19
+   "archive_no": 28
   },
   {
    "k": "karamel-sikppang-yt",
@@ -320,7 +464,7 @@
    "dur": "3:25",
    "archived_on": "2026-12-27",
    "archived_from_rank": 98,
-   "archive_no": 20
+   "archive_no": 29
   },
   {
    "k": "anneun-gogumamattang-yt",
@@ -336,7 +480,7 @@
    "dur": "12:44",
    "archived_on": "2026-12-27",
    "archived_from_rank": 99,
-   "archive_no": 21
+   "archive_no": 30
   },
   {
    "k": "tiramisu-yt",
@@ -352,7 +496,7 @@
    "dur": "3:27",
    "archived_on": "2026-12-27",
    "archived_from_rank": 100,
-   "archive_no": 22
+   "archive_no": 31
   }
  ]
 }
