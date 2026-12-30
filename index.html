@@ -472,7 +472,7 @@
 .seablock p:empty{display:none}
 .seasrc{margin:10px 0 0;font-size:10.5px;line-height:1.7;color:#6B7E96}
 .seasrc a{color:#40546C;text-decoration:underline;text-underline-offset:2px}
-/* v89.44: 제철 재료 '인기상품 구경하기' — 상세 카드. v89.45: 목록 카드 상품줄 제거(상세만) */
+/* v89.44: 제철 재료 '인기상품 바로가기' — 상세 카드. v89.45: 목록 카드 상품줄 제거(상세만) */
 #viewSeasonItem .seashopcard{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px 11px 14px;
   background:#fff;border:1px solid var(--line);border-radius:14px;position:relative;min-width:0;box-sizing:border-box}
 #viewSeasonItem .seashopcard[hidden]{display:none}
@@ -734,7 +734,7 @@
 
   /* 상단 바 — 작은 로고 · 홈 화면에 추가 · 탭 5칸 */
   .topbar{background:rgba(245,250,255,.84);backdrop-filter:saturate(1.4) blur(14px);padding:8px 0 10px}
-  /* v89.19: space-between 이 '바로장보기'를 가운데에 띄우던 것 수정 — 왼쪽은 로고(+홈으로), 오른쪽 끝에 바로장보기·공유하기/홈 화면에 추가가 6px 간격으로 밀착 */
+  /* v89.19: space-between 이 '바로장보기'를 가운데에 띄우던 것 수정 — 왼쪽은 로고(+홈으로), 오른쪽 끝에 찜·공유하기/홈 화면에 추가가 6px 간격으로 밀착 (v89.78 바로장보기 삭제) */
   .brandrow{justify-content:flex-start;gap:6px;height:42px}
   .brand{display:flex;align-items:center;height:40px;padding:0;background:none}
   .toplogo{display:block;width:104px;height:auto}
@@ -746,17 +746,12 @@
     box-shadow:0 2px 8px rgba(14,95,214,.14)}
   .tophome .chev{font-size:17px;font-weight:700;line-height:.8;margin-right:3px;transform:translateY(-1px)}
   .tophome:active{background:#DCEEFF}
-  /* v72: 우측 상단 '바로장보기' — '공유하기/홈 화면에 추가' 왼쪽의 주황 필 (바로 쿠팡 장보기로 연결) */
-  .toppill.topshop{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
-    background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(14,95,214,.24)}
-  .toppill.topshop:active{background:var(--acc-dk);border-color:var(--acc-dk)}
-  /* v89.19: 우측 액션 묶음 — 바로장보기 왼쪽 여백을 자동으로 밀어 '바로장보기 ─ 6px ─ 공유하기/홈 화면에 추가'로 오른쪽 끝에 붙인다 */
-  #topShop{margin-left:auto}
+  /* v89.78: '바로장보기'(#topShop) 삭제 — 우측 액션 묶음은 찜(#topWish{margin-left:auto})이 오른쪽 끝으로 밀고 공유하기/홈 화면에 추가가 6px 간격으로 밀착 */
   .toppill{flex:0 0 auto;border:1px solid var(--card-border);background:rgba(255,255,255,.92);color:var(--ink);
     border-radius:999px;padding:9px 14px;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
     cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(22,75,150,.06)}
   .toppill:active{background:#fff}
-  /* v72: 390px 한 줄에 로고 · 메리 크리스마스(또는 ‹ 홈으로) · 바로장보기 · 홈 화면에 추가/공유하기가 겹치지·줄바꿈되지 않게 */
+  /* v72: 390px 한 줄에 로고 · 메리 크리스마스(또는 ‹ 홈으로) · 찜 · 홈 화면에 추가/공유하기가 겹치지·줄바꿈되지 않게 */
   @media(max-width:430px){
     .brandrow{gap:6px}
     .toplogo{width:88px}
@@ -764,7 +759,6 @@
     .toppill{padding:8px 9px;font-size:10.5px;letter-spacing:-.3px}
     .tophome{height:32px;padding:0 10px 0 8px;font-size:11px;margin:0 0 0 0}
     .tophome .chev{font-size:15px;margin-right:2px}
-    .topshop{padding:8px 9px}
   }
   @media(max-width:360px){
     .brandrow{gap:6px}
@@ -1475,7 +1469,7 @@
   .trow .tlink{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#0B4FC4;background:#EAF4FF;border:1px solid #BFDCFF;
     padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.5;text-decoration:none}
   .trow .tlink.alt{color:#0B4FC4;background:#E1F0FF;border-color:#B9E2D4}
-  /* v89.36: 주방 필수템 — 이슈 가전 100종 카드(가격 + 인기상품 구경하기 직링크 오른쪽 정렬) */
+  /* v89.36: 주방 필수템 — 이슈 가전 100종 카드(가격 + 인기상품 바로가기 직링크 오른쪽 정렬) */
   #kitList .kprice{font-size:15px;font-weight:900;color:#0B4FC4;letter-spacing:-.3px;white-space:nowrap}
   #kitList .tlink{margin-left:auto}
   #kitList .v2row-th img{background:#fff}
@@ -1588,7 +1582,7 @@
 #cdVideos .ytrow .ytlink{display:inline-flex;align-items:center;height:26px;margin-top:7px;padding:0 10px;border-radius:999px;border:1px solid #B7D8FF;background:#F2F8FF;color:#0B4FC4;font-size:10.5px;font-weight:800;text-decoration:none}
 #cdVideos .ytsecnote{margin:6px 2px 0;font-size:10px;color:var(--sub);font-weight:600;line-height:1.5}
 #cdPriceNote{margin:6px 0 10px;font-size:11.5px;line-height:1.55;color:#0B4FC4;font-weight:700;background:#EEF6FF;border:1px solid #CFE4FF;border-radius:11px;padding:8px 11px;letter-spacing:-.2px;word-break:keep-all}
-/* v89.7: 편의점 품목 단일 '인기상품 구경하기 ↗' 버튼 — 요리 상세(#viewDetail .row .meta .buy)와 같은 알약 */
+/* v89.7: 편의점 품목 단일 '인기상품 바로가기 ↗' 버튼 — 요리 상세(#viewDetail .row .meta .buy)와 같은 알약 */
 #viewConvDetail .crow .buy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.2;color:#0B4FC4;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);text-align:center;border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 6px rgba(30,120,230,.12), inset 0 1px 0 rgba(255,255,255,.70);text-shadow:none;transition:none}
 #viewConvDetail .crow .buy:active{transform:translateY(1px);filter:brightness(.98);box-shadow:0 0 1px rgba(20,90,200,.16), 0 1px 3px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.18)}
 
@@ -1879,19 +1873,12 @@
 #viewDetail .sbtn.open:active,#viewDetail .sbtn.open.is-pressed{box-shadow:0 0 1px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.20)}
 #viewDetail .sbtn.open .schev{color:#0D5AD0;transform:rotate(180deg)}
 
-/* ── 인기상품 구경하기 ↗ 버튼 (#viewDetail .row .meta .buy) · 4면 완결 하늘 선 · 알약 ── */
+/* ── 인기상품 바로가기 ↗ 버튼 (#viewDetail .row .meta .buy) · 4면 완결 하늘 선 · 알약 ── */
 #viewDetail .row .meta .buy{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;font-family:inherit;
   font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.2;color:#0B4FC4;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);text-align:center;
   border:1px solid #6FB4FA;border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;
   box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 6px rgba(30,120,230,.12), inset 0 1px 0 rgba(255,255,255,.70);text-shadow:none;transition:none}
 #viewDetail .row .meta .buy:active,#viewDetail .row .meta .buy.is-pressed{transform:translateY(1px);filter:brightness(.98);
-  box-shadow:0 0 1px rgba(20,90,200,.16), 0 1px 3px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.18);text-shadow:none}
-
-/* ── 상단 바로장보기 (#topShop) · 같은 4면 완결 하늘 선 · 알약 ── */
-#topShop.toppill.topshop{display:flex;align-items:center;justify-content:center;text-align:center;
-  background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);border:1px solid #6FB4FA;color:#0B4FC4;
-  box-shadow:0 1px 2px rgba(20,90,200,.14), 0 3px 7px rgba(30,120,230,.16), inset 0 1px 0 rgba(255,255,255,.70);text-shadow:none;transition:none}
-#topShop.toppill.topshop:active,#topShop.toppill.topshop.is-pressed{transform:translateY(1px);filter:brightness(.98);
   box-shadow:0 0 1px rgba(20,90,200,.16), 0 1px 3px rgba(30,120,230,.12), inset 0 1px 2px rgba(120,170,240,.18);text-shadow:none}
 
 /* ══ preview-shorts v6 전용: 모션 6종 + 찜 + 인분 스테퍼 (3안 하늘색) ══ */
@@ -2124,13 +2111,13 @@ button,a,[role="button"],input,textarea,select,label,.tile,.toby-btn,.toby-bubbl
 <style id="v8964-css">
 /* ═══════════════════════════════════════════════════════════════════════════
    v89.64 (2026-12-29) — 태진님 최종 승인 「최종 마스터」 390px 리뉴얼
-   · 홈: 헤더(♥ 찜·바로장보기·홈 화면에 추가) · seamless split 영상 배너(5문구)
+   · 홈: 헤더(♥ 찜·홈 화면에 추가) · seamless split 영상 배너(5문구)
          · 3D 아이콘 1·2페이지 스와이프 · 2열 큰 사진 카드(오늘의 레시피)
          · 하단 5탭 내비 없음
    · 상세: 45% 히어로 · 실측 메타·가격 · 핵심 재료 카드 · 하단 고정 듀얼 CTA
    기존 기능(검색·전체요리·제철·편의점·주방·뉴스·찜·오류신고·유튜브)은 그대로.
    ═══════════════════════════════════════════════════════════════════════════ */
-/* ── 1. 헤더 — ♥ 찜 + 바로장보기 + 홈 화면에 추가 ───────────────────────── */
+/* ── 1. 헤더 — ♥ 찜 + 홈 화면에 추가 (v89.78 바로장보기 삭제) ───────────── */
 header.topbar{padding:5px 0 1px}
 .brandrow .toplogo,.brandrow #topLogo{width:auto;height:33px}
 .brandrow .brand{height:33px}
@@ -2138,8 +2125,6 @@ header.topbar{padding:5px 0 1px}
   box-shadow:0 1px 2px rgba(190,40,70,.10),0 3px 7px rgba(220,70,100,.12),inset 0 1px 0 rgba(255,255,255,.8)}
 #topWish svg{width:11.5px;height:11.5px}
 #topWish:active{transform:scale(.96)}
-#topShop.toppill.topshop{margin-left:0;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border:1px solid #6FB4FA;border-radius:999px;background:linear-gradient(180deg,#FFFFFF 0%,#D7EAFF 100%);color:var(--acc-dk);font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.3px;line-height:1;text-decoration:none;white-space:nowrap;
-  box-shadow:0 1px 2px rgba(20,90,200,.14),0 3px 7px rgba(30,120,230,.16),inset 0 1px 0 rgba(255,255,255,.70)}
 .brandrow #topInstall{height:30px;padding:0 10px;border-color:var(--card-border);background:rgba(255,255,255,.92);color:var(--ink);font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.3px;border-radius:999px;box-shadow:0 2px 8px rgba(22,75,150,.06)}
 #topUtils{display:none !important}
 
@@ -2344,7 +2329,7 @@ body.v-detail header.topbar{display:none}
 .shop-row a{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--acc-dk);text-decoration:none;border:1px solid #A9D3FF;border-radius:8px;padding:3px 6px;background:#F4FAFF}
 @media (max-width:360px){
   .brandrow .toplogo,.brandrow #topLogo{height:29px}
-  .brandrow #topWish,.brandrow #topShop.toppill.topshop,.brandrow #topInstall{height:28px;padding:0 8px;font-size:9.8px}
+  .brandrow #topWish,.brandrow #topInstall{height:28px;padding:0 8px;font-size:9.8px}
   #viewDetail #receipt{padding-left:14px;padding-right:14px}
 }
 
@@ -2421,7 +2406,7 @@ body.v-detail header.topbar{display:none}
 #d64Sauces .sauce .core-badge{position:absolute;z-index:9;top:-11px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 10px;border-radius:999px;background:linear-gradient(90deg,#1769FF 0%,#3E9BFF 100%);color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;box-shadow:0 0 0 2px #F4F9FF,0 4px 9px rgba(23,105,255,.34),inset 0 1px 0 rgba(255,255,255,.30);}
 @media (max-width:360px){#d64Sauces .sauce .core-badge{font-size:10.5px;padding:0 8px;}}
 
-/* ══ v89.66: 상세 — ② 전체 재료 목록 가독성 확대(썸네일 68px·글씨 확대·인기상품 구경하기 ↗) ══ */
+/* ══ v89.66: 상세 — ② 전체 재료 목록 가독성 확대(썸네일 68px·글씨 확대·인기상품 바로가기 ↗) ══ */
 #viewDetail .receipt .row3{grid-template-columns:68px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:13px 0}
 #viewDetail .receipt .row3 .ith{margin-top:0;width:68px;height:68px;border-radius:12px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:4px;box-sizing:border-box;object-fit:contain;box-shadow:0 2px 8px rgba(24,108,230,.08)}
 #viewDetail .receipt .row3 .ith.empty{padding:0;border:1.5px solid #CFE4FA;background:#F2F8FF;font-size:20px;color:#6C8CB5}
@@ -2465,7 +2450,8 @@ body.v-detail header.topbar{display:none}
 #convHits.cards64 .cchip.step{background:#EAF4FF;color:#0B4FC4;border:1px solid #D3E6FF}
 
 /* ══ v89.69: 상세 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄(상품가격 → 그램수/용량 → 소분금액) · 와이드 버튼 · 하단 고정 CTA 제거 ══ */
-#viewDetail .receipt .row3{display:grid;grid-template-columns:98px minmax(0,1fr);gap:13px 14px;align-items:center;padding:18px 0}
+/* v89.78: 재료 줄 '1안 · 슬림 가로' — 줄 padding 18→14px · 행 gap 13→10px(줄 높이 192→169px) · 버튼 32px · 12.5px/800 · radius 10px · #BFDCFF · #FFF→#EAF4FF */
+#viewDetail .receipt .row3{display:grid;grid-template-columns:98px minmax(0,1fr);gap:10px 14px;align-items:center;padding:14px 0}
 #viewDetail .receipt .row3 .ith{grid-column:1;grid-row:1;margin-top:0;width:98px;height:98px;border-radius:20px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:6px;box-sizing:border-box;object-fit:contain;box-shadow:0 3px 10px rgba(24,108,230,.10)}
 #viewDetail .receipt .row3 .ith.empty{padding:0;font-size:30px;background:#F2F8FF}
 #viewDetail .receipt .row .s2info{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column}
@@ -2478,7 +2464,7 @@ body.v-detail header.topbar{display:none}
 #viewDetail .receipt .row .s2price .s2sep{font-size:12px;font-weight:700;color:#9DB2CC;line-height:1.2}
 #viewDetail .receipt .row .s2price .won{align-self:baseline;padding:0;text-align:left;font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.45px;line-height:1.2;color:#1769FF;white-space:nowrap;font-variant-numeric:tabular-nums}
 #viewDetail .receipt .row .meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:0}
-#viewDetail .receipt .row .meta .buy{flex:1 1 100%;width:100%;height:44px;margin-left:0;padding:0 12px;gap:5px;justify-content:center;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-.35px;line-height:1;white-space:nowrap}
+#viewDetail .receipt .row .meta .buy{flex:1 1 100%;width:100%;height:32px;margin-left:0;padding:0 10px;gap:4px;justify-content:center;border-radius:10px;border:1px solid #BFDCFF;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);color:#0B4FC4;font-size:12.5px;font-weight:800;letter-spacing:-.3px;line-height:1;white-space:nowrap;box-shadow:0 1px 2px rgba(20,90,200,.06)}
 #viewDetail .receipt .row .meta .cutwrap{margin-top:0}
 #viewDetail #moreIng.sbtn{height:54px;margin:12px 0 4px;border-radius:16px;font-size:15px;letter-spacing:-.45px}
 #viewDetail #moreIng .sico{font-size:18px}
@@ -2607,7 +2593,7 @@ body.v-detail header.topbar{display:none}
   }catch(err){}
 })();
 </script>
-<!-- v81: 쿠팡 파트너스 대가성 고지 — 문서 최상단 첫 줄. 스플래시·상단바·로고·사진·'바로장보기' 링크보다 앞에 둔다. -->
+<!-- v81: 쿠팡 파트너스 대가성 고지 — 문서 최상단 첫 줄. 스플래시·상단바·로고·사진보다 앞에 둔다. -->
 <div class="affbar" id="affBar" role="note" aria-label="쿠팡 파트너스 활동 대가성 고지"><p><b class="affbar-tag">광고</b> 이 서비스는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <!-- 앱 첫 진입 스플래시 — 이 탭 세션에서 처음 한 번만. 흰 바탕 가운데 로고·부제·서브 문구만 -->
 <div class="splash" id="splash" role="status" aria-label="밥값 시작 화면">
@@ -2676,8 +2662,6 @@ window.logoFail = function(img){
       <!-- v72: 4개 탭 화면에서만 표시 — '메리 크리스마스' 자리를 '‹ 홈으로' 필 버튼으로 바꾼다 -->
       <button class="tophome" id="topHome" type="button" hidden aria-label="홈으로"><span class="chev" aria-hidden="true">‹</span>홈으로</button>
       <button class="toppill topwish" id="topWish" type="button" aria-label="찜한 요리 목록 열기"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3s-7.3-4.5-7.3-9.9A4.1 4.1 0 0112 7.6a4.1 4.1 0 017.3 2.8c0 5.4-7.3 9.9-7.3 9.9z"/></svg>찜</button>
-      <!-- v72: 우측 상단 '공유하기/홈 화면에 추가' 바로 왼쪽 — 누르면 바로 쿠팡 파트너스 장보기 링크로 연결 -->
-      <a class="toppill topshop" id="topShop" href="https://link.coupang.com/a/jz0sMaaSBg" target="_blank" rel="noopener" data-ck="shop" aria-label="바로장보기 — 쿠팡 파트너스 제휴 링크로 이동" title="쿠팡 파트너스 제휴 링크">바로장보기</a>
       <button class="toppill" id="topInstall" type="button" aria-label="홈 화면에 추가">홈 화면에 추가</button>
     </div>
     <nav class="utils" id="topUtils" aria-label="화면 바로가기">
@@ -3150,7 +3134,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.77";
+const APP_VER = "babgap-v89.78";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -4038,13 +4022,13 @@ function goConv(){
   loadConv();
 }
 
-/* v89.7: 편의점 품목 쿠팡 링크 — 요리 상세와 같은 단일 '인기상품 구경하기 ↗' 버튼.
+/* v89.7: 편의점 품목 쿠팡 링크 — 요리 상세와 같은 단일 '인기상품 바로가기 ↗' 버튼.
    링크는 쿠팡 파트너스 인기 상품(서버가 _popular_of 로 같은 상품으로 맞춘 it.url · 없으면 공식 링크 it.l). */
 function convBuyLink(it){
   /* v89.15: 공용 메인 링크(jz0sMaaSBg) fallback 제거 — 링크가 없으면 버튼을 내리지 않는다 */
   const href = it.url || it.l || "";
   if(!href) return "";
-  return '<a class="buy" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(href) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>';
+  return '<a class="buy" data-ck="conv" data-ing="' + escAttr(it.n || "") + '" href="' + escAttr(href) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 바로가기 ↗</a>';
 }
 
 function renderConv(d){
@@ -4121,8 +4105,8 @@ function seaShopLink(s, name, cls){
   const a = document.createElement("a");
   a.className = cls || "seabuy";
   a.href = s.url; a.target = "_blank"; a.rel = "sponsored nofollow noopener";
-  a.textContent = "인기상품 구경하기 ↗";
-  a.setAttribute("aria-label", (name || "") + " 인기상품 구경하기 — 쿠팡");
+  a.textContent = "인기상품 바로가기 ↗";
+  a.setAttribute("aria-label", (name || "") + " 인기상품 바로가기 — 쿠팡");
   a.setAttribute("data-ck", "season"); a.setAttribute("data-ing", name || "");
   a.addEventListener("click", e => e.stopPropagation());
   return a;
@@ -6028,7 +6012,7 @@ function renderData(d){
     if(_prodWon) _pParts.push(_prodWon);
     const priceLine = _pParts.length ? '<div class="s2price">' + _pParts.join('<span class="s2sep">·</span>') + '</div>' : "";
     const buy = it.url
-      ? '<a class="buy" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>'
+      ? '<a class="buy" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 바로가기 ↗</a>'
       : "";
     const cutHtml = cutBox(it.prod || it.n);
     const metaHtml = (buy || cutHtml) ? '<div class="meta">' + buy + cutHtml + '</div>' : "";
@@ -6253,7 +6237,7 @@ function renderData(d){
       LAST_SHARE.del = _delMid; LAST_SHARE.deliv = d.deliv || [0,0];
     }
   } else {
-    /* v89.18: 배달 비교 대신 '집밥 원가' 카드 + '남은 재료로…' 카드 (재료 목록의 인기상품 구경하기 ↗ 로 이어진다) */
+    /* v89.18: 배달 비교 대신 '집밥 원가' 카드 + '남은 재료로…' 카드 (재료 목록의 인기상품 바로가기 ↗ 로 이어진다) */
     if(shock){ shock.hidden = true; shock.innerHTML = ""; }
     if(cmpSlot){ cmpSlot.hidden = true; cmpSlot.innerHTML = ""; }
     if(ndBlock){
@@ -7476,7 +7460,7 @@ const KIT = [
    img:"https://ads-partners.coupang.com/image1/V3MACSG53h9ONVB7V4pEGRQpin_3kPpMxlfwzyU3Nfee9XXSS4bN9kmC2nXToMkRaN55yG2dzKEd3rRxtdxmyXolrBHKLuXjOC4nDY_JxnvhPXP1zGBBZp_0qOvirKVyPu1IHtUVj7GHOacAaMW5ekkoCoDlk7oYwBZ3bHgd9ekJwwMDXZ2u0auzurX5n4bdRFCwqtshpiF28GUbb6wbQFNHZCOqeKwpJjIlFj-GaCRvghLnmNTy4d88zT9w-6CzQQloEhFfrj7dC6u1B_pbiacFo-2fQnylXFuHbskSPQlMqdB5OU4-KPtc9Y2fmrmdUnyzz0yOakL8D1RnH5fuRkG1evJp4clV6CFGhEpt3x80WyRkVCc2nSKxuxdz_zPqPbPhjWY0mOBuvGXg1yO3o769P6CxJuaKU4VtHVHUSJHFJdhuXp_7NGTPAzcEhDeQkWUT_Pr7AUg0KOlC4tDayAFjgudDBc64GNAkUlpL9ggI-KzgVOQIKGP_nKLrhSNKkufV0xosvZibfSUjaf5urci2H7i6bIlkCPxWuuYwsgMdepc7W_z3UaUx2uINmyDLRBC59GJW9yb-"}
 ];
 
-/* v89.36: 주방 필수템 = 이슈 가전 100종 — 카드(번호·분류·이슈 1줄·배송 배지·가격·인기상품 구경하기 직링크) */
+/* v89.36: 주방 필수템 = 이슈 가전 100종 — 카드(번호·분류·이슈 1줄·배송 배지·가격·인기상품 바로가기 직링크) */
 function kitCard(x){
   return '<article class="v2row trow">' +
     '<div class="v2row-th"><img loading="lazy" decoding="async" src="' + escAttr(x.img) + '" alt="' + escAttr(x.name) + '">' +
@@ -7487,7 +7471,7 @@ function kitCard(x){
       '<b class="v2row-name">' + escHtml(x.name) + '</b>' +
       '<p class="v2row-meta">' + escHtml(x.point) + '</p>' +
       '<div class="v2row-price"><span class="kprice">' + Number(x.price).toLocaleString("ko-KR") + '원</span>' +
-        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.name) + '" href="' + escAttr(x.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 구경하기 ↗</a>' +
+        '<a class="tlink alt" data-ck="tool" data-tool="' + escAttr(x.name) + '" href="' + escAttr(x.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 바로가기 ↗</a>' +
       '</div>' +
     '</div></article>';
 }
@@ -7824,7 +7808,7 @@ function renderD64Core(d){
         '<div class="s-prod">' + escHtml(prod) + '</div>' +
         '<div class="s-rows"><span class="s-cost">' + won(it.cost) + '</span>' + (Number(it.price) > 0 ? '<span class="s-pack">/ 쿠팡 ' + won(it.price) + '</span>' : '') + '</div>' +
       '</div>' +
-      (url ? '<a class="s-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener sponsored nofollow" data-ck="ing">인기상품 구경하기 ' + EXT + '</a>' : '<span class="s-btn">인기상품 구경하기</span>') +
+      (url ? '<a class="s-btn" href="' + escAttr(url) + '" target="_blank" rel="noopener sponsored nofollow" data-ck="ing">인기상품 바로가기 ' + EXT + '</a>' : '<span class="s-btn">인기상품 바로가기</span>') +
       '<span class="fx-sheen" aria-hidden="true"></span>' +
     '</div>';
   }).join("");

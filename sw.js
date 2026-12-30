@@ -179,7 +179,8 @@
 // v89.75: 💡 상세 「한 끗을 내는 핵심 재료」 → 「요리의핵심」 배지 — 꿀팁 기능성 재료 1순위 147종(잡내잡기·부드럽게·바삭함·식감·감칠맛·윤기·단짠·산뜻함) + 특수 한 끗 소스 2순위 396종(한끗소스) · card 상단 중앙 알약 배지 · 나머지 736종 섹션 숨김 · 데이터 data/core_tips.json
 // v89.76: 📈 유튜브 황금레시피 TOP100 9종 로테이션 — 동지팥죽·꼬막무침·김계란국·소고기 들깨 미역국·울면·양념 새우장·목살 찹스테이크·두부 배추말이·막걸리 술빵
 // v89.77: 🍜 얼큰 만두해장국(128만·밥상차려주는남자) TOP100 1위 추가
-const CACHE = "babgap-v89.77";
+// v89.78: 🧭 상단 '바로장보기' 삭제(찜·홈 화면에 추가 우측 정렬 유지) · 상세 재료 줄 '인기상품 바로가기 ↗' 슬림 가로 버튼(32px·12.5px·radius 10px)
+const CACHE = "babgap-v89.78";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
