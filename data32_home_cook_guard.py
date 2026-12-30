@@ -164,6 +164,10 @@ APPROVED = {
     "ppalgankongnamulmuchim": {
         "sid": "SoQK5gn2VKM",
         "why": "후딱엄마 '반찬가게 사장님' 표현이지만 집밥 콩나물무침 레시피"
+    },
+    "yetnal-tteokbokki-yt": {
+        "sid": "zeHHmj05g4c",
+        "why": "딸세끼 — 제목 '분식집 사장님들 죄송합니다' 클릭베이트 문구지만 설명란에 가정용 옛날떡볶이 완전 레시피(계량·4단계)"
     }
 }
 

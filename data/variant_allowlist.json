@@ -511,6 +511,16 @@
    "sid": "W7sDf8HUISM",
    "verdict": "OK",
    "reason": "'꼬지 대신 파스타면으로 고정하는 방법' 문구 — 일반 새우전 조리 팁(변형 아님)"
+  },
+  "sogogi-paengibeoseot-mari-yt": {
+   "sid": "wvXyHd1RntY",
+   "verdict": "OK",
+   "reason": "'물 대신 이것' 제목 문구 — 설명란 소스는 간장·맛술·물 베이스의 일반 소고기 팽이버섯말이(변형 아님)"
+  },
+  "dubu-gui-yt": {
+   "sid": "z1ND9MKCQsQ",
+   "verdict": "OK",
+   "reason": "'다이어트 두부구이' 링크 문구 — 조리법은 된장참깨 소스 두부구이 그대로(변형 아님)"
   }
  },
  "pending": {}
