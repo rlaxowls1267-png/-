@@ -188,7 +188,8 @@
 // v89.84: 🎁 연말연초 선물세트 — 홈 진입 배너(cat64 아래) + viewGift 단일 화면(필터 탭 없음) · 링크·상품은 data/gift_sets.json · /api/gift_sets 추가 · 뷰에서만 전역 #affBar 숨김(홈 복귀 시 복원)
 // v89.85: 🎯 선물세트 바로가기 3종 CTA 고정폭 124px 칼정렬(x·width·right 0.0px 오차) · 좌측 이모지 → 3D 아이콘(icon_img: 특가 쇼핑백·제철바구니·선물상자) 42px 타일
 // v89.86: 🧹 유튜브 중복 영상 112그룹 138키 숨김(대표 keep 112 유지 · shorts.sid 동일 중복 0) · TOP100 같은 영상 2쌍 정리(중복 hide 5키 제거 · 보관함 5종 복귀 = 100개) · 잔존 교차 2키 dish.video 제거 · menu_index 구값 4키 정합 · /api/catalog 도 hidden 제외 · validate v8986 가드
-const CACHE = "babgap-v89.91";
+// v89.92: 🍽️ 오늘의 레시피 2026-12-31 신규 10종 정식 추가(삼계탕·닭한마리·순대국·얼큰만두국·순살오리탕·치킨크림스튜·쌀국수·참치김치덮밥·참치무조림·치즈무전 → 노출 1,381종 · 매일 오후 3시 새 요리 10종)
+const CACHE = "babgap-v89.92";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)

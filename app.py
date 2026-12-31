@@ -2718,7 +2718,7 @@ _DTITLES = {"data": None, "mtime": 0.0}
 
 
 def _display_titles():
-    """v89.65: data/display_titles.json — 노출 1,271종의 화면 표시 제목(display_title).
+    """v89.65: data/display_titles.json — 노출 1,381종의 화면 표시 제목(display_title).
     원본 name 은 바꾸지 않고 카드·상세 제목에만 이 값을 먼저 쓴다. 파일이 바뀌면 mtime 으로 다시 읽는다."""
     path = os.path.join(DATA_DIR, "data", "display_titles.json")
     try:

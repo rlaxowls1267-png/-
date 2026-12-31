@@ -1,18 +1,18 @@
 {
- "date": "2026-12-30",
- "updated_at": "2026-12-30T15:38:39+09:00",
+ "date": "2026-12-31",
+ "updated_at": "2026-12-31T15:34:37+09:00",
  "label": "매일 오후 3시 새 요리 10종",
  "rule": "새 요리는 항상 식사·식사대용 — 디저트·음료·빵·간식 제외",
  "items": [
-  "jeonjareinji-sundubu-geuratang-yt",
-  "brokoli-dubu-jjim-yt",
-  "damyo-mandu-yt",
-  "pyogo-sogogi-mubap-yt",
-  "gaji-jorim-yt",
-  "bomdong-haemul-nurungji-tang-yt",
-  "soseji-gyran-bokkeumbap-yt",
-  "ham-chijeu-yangbaechu-jeon-yt",
-  "buldak-chamchi-mayo-gimbap-yt",
-  "albaechu-geuratang-yt"
+  "chamchi-mu-jorim-yt",
+  "dak-hanmari-yt",
+  "chijeu-mujeon-yt",
+  "chikin-cream-stew-yt",
+  "sundae-guk-yt",
+  "ssal-guksu-yt",
+  "eolkeun-mandu-guk-yt",
+  "chamchi-gimchi-deopbap-yt",
+  "samgyetang-yt",
+  "sunsal-ori-tang-yt"
  ]
 }

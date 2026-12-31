@@ -1,8 +1,8 @@
 {
- "version": "babgap-v89.90",
+ "version": "babgap-v89.92",
  "updated": "2026-12-31",
- "count": 1371,
- "note": "노출 전체요리 1,371종(편의점 레시피 제외)의 카드·상세 표시 제목. 원본 name 은 검색·링크·내부 매칭용으로 그대로 보존하며, 화면 제목은 이 display_title 을 먼저 쓴다. top100_extra 는 홈 TOP100 탭에만 뜨는 18종(전체요리 카탈로그 1,371종 밖)의 표시 제목이다.",
+ "count": 1381,
+ "note": "노출 전체요리 1,381종(편의점 레시피 제외)의 카드·상세 표시 제목. 원본 name 은 검색·링크·내부 매칭용으로 그대로 보존하며, 화면 제목은 이 display_title 을 먼저 쓴다. top100_extra 는 홈 TOP100 탭에만 뜨는 18종(전체요리 카탈로그 1,381종 밖)의 표시 제목이다.",
  "items": {
   "puding": "달콤 부드러운 우유 푸딩",
   "tiramisu": "마스카포네 치즈 티라미수",
@@ -1374,7 +1374,17 @@
   "kkaennip-kongnamul-muchim-yt": "깻잎 넣고 아삭한 콩나물무침",
   "hanip-saeu-buchujeon-yt": "한입 크기 바삭한 새우 부추전",
   "jongikeop-gyeranbbang-yt": "종이컵으로 굽는 폭신 계란빵",
-  "ssalgaru-gochu-twigim-yt": "바삭한 쌀튀김가루 오이고추튀김"
+  "ssalgaru-gochu-twigim-yt": "바삭한 쌀튀김가루 오이고추튀김",
+  "chamchi-mu-jorim-yt": "무에 참치 듬뿍 참치무조림",
+  "dak-hanmari-yt": "뽀얀 국물 닭한마리",
+  "chijeu-mujeon-yt": "쫀득 고소 치즈무전",
+  "chikin-cream-stew-yt": "연말 홈파티 치킨크림스튜",
+  "sundae-guk-yt": "들깨 향 솔솔 순대국",
+  "ssal-guksu-yt": "5분 완성 쌀국수 한 그릇",
+  "eolkeun-mandu-guk-yt": "칼칼 얼큰만두국 한 그릇",
+  "chamchi-gimchi-deopbap-yt": "밥도둑 참치김치덮밥",
+  "samgyetang-yt": "속 든든한 삼계탕 한 그릇",
+  "sunsal-ori-tang-yt": "들깨 듬뿍 순살오리탕"
  },
  "top100_extra": {
   "albaechu-deulkkae-muchim-yt": "아삭 고소한 알배추 들깨무침",
