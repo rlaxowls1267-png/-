@@ -11,6 +11,7 @@ v89.60: 오늘의 레시피 2026-12-28 신규 9종 정식 추가 → 노출 1,25
 v89.71: 오늘의 레시피 2026-12-29 신규 10종 정식 추가 → 노출 1,261종.
 v89.83: 오늘의 레시피 2026-12-30 신규 10종 정식 추가 → 노출 1,271종.
 v89.92: 오늘의 레시피 2026-12-31 신규 10종 정식 추가 → 노출 1,381종.
+v89.93: 도자기 계란찜 신규 1종 정식 추가 → 노출 1,382종.
 
 입력 (읽기만):
   data/shorts.json      노출 1,715종 목록(키) + 쇼츠 조회수(views)
@@ -173,7 +174,7 @@ def main():
     assert not unknown, "알 수 없는 구분: %s" % unknown[:5]
     empty = [c for c in CATS if counts.get(c, 0) == 0]
     assert not empty, "빈 구분: %s" % empty
-    assert sum(counts.values()) == len(rows) == 1381, (sum(counts.values()), len(rows))
+    assert sum(counts.values()) == len(rows) == 1382, (sum(counts.values()), len(rows))
 
     out = {
         "updated": str(shorts_doc.get("updated") or ""),

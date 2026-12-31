@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-31",
- "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거. · 2026-12-28 v89.54: Wave 8 국민 메뉴 복구 139종 중 같은 요리 오탐 14종 approved 등록. · v89.55: Wave 9 숨김 69종 allowlist 정리(approved 6·pending 0 제거). · v89.56: Wave 10 숨김 40종 allowlist 정리(approved 2·pending 0 제거). · v89.57: Wave 11 숨김 52종 allowlist 정리(approved 10·pending 0 제거). · v89.58: Wave 12 숨김 49종 allowlist 정리(approved 3·pending 0 제거). · v89.59: Wave 13 숨김 74종 allowlist 정리(approved 7·pending 0 제거). · 2026-12-30 v89.83: 오늘의 레시피 신규 10종 중 제목에 식사대용·비유 표현(대신)이 있는 3종 approved 등록.",
+ "note": "v89.29 + hold11: 보류 11종 교체·원문 재구성 반영 — pending 에서 11종 제거(잔여 P2 6종), 제목에 조리 도구·식단 표현이 남는 같은 요리 4종은 approved(REVIEW)로 등록. + v89.32: gopchanggui 교체 영상(에어프라이어 — 앱 레시피와 같은 조리법) approved 추가. + v89.40: 삭제 19종 중 승인돼 있던 kachimyeon·gopchanggui 제거. + v89.42: 2차 전수점검 정리 — 교체 49종·삭제 9종 중 승인 5종(dalgaseumsalnaengchae·deunggalbisogeumgui·milpoeyu·sangchugeotjeoli·tofu-stirfry)·보류 6종(egeusaelreodeu·sotbap·chaesojeon·oksusuchijeuppang·kwesadia·yeoneomulhoe) 제거. · 2026-12-28 v89.54: Wave 8 국민 메뉴 복구 139종 중 같은 요리 오탐 14종 approved 등록. · v89.55: Wave 9 숨김 69종 allowlist 정리(approved 6·pending 0 제거). · v89.56: Wave 10 숨김 40종 allowlist 정리(approved 2·pending 0 제거). · v89.57: Wave 11 숨김 52종 allowlist 정리(approved 10·pending 0 제거). · v89.58: Wave 12 숨김 49종 allowlist 정리(approved 3·pending 0 제거). · v89.59: Wave 13 숨김 74종 allowlist 정리(approved 7·pending 0 제거). · 2026-12-30 v89.83: 오늘의 레시피 신규 10종 중 제목에 식사대용·비유 표현(대신)이 있는 3종 approved 등록. · 2026-12-31 v89.93: 도자기 계란찜(dojagi-gyeranjjim-yt) 제목 '전자레인지'=조리 도구 표기 approved 등록(같은 계란찜).",
  "approved": {
   "tanghuru": {
    "sid": "923Kr2Tv12E",
@@ -556,6 +556,11 @@
    "sid": "DtP_fCzouBQ",
    "verdict": "OK",
    "reason": "제목 '통조림 국물째 부으면 안 돼요' 문구 — '통조림'의 '조림'이 형태어로 오탐된 것. 요리는 꽁치 김치찌개(찌개) 그대로(변형 아님)"
+  },
+  "dojagi-gyeranjjim-yt": {
+   "sid": "eXjjUqZaIkE",
+   "verdict": "OK",
+   "reason": "제목 '전자레인지' = 조리 도구 표기 — 같은 계란찜(계란 4개·뜨거운 물 200ml·참치액 1큰술, 전자레인지 1분×3회) 조리법 변형 아님"
   }
  },
  "pending": {}
