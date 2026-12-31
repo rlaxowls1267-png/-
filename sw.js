@@ -190,7 +190,7 @@
 // v89.86: 🧹 유튜브 중복 영상 112그룹 138키 숨김(대표 keep 112 유지 · shorts.sid 동일 중복 0) · TOP100 같은 영상 2쌍 정리(중복 hide 5키 제거 · 보관함 5종 복귀 = 100개) · 잔존 교차 2키 dish.video 제거 · menu_index 구값 4키 정합 · /api/catalog 도 hidden 제외 · validate v8986 가드
 // v89.92: 🍽️ 오늘의 레시피 2026-12-31 신규 10종 정식 추가(삼계탕·닭한마리·순대국·얼큰만두국·순살오리탕·치킨크림스튜·쌀국수·참치김치덮밥·참치무조림·치즈무전 → 노출 1,381종 · 매일 오후 3시 새 요리 10종)
 // v89.93: 🍮 도자기 계란찜(dojagi-gyeranjjim-yt · 하람키친 eXjjUqZaIkE 449만뷰) 신규 1종 — 계란 4개·뜨거운 물 200ml(1:1)·참치액 1큰술·기포 제거·전자레인지 1분×3회 → 노출 1,382종 · core B1 참치액
-const CACHE = "babgap-v89.93";
+const CACHE = "babgap-v89.94";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
