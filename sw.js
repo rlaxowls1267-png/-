@@ -192,7 +192,7 @@
 // v89.93: 🍮 도자기 계란찜(dojagi-gyeranjjim-yt · 하람키친 eXjjUqZaIkE 449만뷰) 신규 1종 — 계란 4개·뜨거운 물 200ml(1:1)·참치액 1큰술·기포 제거·전자레인지 1분×3회 → 노출 1,382종 · core B1 참치액
 // v89.95: 🍽️ 오늘의 레시피 2027-01-01 신규 10종 정식 추가(차돌양배추덮밥·새우감바스파스타·소갈비찜·베이컨마늘파스타·소불고기전골·두부버섯들깨탕·스팸두부찌개·두부덮밥·명란두부찌개·콩나물된장국 → 노출 1,392종 · 매일 오후 3시 새 요리 10종)
 // v89.96: 🛒 재료 목록 — 쿠팡 실제 상품명(prod)을 15px/800 메인 제목으로 승격(최대 3줄 · it.url 링크) · 재료·계량은 파란 칩 · 84px 실물 썸네일 · 소분 0원 숨김 · 카드 하단 전폭 파란 그라데이션 '쿠팡에서 보기 ›' 버튼 (태진님 승인 390px 시안 그대로 · 데이터 무변경)
-const CACHE = "babgap-v89.96";
+const CACHE = "babgap-v89.97";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
