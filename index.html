@@ -2542,6 +2542,29 @@ body.v-detail header.topbar{display:none}
 #viewDetail .seasonwrap .seasonlabel{margin:2px 6px 2px;font-size:13px}
 #viewDetail .pricebasis{margin-top:10px;font-size:11.5px}
 
+/* ══ v89.96: 재료 목록 — 쿠팡 실제 상품명(prod) 메인 제목 승격(15px/800 · 3줄) · 재료·계량은 파란 칩 · 84px 썸네일 · 소분 0원 숨김 · '쿠팡에서 보기 ›' 버튼 (태진님 승인 390px 시안 그대로 · 2027-01-01) ══ */
+#viewDetail #rows{display:flex;flex-direction:column;gap:10px;padding:8px 0 2px}
+#viewDetail #receipt .pcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:7px 12px;align-items:start;padding:11px 12px 12px;border:1.5px solid #CFE4FA;border-radius:18px;background:#FFFFFF;box-shadow:0 3px 12px rgba(24,108,230,.08)}
+#viewDetail #seasonWrap .pcard{margin-top:10px}
+#viewDetail #receipt .pthumb{grid-column:1;grid-row:1;width:84px;height:84px;border-radius:16px;border:1.5px solid #CFE4FA;background:#FFFFFF;padding:5px;box-sizing:border-box;object-fit:contain;box-shadow:0 2px 8px rgba(24,108,230,.09);display:block}
+#viewDetail #receipt .pthumb.empty{display:flex;align-items:center;justify-content:center;padding:0;background:#F2F8FF;font-size:24px;font-weight:800;color:#6C8CB5}
+#viewDetail #receipt .pbody{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#viewDetail #receipt .pchip{display:inline-flex;align-items:center;gap:3px;height:21px;max-width:100%;padding:0 8px;border-radius:999px;background:#EAF4FF;border:1px solid #D3E6FF;color:#0B4FC4;font-size:11px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap;box-sizing:border-box}
+#viewDetail #receipt .pchip b{font-size:11px;font-weight:800;letter-spacing:-.25px;color:#0B4FC4;flex:0 0 auto}
+#viewDetail #receipt .pchip .puse{color:#3D6EA8;font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#viewDetail #receipt .pchip em{font-style:normal;font-size:9.5px;font-weight:800;color:#6C8CB5;border:0;padding:0;margin:0 0 0 2px}
+#viewDetail #receipt .ptitle{margin:5px 0 0;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.45px;color:#0F172A;text-decoration:none;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#viewDetail #receipt a.ptitle:active{opacity:.7}
+#viewDetail #receipt .pprice{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;row-gap:1px;margin-top:5px;white-space:nowrap}
+#viewDetail #receipt .pp{font-size:17px;font-weight:900;letter-spacing:-.5px;line-height:1.2;color:#0F172A;text-decoration:none;font-variant-numeric:tabular-nums}
+#viewDetail #receipt .psep{font-size:12px;font-weight:700;color:#9DB2CC;line-height:1.2}
+#viewDetail #receipt .ppack{font-size:13px;font-weight:700;letter-spacing:-.2px;color:#5E7289;line-height:1.2}
+#viewDetail #receipt .pwon{font-size:14.5px;font-weight:800;letter-spacing:-.4px;color:#1769FF;line-height:1.2;font-variant-numeric:tabular-nums}
+#viewDetail #receipt .pcard .cutwrap{grid-column:1 / -1;margin-top:0;min-width:0}
+#viewDetail #receipt .pbtn{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:3px;height:34px;border-radius:11px;background:linear-gradient(180deg,#2E86FF 0%,#1769FF 100%);color:#FFFFFF;font-size:12.5px;font-weight:800;letter-spacing:-.3px;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 6px rgba(23,105,255,.28),inset 0 1px 0 rgba(255,255,255,.24)}
+#viewDetail #receipt .pbtn:active{transform:translateY(1px);filter:brightness(.98)}
+#viewDetail #receipt .pbtn svg{width:11px;height:11px;flex:0 0 auto}
+
 /* ══ v89.73: 홈 2열 카드 간격 — 1줄 제목 아래 빈 줄 제거(22px→4px · 2줄 제목 변화 없음) + 4개 특화 화면 내부 탭 3D 슬림 세로형 + 제철 2열 빅 카드 ══ */
 #viewHome #v2Grid.cards64 .dcard-title{min-height:0}
 
@@ -3216,7 +3239,7 @@ const $ = id => document.getElementById(id);
 /* v46: 이 HTML 의 버전 — 서버 /api/_version 과 비교해 다르면 스스로 새 버전으로 갈아탄다 */
 function safeImg(u){ u = (u && typeof u === "string") ? u : ""; return u.indexOf("/static/") === 0 ? u : ""; }
 function bustImg(u){ u = safeImg(u); return (u && u.indexOf("/static/viral/") === 0 && u.indexOf("?") === -1) ? (u + "?v=64") : u; }
-const APP_VER = "babgap-v89.95";
+const APP_VER = "babgap-v89.96";
 
 /* v89.18: 배달값 비교 UI 스위치 — false 면 배달 비교(#shockBanner·#shopCmp·공유 문구·홈 카드 배지)를 화면에서만 끄고
    '집밥 원가' 카드 + '남은 재료로 내일 뭐 해 먹지?' 카드로 대신한다. 데이터(deliv·fee·deliv_rules.py)는 그대로 둔다.
@@ -5901,9 +5924,9 @@ function applyServings(){
   const total = calcTotalAt(d, n);
   const per = (n === base) ? Number(d.per || Math.round(total / n)) : Math.round(total / n);
   DET.total = total; DET.per = per;
-  document.querySelectorAll("#viewDetail .row3[data-cost]").forEach(function(row){
+  document.querySelectorAll("#viewDetail .pcard[data-cost]").forEach(function(row){
     const c = Number(row.dataset.cost || 0);
-    if(row.dataset.priced === "1" && c > 0) v7SetNum(row.querySelector(".won"), Math.round(c * f), V7_SERV_DUR);
+    if(row.dataset.priced === "1" && c > 0) v7SetNum(row.querySelector(".pwon"), Math.round(c * f), V7_SERV_DUR);
     const ux = row.querySelector(".usex");
     if(ux){ if(f !== 1){ ux.hidden = false; ux.textContent = "×" + (Math.round(f * 100) / 100); } else { ux.hidden = true; ux.textContent = ""; } }
   });
@@ -6077,48 +6100,58 @@ function renderData(d){
     const c = costOf(it);
     sum += c;
     const r = document.createElement("div");
-    r.className = "row row3";
+    r.className = "row pcard";
     const hasCost = !!(it.price && it.cost != null);
     r.dataset.cost = hasCost ? Number(it.cost) : 0;
     r.dataset.priced = hasCost ? "1" : "0";
     const cands = ((it.cands && it.cands.length) ? it.cands
                 : (it.img ? [{img: it.img, url: it.url, prod: it.prod, price: it.price, pack: it.pack}] : [])).filter(c => c && c.img);
     const thumb = cands.length
-      ? '<img class="ith" alt="" loading="lazy" src="' + cands[0].img + '" data-i="0" data-cands="' + escAttr(JSON.stringify(cands)) + '"' +
+      ? '<img class="pthumb" alt="" loading="lazy" src="' + cands[0].img + '" data-i="0" data-cands="' + escAttr(JSON.stringify(cands)) + '"' +
         ' onerror="babgapImgFail(this)">'
-      : '<div class="ith empty">' + escHtml(String(it.n || "").slice(0, 1)) + '</div>';
-    /* v89.69: 재료 목록 2안 — 98px 썸네일 · 이름/계량/가격 3줄 · 가격 줄은 상품가격 → 그램수/용량 → 소분금액 순서 */
+      : '<div class="pthumb empty">' + escHtml(String(it.n || "").slice(0, 1)) + '</div>';
+    /* v89.96: 재료 카드 — 레시피 재료·계량(it.n·it.use)은 상단 작은 파란 칩, 쿠팡 실제 상품명(it.prod)을 15px/800 메인 제목으로 승격(최대 3줄 · it.url 링크 · 비면 it.n 폴백) */
     const _free = isFreeIng(it.n);
     const _hasPrice = Number(it.price) > 0;
     const _prodPrice = _hasPrice
-      ? (it.url
-          ? '<a class="s2prod" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">' + won(it.price) + '</a>'
-          : '<span class="s2prod">' + won(it.price) + '</span>')
+      ? '<span class="pp">' + won(it.price) + '</span>'
       : "";
-    const _prodPack = it.pack ? '<span class="s2pack">' + escHtml(it.pack) + '</span>' : "";
-    const _prodWon = (!_free && _hasPrice)
-      ? '<span class="won" data-pre="소분 " data-suf="원">소분 ' + won(c) + '</span>'
+    const _prodPack = it.pack ? '<span class="ppack">' + escHtml(it.pack) + '</span>' : "";
+    /* v89.96: 소분가가 0원 이하(c <= 0)인 줄은 '소분 0원'을 숨긴다 */
+    const _prodWon = (!_free && _hasPrice && c > 0)
+      ? '<span class="pwon" data-pre="소분 " data-suf="원">소분 ' + won(c) + '</span>'
       : "";
     const _pParts = [];
     if(_prodPrice) _pParts.push(_prodPrice);
     if(_prodPack) _pParts.push(_prodPack);
     if(_prodWon) _pParts.push(_prodWon);
-    const priceLine = _pParts.length ? '<div class="s2price">' + _pParts.join('<span class="s2sep">·</span>') + '</div>' : "";
+    const priceLine = _pParts.length ? '<span class="pprice">' + _pParts.join('<span class="psep">·</span>') + '</span>' : "";
+    /* v89.96: 새 제목·버튼도 기존 클릭 집계(ck=prod · ing=재료명)가 그대로 발화하도록 data-ck·data-ing 유지 */
+    const _ck = ' data-ck="prod" data-ing="' + escAttr(it.n || "") + '"';
+    const _titleTxt = escHtml(String(it.prod || it.n || ""));
+    const _title = it.url
+      ? '<a class="ptitle" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow"' + _ck + '>' + _titleTxt + '</a>'
+      : '<span class="ptitle">' + _titleTxt + '</span>';
+    const _useHtml = useTxt(it) || "";
+    const _chip = '<span class="pchip"><b>' + escHtml(it.n || "") + '</b>' +
+      (_useHtml ? '<span class="puse">· ' + _useHtml + '<span class="usex" hidden></span></span>' : '<span class="usex" hidden></span>') +
+      (it.est ? '<em>어림값</em>' : '') + '</span>';
     const buy = it.url
-      ? '<a class="buy" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow">인기상품 바로가기 ↗</a>'
+      ? '<a class="pbtn" href="' + escAttr(it.url) + '" target="_blank" rel="noopener sponsored nofollow"' + _ck + '>쿠팡에서 보기<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 2.2L8 6 4.2 9.8"/></svg></a>'
       : "";
     const cutHtml = cutBox(it.prod || it.n);
-    const metaHtml = (buy || cutHtml) ? '<div class="meta">' + buy + cutHtml + '</div>' : "";
     r.innerHTML =
       thumb +
-      '<div class="s2info">' +
-        '<div class="nm">' + escHtml(it.n) + '<small>' + useTxt(it) + '<span class="usex" hidden></span>' + (it.est ? '<em>어림값</em>' : '') + '</small></div>' +
+      '<div class="pbody">' +
+        _chip +
+        _title +
         priceLine +
       '</div>' +
-      metaHtml;
+      cutHtml +
+      buy;
     rows.appendChild(r);
     /* v89.9: 재료 줄 금액은 스크롤 대기(0원) 없이 바로 실제 금액으로 표시 — 인분 변경 시 이 값에서 굴러간다 */
-    const _w = r.querySelector(".won"); if(_w && hasCost) _w._num = Number(it.cost);
+    const _w = r.querySelector(".pwon"); if(_w && hasCost) _w._num = Number(it.cost);
   });
   if(!(d.items || []).length){
     if((d.ing || []).length) rows.insertAdjacentHTML("afterbegin", '<div class="hit-note">재료마다 최저가·잘 팔리는 상품 링크를 답니다. 값은 아직 못 구했어요.</div>');
@@ -6143,17 +6176,18 @@ function renderData(d){
     CUTDATA = o.cut;
     const meat = o.cut.meat || "";
     rows.querySelectorAll(".row").forEach(row=>{
-      const nmEl = row.querySelector(".nm");
+      const nmEl = row.querySelector(".pchip b") || row.querySelector(".nm");
       const nm = nmEl ? nmEl.textContent : "";
       if(!cutMatch(nm, meat)) return;
       const box = row.querySelector(".cutwrap") || row.querySelector(".cuts");
-      const meta = row.querySelector(".meta");
       const holder = document.createElement("div");
       holder.innerHTML = cutBox(nm);
       if(box){
         box.replaceWith(holder.firstChild || holder);
-      } else if(meta && holder.firstChild){
-        meta.appendChild(holder.firstChild);
+      } else if(holder.firstChild){
+        /* v89.96: 부위 박스는 카드 안 맨 아래 버튼 앞에 붙인다(전폭 줄) */
+        const _bt = row.querySelector(".pbtn");
+        if(_bt) row.insertBefore(holder.firstChild, _bt); else row.appendChild(holder.firstChild);
       }
     });
   }).catch(()=>{});
@@ -6166,7 +6200,7 @@ function renderData(d){
   LAST_SHARE = {name: d.name || "", basket: basketNoPantry, all: basket, per: per, serv: serv, cost: sum};
 
   /* v39: 메인 재료는 개수와 무관하게 전부 노출 · 양념·조미료는 버튼으로 펼쳐 보기 */
-  const _rowEls = Array.from(rows.querySelectorAll(".row3"));
+  const _rowEls = Array.from(rows.querySelectorAll(".row"));
   const _ih = $("ingHead"), _iht = $("ingHeadTitle"), _ihs = $("ingHeadSub"), _mi = $("moreIng");
   const _SEASON_EXACT = new Set(["간마늘", "감식초", "강황가루", "검은깨", "겨자", "계피", "계피가루", "고추기름", "구운소금", "굴소스", "까나리액젓", "깨", "깨소금", "꽃소금", "꿀", "다시다", "다진 마늘", "다진마늘", "다짐마늘", "된장", "두반장", "들기름", "들깨가루", "땅콩기름", "라유", "레드와인식초", "마늘기름", "마늘소금", "마늘청", "마요네즈", "맛소금", "맛술", "매실식초", "매실엑기스", "매실원액", "매실청", "머스터드", "메이플시럽", "멸치액젓", "모과청", "물엿", "미림", "미원", "미향", "믹스페퍼", "바질가루", "발사믹", "배청", "백설탕", "백후추", "백후추가루", "사과식초", "사과청", "산초기름", "새우젓", "생강청", "설탕", "소금", "소금후추", "식용유", "식초", "쌈장", "아가베시럽", "아보카도오일", "알룰로스", "액젓", "에리스리톨", "엑스트라버진올리브오일", "오레가노", "오레가노가루", "오미자청", "올리고당", "올리브오일", "월계수잎", "유자청", "자일리톨", "재래된장", "정종", "조미료", "조청", "죽염", "쯔유", "찌개된장", "참기름", "참깨", "참치액", "천연조미료", "천일염", "청주", "초고추장", "춘장", "치킨스톡", "카놀라유", "카레가루", "커리가루", "커리파우더", "케첩", "코코넛오일", "콩기름", "토장", "통계피", "통깨", "통후추", "트러플오일", "포도씨유", "핑크솔트", "함초소금", "해바라기유", "현미식초", "현미유", "혼다시", "화이트와인식초", "황설탕", "후추", "후추가루", "후춧가루", "흑설탕", "흑임자", "흑초", "흑후추"]);
   _SEASON_EXACT.add("라면 스프"); _SEASON_EXACT.add("라면스프");  // v42: 쪽파라면 양념 분류
@@ -6505,12 +6539,25 @@ function babgapImgFail(img){
       }
       const pk = row.querySelector(".s2pack");
       if(pk && cands[i].pack) pk.textContent = cands[i].pack;
+      /* v89.96: 상품명(.ptitle)이 메인 제목 · 상품가(.pp) · 규격(.ppack) · 버튼(.pbtn)도 같은 후보 상품으로 맞춘다 */
+      const tt = row.querySelector(".ptitle");
+      if(tt){
+        if(cands[i].prod) tt.textContent = cands[i].prod;
+        if(tt.tagName === "A" && cands[i].url) tt.href = cands[i].url;
+      }
+      const pv = row.querySelector(".pp");
+      if(pv && cands[i].price) pv.textContent = fmtWon(cands[i].price);
+      const pkk = row.querySelector(".ppack");
+      if(pkk && cands[i].pack) pkk.textContent = cands[i].pack;
+      const bt = row.querySelector(".pbtn");
+      if(bt && bt.tagName === "A" && cands[i].url) bt.href = cands[i].url;
     }
     return;
   }
+  const _isP = !!(row && row.querySelector(".pbody"));
   const box = document.createElement("div");
-  box.className = "ith empty";
-  const nm = row && row.querySelector(".nm");
+  box.className = _isP ? "pthumb empty" : "ith empty";
+  const nm = row && (row.querySelector(".pchip b") || row.querySelector(".nm"));
   box.textContent = nm ? String(nm.textContent || "").trim().slice(0, 1) : "";
   img.replaceWith(box);
 }
