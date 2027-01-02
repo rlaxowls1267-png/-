@@ -1,7 +1,7 @@
 {
- "version": "babgap-v89.98",
- "generated_at": "2027-01-02T12:01:51+09:00",
- "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛) + v89.80: 100만+ 54종 설명란 한끗 tip 반영 · A 11종(13장) 승격 · twigimmandu 숨김 + v89.81: 100만 미만 101종 설명란 한끗 tip 반영 · A 16종(19장) 승격 · 고위험 중복 sid 14그룹 18키 연결 해제 + v89.82: 유입 측정 구멍 막기(채널 분류만 변경 — core_tips 내용 변경 없음) + v89.84: 연말연초 선물세트 화면 추가(data/gift_sets.json — core_tips 내용 변경 없음) + v89.85: 선물세트 특가 CTA 3종 고정폭 124px 칼정렬 · 좌측 이모지 → 3D 아이콘 교체(icon_img — core_tips 내용 변경 없음) + v89.87: 신규 요리 100종 1차 Wave 25종(신규 찌개3·국탕3·면4·밥3·볶음3·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,185 · core 647 + v89.88: 신규 요리 100종 2차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,210 · core 672 + v89.89: 신규 요리 100종 3차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,235 · core 697 + v89.90: 신규 요리 100종 4차(최종) Wave 25종(찌개3·국탕7·면2·밥3·볶음1·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 13·B1 12) 신규 배정 → 노출 1,260 · core 722 (누적 100/100 완성) + v89.92: 오늘의 레시피 2026-12-31 신규 10종 정식 추가(삼계탕·닭한마리·순대국·얼큰만두국·순살오리탕·치킨크림스튜·쌀국수·참치김치덮밥·참치무조림·치즈무전) → 노출 1,381 · core_tips 내용 변경 없음(counts visible_total 1,279 · hidden 557) + v89.93: 도자기 계란찜(dojagi-gyeranjjim-yt) B1 한끗소스 '참치액' 1종 추가 → core 723(A 281·B1 442) · 노출 1,382 + v89.95: 오늘의 레시피 2027-01-01 신규 10종 정식 추가(차돌양배추덮밥·새우감바스파스타·소갈비찜·베이컨마늘파스타·소불고기전골·두부버섯들깨탕·스팸두부찌개·두부덮밥·명란두부찌개·콩나물된장국) → 노출 1,392 · core_tips 내용 변경 없음(counts visible_total 1,299 · hidden 576) + v89.98: 대파 닭구이 덮밥(daepa-dalkgui-deopbap-yt) 신규 1종 정식 추가(2027-01-02) → 노출 1,393 · core_tips 내용 변경 없음(counts visible_total 1,309 · hidden 586)",
+ "version": "babgap-v89.99",
+ "generated_at": "2027-01-02T12:28:36+09:00",
+ "source": "hankkeut-tip-upgrade-2026-12-29/diff_all.json + b_option_zero_dishes.json (B1) + audit-shorts-mismatch-2026-12-30 C1 검수 84 후보 → 51종(55장) A 승격 (v89.79) + 0MuBjsG-Jvg 급식대가 된장찌개(참치액젓→감칠맛) + v89.80: 100만+ 54종 설명란 한끗 tip 반영 · A 11종(13장) 승격 · twigimmandu 숨김 + v89.81: 100만 미만 101종 설명란 한끗 tip 반영 · A 16종(19장) 승격 · 고위험 중복 sid 14그룹 18키 연결 해제 + v89.82: 유입 측정 구멍 막기(채널 분류만 변경 — core_tips 내용 변경 없음) + v89.84: 연말연초 선물세트 화면 추가(data/gift_sets.json — core_tips 내용 변경 없음) + v89.85: 선물세트 특가 CTA 3종 고정폭 124px 칼정렬 · 좌측 이모지 → 3D 아이콘 교체(icon_img — core_tips 내용 변경 없음) + v89.87: 신규 요리 100종 1차 Wave 25종(신규 찌개3·국탕3·면4·밥3·볶음3·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,185 · core 647 + v89.88: 신규 요리 100종 2차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,210 · core 672 + v89.89: 신규 요리 100종 3차 Wave 25종(찌개3·국탕4·면4·밥3·볶음3·구이찜3·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 14·B1 11) 신규 배정 → 노출 1,235 · core 697 + v89.90: 신규 요리 100종 4차(최종) Wave 25종(찌개3·국탕7·면2·밥3·볶음1·구이찜4·반찬무침3·간식2) 정식 추가 · core_tips 25종(A 13·B1 12) 신규 배정 → 노출 1,260 · core 722 (누적 100/100 완성) + v89.92: 오늘의 레시피 2026-12-31 신규 10종 정식 추가(삼계탕·닭한마리·순대국·얼큰만두국·순살오리탕·치킨크림스튜·쌀국수·참치김치덮밥·참치무조림·치즈무전) → 노출 1,381 · core_tips 내용 변경 없음(counts visible_total 1,279 · hidden 557) + v89.93: 도자기 계란찜(dojagi-gyeranjjim-yt) B1 한끗소스 '참치액' 1종 추가 → core 723(A 281·B1 442) · 노출 1,382 + v89.95: 오늘의 레시피 2027-01-01 신규 10종 정식 추가(차돌양배추덮밥·새우감바스파스타·소갈비찜·베이컨마늘파스타·소불고기전골·두부버섯들깨탕·스팸두부찌개·두부덮밥·명란두부찌개·콩나물된장국) → 노출 1,392 · core_tips 내용 변경 없음(counts visible_total 1,299 · hidden 576) + v89.98: 대파 닭구이 덮밥(daepa-dalkgui-deopbap-yt) 신규 1종 정식 추가(2027-01-02) → 노출 1,393 · core_tips 내용 변경 없음(counts visible_total 1,309 · hidden 586) + babgap-v89.99 (2027-01-02 core-tips 누락 전수 보완): 노출 1309종 전수 스캔 · 누락 659종 중 643종 보완(A 611·B1 32, 기준 미달 제외 16종) → core 1366종(A 892·B1 474)",
  "label_rules": {
   "A": "꿀팁 기능성 카테고리 → 잡내잡기(odor_removal) · 부드럽게(tenderize) · 바삭함/식감(texture_crisp) · 감칠맛(umami_flavor) · 윤기/단짠/산뜻함(gloss_balance)",
   "B1": "1순위 0개 요리 · 특수 한 끗 소스 10종(굴소스·참치액·쯔유·액젓·치킨스톡·시오콘부·피시소스·트러플오일·발사믹·땅콩버터) 최대 2장 → 한끗소스",
@@ -9,25 +9,82 @@
  },
  "counts": {
   "visible_total": 1309,
-  "shown": 723,
-  "A": 281,
-  "B1": 442,
-  "hidden": 586,
-  "cards_A": 365,
-  "cards_B1": 484,
+  "shown": 1366,
+  "A": 892,
+  "B1": 474,
+  "hidden": -57,
+  "cards_A": 1800,
+  "cards_B1": 521,
   "label_cards": {
-   "한끗소스": 484,
-   "감칠맛": 130,
-   "부드럽게": 32,
-   "산뜻함": 7,
-   "식감": 73,
-   "잡내잡기": 66,
-   "윤기": 26,
-   "바삭함": 23,
-   "단짠": 8
+   "단짠": 94,
+   "감칠맛": 683,
+   "윤기": 289,
+   "한끗소스": 521,
+   "잡내잡기": 243,
+   "산뜻함": 119,
+   "바삭함": 84,
+   "부드럽게": 120,
+   "식감": 168
   }
  },
  "dishes": {
+  "1bun-raboki-yt": {
+   "tier": "A",
+   "ids": [
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "abokadodeopbap": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "abokadomyeongranbibimbap": {
+   "tier": "A",
+   "ids": [
+    "명란",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "abokadosaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "메이플시럽",
+    "홀그레인머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "aehobakbokeum": {
    "tier": "B1",
    "ids": [
@@ -38,6 +95,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "aehobakdeopbap": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "aehobakjjigae": {
@@ -52,6 +127,36 @@
     "umami_flavor"
    ]
   },
+  "aehobakmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "aehobaknamul": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "aehobakyangpabokeum": {
    "tier": "B1",
    "ids": [
@@ -62,6 +167,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "aehopak-yangbaechu-jeon-yt": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "매실청",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "aekjeot-dubu-gui-yt": {
@@ -88,6 +211,24 @@
     "b1_sauce"
    ]
   },
+  "aepeulpai": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "레몬즙",
+    "계피가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "agujjim": {
    "tier": "A",
    "ids": [
@@ -98,6 +239,24 @@
    ],
    "tags": [
     "tenderize"
+   ]
+  },
+  "agwijjim": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "생강",
+    "청주"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "odor_removal"
    ]
   },
   "albaechu-deulkkae-muchim-yt": {
@@ -124,6 +283,36 @@
     "b1_sauce"
    ]
   },
+  "albaechu-geuratang-yt": {
+   "tier": "A",
+   "ids": [
+    "피자치즈",
+    "월계수잎",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "albaechu-tong-geotjeori-yt": {
+   "tier": "B1",
+   "ids": [
+    "멸치액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "albaechugeotjeoli": {
    "tier": "B1",
    "ids": [
@@ -136,6 +325,24 @@
     "b1_sauce"
    ]
   },
+  "albaechumuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "쌈장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "albaegibaechugeotjeoli": {
    "tier": "B1",
    "ids": [
@@ -146,6 +353,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "albap": {
+   "tier": "A",
+   "ids": [
+    "날치알",
+    "후리카게",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "alrioolrio": {
@@ -163,6 +388,33 @@
     "b1_sauce"
    ]
   },
+  "alrioolriopaseuta": {
+   "tier": "A",
+   "ids": [
+    "혼다시",
+    "파르미지아노"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "alrioolriotteokboki": {
+   "tier": "A",
+   "ids": [
+    "다시다"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "altarigimchi": {
    "tier": "B1",
    "ids": [
@@ -173,6 +425,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "amondeumyeolchibokeum": {
+   "tier": "A",
+   "ids": [
+    "잔멸치",
+    "꿀",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "andongjjimdalk": {
@@ -187,6 +457,87 @@
     "b1_sauce"
    ]
   },
+  "anneun-gogumamattang-yt": {
+   "tier": "A",
+   "ids": [
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "arongsataesuyuk": {
+   "tier": "A",
+   "ids": [
+    "겨자",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
+  "arongsataesuyukjeongol": {
+   "tier": "A",
+   "ids": [
+    "겨자",
+    "식초",
+    "팽이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "asakigochudoenjangmuchim": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "참기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "aswi": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "치즈",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "awukguk-yt": {
    "tier": "B1",
    "ids": [
@@ -197,6 +548,54 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "bacon-gyeranbap-mari-yt": {
+   "tier": "A",
+   "ids": [
+    "치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "baechu-gul-jjim-yt": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "버터",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
+  "baechu-naengchae-yt": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "식초",
+    "겨자"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "odor_removal"
    ]
   },
   "baechueomukguk": {
@@ -247,6 +646,18 @@
     "b1_sauce"
    ]
   },
+  "baechumulgimchi": {
+   "tier": "A",
+   "ids": [
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "baechupogigimchi": {
    "tier": "B1",
    "ids": [
@@ -281,6 +692,33 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "baekjongwon-aehobakjeon-yt": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
+  "baekjongwon-bibimramyeon-yt": {
+   "tier": "A",
+   "ids": [
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "baekjongwon-bibimsujebi-yt": {
@@ -355,6 +793,24 @@
     "b1_sauce"
    ]
   },
+  "baekjongwon-galbijjim-yt": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "baekjongwon-galchijorim-yt": {
    "tier": "A",
    "ids": [
@@ -365,6 +821,18 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "baekjongwon-gamjachaejeon-yt": {
+   "tier": "A",
+   "ids": [
+    "전분"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
    ]
   },
   "baekjongwon-gamjaseupeu-yt": {
@@ -403,6 +871,21 @@
     "b1_sauce"
    ]
   },
+  "baekjongwon-gochumaneul-chicken-yt": {
+   "tier": "A",
+   "ids": [
+    "튀김가루",
+    "전분"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "baekjongwon-gogumasaengchae-yt": {
    "tier": "B1",
    "ids": [
@@ -413,6 +896,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "baekjongwon-golbaengimuchim-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "baekjongwon-guundalgyalkaredeopbap-yt": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "식초",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
    ]
   },
   "baekjongwon-jangkalguksu-yt": {
@@ -463,6 +982,18 @@
     "b1_sauce"
    ]
   },
+  "baekjongwon-kongnamulguk-yt": {
+   "tier": "A",
+   "ids": [
+    "콩나물"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "baekjongwon-maneulbokeumbap-yt": {
    "tier": "A",
    "ids": [
@@ -487,6 +1018,24 @@
     "b1_sauce"
    ]
   },
+  "baekjongwon-miyeoknaengguk-yt": {
+   "tier": "A",
+   "ids": [
+    "냉면육수",
+    "들깨가루",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "baekjongwon-moksalseuteikeu-yt": {
    "tier": "B1",
    "ids": [
@@ -499,6 +1048,36 @@
     "b1_sauce"
    ]
   },
+  "baekjongwon-oksusujeon-yt": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "baekjongwon-sogogidoenjangjjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "된장",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "baekjongwon-ttukbaegigyeranjjim-yt": {
    "tier": "A",
    "ids": [
@@ -508,6 +1087,81 @@
     "요리의핵심 - 식감"
    ],
    "tags": [
+    "texture_crisp"
+   ]
+  },
+  "baekjongwon-woorijip-curry-yt": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "baekjongwon-yangbaechujeon-yt": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "baekjongwon-yangpageti-yt": {
+   "tier": "A",
+   "ids": [
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "baeksundaebokeum": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름",
+    "초고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "bajilpeseutopaseuta": {
+   "tier": "A",
+   "ids": [
+    "바질페스토",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
     "texture_crisp"
    ]
   },
@@ -523,6 +1177,18 @@
     "b1_sauce"
    ]
   },
+  "bajirak-haejangguk-yt": {
+   "tier": "A",
+   "ids": [
+    "바지락"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "bajirakkalguksu": {
    "tier": "B1",
    "ids": [
@@ -533,6 +1199,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "bajiraksuljjim": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "바지락"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
    ]
   },
   "bajiraksundubujjigae": {
@@ -548,6 +1229,57 @@
    "tags": [
     "odor_removal",
     "texture_crisp"
+   ]
+  },
+  "bajiraktang": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "청주",
+    "바지락"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "bananapaenkeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "banilrameopin": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
    ]
   },
   "bansuk-gyeran-jang-yt": {
@@ -574,6 +1306,24 @@
     "b1_sauce"
    ]
   },
+  "bapsotyakbap": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "꿀",
+    "계피가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "bassakbulgogi": {
    "tier": "B1",
    "ids": [
@@ -583,6 +1333,48 @@
     "요리의핵심 - 한끗소스"
    ],
    "tags": [
+    "b1_sauce"
+   ]
+  },
+  "bean-sprout-soup": {
+   "tier": "A",
+   "ids": [
+    "새우젓"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "beigeul": {
+   "tier": "A",
+   "ids": [
+    "강력분",
+    "이스트"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "beikeon-maneul-paseuta-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스",
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스",
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce",
     "b1_sauce"
    ]
   },
@@ -610,6 +1402,24 @@
     "b1_sauce"
    ]
   },
+  "benigeonseumontekeuriseutosaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "치즈",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
   "beondegibokeum": {
    "tier": "B1",
    "ids": [
@@ -620,6 +1430,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "beoseot-naembi-bap-yt": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "참기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "beoseotbokeum": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
    ]
   },
   "beoseotbulgogi": {
@@ -649,6 +1495,24 @@
     "b1_sauce"
    ]
   },
+  "beoseotjeon": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "느타리버섯",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "beoseotjeongol": {
    "tier": "B1",
    "ids": [
@@ -673,6 +1537,87 @@
     "b1_sauce"
    ]
   },
+  "beoteoganjanggyeranbap": {
+   "tier": "A",
+   "ids": [
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "beoteokuki": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "beoteoringkuki": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "박력분",
+    "아몬드가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "beurokoli-goguma-saelreodeu-yt": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "알룰로스",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "beurokolridubumuchim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "beurokolrisaeubokeum": {
    "tier": "A",
    "ids": [
@@ -686,6 +1631,60 @@
    "tags": [
     "odor_removal",
     "odor_removal"
+   ]
+  },
+  "bibimbap": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "청주",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "bibimkalguksu": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "식초",
+    "우스터소스"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "bibimmandu": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "biennasosejibokeum": {
@@ -736,6 +1735,42 @@
     "b1_sauce"
    ]
   },
+  "bireumnamulmuchim": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "bokeumgimchi": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "참기름",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "bokeumramyeon": {
    "tier": "B1",
    "ids": [
@@ -760,10 +1795,49 @@
     "b1_sauce"
    ]
   },
+  "bokeungimchi": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "bokkeum-gochujang-yt": {
+   "tier": "A",
+   "ids": [
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "bomb-steamed-egg": {
    "tier": "B1",
    "ids": [
     "멸치액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "bomdong-haemul-nurungji-tang-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
    ],
    "badges": [
     "요리의핵심 - 한끗소스"
@@ -841,6 +1915,33 @@
     "tenderize"
    ]
   },
+  "bori-bap-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "bossam": {
+   "tier": "A",
+   "ids": [
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
   "bossamgimchi": {
    "tier": "B1",
    "ids": [
@@ -865,6 +1966,42 @@
     "tenderize"
    ]
   },
+  "brokoli-dubu-jjim-yt": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "bubble-tea-yt": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "바닐라빈",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "tenderize",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "buchaesal-galbitang-yt": {
    "tier": "B1",
    "ids": [
@@ -887,6 +2024,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "buchugeotjeoli": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "buchugimchi": {
@@ -1003,6 +2155,24 @@
     "b1_sauce"
    ]
   },
+  "bugeotguk-yt": {
+   "tier": "A",
+   "ids": [
+    "북어채",
+    "새우젓",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "bukeo-muchim-yt": {
    "tier": "A",
    "ids": [
@@ -1016,6 +2186,72 @@
    "tags": [
     "odor_removal",
     "tenderize"
+   ]
+  },
+  "buldak-chamchi-mayo-gimbap-yt": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "마요네즈",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "buldak-cream-gomtang-yt": {
+   "tier": "A",
+   "ids": [
+    "체다치즈",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "buleomukgimbap": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "bulgogi-pasta-yt": {
+   "tier": "A",
+   "ids": [
+    "그라나파다노",
+    "노두유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "bulgogibeoseotjeongol": {
@@ -1054,6 +2290,24 @@
     "b1_sauce"
    ]
   },
+  "bungeobbang": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "옥수수전분",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 식감",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "texture_crisp",
+    "tenderize"
+   ]
+  },
   "bunman": {
    "tier": "A",
    "ids": [
@@ -1064,6 +2318,39 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "bunsikjiptteokboki": {
+   "tier": "A",
+   "ids": [
+    "카레가루",
+    "고추장",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "byeongarikong-baechujeon-yt": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "texture_crisp",
+    "gloss_balance"
    ]
   },
   "capellini-gukmul-pasta-yt": {
@@ -1078,6 +2365,18 @@
     "b1_sauce"
    ]
   },
+  "carbogetti-yt": {
+   "tier": "A",
+   "ids": [
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "carbonara": {
    "tier": "B1",
    "ids": [
@@ -1088,6 +2387,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "chadol-doenjang-guksu-yt": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "고추장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "odor_removal"
    ]
   },
   "chadol-doenjang-sulbap-yt": {
@@ -1117,6 +2434,36 @@
     "b1_sauce"
    ]
   },
+  "chadolbakideopbap": {
+   "tier": "A",
+   "ids": [
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
+  "chadolbakidoenjangjjigae": {
+   "tier": "A",
+   "ids": [
+    "고추장",
+    "된장",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "chadolbakisukjubokeum": {
    "tier": "B1",
    "ids": [
@@ -1127,6 +2474,81 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "chadolbakisukjujjim": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "올리고당",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "odor_removal"
+   ]
+  },
+  "chadoldoenjangjjigae": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "고추장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
+  "chaedol-yangbaechu-deopbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "chaesojeon": {
+   "tier": "A",
+   "ids": [
+    "부침가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "chamchi-albap-yt": {
+   "tier": "A",
+   "ids": [
+    "날치알",
+    "참치캔"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "chamchi-dubu-jjageli-yt": {
@@ -1151,6 +2573,21 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "chamchi-gimchi-deopbap-yt": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "chamchi-gyran-bokkeumbap-yt": {
@@ -1207,6 +2644,18 @@
     "b1_sauce"
    ]
   },
+  "chamchi-mu-jorim-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "chamchi-sundubu-jjigae-yt": {
    "tier": "B1",
    "ids": [
@@ -1246,6 +2695,39 @@
     "texture_crisp"
    ]
   },
+  "chamchihambakseuteikeu-yt": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "부침가루",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "chamchijeon": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "부침가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "chamchikimchijjigae-yt": {
    "tier": "B1",
    "ids": [
@@ -1256,6 +2738,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "chamchikkaetipjeon": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "감자전분",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
+  "chamchimayobapbeogeo": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "참치캔",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "chamchimayodeopbap": {
@@ -1270,6 +2788,24 @@
     "b1_sauce"
    ]
   },
+  "chamchimayogimbap": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "마요네즈",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "chamchimiyeokguk": {
    "tier": "A",
    "ids": [
@@ -1282,6 +2818,42 @@
     "umami_flavor"
    ]
   },
+  "chamchirolsaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "버터",
+    "꿀"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "chamchisaessakbibimbap": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "들기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "chamchiyachaejuk": {
    "tier": "B1",
    "ids": [
@@ -1292,6 +2864,120 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "chamgireum-dalgyalramyeon-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "chamnamulmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "chapseuteikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "chapssalpul-mumallaengi-muchim-yt": {
+   "tier": "B1",
+   "ids": [
+    "멸치액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "chapssaltangsuyuk": {
+   "tier": "A",
+   "ids": [
+    "찹쌀"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "cheese-ball-yt": {
+   "tier": "A",
+   "ids": [
+    "치즈",
+    "옥수수전분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "cheese-tteokbokki-yt": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "알룰로스",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "cheonggukjang-yt": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "된장",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "cheonggukjangjjigae": {
@@ -1316,6 +3002,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "cheonggyeongchaedoenjangmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "cheonggyeongchaegeotjeoli": {
@@ -1381,6 +3085,39 @@
     "tenderize"
    ]
   },
+  "chijeu-mujeon-yt": {
+   "tier": "A",
+   "ids": [
+    "피자치즈",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "chijeudalkgalbi": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "맛술",
+    "치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
   "chijeudeunggalbi": {
    "tier": "A",
    "ids": [
@@ -1390,6 +3127,69 @@
     "요리의핵심 - 감칠맛"
    ],
    "tags": [
+    "umami_flavor"
+   ]
+  },
+  "chijeugyeranmali": {
+   "tier": "A",
+   "ids": [
+    "체다치즈",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "chijeukeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "chijeuobeunseupageti": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "슬라이스치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "chijeutoseuteu": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "버터",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
     "umami_flavor"
    ]
   },
@@ -1405,6 +3205,51 @@
     "b1_sauce"
    ]
   },
+  "chikin": {
+   "tier": "A",
+   "ids": [
+    "월계수잎",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
+  "chikin-cream-stew-yt": {
+   "tier": "B1",
+   "ids": [
+    "치킨스톡"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "chikinderiyakkideopbap": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "청주",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
   "chikinmat-saesongi-beoseot-gui-yt": {
    "tier": "B1",
    "ids": [
@@ -1417,6 +3262,24 @@
     "b1_sauce"
    ]
   },
+  "chikinseuteikeu": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "버터",
+    "꿀"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "chikinwing": {
    "tier": "B1",
    "ids": [
@@ -1427,6 +3290,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "chilrisaeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "케첩",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
    ]
   },
   "chilrisaeu-yt": {
@@ -1451,6 +3332,132 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "chogochujanggolbaengimuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "chogyeguksu": {
+   "tier": "A",
+   "ids": [
+    "냉면육수",
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "chokochipkuki": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "박력분",
+    "베이킹파우더"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "chokokeopkeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "중력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "chokomeopin": {
+   "tier": "A",
+   "ids": [
+    "중력분",
+    "베이킹파우더",
+    "다크초콜릿"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize",
+    "umami_flavor"
+   ]
+  },
+  "chonggakgimchi-yt": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "생강",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "chonggakgimchibokeum": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "들깨가루",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "chonggakmugimchi": {
@@ -1525,6 +3532,21 @@
     "gloss_balance"
    ]
   },
+  "cream-jjamppong-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스",
+    "치킨스톡"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스",
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce",
+    "b1_sauce"
+   ]
+  },
   "crispy-kimchi-pancake": {
    "tier": "A",
    "ids": [
@@ -1564,10 +3586,52 @@
     "umami_flavor"
    ]
   },
+  "daegujiritang": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "멸치육수",
+    "미원"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "daepa-chicken-udon-yt": {
    "tier": "B1",
    "ids": [
     "쯔유"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "daepa-dalkgui-deopbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "daepa-eolkeun-gyerantang-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
    ],
    "badges": [
     "요리의핵심 - 한끗소스"
@@ -1589,6 +3653,24 @@
    "tags": [
     "tenderize",
     "umami_flavor"
+   ]
+  },
+  "daepae-kimchi-bibim-guksu-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "식초",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "daepae-samgyeop-deopbap-yt": {
@@ -1628,6 +3710,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "daepaesamgyeopsaldoenjangjjigae": {
+   "tier": "A",
+   "ids": [
+    "고추장",
+    "된장",
+    "막장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "daepaesamgyeopsaldubujorim": {
@@ -1690,6 +3790,33 @@
     "umami_flavor"
    ]
   },
+  "daeparamyeon-yt": {
+   "tier": "A",
+   "ids": [
+    "고춧가루",
+    "계란"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "dak-baechu-jjim-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "dak-bokkeumtang-yt": {
    "tier": "A",
    "ids": [
@@ -1705,6 +3832,21 @@
     "gloss_balance"
    ]
   },
+  "dak-hanmari-yt": {
+   "tier": "A",
+   "ids": [
+    "겨자",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal"
+   ]
+  },
   "dak-jeongol-yt": {
    "tier": "A",
    "ids": [
@@ -1717,6 +3859,24 @@
     "umami_flavor"
    ]
   },
+  "dakdari-daepa-muchim-yt": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "dakdari-ganjang-chicken-yt": {
    "tier": "B1",
    "ids": [
@@ -1727,6 +3887,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dakdari-jumulleok-yt": {
+   "tier": "A",
+   "ids": [
+    "고추장",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
    ]
   },
   "dakdari-sal-deopbap-yt": {
@@ -1769,6 +3944,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dakgalbi-yt": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "조청",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "umami_flavor"
    ]
   },
   "dakkalguksu-yt": {
@@ -1831,6 +4024,24 @@
     "odor_removal"
    ]
   },
+  "dalgaseumsalnaengchae": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "알룰로스",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "dalgomtang": {
    "tier": "A",
    "ids": [
@@ -1865,6 +4076,69 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dalgyaljangjorim-yt": {
+   "tier": "A",
+   "ids": [
+    "진간장",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "dalgyalmaligimbap": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "daljuk": {
+   "tier": "A",
+   "ids": [
+    "찹쌀",
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "dalkbokeum": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "고추장",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "umami_flavor"
    ]
   },
   "dalkbongganjangjorim": {
@@ -1927,6 +4201,75 @@
     "b1_sauce"
    ]
   },
+  "dalkdarisalseuteikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "알룰로스",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "dalkganjangjorim": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal"
+   ]
+  },
+  "dalkgaseumsalgyeojanaengchae": {
+   "tier": "A",
+   "ids": [
+    "월계수잎",
+    "식초",
+    "겨자"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "odor_removal"
+   ]
+  },
+  "dalkgaseumsaljangjorim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "올리고당",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "dalkgaseumsalkkanpunggi": {
    "tier": "B1",
    "ids": [
@@ -1975,6 +4318,21 @@
     "b1_sauce"
    ]
   },
+  "dalknalgaegui": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
   "dalknalgaejorim": {
    "tier": "B1",
    "ids": [
@@ -1997,6 +4355,24 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "dalraedoenjangjjigae": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "멸치",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "dalraemuchim": {
@@ -2041,6 +4417,18 @@
     "b1_sauce"
    ]
   },
+  "damyo-mandu-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "dangmyeonbokeum": {
    "tier": "B1",
    "ids": [
@@ -2051,6 +4439,117 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dangmyeonboki": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "물엿",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "dangmyeongyeranmandu": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "danhobaksaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "그릭요거트",
+    "홀그레인머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "umami_flavor"
+   ]
+  },
+  "danhobakseupeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "생크림",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "gloss_balance"
+   ]
+  },
+  "danmujijumeokbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "danmujimuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "dasimachae-bokkeum-yt": {
+   "tier": "A",
+   "ids": [
+    "다시마채",
+    "들기름",
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
    ]
   },
   "ddeokgalbi": {
@@ -2065,6 +4564,24 @@
     "texture_crisp"
    ]
   },
+  "ddeokggochi": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "케첩",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "ddomyamhaemul": {
    "tier": "B1",
    "ids": [
@@ -2077,6 +4594,24 @@
     "b1_sauce"
    ]
   },
+  "deodeokmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "deulgireum-makguksu-pasta-yt": {
    "tier": "A",
    "ids": [
@@ -2086,6 +4621,36 @@
     "요리의핵심 - 감칠맛"
    ],
    "tags": [
+    "umami_flavor"
+   ]
+  },
+  "deulgireummakguksu": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "deulgireummukeunjibokeum": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "올리고당",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
     "umami_flavor"
    ]
   },
@@ -2128,6 +4693,48 @@
     "b1_sauce"
    ]
   },
+  "deulkkaemuguk": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "deulkkaemunamul": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "deunggalbi-kimchijjim-yt": {
+   "tier": "B1",
+   "ids": [
+    "멸치액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "deunggalbiganjangjorim": {
    "tier": "B1",
    "ids": [
@@ -2138,6 +4745,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "deunggalbigimchijjigae": {
+   "tier": "A",
+   "ids": [
+    "멸치육수",
+    "식초",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
    ]
   },
   "deunggalbigimchijjim": {
@@ -2168,6 +4793,18 @@
    "tier": "A",
    "ids": [
     "인스턴트커피"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
+  "deunggalbisogeumgui": {
+   "tier": "A",
+   "ids": [
+    "맛술"
    ],
    "badges": [
     "요리의핵심 - 잡내잡기"
@@ -2254,6 +4891,18 @@
     "odor_removal"
    ]
   },
+  "dojagi-gyeranjjim-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "dolnamulmuchim": {
    "tier": "B1",
    "ids": [
@@ -2290,6 +4939,90 @@
     "b1_sauce"
    ]
   },
+  "doneocheu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "꿀",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "tenderize"
+   ]
+  },
+  "dongaseu": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "우유",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp",
+    "tenderize",
+    "texture_crisp"
+   ]
+  },
+  "dongchimi-yt": {
+   "tier": "A",
+   "ids": [
+    "배",
+    "사과"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "dongdaemunyeopgitteokboki": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "미원",
+    "어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "donggeurangddaeng": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "donggeurangttaeng-yt": {
    "tier": "A",
    "ids": [
@@ -2315,6 +5048,21 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "dongjipatjuk": {
+   "tier": "A",
+   "ids": [
+    "쌀가루",
+    "찹쌀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
    ]
   },
   "dongpayuk": {
@@ -2395,6 +5143,21 @@
     "odor_removal"
    ]
   },
+  "donkkaseu": {
+   "tier": "A",
+   "ids": [
+    "양념치킨소스",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "dorajibokeum": {
    "tier": "A",
    "ids": [
@@ -2417,6 +5180,78 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "dotorimukbap": {
+   "tier": "A",
+   "ids": [
+    "냉면육수",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "dotorimukmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "dubu-baechu-mari-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "dubu-beoseot-deulkkaetang-yt": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "새송이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "dubu-deopbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "dubu-gui-yt": {
@@ -2468,6 +5303,21 @@
    ],
    "tags": [
     "tenderize"
+   ]
+  },
+  "dubujeongol": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor"
    ]
   },
   "dubujjigae": {
@@ -2530,6 +5380,39 @@
     "b1_sauce"
    ]
   },
+  "dubusaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "꿀",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "dubuseuteikeu": {
+   "tier": "A",
+   "ids": [
+    "밀가루",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "dubutotmuchim": {
    "tier": "B1",
    "ids": [
@@ -2552,6 +5435,30 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "dureupjangajji": {
+   "tier": "A",
+   "ids": [
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "dureupmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
    ]
   },
   "duruchigi": {
@@ -2581,6 +5488,42 @@
     "umami_flavor"
    ]
   },
+  "dwaejiapdarisalsuyuk": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "월계수잎"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "odor_removal"
+   ]
+  },
+  "dwaejibulgogi": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "맛술",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "dwaejideunggalbigimchijjim": {
    "tier": "B1",
    "ids": [
@@ -2603,6 +5546,24 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "dwaejideungppyeogimchijjim": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "소주",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "umami_flavor"
    ]
   },
   "dwaejiduruchigi": {
@@ -2629,6 +5590,42 @@
     "gloss_balance"
    ]
   },
+  "dwaejigogiansimjangjorim": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "청주",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "dwaejigogibossam": {
+   "tier": "A",
+   "ids": [
+    "된장",
+    "새우젓",
+    "들깨가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "dwaejigogichapseuteikeu": {
    "tier": "B1",
    "ids": [
@@ -2653,6 +5650,36 @@
     "odor_removal"
    ]
   },
+  "dwaejigogigimchibokeum": {
+   "tier": "A",
+   "ids": [
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "dwaejigogigimchiduruchigi": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "맛술",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "dwaejigogigimchijjim": {
    "tier": "B1",
    "ids": [
@@ -2675,6 +5702,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "dwaejigogijangjorim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "청주"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal"
    ]
   },
   "dwaejigogijeyukbokeum": {
@@ -2725,6 +5767,36 @@
     "b1_sauce"
    ]
   },
+  "dwaejigogisuyuk": {
+   "tier": "A",
+   "ids": [
+    "된장",
+    "새우젓",
+    "들깨가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "dwaejigogitteokgalbi": {
+   "tier": "A",
+   "ids": [
+    "빵가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "dwaejigopchangjeongol": {
    "tier": "A",
    "ids": [
@@ -2749,6 +5821,159 @@
     "odor_removal"
    ]
   },
+  "dwenjang": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "된장",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "dwitdarisalkare-yt": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "카레가루",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "egeubenedikteu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "버터",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "egeuchijeutoseuteu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "버터",
+    "체다치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "egeumayosaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "올리고당",
+    "허니머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "egeusaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "egeusaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "버터",
+    "꿀"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "egeutareuteu": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "옥수수전분"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "tenderize",
+    "texture_crisp"
+   ]
+  },
+  "egg-in-hell-yt": {
+   "tier": "A",
+   "ids": [
+    "카레가루",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "egg-rice-bowl": {
    "tier": "A",
    "ids": [
@@ -2759,6 +5984,24 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "eohyanggajibokeum": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "식초",
+    "전분"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "eolgalibaechugimchi": {
@@ -2821,6 +6064,30 @@
     "b1_sauce"
    ]
   },
+  "eolkeun-mandu-guk-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "eolkeun-mandu-haejangguk-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "eomuk-kongnamul-jjim-yt": {
    "tier": "B1",
    "ids": [
@@ -2845,6 +6112,18 @@
     "b1_sauce"
    ]
   },
+  "eomukguk": {
+   "tier": "A",
+   "ids": [
+    "사각어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "eomukjapchae": {
    "tier": "B1",
    "ids": [
@@ -2867,6 +6146,33 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "eomuktang": {
+   "tier": "A",
+   "ids": [
+    "사각어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "folded-spam-gimbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "gajamigui": {
@@ -2923,6 +6229,114 @@
     "b1_sauce"
    ]
   },
+  "gaji-jorim-yt": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gajibap": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gajibokeum": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "gajideopbap": {
+   "tier": "A",
+   "ids": [
+    "감자전분",
+    "생강가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "texture_crisp",
+    "odor_removal"
+   ]
+  },
+  "gajigui": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "gajimuchim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "매실청",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gajinamul": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "gajinamulmuchim": {
    "tier": "A",
    "ids": [
@@ -2933,6 +6347,60 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "gajirajanya": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "토마토소스",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "gajitwigim": {
+   "tier": "A",
+   "ids": [
+    "물엿",
+    "감자전분",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp",
+    "gloss_balance"
+   ]
+  },
+  "galbaejeyukbokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "배즙",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize",
+    "odor_removal"
    ]
   },
   "galbigui": {
@@ -2947,6 +6415,42 @@
     "odor_removal"
    ]
   },
+  "galbijjim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "galbisalgui": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "꿀"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "galchigamjajorim": {
    "tier": "B1",
    "ids": [
@@ -2957,6 +6461,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "galchigui": {
+   "tier": "A",
+   "ids": [
+    "튀김가루",
+    "전분",
+    "갈치"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp",
+    "texture_crisp"
    ]
   },
   "galchijorim": {
@@ -3034,6 +6556,33 @@
     "umami_flavor"
    ]
   },
+  "gamja-doenjangguk-yt": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "gamja-gratin-yt": {
+   "tier": "B1",
+   "ids": [
+    "치킨스톡"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "gamja-sujebi-yt": {
    "tier": "A",
    "ids": [
@@ -3059,6 +6608,36 @@
    ],
    "tags": [
     "gloss_balance"
+   ]
+  },
+  "gamjabokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "gamjadubujeon": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "체다치즈",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
    ]
   },
   "gamjagalchijorim": {
@@ -3109,6 +6688,18 @@
     "b1_sauce"
    ]
   },
+  "gamjajeon": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "gamjajeon-yt": {
    "tier": "A",
    "ids": [
@@ -3119,6 +6710,21 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "gamjajorim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "gamjapija": {
@@ -3133,6 +6739,21 @@
     "texture_crisp"
    ]
   },
+  "gamjasaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "치즈",
+    "그릭요거트"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
   "gamjasaelreodeusaendeuwichi": {
    "tier": "B1",
    "ids": [
@@ -3143,6 +6764,36 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "gamjatwigim": {
+   "tier": "A",
+   "ids": [
+    "감자전분",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "gamjayangpaganjangjorim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "ganeunojingeochaebokeum": {
@@ -3157,6 +6808,36 @@
     "texture_crisp"
    ]
   },
+  "gangjeong": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "견과류",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp",
+    "gloss_balance"
+   ]
+  },
+  "ganjang-egg-noodle-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "ganjang-gejang-yt": {
    "tier": "B1",
    "ids": [
@@ -3169,6 +6850,21 @@
     "b1_sauce"
    ]
   },
+  "ganjangchikin": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "전분"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
   "ganjangdalkgui": {
    "tier": "B1",
    "ids": [
@@ -3179,6 +6875,57 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ganjangdalkjorim": {
+   "tier": "A",
+   "ids": [
+    "인스턴트커피",
+    "미림",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "ganjangdubujorim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "ganjangeomukbokeum": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "올리고당",
+    "사각어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "ganjanggamjajorim": {
@@ -3227,6 +6974,18 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ganjangmujangajji": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
    ]
   },
   "ganjangmujorim": {
@@ -3304,6 +7063,60 @@
     "umami_flavor"
    ]
   },
+  "gaorijjim": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "소주",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "gapojingeobokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고추장",
+    "갑오징어"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "garaage": {
+   "tier": "A",
+   "ids": [
+    "튀김가루",
+    "생강",
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "texture_crisp",
+    "odor_removal",
+    "odor_removal"
+   ]
+  },
   "garibi-chijeu-gui-yt": {
    "tier": "A",
    "ids": [
@@ -3341,6 +7154,69 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "gattosyokolrakeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "박력분",
+    "다크초콜릿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "umami_flavor"
+   ]
+  },
+  "geomeunkongjorim": {
+   "tier": "A",
+   "ids": [
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "geonsaeubokeum": {
+   "tier": "A",
+   "ids": [
+    "건새우",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "geonsaeumaneuljjongbokeum": {
+   "tier": "A",
+   "ids": [
+    "건새우",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "geonsaeusigeumchidoenjangguk": {
@@ -3439,6 +7315,24 @@
     "b1_sauce"
    ]
   },
+  "gilgeoritoseuteu": {
+   "tier": "A",
+   "ids": [
+    "치즈",
+    "케첩",
+    "머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "gilgeoritteokboki": {
    "tier": "A",
    "ids": [
@@ -3526,6 +7420,24 @@
     "b1_sauce"
    ]
   },
+  "gimchibokeumbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "마요네즈",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "gimchibudaejjigae": {
    "tier": "A",
    "ids": [
@@ -3535,6 +7447,33 @@
     "요리의핵심 - 감칠맛"
    ],
    "tags": [
+    "umami_flavor"
+   ]
+  },
+  "gimchidalkbokeumtang": {
+   "tier": "A",
+   "ids": [
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "gimchiduruchigi": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
     "umami_flavor"
    ]
   },
@@ -3548,6 +7487,18 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "gimchijanchiguksu": {
+   "tier": "A",
+   "ids": [
+    "코인육수"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "gimchijeon": {
@@ -3601,6 +7552,21 @@
     "b1_sauce"
    ]
   },
+  "gimchijjim": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "gimchimandu": {
    "tier": "B1",
    "ids": [
@@ -3614,6 +7580,24 @@
    "tags": [
     "b1_sauce",
     "b1_sauce"
+   ]
+  },
+  "gimchimandujeongol": {
+   "tier": "A",
+   "ids": [
+    "사골육수",
+    "느타리버섯",
+    "팽이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "gimchimari-guksu-yt": {
@@ -3631,6 +7615,39 @@
     "umami_flavor"
    ]
   },
+  "gimchiseupaemjumeokbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "마요네즈",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "gimchisujebi-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
   "gimgui": {
    "tier": "A",
    "ids": [
@@ -3641,6 +7658,21 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "gimjabanmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "gimjangajji": {
@@ -3682,6 +7714,21 @@
     "b1_sauce"
    ]
   },
+  "gireumtteokboki": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "gisa-kkongchi-kimchi-jjigae-yt": {
    "tier": "A",
    "ids": [
@@ -3712,6 +7759,24 @@
     "umami_flavor"
    ]
   },
+  "gisasikdang-dubujjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "순두부",
+    "새송이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "gochu-twigim-yt": {
    "tier": "A",
    "ids": [
@@ -3727,6 +7792,42 @@
     "texture_crisp"
    ]
   },
+  "gochujang-bibimguksu-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gochujangbulgogi": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "청주",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "gochujangeomukbokeum": {
    "tier": "A",
    "ids": [
@@ -3737,6 +7838,24 @@
    ],
    "tags": [
     "tenderize"
+   ]
+  },
+  "gochujanggamjajorim": {
+   "tier": "A",
+   "ids": [
+    "매실청",
+    "조청",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "gochujangjinmichaebokeum": {
@@ -3817,6 +7936,24 @@
     "umami_flavor"
    ]
   },
+  "gochujangyukhoe": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "꿀",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "gochujapchae": {
    "tier": "B1",
    "ids": [
@@ -3853,6 +7990,24 @@
     "b1_sauce"
    ]
   },
+  "godeungeoderiyakkigui": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "godeungeogamjajorim": {
    "tier": "A",
    "ids": [
@@ -3863,6 +8018,57 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "godeungeogimchijjim": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "생강청",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "godeungeogimchijorim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "청주",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "godeungeogui": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "godeungeomujorim": {
@@ -3877,6 +8083,24 @@
     "b1_sauce"
    ]
   },
+  "godeungeotongjorimgimchijjim": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "청주",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "gogi-guksu-yt": {
    "tier": "A",
    "ids": [
@@ -3887,6 +8111,36 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "gogimandu": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "goguma-pija-yt": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize"
    ]
   },
   "gogumajulgibokeum": {
@@ -3901,6 +8155,150 @@
     "b1_sauce"
    ]
   },
+  "gogumakeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "알룰로스",
+    "요거트"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "tenderize"
+   ]
+  },
+  "gogumakuki": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "전분"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "gogumamattang": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "흑임자"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "gogumappang": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "우유",
+    "견과류"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "gogumasaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "레몬즙",
+    "아몬드"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "gogumatwigim": {
+   "tier": "A",
+   "ids": [
+    "튀김가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "golbaengipamuchim": {
+   "tier": "A",
+   "ids": [
+    "황태채",
+    "골뱅이"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "golbaengisomyeon": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "알룰로스",
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "golbaengisomyeonmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "사이다"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "tenderize"
+   ]
+  },
   "golden-egg-fried-rice": {
    "tier": "B1",
    "ids": [
@@ -3911,6 +8309,39 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "gondeurebap": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "gondeurenamulbap": {
+   "tier": "A",
+   "ids": [
+    "다시마육수",
+    "들기름",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "gongsimchaebokeum": {
@@ -3995,6 +8426,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "greek-yogurt-yt": {
+   "tier": "A",
+   "ids": [
+    "레몬즙",
+    "그릭요거트"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize"
    ]
   },
   "gul-tteokguk-yt": {
@@ -4099,6 +8545,138 @@
     "b1_sauce"
    ]
   },
+  "gungjungtteokboki": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gunmandu": {
+   "tier": "A",
+   "ids": [
+    "식초",
+    "왕새우"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
+  "guunjumeokbap": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "맛술",
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "gwailsaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "꿀",
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gwakamolri": {
+   "tier": "A",
+   "ids": [
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "gwanjabeoteogui": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "가리비",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
+  "gyeongwaryujorim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "매실청",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "gyeongyangsikdonkkaseu": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "튀김가루",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "gyeran-gim-guksu-yt": {
    "tier": "B1",
    "ids": [
@@ -4150,6 +8728,84 @@
     "b1_sauce"
    ]
   },
+  "gyeranbapjeon": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "gyeranbbang": {
+   "tier": "A",
+   "ids": [
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
+   ]
+  },
+  "gyeranjjim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "gyeransaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "체다치즈",
+    "허니머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "gyudon-yt": {
+   "tier": "A",
+   "ids": [
+    "혼다시",
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
   "haejangramyeon-yt": {
    "tier": "A",
    "ids": [
@@ -4163,6 +8819,96 @@
    "tags": [
     "umami_flavor",
     "umami_flavor"
+   ]
+  },
+  "haembeogeo": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "스리라차소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "haemchijeupeurenchitoseuteu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "치즈",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "haemchijeusaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "치즈",
+    "머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "haemchijeutoseuteu": {
+   "tier": "A",
+   "ids": [
+    "치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "haemdubujeon": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "haemgamjachaebokeum": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "haemgimchibokeumbap": {
@@ -4255,6 +9001,36 @@
     "b1_sauce"
    ]
   },
+  "haeparimuchim": {
+   "tier": "A",
+   "ids": [
+    "식초",
+    "겨자",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
+  "haetyangpabokeum": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "haetyangpagimchi": {
    "tier": "B1",
    "ids": [
@@ -4265,6 +9041,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ham-chijeu-yangbaechu-jeon-yt": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "맛술",
+    "피자치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "odor_removal",
+    "umami_flavor"
    ]
   },
   "hambakseuteikeu": {
@@ -4333,6 +9127,18 @@
     "umami_flavor"
    ]
   },
+  "hanpan-baechujeon-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "hanrasanbokeumbap": {
    "tier": "B1",
    "ids": [
@@ -4343,6 +9149,114 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "hanse-ttalgiuyu-yt": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "tenderize",
+    "gloss_balance"
+   ]
+  },
+  "haruhankki-bansuk-gyeryanjang-yt": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "odor_removal"
+   ]
+  },
+  "haruhankki-chamchi-gimchi-bokkeumbap-yt": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "마요네즈",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "haruhankki-chijeugamja-hotteok-yt": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "우유",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize",
+    "texture_crisp"
+   ]
+  },
+  "haruhankki-creme-brulee-yt": {
+   "tier": "A",
+   "ids": [
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "haruhankki-daepae-samgyeop-bokkeum-yt": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "물엿",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "haruhankki-dalgona-yt": {
+   "tier": "A",
+   "ids": [
+    "베이킹소다"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
    ]
   },
   "haruhankki-dalgyaljuk-yt": {
@@ -4369,6 +9283,60 @@
     "b1_sauce"
    ]
   },
+  "haruhankki-hashbrown-yt": {
+   "tier": "A",
+   "ids": [
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "haruhankki-kkakdugi-bokkeumbap-yt": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "haruhankki-omeulret-yt": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "haruhankki-ricepaper-gimmari-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "haruhankki-sosejiyachae-bokkeum-yt": {
    "tier": "A",
    "ids": [
@@ -4379,6 +9347,66 @@
    ],
    "tags": [
     "gloss_balance"
+   ]
+  },
+  "haruhankki-toowoomba-ramyeon-yt": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "체다치즈",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "hatkeikeu": {
+   "tier": "A",
+   "ids": [
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
+   ]
+  },
+  "hayashi-rice-yt": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "hobak-gyeranmari-yt": {
+   "tier": "A",
+   "ids": [
+    "체다치즈",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "hobakbokeum": {
@@ -4403,6 +9431,87 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "hobakipssam": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "hobakjeon": {
+   "tier": "A",
+   "ids": [
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "hobaknamul": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "hoddeok": {
+   "tier": "A",
+   "ids": [
+    "강력분",
+    "이스트",
+    "땅콩"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize",
+    "texture_crisp"
+   ]
+  },
+  "hodumyeolchibokeum": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "미림",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "honggeramyeon-yt": {
@@ -4450,6 +9559,48 @@
     "odor_removal"
    ]
   },
+  "hongjinmichae-jjokpa-muchim-yt": {
+   "tier": "B1",
+   "ids": [
+    "멸치액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "huinssaljuk": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "hunjeoribokeum": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "hunjeoridanhobakjjim": {
    "tier": "B1",
    "ids": [
@@ -4460,6 +9611,18 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "huraideuchikin": {
+   "tier": "A",
+   "ids": [
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
    ]
   },
   "huraideuchikin-yt": {
@@ -4475,6 +9638,24 @@
    "tags": [
     "tenderize",
     "texture_crisp"
+   ]
+  },
+  "hwangtae-jangajji-yt": {
+   "tier": "A",
+   "ids": [
+    "소주",
+    "다시마",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "hwangtaechaebokeum": {
@@ -4501,6 +9682,57 @@
    ],
    "tags": [
     "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "hwangtaegui": {
+   "tier": "A",
+   "ids": [
+    "황태",
+    "생강가루",
+    "미림"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "odor_removal"
+   ]
+  },
+  "hwangtaemiyeokguk": {
+   "tier": "A",
+   "ids": [
+    "황태",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "hwogwosogogi": {
+   "tier": "A",
+   "ids": [
+    "사골육수",
+    "새송이버섯",
+    "팽이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
     "umami_flavor"
    ]
   },
@@ -4543,6 +9775,39 @@
     "umami_flavor"
    ]
   },
+  "ilmibokeum": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "ilsikgyeranjjim": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "다시다",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "imyeonsu-jorim-yt": {
    "tier": "B1",
    "ids": [
@@ -4553,6 +9818,57 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ingigayosaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "알룰로스",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "injeolmi": {
+   "tier": "A",
+   "ids": [
+    "찹쌀",
+    "콩가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "jaengbanmakguksu": {
+   "tier": "A",
+   "ids": [
+    "식초",
+    "겨자",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "janchiguksu": {
@@ -4567,6 +9883,42 @@
     "b1_sauce"
    ]
   },
+  "jangeogui": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "청주",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "jangjorim": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "참기름",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "jangkalguksu": {
    "tier": "B1",
    "ids": [
@@ -4577,6 +9929,60 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "jangtteok": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "알룰로스",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "janmyeolchibokeum": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "japchae-yt": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "japchaebap": {
@@ -4618,6 +10024,36 @@
     "umami_flavor"
    ]
   },
+  "jeonbokbap": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "전복"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "jeonbokbeoteogui": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "전복"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "jeonbokjuk": {
    "tier": "B1",
    "ids": [
@@ -4642,6 +10078,78 @@
     "b1_sauce"
    ]
   },
+  "jeonjareinji-choco-cake-yt": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "아몬드가루",
+    "바닐라익스트랙"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize",
+    "umami_flavor"
+   ]
+  },
+  "jeonjareinji-sundubu-geuratang-yt": {
+   "tier": "A",
+   "ids": [
+    "피자치즈",
+    "토마토소스",
+    "순두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "jeonjarenjigyeranjjim": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "jeonjarenjigyeranppang": {
+   "tier": "A",
+   "ids": [
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
+   ]
+  },
+  "jeonjjigae": {
+   "tier": "A",
+   "ids": [
+    "새우젓"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "jeonjukongnamulgukbap": {
    "tier": "B1",
    "ids": [
@@ -4652,6 +10160,60 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "jeukseokddeokboki": {
+   "tier": "A",
+   "ids": [
+    "물엿",
+    "카레가루",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "jeyuk": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "물엿",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "jeyuk-bokkeum": {
+   "tier": "A",
+   "ids": [
+    "소고기다시다",
+    "조청",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "jeyukdeopbap": {
@@ -4702,6 +10264,24 @@
     "umami_flavor"
    ]
   },
+  "jinmichaemuchim": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "참기름",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "jinmiojingeochaebokeum": {
    "tier": "A",
    "ids": [
@@ -4724,6 +10304,63 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "jjajangbap": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
+  "jjajangmyeon": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "고추장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "odor_removal"
+   ]
+  },
+  "jjajangramyeon": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "jjajangramyeon-yt": {
+   "tier": "A",
+   "ids": [
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "jjajangtteokboki": {
@@ -4777,6 +10414,36 @@
     "b1_sauce"
    ]
   },
+  "jjapageti": {
+   "tier": "A",
+   "ids": [
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "jjinbbang": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
   "jjokpagimchi": {
    "tier": "B1",
    "ids": [
@@ -4802,6 +10469,36 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "jjol-udon-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "jjolmyeon": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "jjuggumibokeum": {
@@ -4870,6 +10567,42 @@
     "gloss_balance"
    ]
   },
+  "juggumibokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "jukkumisamgyeopsalbokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
   "juksunbokeum": {
    "tier": "A",
    "ids": [
@@ -4882,6 +10615,18 @@
     "umami_flavor"
    ]
   },
+  "junggukjipbokeumbap": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "junghwajeyukmyeon-yt": {
    "tier": "A",
    "ids": [
@@ -4892,6 +10637,60 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "jungmyeolchigochujangbokeum": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "jwipobokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "물엿",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "kaenkkongchimujorim": {
+   "tier": "A",
+   "ids": [
+    "꽁치통조림",
+    "다시마",
+    "생강"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
    ]
   },
   "kalguksu": {
@@ -4930,6 +10729,48 @@
     "b1_sauce"
    ]
   },
+  "karamel-sikppang-yt": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "karedalkgui": {
+   "tier": "A",
+   "ids": [
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "kareraiseu": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "kareubonara": {
    "tier": "B1",
    "ids": [
@@ -4966,6 +10807,24 @@
     "b1_sauce"
    ]
   },
+  "kechaptteokboki": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "케첩",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "keopbap": {
    "tier": "B1",
    "ids": [
@@ -4978,6 +10837,51 @@
     "b1_sauce"
    ]
   },
+  "keopipeurenchitoseuteu": {
+   "tier": "A",
+   "ids": [
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "keopkeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "레몬"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "gloss_balance"
+   ]
+  },
+  "keuraemigyeranmali": {
+   "tier": "A",
+   "ids": [
+    "전분",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "keuraemijeon": {
    "tier": "B1",
    "ids": [
@@ -4988,6 +10892,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "keuraemiyubuchobap": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "홀그레인머스터드",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "keurepe": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "박력분",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp",
+    "umami_flavor"
    ]
   },
   "keurimrijotto": {
@@ -5038,6 +10978,42 @@
     "b1_sauce"
    ]
   },
+  "keuroket": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "튀김가루",
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "kimchi": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "새우젓",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "kimchi-bibim-guksu-yt": {
    "tier": "A",
    "ids": [
@@ -5050,6 +11026,18 @@
    ],
    "tags": [
     "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "kimchi-ramen-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
     "gloss_balance"
    ]
   },
@@ -5113,6 +11101,54 @@
     "texture_crisp"
    ]
   },
+  "kkaetipjorim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "kkaetipnamul": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "kkaetipssambap": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "kkaetipsunnamul": {
    "tier": "A",
    "ids": [
@@ -5122,6 +11158,36 @@
     "요리의핵심 - 감칠맛"
    ],
    "tags": [
+    "umami_flavor"
+   ]
+  },
+  "kkakdugibokeumbap": {
+   "tier": "A",
+   "ids": [
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "kkareubonaratteokboki": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "슬라이스치즈",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
     "umami_flavor"
    ]
   },
@@ -5137,6 +11203,21 @@
     "odor_removal"
    ]
   },
+  "kkojijeon": {
+   "tier": "A",
+   "ids": [
+    "감자전분",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "kkoma-gimbap-yt": {
    "tier": "A",
    "ids": [
@@ -5147,6 +11228,18 @@
    ],
    "tags": [
     "gloss_balance"
+   ]
+  },
+  "kkomak-muchim-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "kkomakbibimbap": {
@@ -5185,6 +11278,21 @@
     "b1_sauce"
    ]
   },
+  "kkongchigimchijjigae": {
+   "tier": "A",
+   "ids": [
+    "꽁치통조림",
+    "다시다"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "kkongchimujorim": {
    "tier": "B1",
    "ids": [
@@ -5197,6 +11305,87 @@
     "b1_sauce"
    ]
   },
+  "kkongchitongjorimgimchijjigae": {
+   "tier": "A",
+   "ids": [
+    "꽁치통조림",
+    "들기름",
+    "미림"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
+  "kkorijjim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "식초",
+    "참소스"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "kkotgedoenjangjjigae": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "코인육수",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "kkultteok": {
+   "tier": "A",
+   "ids": [
+    "찹쌀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "kkultteokboki": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "땅콩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "kkwarigochubokeum": {
    "tier": "B1",
    "ids": [
@@ -5207,6 +11396,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "kkwarigochueomukbokeum": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "kkwarigochugamjajorim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "참기름",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "kkwarigochuhaembokeum": {
@@ -5257,6 +11482,24 @@
     "b1_sauce"
    ]
   },
+  "kkwarigochujorim-yt": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "맛술",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "kkwarigochumuchim": {
    "tier": "A",
    "ids": [
@@ -5293,6 +11536,18 @@
     "b1_sauce"
    ]
   },
+  "kodarimujorim": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "kolrajjimdalk": {
    "tier": "B1",
    "ids": [
@@ -5305,6 +11560,96 @@
     "b1_sauce"
    ]
   },
+  "kolrasuyuk": {
+   "tier": "A",
+   "ids": [
+    "콜라"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
+   ]
+  },
+  "konbeoteogui": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "konchijeu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "버터",
+    "슬라이스치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "konchijeubeoteogui": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "kongbijijeon": {
+   "tier": "A",
+   "ids": [
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "kongbijijjigae": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "소고기다시다",
+    "미림"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
   "kongguksu": {
    "tier": "B1",
    "ids": [
@@ -5314,6 +11659,36 @@
     "요리의핵심 - 한끗소스"
    ],
    "tags": [
+    "b1_sauce"
+   ]
+  },
+  "kongnamul-doenjangguk-yt": {
+   "tier": "A",
+   "ids": [
+    "멸치육수",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "kongnamul-haemul-jjim-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스",
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스",
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce",
     "b1_sauce"
    ]
   },
@@ -5371,6 +11746,39 @@
     "b1_sauce"
    ]
   },
+  "kongnamulbulgogi": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "kongnamulbulgogi-yt": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
   "kongnamuleomukbokeum": {
    "tier": "A",
    "ids": [
@@ -5381,6 +11789,18 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "kongnamulhaejangramyeon": {
+   "tier": "A",
+   "ids": [
+    "콩나물"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
    ]
   },
   "kongnamuljapchae": {
@@ -5398,6 +11818,39 @@
     "texture_crisp"
    ]
   },
+  "kongnamulmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "콩나물",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "kongnamulmuchim-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "콩나물"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
   "kongnamulmuguk": {
    "tier": "B1",
    "ids": [
@@ -5410,6 +11863,54 @@
     "b1_sauce"
    ]
   },
+  "kongnamulpamuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "koulseulro": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "알룰로스",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "kujiraisikramyeon": {
+   "tier": "A",
+   "ids": [
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "lagalbi-yt": {
    "tier": "B1",
    "ids": [
@@ -5420,6 +11921,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "madeulren": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "꿀",
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "tenderize"
    ]
   },
   "maecom-chamchi-gyran-bap-yt": {
@@ -5524,6 +12043,42 @@
     "b1_sauce"
    ]
   },
+  "maeuneomukgimbap": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "maeungalbijjim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "물엿",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "maeungamjajorim": {
    "tier": "B1",
    "ids": [
@@ -5548,6 +12103,18 @@
     "b1_sauce"
    ]
   },
+  "majeon": {
+   "tier": "A",
+   "ids": [
+    "찹쌀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "majesoba": {
    "tier": "B1",
    "ids": [
@@ -5563,6 +12130,36 @@
     "b1_sauce"
    ]
   },
+  "makarong": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "아몬드가루",
+    "다크초콜릿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "umami_flavor"
+   ]
+  },
+  "makaronikonsaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "makaronisaelreodeu": {
    "tier": "A",
    "ids": [
@@ -5573,6 +12170,36 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "makgeolli-sulppang-yt": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "중력분",
+    "이스트"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "makgeolrippang": {
+   "tier": "A",
+   "ids": [
+    "막걸리"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
    ]
   },
   "malibap": {
@@ -5638,6 +12265,18 @@
     "b1_sauce"
    ]
   },
+  "mandu-pi-apple-pie-yt": {
+   "tier": "A",
+   "ids": [
+    "사과"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "mandubokeumbap": {
    "tier": "B1",
    "ids": [
@@ -5690,6 +12329,18 @@
    "tags": [
     "texture_crisp",
     "gloss_balance"
+   ]
+  },
+  "maneulbbang": {
+   "tier": "A",
+   "ids": [
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "maneulbokeumbap": {
@@ -5758,6 +12409,24 @@
     "b1_sauce"
    ]
   },
+  "maneuljjongbokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "maneuljjonggochujangmuchim": {
    "tier": "B1",
    "ids": [
@@ -5768,6 +12437,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "maneuljjongmyeolchibokeum": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "maneuljongbokeum": {
@@ -5782,6 +12466,42 @@
     "texture_crisp"
    ]
   },
+  "maneuljongjangajji": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "식초",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "maneuljongsaeubokeum": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "mapadubu": {
    "tier": "B1",
    "ids": [
@@ -5792,6 +12512,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "mapadubudeopbap": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "참기름",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "marasyanggwo": {
@@ -5809,6 +12547,24 @@
     "b1_sauce"
    ]
   },
+  "maratang": {
+   "tier": "A",
+   "ids": [
+    "마라탕소스",
+    "느타리버섯",
+    "새송이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "mareunkkolttugibokeum": {
    "tier": "B1",
    "ids": [
@@ -5819,6 +12575,39 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "mareunojingeojorim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "마른오징어"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "mareunsaeubokeum": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "marimother-kkaennip-jangajji-yt": {
@@ -5857,6 +12646,18 @@
     "b1_sauce"
    ]
   },
+  "mayaktoseuteu": {
+   "tier": "A",
+   "ids": [
+    "슬라이스치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "mayoramyeon": {
    "tier": "A",
    "ids": [
@@ -5867,6 +12668,24 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "mechuri-al-sogogi-jangjorim-yt": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "mechurialbeoseotjangjorim": {
@@ -5917,6 +12736,24 @@
     "b1_sauce"
    ]
   },
+  "memiljeonbyeong": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "밀가루",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
   "menbosya": {
    "tier": "B1",
    "ids": [
@@ -5953,6 +12790,24 @@
     "b1_sauce"
    ]
   },
+  "meowidaedeulkkaebokeum": {
+   "tier": "A",
+   "ids": [
+    "멸치육수",
+    "들깨가루",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "meowinamuldoenjangmuchim": {
    "tier": "A",
    "ids": [
@@ -5963,6 +12818,21 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "microwave-danhobak-bbang-yt": {
+   "tier": "A",
+   "ids": [
+    "아몬드가루",
+    "베이킹파우더"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize"
    ]
   },
   "milpoeyu": {
@@ -6005,6 +12875,21 @@
    "tags": [
     "texture_crisp",
     "umami_flavor"
+   ]
+  },
+  "minari-yubu-gimbap-yt": {
+   "tier": "A",
+   "ids": [
+    "유부",
+    "크래미"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
    ]
   },
   "minarichomuchim": {
@@ -6097,6 +12982,39 @@
     "umami_flavor"
    ]
   },
+  "miteubol": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
+   ]
+  },
+  "miyeokchomuchim": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "참기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "miyeokjulgibokeum": {
    "tier": "A",
    "ids": [
@@ -6122,6 +13040,36 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "moksal-chapsteak-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "moksal-ganjang-gui-yt": {
+   "tier": "A",
+   "ids": [
+    "다진생강",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "moksalgimchijjim": {
@@ -6175,6 +13123,18 @@
     "b1_sauce"
    ]
   },
+  "mu-jangajji-yt": {
+   "tier": "A",
+   "ids": [
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "mu-jogijorim-yt": {
    "tier": "A",
    "ids": [
@@ -6202,6 +13162,72 @@
     "b1_sauce"
    ]
   },
+  "mubeoseot-sotbap-yt": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "참기름",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "muchaejeon-yt": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "감자전분",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp",
+    "gloss_balance"
+   ]
+  },
+  "mugimchi": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "생강",
+    "매실청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "mugochujangajji": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "muguk": {
    "tier": "B1",
    "ids": [
@@ -6212,6 +13238,60 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "mugyodongnakjibokeum": {
+   "tier": "A",
+   "ids": [
+    "미원",
+    "소고기다시다",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "mujangajjimuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "mujorim": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "미림",
+    "청주"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "odor_removal"
    ]
   },
   "mukeunji-ganjang-guksu-yt": {
@@ -6274,6 +13354,24 @@
     "요리의핵심 - 잡내잡기"
    ],
    "tags": [
+    "odor_removal"
+   ]
+  },
+  "mul-eopsi-jjajangbap-yt": {
+   "tier": "A",
+   "ids": [
+    "전분",
+    "고추장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "texture_crisp",
+    "gloss_balance",
     "odor_removal"
    ]
   },
@@ -6376,6 +13474,24 @@
     "b1_sauce"
    ]
   },
+  "muneobokeum": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "muppyeodalkbalbokeum": {
    "tier": "B1",
    "ids": [
@@ -6427,6 +13543,66 @@
     "b1_sauce"
    ]
   },
+  "musaengchaegulmuchim": {
+   "tier": "A",
+   "ids": [
+    "고춧가루",
+    "굴"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "mussam": {
+   "tier": "A",
+   "ids": [
+    "식초",
+    "겨자"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "musubigimbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "musubunsuyuk": {
+   "tier": "A",
+   "ids": [
+    "생강"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
   "myeolchi-sujebi-yt": {
    "tier": "A",
    "ids": [
@@ -6442,6 +13618,60 @@
     "tenderize"
    ]
   },
+  "myeolchibokeum": {
+   "tier": "A",
+   "ids": [
+    "잔멸치",
+    "맛술",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "myeolchibokeum-yt": {
+   "tier": "A",
+   "ids": [
+    "잔멸치",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "myeolchijorim-yt": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "myeolchikalguksu": {
    "tier": "B1",
    "ids": [
@@ -6454,7 +13684,55 @@
     "b1_sauce"
    ]
   },
+  "myeolchiyuksujanchiguksu": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "멸치",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "myeongran-butter-gui-yt": {
+   "tier": "A",
+   "ids": [
+    "명란",
+    "마요네즈",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "myeongran-cream-udon-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "myeongran-dubu-jjigae-yt": {
    "tier": "B1",
    "ids": [
     "참치액"
@@ -6553,6 +13831,24 @@
     "b1_sauce"
    ]
   },
+  "myeongyeopchaebokeum": {
+   "tier": "A",
+   "ids": [
+    "북어채",
+    "미림",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "nabakmulgimchi": {
    "tier": "A",
    "ids": [
@@ -6562,6 +13858,36 @@
     "요리의핵심 - 단짠"
    ],
    "tags": [
+    "gloss_balance"
+   ]
+  },
+  "naembigyeranjjim": {
+   "tier": "A",
+   "ids": [
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "naeng-jeyuk-yt": {
+   "tier": "A",
+   "ids": [
+    "미원",
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
     "gloss_balance"
    ]
   },
@@ -6592,6 +13918,42 @@
     "b1_sauce"
    ]
   },
+  "naengimuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고추장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "naenginamul": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고추장",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "naengmemilguksu": {
    "tier": "B1",
    "ids": [
@@ -6616,6 +13978,45 @@
     "b1_sauce"
    ]
   },
+  "naengmyeon-gimchi-yt": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "naengmyeonmugimchi": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "naengramyeon-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "naengudong": {
    "tier": "B1",
    "ids": [
@@ -6626,6 +14027,39 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "nameunsikppang": {
+   "tier": "A",
+   "ids": [
+    "피자치즈",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "namulmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "napjak-mandu-yt": {
@@ -6641,6 +14075,24 @@
    "tags": [
     "b1_sauce",
     "b1_sauce"
+   ]
+  },
+  "napolrisik-dubupija-twigim-yt": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "레몬",
+    "강력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "napolritanseupageti": {
@@ -6660,6 +14112,21 @@
    "ids": [
     "굴소스",
     "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스",
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce",
+    "b1_sauce"
+   ]
+  },
+  "nasigoraeng-saeu-bokkeumbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스",
+    "멸치액젓"
    ],
    "badges": [
     "요리의핵심 - 한끗소스",
@@ -6694,6 +14161,21 @@
     "texture_crisp"
    ]
   },
+  "neutaribeoseotdeulkkaebokeum": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "느타리버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "neutaribeoseotjeon": {
    "tier": "A",
    "ids": [
@@ -6704,6 +14186,39 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "nogakmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "nogarijorim": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "nokdujuk": {
@@ -6718,6 +14233,24 @@
     "tenderize"
    ]
   },
+  "nyuyokchijeukeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "레몬즙",
+    "바닐라익스트랙"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "odeng": {
    "tier": "B1",
    "ids": [
@@ -6728,6 +14261,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ogyeopsalsuyuk": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "월계수잎"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "odor_removal"
    ]
   },
   "ohyangjangyuk": {
@@ -6790,6 +14341,84 @@
     "gloss_balance"
    ]
   },
+  "oikeuraemisaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "홀그레인머스터드",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "oimatsalnaengchae": {
+   "tier": "A",
+   "ids": [
+    "레몬즙",
+    "식초",
+    "겨자"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "odor_removal"
+   ]
+  },
+  "oinaengguk": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "oipikeul": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "oirolchobap": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "레몬즙",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "oisobaki": {
    "tier": "B1",
    "ids": [
@@ -6841,6 +14470,21 @@
     "b1_sauce"
    ]
   },
+  "ojingeo-tongjjim-yt": {
+   "tier": "A",
+   "ids": [
+    "소주",
+    "오징어"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
   "ojingeobeoteogui": {
    "tier": "B1",
    "ids": [
@@ -6851,6 +14495,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ojingeobokim": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "ojingeochaebokeum": {
@@ -6916,6 +14578,57 @@
     "umami_flavor"
    ]
   },
+  "ojingeojjokpaganghoe": {
+   "tier": "A",
+   "ids": [
+    "식초",
+    "오징어"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
+   ]
+  },
+  "ojingeominarichomuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "배",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize",
+    "gloss_balance"
+   ]
+  },
+  "ojingeosilchaebokeum": {
+   "tier": "A",
+   "ids": [
+    "소주",
+    "참기름",
+    "조청"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "okonomiyaki-yt": {
    "tier": "A",
    "ids": [
@@ -6938,6 +14651,60 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "one-pan-toast": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "치즈",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "onigiri": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "혼다시",
+    "미림"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
+  "opeunsaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "레몬즙",
+    "그릭요거트"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "tenderize"
    ]
   },
   "ori-jumulleok-yt": {
@@ -6982,6 +14749,54 @@
     "odor_removal"
    ]
   },
+  "origui": {
+   "tier": "A",
+   "ids": [
+    "생강가루",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "osambulgogi": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "pachaemuchim": {
+   "tier": "A",
+   "ids": [
+    "식초",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "paengi-beoseot-bokkeum-yt": {
    "tier": "A",
    "ids": [
@@ -7021,6 +14836,69 @@
     "umami_flavor"
    ]
   },
+  "paengibeoseotjorim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "올리고당",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "paengibeoseotmatsaljeon-yt": {
+   "tier": "A",
+   "ids": [
+    "팽이버섯",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
+  "paenkeikeu": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "밀가루",
+    "아몬드슬라이스"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize",
+    "texture_crisp"
+   ]
+  },
+  "pagaegang-yt": {
+   "tier": "A",
+   "ids": [
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "pagimchi": {
    "tier": "B1",
    "ids": [
@@ -7048,6 +14926,21 @@
     "umami_flavor"
    ]
   },
+  "pajeon": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "오징어"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "palbochae": {
    "tier": "A",
    "ids": [
@@ -7058,6 +14951,21 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "pamuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "pan-memil-yt": {
@@ -7094,6 +15002,33 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "patchalbap": {
+   "tier": "A",
+   "ids": [
+    "찹쌀"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "patkalguksu": {
+   "tier": "A",
+   "ids": [
+    "밀가루",
+    "콩가루"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
    ]
   },
   "pattai": {
@@ -7135,6 +15070,69 @@
     "b1_sauce"
    ]
   },
+  "peurenchitoseuteu": {
+   "tier": "A",
+   "ids": [
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize"
+   ]
+  },
+  "pija": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "pijatoseuteu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "피자치즈",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "poketegeusaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "꿀",
+    "홀그레인머스터드"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "pokripdeunggalbijjim": {
    "tier": "A",
    "ids": [
@@ -7145,6 +15143,21 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "pork-soy-bulgogi": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "ppalgan-eomuk-kkochi-yt": {
@@ -7171,6 +15184,24 @@
     "b1_sauce"
    ]
   },
+  "puding": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "레몬즙",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "tenderize",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "pupatpongkeori": {
    "tier": "A",
    "ids": [
@@ -7181,6 +15212,72 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "putgochujeon": {
+   "tier": "A",
+   "ids": [
+    "부침가루",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "putgochumuchim": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "들기름",
+    "흑임자"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "pyogo-sogogi-mubap-yt": {
+   "tier": "A",
+   "ids": [
+    "들기름",
+    "맛술",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "pyogobeoseotbokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "pyogobeoseotdeopbap": {
@@ -7195,6 +15292,75 @@
     "b1_sauce"
    ]
   },
+  "pyogobeoseotmubap": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "들기름",
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "raboki": {
+   "tier": "A",
+   "ids": [
+    "고추장",
+    "어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "raddaddui": {
+   "tier": "A",
+   "ids": [
+    "치즈",
+    "토마토소스",
+    "새송이버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "rajanya": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "치즈",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "ramyeon-mandu-jeongol-yt": {
    "tier": "B1",
    "ids": [
@@ -7205,6 +15371,36 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ramyeon-ttang-yt": {
+   "tier": "A",
+   "ids": [
+    "초고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "rapseutabeoteogui": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈",
+    "버터",
+    "꿀"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "rice-paper-kimchi-mandu-yt": {
@@ -7219,6 +15415,24 @@
     "b1_sauce"
    ]
   },
+  "rojeddeokboki": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "멸치",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
   "rolsaendeuwichi": {
    "tier": "B1",
    "ids": [
@@ -7229,6 +15443,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ryusuyeongtteokboki": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "고추장",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "saelreodeupaseuta": {
+   "tier": "A",
+   "ids": [
+    "레몬즙",
+    "식초",
+    "견과류"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "saenggulmuchim": {
@@ -7243,6 +15493,21 @@
     "b1_sauce"
    ]
   },
+  "saengkeurimseukon": {
+   "tier": "A",
+   "ids": [
+    "박력분",
+    "베이킹파우더"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize"
+   ]
+  },
   "saengseonjorim": {
    "tier": "B1",
    "ids": [
@@ -7253,6 +15518,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "saengseonkkaseu": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "마요네즈",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "saesongi-beoseot-gogi-bokkeum-yt": {
@@ -7303,6 +15586,24 @@
     "gloss_balance"
    ]
   },
+  "saesongitteokgalbi": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "꿀",
+    "유자청"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "saeu-dalgyal-bokkeumbap-yt": {
    "tier": "A",
    "ids": [
@@ -7316,6 +15617,18 @@
    "tags": [
     "umami_flavor",
     "tenderize"
+   ]
+  },
+  "saeu-gambas-paseuta-yt": {
+   "tier": "B1",
+   "ids": [
+    "치킨스톡"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "saeu-jeon-yt": {
@@ -7357,6 +15670,54 @@
     "texture_crisp"
    ]
   },
+  "saeujeotaehobakbokeum": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "saeujeothobakbokeum": {
+   "tier": "A",
+   "ids": [
+    "새우젓",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "saeutwigim": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "튀김가루",
+    "새우"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp",
+    "texture_crisp",
+    "texture_crisp"
+   ]
+  },
   "saewoo-jjim-yt": {
    "tier": "B1",
    "ids": [
@@ -7370,6 +15731,33 @@
    "tags": [
     "b1_sauce",
     "b1_sauce"
+   ]
+  },
+  "sagol-mandu-tteokguk-yt": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "sagwa-gyeran-paenkeikeu-yt": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "tenderize",
+    "texture_crisp"
    ]
   },
   "sagwasaelreodeu": {
@@ -7394,6 +15782,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "sakhingochumuchim": {
+   "tier": "A",
+   "ids": [
+    "올리고당",
+    "식초",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "samchi-gui-yt": {
@@ -7421,6 +15827,24 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "samgakjumeokbap": {
+   "tier": "A",
+   "ids": [
+    "날치알",
+    "참치캔",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "samgakkkaetipjeon": {
@@ -7462,6 +15886,81 @@
     "b1_sauce"
    ]
   },
+  "samgyeopsalgimchijjigae": {
+   "tier": "A",
+   "ids": [
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "samgyeopsaljeyukbokeum": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "samgyeopsalsuyuk": {
+   "tier": "A",
+   "ids": [
+    "된장",
+    "새우젓",
+    "들깨가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "samgyetang-yt": {
+   "tier": "A",
+   "ids": [
+    "소주",
+    "인삼"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
+  "samsaeksoborodeopbap": {
+   "tier": "A",
+   "ids": [
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal"
+   ]
+  },
   "sangchubibimbap": {
    "tier": "B1",
    "ids": [
@@ -7486,6 +15985,39 @@
     "b1_sauce"
    ]
   },
+  "sangchussambap": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "참기름",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "sausage-quail-bokkeum-yt": {
+   "tier": "A",
+   "ids": [
+    "케첩",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "sebalnamulmuchim": {
    "tier": "B1",
    "ids": [
@@ -7496,6 +16028,72 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "seodam-gyul-jelly": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize"
+   ]
+  },
+  "seukiyaki": {
+   "tier": "A",
+   "ids": [
+    "스키야키소스",
+    "두부",
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "seukon": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "레몬즙",
+    "중력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "tenderize"
+   ]
+  },
+  "seupaemdonburideopbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal"
    ]
   },
   "seupaemgamjabokeum": {
@@ -7510,6 +16108,21 @@
     "texture_crisp"
    ]
   },
+  "seupaemgimchibokeumbap": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "seupaemgimchijjigae": {
    "tier": "B1",
    "ids": [
@@ -7520,6 +16133,57 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "seupaemmayodeopbap-yt": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "마요네즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "seuteikeu": {
+   "tier": "A",
+   "ids": [
+    "빵가루",
+    "버터",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "texture_crisp",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "seuteikeudeopbap": {
+   "tier": "A",
+   "ids": [
+    "생강가루",
+    "미림",
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "umami_flavor"
    ]
   },
   "shrimp-garlic-fried-rice-yt": {
@@ -7549,6 +16213,48 @@
     "b1_sauce"
    ]
   },
+  "sigeumchidoenjangguk": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "sigeumchimuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "sigeumchinamulmuchim": {
+   "tier": "A",
+   "ids": [
+    "들깨가루",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
   "sijang-kkoma-gimbap-yt": {
    "tier": "B1",
    "ids": [
@@ -7559,6 +16265,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "sikbbang": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "강력분",
+    "이스트"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
    ]
   },
   "sikhye": {
@@ -7598,6 +16322,24 @@
    "tags": [
     "texture_crisp",
     "texture_crisp"
+   ]
+  },
+  "sinramyeontuumbapaseuta": {
+   "tier": "A",
+   "ids": [
+    "생크림",
+    "우유",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "siokonbu-mujorim-yt": {
@@ -7651,6 +16393,42 @@
     "b1_sauce"
    ]
   },
+  "snackbar-tteokbokki": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "물엿",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "so-galbijjim-yt": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "미림",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "soboro-bbang-yt": {
    "tier": "B1",
    "ids": [
@@ -7661,6 +16439,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "sobulgogi-jeongol-yt": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "미림",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "sobulgogi-yt": {
@@ -7690,6 +16486,75 @@
     "b1_sauce"
    ]
   },
+  "soddeoksoddeok": {
+   "tier": "A",
+   "ids": [
+    "케첩",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "sogalbi-jjim-yt": {
+   "tier": "A",
+   "ids": [
+    "월계수잎",
+    "배",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "tenderize",
+    "gloss_balance"
+   ]
+  },
+  "sogeumbbang": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "강력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
+  "sogogi-beoseot-bap-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "알룰로스",
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
   "sogogi-beoseot-jeongol-yt": {
    "tier": "A",
    "ids": [
@@ -7715,6 +16580,21 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "sogogi-kongnamul-bap-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "꿀"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "sogogi-paengibeoseot-mari-yt": {
@@ -7783,6 +16663,24 @@
     "texture_crisp"
    ]
   },
+  "sogogidoenjangjjigae": {
+   "tier": "A",
+   "ids": [
+    "코인육수",
+    "된장",
+    "두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "sogogijeongol": {
    "tier": "B1",
    "ids": [
@@ -7793,6 +16691,39 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "sogogijumeokbap": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
+  "sogogikare": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "umami_flavor"
    ]
   },
   "sogogimechurialjangjorim": {
@@ -7843,6 +16774,21 @@
     "umami_flavor"
    ]
   },
+  "sogogisataesuyuk": {
+   "tier": "A",
+   "ids": [
+    "월계수잎",
+    "된장"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal"
+   ]
+  },
   "sogogisukjubokeum": {
    "tier": "B1",
    "ids": [
@@ -7853,6 +16799,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "sogogisyabeusyabeu": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "미원",
+    "맛술"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
    ]
   },
   "sogogiyachaejuk": {
@@ -7879,6 +16843,18 @@
     "texture_crisp"
    ]
   },
+  "soseji-gyran-bokkeumbap-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
   "sosejiyachaebokeum": {
    "tier": "A",
    "ids": [
@@ -7889,6 +16865,30 @@
    ],
    "tags": [
     "gloss_balance"
+   ]
+  },
+  "sosijibokeum": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "sosijikecheopbokeum-yt": {
+   "tier": "A",
+   "ids": [
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "sosijiyachaebokeum": {
@@ -7918,6 +16918,24 @@
     "texture_crisp"
    ]
   },
+  "soy-pork-ribs-5kg": {
+   "tier": "A",
+   "ids": [
+    "생강",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "spam-bokkeumbap-yt": {
    "tier": "B1",
    "ids": [
@@ -7928,6 +16946,42 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "spam-dubu-jjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "참치액",
+    "새우젓",
+    "생강가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "odor_removal"
+   ]
+  },
+  "spam-gamja-gochujang-jjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "스팸",
+    "코인육수",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
    ]
   },
   "spam-jumeokbap-yt": {
@@ -7975,6 +17029,21 @@
     "b1_sauce"
    ]
   },
+  "spicy-eomuk-kalguksu-yt": {
+   "tier": "A",
+   "ids": [
+    "고추장",
+    "어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
   "spicy-pork-ribs": {
    "tier": "A",
    "ids": [
@@ -7985,6 +17054,18 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "ssal-guksu-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "ssalgaru-gochu-twigim-yt": {
@@ -8026,6 +17107,18 @@
     "umami_flavor"
    ]
   },
+  "ssiteungimchibokeum-yt": {
+   "tier": "A",
+   "ids": [
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "ssosejiyachaebokeum": {
    "tier": "B1",
    "ids": [
@@ -8036,6 +17129,96 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ssukgatmuchim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "ssulman-bokkeun-haetang-ramyeon": {
+   "tier": "A",
+   "ids": [
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "subakhwachae": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "우유",
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "tenderize",
+    "gloss_balance"
+   ]
+  },
+  "suje-isak-toseuteu-yt": {
+   "tier": "A",
+   "ids": [
+    "미원",
+    "마요네즈",
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "sujebi": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "sujeonggwa": {
+   "tier": "A",
+   "ids": [
+    "계피가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
    ]
   },
   "sujepikeul": {
@@ -8072,6 +17255,33 @@
    ],
    "tags": [
     "texture_crisp"
+   ]
+  },
+  "sulppang": {
+   "tier": "A",
+   "ids": [
+    "쌀가루",
+    "막걸리"
+   ],
+   "badges": [
+    "요리의핵심 - 식감",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "texture_crisp",
+    "tenderize"
+   ]
+  },
+  "sundae-guk-yt": {
+   "tier": "B1",
+   "ids": [
+    "멸치액젓"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
    ]
   },
   "sundaejeongol": {
@@ -8134,6 +17344,21 @@
     "b1_sauce"
    ]
   },
+  "sundubujjigae-yt": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "순두부"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "sundubuyeolramyeon": {
    "tier": "B1",
    "ids": [
@@ -8146,6 +17371,87 @@
     "b1_sauce"
    ]
   },
+  "sunsal-ori-tang-yt": {
+   "tier": "A",
+   "ids": [
+    "생강가루",
+    "들깨가루",
+    "들기름"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "supeulre-omeulret-yt": {
+   "tier": "A",
+   "ids": [
+    "버터"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "supeulrepaenkeikeu": {
+   "tier": "A",
+   "ids": [
+    "우유",
+    "레몬즙",
+    "박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "gloss_balance",
+    "tenderize"
+   ]
+  },
+  "suyuk-yt": {
+   "tier": "A",
+   "ids": [
+    "된장",
+    "새우젓",
+    "들깨가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "suyukjeongol": {
+   "tier": "A",
+   "ids": [
+    "겨자",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
   "swirimpeurojepaseuta": {
    "tier": "A",
    "ids": [
@@ -8156,6 +17462,24 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "syoyuramen": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "생강",
+    "미림"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 잡내잡기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "odor_removal"
    ]
   },
   "taeguksikbokeumssalguksu": {
@@ -8173,6 +17497,57 @@
     "b1_sauce"
    ]
   },
+  "tanghuru": {
+   "tier": "A",
+   "ids": [
+    "물엿",
+    "설탕"
+   ],
+   "badges": [
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "tangsuyuk": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "식초",
+    "전분"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "tiramisu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "물엿",
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "tofu-stirfry": {
    "tier": "B1",
    "ids": [
@@ -8183,6 +17558,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "tomato-egg-ramen-yt": {
+   "tier": "A",
+   "ids": [
+    "토마토",
+    "계란"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize"
    ]
   },
   "tomatobipeuseutyu": {
@@ -8221,6 +17611,45 @@
     "b1_sauce"
    ]
   },
+  "tomatokare": {
+   "tier": "A",
+   "ids": [
+    "카레가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "tomatosaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "레몬즙"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "tomatoseupageti": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
   "tomatoseutyu": {
    "tier": "B1",
    "ids": [
@@ -8231,6 +17660,21 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "tongmilppang": {
+   "tier": "A",
+   "ids": [
+    "통밀가루",
+    "이스트"
+   ],
+   "badges": [
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "tenderize",
+    "tenderize"
    ]
   },
   "tongoigimbap": {
@@ -8245,6 +17689,24 @@
    ],
    "tags": [
     "texture_crisp",
+    "umami_flavor"
+   ]
+  },
+  "tongsamgyeopsalsuyuk": {
+   "tier": "A",
+   "ids": [
+    "된장",
+    "새우젓",
+    "들깨가루"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "odor_removal",
+    "umami_flavor",
     "umami_flavor"
    ]
   },
@@ -8308,6 +17770,24 @@
     "b1_sauce"
    ]
   },
+  "ttalgisaengkeurimkeikeu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "옥수수전분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "texture_crisp"
+   ]
+  },
   "ttangkong-jimichae-bokkeum-yt": {
    "tier": "A",
    "ids": [
@@ -8347,10 +17827,58 @@
     "b1_sauce"
    ]
   },
+  "tteokbokeum": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "고추장",
+    "어묵"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "tteokbokki": {
+   "tier": "A",
+   "ids": [
+    "다시다",
+    "고추장",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
   "tteokguk-yt": {
    "tier": "A",
    "ids": [
     "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "tteokmanduguk-yt": {
+   "tier": "A",
+   "ids": [
+    "사골육수"
    ],
    "badges": [
     "요리의핵심 - 감칠맛"
@@ -8381,6 +17909,51 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "ttottiasaendeuwichi": {
+   "tier": "A",
+   "ids": [
+    "모짜렐라 치즈"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor"
+   ]
+  },
+  "ttottiatoseuteu": {
+   "tier": "A",
+   "ids": [
+    "체다치즈",
+    "스리라차소스",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "ttukbaegibulgogi": {
+   "tier": "A",
+   "ids": [
+    "맛술",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "odor_removal",
+    "texture_crisp"
    ]
   },
   "ttukbaegidubujorim": {
@@ -8467,6 +18040,39 @@
     "b1_sauce"
    ]
   },
+  "ulmyeon-yt": {
+   "tier": "B1",
+   "ids": [
+    "굴소스",
+    "치킨스톡"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스",
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce",
+    "b1_sauce"
+   ]
+  },
+  "ureokmaeuntang": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "청주",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
   "ureong-doenjang-jjigae-yt": {
    "tier": "A",
    "ids": [
@@ -8521,6 +18127,36 @@
     "b1_sauce"
    ]
   },
+  "usammgyeop-keurim-rijotto-yt": {
+   "tier": "B1",
+   "ids": [
+    "치킨스톡"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "uyusikppang": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "강력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
+   ]
+  },
   "wangmandu": {
    "tier": "B1",
    "ids": [
@@ -8531,6 +18167,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "wapeul": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유",
+    "밀가루박력분"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "tenderize"
    ]
   },
   "wolnamssam": {
@@ -8560,6 +18214,18 @@
     "b1_sauce"
    ]
   },
+  "wonpan-japchae-gyeranmari-yt": {
+   "tier": "A",
+   "ids": [
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
   "xiaolongbao-yt": {
    "tier": "B1",
    "ids": [
@@ -8582,6 +18248,114 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "yachaejuk": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor"
+   ]
+  },
+  "yachaepikeul": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "yachaesaradappang": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "케첩",
+    "맛살"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "yachaetwigim": {
+   "tier": "A",
+   "ids": [
+    "튀김가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "yakbap": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "계피가루",
+    "찹쌀"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "umami_flavor",
+    "texture_crisp"
+   ]
+  },
+  "yakgochujangbokeum": {
+   "tier": "A",
+   "ids": [
+    "물엿",
+    "고추장"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "yakgwa": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "조청",
+    "중력분"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 단짠",
+    "요리의핵심 - 부드럽게"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "tenderize"
    ]
   },
   "yangbaechubokeum": {
@@ -8611,6 +18385,69 @@
     "b1_sauce"
    ]
   },
+  "yangbaechumulgimchi-yt": {
+   "tier": "A",
+   "ids": [
+    "매실청",
+    "밀가루"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
+  "yangbaechupikeul": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "yangbaechurol": {
+   "tier": "A",
+   "ids": [
+    "슬라이스치즈",
+    "우유",
+    "토마토소스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 부드럽게",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "tenderize",
+    "umami_flavor"
+   ]
+  },
+  "yangbaechusaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "알룰로스",
+    "레몬즙",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "yangbaechussambap": {
    "tier": "A",
    "ids": [
@@ -8623,6 +18460,24 @@
     "texture_crisp"
    ]
   },
+  "yangmirijorim": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "yangnyeom-maneul-sogogi-yt": {
    "tier": "B1",
    "ids": [
@@ -8633,6 +18488,36 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "yangnyeom-saeujang-yt": {
+   "tier": "B1",
+   "ids": [
+    "참치액"
+   ],
+   "badges": [
+    "요리의핵심 - 한끗소스"
+   ],
+   "tags": [
+    "b1_sauce"
+   ]
+  },
+  "yangnyeomchikin": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "참기름",
+    "감자전분"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance",
+    "texture_crisp"
    ]
   },
   "yangnyeomgejang": {
@@ -8671,6 +18556,48 @@
     "b1_sauce"
    ]
   },
+  "yangpagochujangajji": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "yangpapikeul": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
+   ]
+  },
+  "yangsangchusaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "마요네즈",
+    "꿀",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "yangsongibeoseotbokeum": {
    "tier": "B1",
    "ids": [
@@ -8707,6 +18634,42 @@
     "b1_sauce"
    ]
   },
+  "yeolmubibimbap": {
+   "tier": "A",
+   "ids": [
+    "참치",
+    "들기름",
+    "알룰로스"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
+   ]
+  },
+  "yeolmubibimguksu": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "yeolmueolgalimulgimchi": {
    "tier": "A",
    "ids": [
@@ -8729,6 +18692,24 @@
    ],
    "tags": [
     "odor_removal"
+   ]
+  },
+  "yeolmuguksu": {
+   "tier": "A",
+   "ids": [
+    "냉면육수",
+    "참기름",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
    ]
   },
   "yeolmumulgimchi": {
@@ -8767,10 +18748,55 @@
     "b1_sauce"
    ]
   },
+  "yeondubusaelreodeu": {
+   "tier": "A",
+   "ids": [
+    "참소스",
+    "연두부"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
+  "yeoneodeopbap": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "메이플시럽",
+    "연어"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "texture_crisp"
+   ]
+  },
   "yeoneogui": {
    "tier": "A",
    "ids": [
     "연어"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "yeongeunjeon": {
+   "tier": "A",
+   "ids": [
+    "감자전분"
    ],
    "badges": [
     "요리의핵심 - 바삭함"
@@ -8803,6 +18829,21 @@
     "b1_sauce"
    ]
   },
+  "yeonyupeurenchitoseuteu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "우유"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "yeopgitteokboki": {
    "tier": "A",
    "ids": [
@@ -8827,6 +18868,24 @@
     "b1_sauce"
    ]
   },
+  "yetnal-jjamppong-yt": {
+   "tier": "A",
+   "ids": [
+    "미원",
+    "생강",
+    "고춧가루"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "umami_flavor"
+   ]
+  },
   "yetnal-tteokbokki-yt": {
    "tier": "A",
    "ids": [
@@ -8842,6 +18901,24 @@
     "gloss_balance"
    ]
   },
+  "yetnaltoseuteu": {
+   "tier": "A",
+   "ids": [
+    "버터",
+    "치즈",
+    "케첩"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "umami_flavor"
+   ]
+  },
   "yoriwangbiryong-algamjajorim-yt": {
    "tier": "A",
    "ids": [
@@ -8854,6 +18931,30 @@
     "odor_removal"
    ]
   },
+  "yoriwangbiryong-baechujeon-yt": {
+   "tier": "A",
+   "ids": [
+    "튀김가루"
+   ],
+   "badges": [
+    "요리의핵심 - 바삭함"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
+  "yoriwangbiryong-dwaejigogimodumjji-yt": {
+   "tier": "A",
+   "ids": [
+    "표고버섯"
+   ],
+   "badges": [
+    "요리의핵심 - 식감"
+   ],
+   "tags": [
+    "texture_crisp"
+   ]
+  },
   "yoriwangbiryong-gimchijjigae-yt": {
    "tier": "A",
    "ids": [
@@ -8864,6 +18965,24 @@
    ],
    "tags": [
     "umami_flavor"
+   ]
+  },
+  "yoriwangbiryong-gochujangmyeolchib-yt": {
+   "tier": "A",
+   "ids": [
+    "멸치",
+    "맛술",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "odor_removal",
+    "gloss_balance"
    ]
   },
   "yoriwangbiryong-godeungeojorim-yt": {
@@ -9022,6 +19141,24 @@
     "b1_sauce"
    ]
   },
+  "yoriwangbiryong-oinaengguk-yt": {
+   "tier": "A",
+   "ids": [
+    "다시마",
+    "매실청",
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "umami_flavor",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
   "yoriwangbiryong-saenggulmuchim-yt": {
    "tier": "B1",
    "ids": [
@@ -9046,6 +19183,21 @@
     "b1_sauce"
    ]
   },
+  "yoriwangbiryong-sogogijangjorim-yt": {
+   "tier": "A",
+   "ids": [
+    "미림",
+    "물엿"
+   ],
+   "badges": [
+    "요리의핵심 - 잡내잡기",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "odor_removal",
+    "gloss_balance"
+   ]
+  },
   "yubu-udon-yt": {
    "tier": "B1",
    "ids": [
@@ -9056,6 +19208,24 @@
    ],
    "tags": [
     "b1_sauce"
+   ]
+  },
+  "yubuchobap": {
+   "tier": "A",
+   "ids": [
+    "참치캔",
+    "마요네즈",
+    "참기름"
+   ],
+   "badges": [
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 감칠맛",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "umami_flavor",
+    "umami_flavor",
+    "gloss_balance"
    ]
   },
   "yukgaejang-yt": {
@@ -9070,16 +19240,49 @@
     "b1_sauce"
    ]
   },
-  "dojagi-gyeranjjim-yt": {
-   "tier": "B1",
+  "yukhoe": {
+   "tier": "A",
    "ids": [
-    "참치액"
+    "참기름",
+    "매실청"
    ],
    "badges": [
-    "요리의핵심 - 한끗소스"
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함"
    ],
    "tags": [
-    "b1_sauce"
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "yukhoebibimbap": {
+   "tier": "A",
+   "ids": [
+    "참기름",
+    "매실청",
+    "올리고당"
+   ],
+   "badges": [
+    "요리의핵심 - 윤기",
+    "요리의핵심 - 산뜻함",
+    "요리의핵심 - 윤기"
+   ],
+   "tags": [
+    "gloss_balance",
+    "gloss_balance",
+    "gloss_balance"
+   ]
+  },
+  "yukjeon": {
+   "tier": "A",
+   "ids": [
+    "식초"
+   ],
+   "badges": [
+    "요리의핵심 - 산뜻함"
+   ],
+   "tags": [
+    "gloss_balance"
    ]
   }
  }
