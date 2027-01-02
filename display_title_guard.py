@@ -107,6 +107,8 @@ APPROVED_TITLES = {
     "chamchi-gyran-bokkeumbap-yt": "참치계란볶음밥",
     "galrik-beoteo-saeu-deopbap-yt": "갈릭버터 새우덮밥",
     "mandu-dangmyeon-guk-yt": "만두·당면 얼큰 한 그릇",
+    # v89.98: 태진님 확정 표시 이름 "대파 닭구이 덮밥"(9자) — 보내주신 3D 영상 제목·검색어와 1:1 일치(2027-01-02)
+    "daepa-dalkgui-deopbap-yt": "대파 닭구이 덮밥",
 }
 
 
