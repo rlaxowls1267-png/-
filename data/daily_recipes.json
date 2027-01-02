@@ -1,18 +1,18 @@
 {
- "date": "2027-01-01",
- "updated_at": "2027-01-01T15:28:15+09:00",
+ "date": "2027-01-02",
+ "updated_at": "2027-01-02T15:25:07+09:00",
  "label": "매일 오후 3시 새 요리 10종",
  "rule": "새 요리는 항상 식사·식사대용 — 디저트·음료·빵·간식 제외",
  "items": [
-  "chaedol-yangbaechu-deopbap-yt",
-  "saeu-gambas-paseuta-yt",
-  "sogalbi-jjim-yt",
-  "beikeon-maneul-paseuta-yt",
-  "sobulgogi-jeongol-yt",
-  "dubu-beoseot-deulkkaetang-yt",
-  "spam-dubu-jjigae-yt",
-  "dubu-deopbap-yt",
-  "myeongran-dubu-jjigae-yt",
-  "kongnamul-doenjangguk-yt"
+  "gochu-chamchi-bibimbap-yt",
+  "minari-sujebi-yt",
+  "dubu-gyran-deopbap-yt",
+  "bibim-gyran-deopbap-yt",
+  "yangpa-gyran-kare-yt",
+  "chamchi-dubu-jorim-yt",
+  "usamgyeop-gukbap-yt",
+  "yangbaechu-ganjang-dalgyalbap-yt",
+  "albaechu-guksu-yt",
+  "sogogi-siraegi-gukbap-yt"
  ]
 }

@@ -16,6 +16,7 @@ v89.95: 오늘의 레시피 2027-01-01 신규 10종 정식 추가 → 노출 1,3
 v89.98: 대파 닭구이 덮밥 신규 1종 정식 추가 → 노출 1,393종.
 v90.00: 자취생 1순위 참치덮밥 신규 1종 정식 추가 → 노출 1,394종.
 v90.01: 분식집 황금비율 비빔국수 신규 1종 정식 추가 → 노출 1,395종.
+v90.02: 오늘의 레시피 2027-01-02 신규 10종 정식 추가 → 노출 1,405종.
 
 입력 (읽기만):
   data/shorts.json      노출 1,715종 목록(키) + 쇼츠 조회수(views)
@@ -178,7 +179,7 @@ def main():
     assert not unknown, "알 수 없는 구분: %s" % unknown[:5]
     empty = [c for c in CATS if counts.get(c, 0) == 0]
     assert not empty, "빈 구분: %s" % empty
-    assert sum(counts.values()) == len(rows) == 1395, (sum(counts.values()), len(rows))
+    assert sum(counts.values()) == len(rows) == 1405, (sum(counts.values()), len(rows))
 
     out = {
         "updated": str(shorts_doc.get("updated") or ""),

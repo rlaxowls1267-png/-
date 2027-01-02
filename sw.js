@@ -194,7 +194,8 @@
 // v89.96: 🛒 재료 목록 — 쿠팡 실제 상품명(prod)을 15px/800 메인 제목으로 승격(최대 3줄 · it.url 링크) · 재료·계량은 파란 칩 · 84px 실물 썸네일 · 소분 0원 숨김 · 카드 하단 전폭 파란 그라데이션 '쿠팡에서 보기 ›' 버튼 (태진님 승인 390px 시안 그대로 · 데이터 무변경)
 // v90.00: 🐟 자취생 1순위 참치덮밥(jachwisaeng-1sunwi-chamchi-deopbap-yt · MWJumz6syok 3,363만뷰) 신규 1종 — 참치캔 1캔(150g)·간장·맛소금·후추·다진마늘·청양고추·참기름·통깨·쌀밥 5단계 → 노출 1,394종 · core A 감칠맛 참치캔·윤기 참기름
 // v90.01: 🍜 분식집 황금비율 비빔국수(bunsikjip-bibimguksu-yt · Geb1xMYZVnE 130만뷰) 신규 1종 — 물·설탕 대신 갈아만든배 1/2컵, 고추장·고춧가루·진간장·식초·다진마늘·참기름·통깨·소면·오이·계란 5단계 → 노출 1,395종 · core A 감칠맛 갈아만든배
-const CACHE = "babgap-v90.01";
+// v90.02: 🍚 오늘의 레시피 2027-01-02 신규 10종 — 고추참치비빔밥·참치두부조림·두부계란덮밥·알배추국수·우삼겹국밥·소고기시래기국밥·미나리수제비·양배추간장달걀밥·비빔계란덮밥·양파계란카레 → 노출 1,405종 · core A 10종 배정
+const CACHE = "babgap-v90.02";
 const LOGO_FILES = ["/babgap-sign.webp", "/babgap-sign.png", "/babgap-sign-xmas.webp", "/babgap-sign-xmas.png"];
 const SHELL = ["/", "/manifest.webmanifest"].concat(LOGO_FILES, ["/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"]);
 // 항상 네트워크에서 먼저 받아야 하는 주소 — 화면(HTML)과 매니페스트·아이콘 자산 (로고 4종은 캐시 우선으로 뺐다)
