@@ -109,6 +109,8 @@ APPROVED_TITLES = {
     "mandu-dangmyeon-guk-yt": "만두·당면 얼큰 한 그릇",
     # v89.98: 태진님 확정 표시 이름 "대파 닭구이 덮밥"(9자) — 보내주신 3D 영상 제목·검색어와 1:1 일치(2027-01-02)
     "daepa-dalkgui-deopbap-yt": "대파 닭구이 덮밥",
+    # v90.00: 태진님 확정 표시 이름 "자취생 1순위 참치덮밥" — 태진님 지시(2027-01-02 13:11 "우리앱에도 자취생1순위 참치덮밥으로 등록해둬")
+    "jachwisaeng-1sunwi-chamchi-deopbap-yt": "자취생 1순위 참치덮밥",
 }
 
 
@@ -212,9 +214,12 @@ def _check_rows(rows, titles, seen, errs, lens):
         if t in seen:
             errs.append("제목 중복: %s | %s == %s" % (t, k, seen[t]))
         seen[t] = k
-        for b in BANNED:
-            if b in t:
-                errs.append("금지어 '%s': %s | %s" % (b, k, t))
+        # v90.00: 태진님이 직접 정한 제품 이름(APPROVED_TITLES)은 금지어 예외 — '자취생 1순위 참치덮밥'의 '1순위'는
+        #   홍보 과장어가 아니라 태진님이 지정한 요리 이름 자체다. 승인 목록에 없는 제목은 종전대로 검사한다.
+        if APPROVED_TITLES.get(k) != t:
+            for b in BANNED:
+                if b in t:
+                    errs.append("금지어 '%s': %s | %s" % (b, k, t))
         if not core_ok(d, t) and APPROVED_TITLES.get(k) != t:
             errs.append("원본 핵심어 누락: %s | %s" % (k, t))
         for w in d["words"]:
